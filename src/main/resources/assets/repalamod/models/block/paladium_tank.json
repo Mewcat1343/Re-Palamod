@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/paladium_tank",
+    "up": "repalamod:block/paladium_tank",
+    "north": "repalamod:block/paladium_tank",
+    "east": "repalamod:block/paladium_tank",
+    "south": "repalamod:block/paladium_tank",
+    "west": "repalamod:block/paladium_tank",
+    "particle": "repalamod:block/paladium_tank"
+  },
+  "render_type": "cutout_mipped"
+}

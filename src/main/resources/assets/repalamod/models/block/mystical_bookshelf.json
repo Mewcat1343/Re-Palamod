@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "repalamod:block/mystical_bookshelf",
+    "particle": "repalamod:block/mystical_bookshelf"
+  },
+  "render_type": "solid"
+}

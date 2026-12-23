@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "experience": 43,
+  "cookingtime": 200,
+  "ingredient": {
+    "item": "repalamod:deepslate_endium_fragment_ore"
+  },
+  "result": "repalamod:endium_nugget"
+}

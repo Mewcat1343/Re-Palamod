@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/titane_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/titane_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/titane_slab_full"
+    }
+  }
+}

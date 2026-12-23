@@ -1,0 +1,123 @@
+{
+  "display": {
+    "icon": {
+      "item": "repalamod:amethyst_armor_helmet"
+    },
+    "title": {
+      "translate": "advancements.hj.title"
+    },
+    "description": {
+      "translate": "advancements.hj.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hj_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_sword"
+          }
+        ]
+      }
+    },
+    "hj_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_broadsword"
+          }
+        ]
+      }
+    },
+    "hj_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_fastsword"
+          }
+        ]
+      }
+    },
+    "hj_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_pickaxe"
+          }
+        ]
+      }
+    },
+    "hj_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_axe"
+          }
+        ]
+      }
+    },
+    "hj_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_shovel"
+          }
+        ]
+      }
+    },
+    "hj_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_radius_hoe"
+          }
+        ]
+      }
+    },
+    "hj_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_hammer"
+          }
+        ]
+      }
+    },
+    "hj_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_excavator"
+          }
+        ]
+      }
+    },
+    "hj_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:amethyst_builder_wand"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 9
+  },
+  "parent": "repalamod:sp"
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "repalamod:block/stripped_ostrya_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "repalamod:block/stripped_ostrya_log"
+    },
+    "axis=z": {
+      "model": "repalamod:block/stripped_ostrya_log",
+      "x": 90
+    }
+  }
+}

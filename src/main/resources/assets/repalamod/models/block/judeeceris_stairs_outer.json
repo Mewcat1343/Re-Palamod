@@ -1,0 +1,10 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "particle": "repalamod:block/judeeceris_wood",
+    "bottom": "repalamod:block/judeeceris_wood",
+    "top": "repalamod:block/judeeceris_wood",
+    "side": "repalamod:block/judeeceris_wood"
+  },
+  "render_type": "solid"
+}

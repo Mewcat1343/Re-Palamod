@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/jacaranda_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/jacaranda_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/jacaranda_slab_full"
+    }
+  }
+}

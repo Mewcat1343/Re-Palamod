@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "repalamod:block/flower_clathrusarcheri",
+    "particle": "repalamod:block/flower_clathrusarcheri"
+  },
+  "render_type": "cutout"
+}

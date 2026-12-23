@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "experience": 15,
+  "cookingtime": 100,
+  "ingredient": {
+    "item": "repalamod:raw_invoker_stone_nugget"
+  },
+  "result": "repalamod:invoker_nugget"
+}

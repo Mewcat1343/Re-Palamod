@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/jacaranda_top",
+    "up": "repalamod:block/jacaranda_top",
+    "north": "repalamod:block/jacaranda_log",
+    "east": "repalamod:block/jacaranda_log",
+    "south": "repalamod:block/jacaranda_log",
+    "west": "repalamod:block/jacaranda_log",
+    "particle": "repalamod:block/jacaranda_top"
+  },
+  "render_type": "solid"
+}

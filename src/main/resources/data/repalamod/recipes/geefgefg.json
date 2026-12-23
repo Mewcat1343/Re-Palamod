@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    "dbd"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:endium_nugget"
+    },
+    "b": {
+      "item": "repalamod:findium"
+    },
+    "c": {
+      "item": "minecraft:name_tag"
+    },
+    "d": {
+      "item": "repalamod:paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_nametag",
+    "count": 1
+  }
+}

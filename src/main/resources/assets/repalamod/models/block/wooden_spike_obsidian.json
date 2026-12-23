@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/spike_obsi_front",
+    "up": "repalamod:block/spike_obsi_front",
+    "north": "repalamod:block/spike_obsi",
+    "east": "repalamod:block/spike_obsi",
+    "south": "repalamod:block/spike_obsi",
+    "west": "repalamod:block/spike_obsi",
+    "particle": "repalamod:block/spike_obsi_front"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "a",
+    "a",
+    "b"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:titane_stick"
+    },
+    "b": {
+      "item": "repalamod:copper_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_fastsword",
+    "count": 1
+  }
+}

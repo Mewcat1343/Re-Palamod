@@ -1,0 +1,10 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "particle": "repalamod:block/erable_wood",
+    "bottom": "repalamod:block/erable_wood",
+    "top": "repalamod:block/erable_wood",
+    "side": "repalamod:block/erable_wood"
+  },
+  "render_type": "solid"
+}

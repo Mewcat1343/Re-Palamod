@@ -1,0 +1,8 @@
+{
+  "parent": "block/template_fence_gate",
+  "textures": {
+    "texture": "repalamod:block/jacaranda_wood",
+    "particle": "repalamod:block/jacaranda_wood"
+  },
+  "render_type": "solid"
+}

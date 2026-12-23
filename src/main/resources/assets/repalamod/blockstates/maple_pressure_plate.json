@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "repalamod:block/maple_pressure_plate"
+    },
+    "powered=true": {
+      "model": "repalamod:block/maple_pressure_plate_down"
+    }
+  }
+}

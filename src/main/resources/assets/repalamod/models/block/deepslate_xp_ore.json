@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/deepslate_xp_ore",
+    "up": "repalamod:block/deepslate_xp_ore",
+    "north": "repalamod:block/deepslate_xp_ore",
+    "east": "repalamod:block/deepslate_xp_ore",
+    "south": "repalamod:block/deepslate_xp_ore",
+    "west": "repalamod:block/deepslate_xp_ore",
+    "particle": "repalamod:block/deepslate_xp_ore"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/titane_tank",
+    "up": "repalamod:block/titane_tank",
+    "north": "repalamod:block/titane_tank",
+    "east": "repalamod:block/titane_tank",
+    "south": "repalamod:block/titane_tank",
+    "west": "repalamod:block/titane_tank",
+    "particle": "repalamod:block/titane_tank"
+  },
+  "render_type": "cutout_mipped"
+}

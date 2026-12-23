@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/deepslate_nugget_amethyst_ore",
+    "up": "repalamod:block/deepslate_nugget_amethyst_ore",
+    "north": "repalamod:block/deepslate_nugget_amethyst_ore",
+    "east": "repalamod:block/deepslate_nugget_amethyst_ore",
+    "south": "repalamod:block/deepslate_nugget_amethyst_ore",
+    "west": "repalamod:block/deepslate_nugget_amethyst_ore",
+    "particle": "repalamod:block/deepslate_nugget_amethyst_ore"
+  },
+  "render_type": "solid"
+}

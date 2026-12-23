@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "repalamod:blocks/poisonous_obsidian",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:poisonous_obsidian"
+        }
+      ]
+    }
+  ]
+}

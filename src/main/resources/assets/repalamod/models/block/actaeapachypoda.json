@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "repalamod:block/flower_actaeapachypoda",
+    "particle": "repalamod:block/flower_actaeapachypoda"
+  },
+  "render_type": "cutout"
+}

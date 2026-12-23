@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/big_tnt_bottom",
+    "up": "repalamod:block/big_tnt_top",
+    "north": "repalamod:block/big_tnt_side",
+    "east": "repalamod:block/big_tnt_side",
+    "south": "repalamod:block/big_tnt_side",
+    "west": "repalamod:block/big_tnt_side",
+    "particle": "repalamod:block/big_tnt_bottom"
+  },
+  "render_type": "solid"
+}

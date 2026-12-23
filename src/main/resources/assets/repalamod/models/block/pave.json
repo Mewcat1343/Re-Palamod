@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/solvert4",
+    "up": "repalamod:block/solvert4",
+    "north": "repalamod:block/solvert4",
+    "east": "repalamod:block/solvert4",
+    "south": "repalamod:block/solvert4",
+    "west": "repalamod:block/solvert4",
+    "particle": "repalamod:block/solvert4"
+  },
+  "render_type": "solid"
+}

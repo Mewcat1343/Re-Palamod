@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "item": "repalamod:trixium"
+    },
+    "title": {
+      "translate": "advancements.wowtrixium.title"
+    },
+    "description": {
+      "translate": "advancements.wowtrixium.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wowtrixium_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:trixium"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 11
+  },
+  "parent": "repalamod:hj"
+}

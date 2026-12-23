@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/ostrya_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/ostrya_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/ostrya_slab_full"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "iron_ingot",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:amethyst_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:amethyst_nugget",
+    "count": 9
+  }
+}

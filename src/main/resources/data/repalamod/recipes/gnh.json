@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bbb",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:titane_ingot"
+    },
+    "b": {
+      "item": "repalamod:paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_heart",
+    "count": 1
+  }
+}

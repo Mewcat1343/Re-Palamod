@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "repalamod:blocks/paladium_nugget_ore",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:raw_paladium_nugget",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 3
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/stripped_dead_log_bottom",
+    "up": "repalamod:block/stripped_dead_log_bottom",
+    "north": "repalamod:block/stripped_dead_log",
+    "east": "repalamod:block/stripped_dead_log",
+    "south": "repalamod:block/stripped_dead_log",
+    "west": "repalamod:block/stripped_dead_log",
+    "particle": "repalamod:block/stripped_dead_log_bottom"
+  },
+  "render_type": "solid"
+}

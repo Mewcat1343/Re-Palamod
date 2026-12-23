@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:endium_fragment"
+    },
+    "b": {
+      "item": "repalamod:paladium_block"
+    },
+    "c": {
+      "item": "repalamod:compressed_paladium"
+    }
+  },
+  "result": {
+    "item": "repalamod:compressed_endium",
+    "count": 1
+  }
+}

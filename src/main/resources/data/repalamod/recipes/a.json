@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "oak_planks",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:dead_wood"
+    }
+  ],
+  "result": {
+    "item": "repalamod:dead_planks",
+    "count": 4
+  }
+}

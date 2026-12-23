@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:trixium_block",
+    "repalamod:green_paladium_block",
+    "repalamod:amethyst_block",
+    "repalamod:findium_block",
+    "repalamod:titane_block",
+    "repalamod:endium_block",
+    "repalamod:paladium_block"
+  ]
+}

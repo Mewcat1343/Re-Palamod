@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "a",
+    "a",
+    "b"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "b": {
+      "item": "repalamod:golden_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_sword",
+    "count": 1
+  }
+}

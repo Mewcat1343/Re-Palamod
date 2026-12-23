@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "iron_ingot",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:emerald_particles"
+    },
+    {
+      "item": "repalamod:emerald_particles"
+    },
+    {
+      "item": "repalamod:emerald_particles"
+    },
+    {
+      "item": "repalamod:emerald_particles"
+    },
+    {
+      "item": "repalamod:emerald_particles"
+    },
+    {
+      "item": "repalamod:emerald_particles"
+    },
+    {
+      "item": "repalamod:emerald_particles"
+    },
+    {
+      "item": "repalamod:emerald_particles"
+    },
+    {
+      "item": "repalamod:emerald_particles"
+    }
+  ],
+  "result": {
+    "item": "minecraft:emerald",
+    "count": 1
+  }
+}

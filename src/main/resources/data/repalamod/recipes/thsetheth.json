@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aa",
+    "ba",
+    "b "
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:titane_ingot"
+    },
+    "b": {
+      "item": "repalamod:copper_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_axe",
+    "count": 1
+  }
+}

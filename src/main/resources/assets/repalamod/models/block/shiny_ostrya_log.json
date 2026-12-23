@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/ostrya_top",
+    "up": "repalamod:block/ostrya_top",
+    "north": "repalamod:block/shiny_ostrya_block",
+    "east": "repalamod:block/shiny_ostrya_block",
+    "south": "repalamod:block/shiny_ostrya_block",
+    "west": "repalamod:block/shiny_ostrya_block",
+    "particle": "repalamod:block/ostrya_top"
+  },
+  "render_type": "solid"
+}

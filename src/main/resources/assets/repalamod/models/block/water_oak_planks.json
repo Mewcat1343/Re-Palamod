@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/water_planks",
+    "up": "repalamod:block/water_planks",
+    "north": "repalamod:block/water_planks",
+    "east": "repalamod:block/water_planks",
+    "south": "repalamod:block/water_planks",
+    "west": "repalamod:block/water_planks",
+    "particle": "repalamod:block/water_planks"
+  },
+  "render_type": "solid"
+}

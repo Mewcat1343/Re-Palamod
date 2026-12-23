@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/findium_lucky_block",
+    "up": "repalamod:block/findium_lucky_block",
+    "north": "repalamod:block/findium_lucky_block",
+    "east": "repalamod:block/findium_lucky_block",
+    "south": "repalamod:block/findium_lucky_block",
+    "west": "repalamod:block/findium_lucky_block",
+    "particle": "repalamod:block/findium_lucky_block"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    " c ",
+    "ada"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:ender_pearl"
+    },
+    "b": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "c": {
+      "item": "repalamod:voidstone"
+    },
+    "d": {
+      "item": "repalamod:amethyst_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:money_stone",
+    "count": 1
+  }
+}

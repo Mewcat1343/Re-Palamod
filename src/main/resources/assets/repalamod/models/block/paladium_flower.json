@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "repalamod:block/flower_paladium",
+    "particle": "repalamod:block/flower_paladium"
+  },
+  "render_type": "cutout"
+}

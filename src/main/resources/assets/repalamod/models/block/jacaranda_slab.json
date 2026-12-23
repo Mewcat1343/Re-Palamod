@@ -1,0 +1,10 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "repalamod:block/jacaranda_wood",
+    "bottom": "repalamod:block/jacaranda_wood",
+    "top": "repalamod:block/jacaranda_wood",
+    "side": "repalamod:block/jacaranda_wood"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/fence_post",
+  "textures": {
+    "texture": "repalamod:block/erable_wood",
+    "particle": "repalamod:block/erable_wood"
+  },
+  "render_type": "solid"
+}

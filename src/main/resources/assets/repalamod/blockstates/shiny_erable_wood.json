@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "repalamod:block/shiny_erable_wood"
+    },
+    "facing=east": {
+      "model": "repalamod:block/shiny_erable_wood",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "repalamod:block/shiny_erable_wood",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "repalamod:block/shiny_erable_wood",
+      "y": 270
+    }
+  }
+}

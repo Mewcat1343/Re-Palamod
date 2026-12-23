@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/paladium_spawner_side",
+    "up": "repalamod:block/paladium_spawner_side",
+    "north": "repalamod:block/paladium_spawner_side",
+    "east": "repalamod:block/paladium_spawner_side",
+    "south": "repalamod:block/paladium_spawner_side",
+    "west": "repalamod:block/paladium_spawner_side",
+    "particle": "repalamod:block/paladium_spawner_side"
+  },
+  "render_type": "cutout_mipped"
+}

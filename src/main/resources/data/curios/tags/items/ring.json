@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "repalamod:amethyst_small_ring", "required": false },
+    { "id": "repalamod:amethyst_medium_ring", "required": false },
+    { "id": "repalamod:amethyst_big_ring", "required": false },
+    { "id": "repalamod:titane_small_ring", "required": false },
+    { "id": "repalamod:titane_medium_ring", "required": false },
+    { "id": "repalamod:titane_big_ring", "required": false },
+    { "id": "repalamod:paladium_small_ring", "required": false },
+    { "id": "repalamod:paladium_medium_ring", "required": false },
+    { "id": "repalamod:paladium_big_ring", "required": false },
+    { "id": "repalamod:green_paladium_small_ring", "required": false },
+    { "id": "repalamod:green_paladium_medium_ring", "required": false },
+    { "id": "repalamod:green_paladium_big_ring", "required": false },
+    { "id": "repalamod:endium_small_ring", "required": false },
+    { "id": "repalamod:endium_medium_ring", "required": false },
+    { "id": "repalamod:endium_big_ring", "required": false }
+  ]
+}

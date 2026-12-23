@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/erable_top",
+    "up": "repalamod:block/erable_top",
+    "north": "repalamod:block/erable_log",
+    "east": "repalamod:block/erable_log",
+    "south": "repalamod:block/erable_log",
+    "west": "repalamod:block/erable_log",
+    "particle": "repalamod:block/erable_top"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:raw_invoker_stone"
+    }
+  ],
+  "result": {
+    "item": "repalamod:raw_invoker_stone_nugget",
+    "count": 9
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/endium_spawner_side",
+    "up": "repalamod:block/endium_spawner_side",
+    "north": "repalamod:block/endium_spawner_side",
+    "east": "repalamod:block/endium_spawner_side",
+    "south": "repalamod:block/endium_spawner_side",
+    "west": "repalamod:block/endium_spawner_side",
+    "particle": "repalamod:block/endium_spawner_side"
+  },
+  "render_type": "cutout_mipped"
+}

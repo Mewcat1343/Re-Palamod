@@ -1,0 +1,10 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "repalamod:block/paladium_block",
+    "bottom": "repalamod:block/paladium_block",
+    "top": "repalamod:block/paladium_block",
+    "side": "repalamod:block/paladium_block"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "repalamod:block/water_oak_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "repalamod:block/water_oak_log"
+    },
+    "axis=z": {
+      "model": "repalamod:block/water_oak_log",
+      "x": 90
+    }
+  }
+}

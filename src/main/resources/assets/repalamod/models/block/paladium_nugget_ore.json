@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/paladium_nugget_ore",
+    "up": "repalamod:block/paladium_nugget_ore",
+    "north": "repalamod:block/paladium_nugget_ore",
+    "east": "repalamod:block/paladium_nugget_ore",
+    "south": "repalamod:block/paladium_nugget_ore",
+    "west": "repalamod:block/paladium_nugget_ore",
+    "particle": "repalamod:block/paladium_nugget_ore"
+  },
+  "render_type": "solid"
+}

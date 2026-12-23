@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "iron_ingot",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "a"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:green_paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:green_paladium_stick",
+    "count": 4
+  }
+}

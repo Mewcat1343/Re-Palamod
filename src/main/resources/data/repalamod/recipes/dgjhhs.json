@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    " a "
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "b": {
+      "item": "repalamod:goldmixed_coal"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_coal",
+    "count": 1
+  }
+}

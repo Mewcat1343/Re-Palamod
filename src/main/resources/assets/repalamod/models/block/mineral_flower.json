@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "repalamod:block/flower_mineral",
+    "particle": "repalamod:block/flower_mineral"
+  },
+  "render_type": "cutout"
+}

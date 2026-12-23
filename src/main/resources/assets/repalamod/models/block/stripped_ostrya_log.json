@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/stripped_ostrya_log2",
+    "up": "repalamod:block/stripped_ostrya_log2",
+    "north": "repalamod:block/stripped_ostrya_log",
+    "east": "repalamod:block/stripped_ostrya_log",
+    "south": "repalamod:block/stripped_ostrya_log",
+    "west": "repalamod:block/stripped_ostrya_log",
+    "particle": "repalamod:block/stripped_ostrya_log2"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:endium_fragment"
+    },
+    "b": {
+      "item": "repalamod:green_paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:mixed_endium_ingot",
+    "count": 8
+  }
+}

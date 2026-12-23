@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:caveblock"
+    },
+    "b": {
+      "item": "repalamod:endium_nugget"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_cave_block",
+    "count": 1
+  }
+}

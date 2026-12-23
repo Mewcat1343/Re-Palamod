@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "a a",
+    "a a"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:endium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_boots",
+    "count": 1
+  }
+}

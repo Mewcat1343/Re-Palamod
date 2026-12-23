@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/gold_tank",
+    "up": "repalamod:block/gold_tank",
+    "north": "repalamod:block/gold_tank",
+    "east": "repalamod:block/gold_tank",
+    "south": "repalamod:block/gold_tank",
+    "west": "repalamod:block/gold_tank",
+    "particle": "repalamod:block/gold_tank"
+  },
+  "render_type": "cutout_mipped"
+}

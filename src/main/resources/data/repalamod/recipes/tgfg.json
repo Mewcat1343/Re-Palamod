@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:diamond_particles"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "repalamod:diamond_particles"
+    },
+    {
+      "item": "repalamod:diamond_particles"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "repalamod:diamond_particles"
+    },
+    {
+      "item": "repalamod:diamond_particles"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "repalamod:diamond_particles"
+    }
+  ],
+  "result": {
+    "item": "repalamod:diamond_string",
+    "count": 3
+  }
+}

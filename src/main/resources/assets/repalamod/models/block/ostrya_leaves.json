@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "repalamod:block/ostrya",
+    "particle": "repalamod:block/ostrya"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "iron_ingot",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "a"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_stick",
+    "count": 4
+  }
+}

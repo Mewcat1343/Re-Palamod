@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/water_birch_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/water_birch_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/water_birch_slab_full"
+    }
+  }
+}

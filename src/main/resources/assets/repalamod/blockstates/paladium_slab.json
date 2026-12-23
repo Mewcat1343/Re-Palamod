@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/paladium_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/paladium_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/paladium_slab_full"
+    }
+  }
+}

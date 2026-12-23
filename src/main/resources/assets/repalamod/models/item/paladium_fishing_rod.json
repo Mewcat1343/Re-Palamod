@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld_rod",
+  "textures": {
+    "layer0": "repalamod:item/paladium_rod_uncast"
+  }
+}

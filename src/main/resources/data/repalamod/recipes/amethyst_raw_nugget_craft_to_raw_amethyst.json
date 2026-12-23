@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    },
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    },
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    },
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    },
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    },
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    },
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    },
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    },
+    {
+      "item": "repalamod:raw_amethyst_nugget"
+    }
+  ],
+  "result": {
+    "item": "repalamod:raw_amethyst",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "birch_forest",
+    "forest",
+    "mangrove_swamp",
+    "old_growth_birch_forest",
+    "plains",
+    "sunflower_plains"
+  ],
+  "features": "repalamod:ostrya_tree_1",
+  "step": "surface_structures"
+}

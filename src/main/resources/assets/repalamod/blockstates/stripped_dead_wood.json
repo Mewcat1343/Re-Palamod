@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "repalamod:block/stripped_dead_wood"
+    },
+    "facing=east": {
+      "model": "repalamod:block/stripped_dead_wood",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "repalamod:block/stripped_dead_wood",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "repalamod:block/stripped_dead_wood",
+      "y": 270
+    }
+  }
+}

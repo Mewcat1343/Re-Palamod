@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/fake_obsi",
+    "up": "repalamod:block/fake_obsi",
+    "north": "repalamod:block/fake_obsi",
+    "east": "repalamod:block/fake_obsi",
+    "south": "repalamod:block/fake_obsi",
+    "west": "repalamod:block/fake_obsi",
+    "particle": "repalamod:block/fake_obsi"
+  },
+  "render_type": "solid"
+}

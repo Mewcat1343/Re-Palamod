@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:gold_particles"
+    },
+    "b": {
+      "item": "minecraft:coal"
+    }
+  },
+  "result": {
+    "item": "repalamod:goldmixed_coal",
+    "count": 1
+  }
+}

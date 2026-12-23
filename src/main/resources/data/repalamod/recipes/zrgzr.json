@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " ab",
+    "acb",
+    " ab"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "b": {
+      "item": "repalamod:diamond_string"
+    },
+    "c": {
+      "item": "repalamod:paladium_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_bow",
+    "count": 1
+  }
+}

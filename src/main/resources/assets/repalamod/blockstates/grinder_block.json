@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "repalamod:block/grinder_block"
+    },
+    "facing=east": {
+      "model": "repalamod:block/grinder_block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "repalamod:block/grinder_block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "repalamod:block/grinder_block",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "repalamod:block/grinder_block",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "repalamod:block/grinder_block",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "ccc"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "b": {
+      "item": "repalamod:compressed_amethyst"
+    },
+    "c": {
+      "item": "repalamod:amethyst_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_seedplanter",
+    "count": 1
+  }
+}

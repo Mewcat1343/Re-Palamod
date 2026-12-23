@@ -1,0 +1,8 @@
+{
+  "parent": "block/button",
+  "textures": {
+    "texture": "repalamod:block/judeeceris_wood",
+    "particle": "repalamod:block/judeeceris_wood"
+  },
+  "render_type": "solid"
+}

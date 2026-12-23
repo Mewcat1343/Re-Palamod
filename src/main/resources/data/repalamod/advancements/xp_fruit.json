@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "item": "repalamod:xp_berry"
+    },
+    "title": {
+      "translate": "advancements.xp_fruit.title"
+    },
+    "description": {
+      "translate": "advancements.xp_fruit.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "xp_fruit_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:xp_berry"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 14
+  },
+  "parent": "repalamod:sp"
+}

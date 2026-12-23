@@ -1,0 +1,10 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "repalamod:block/gpaladium_block",
+    "bottom": "repalamod:block/gpaladium_block",
+    "top": "repalamod:block/gpaladium_block",
+    "side": "repalamod:block/gpaladium_block"
+  },
+  "render_type": "solid"
+}

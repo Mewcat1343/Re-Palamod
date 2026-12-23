@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "iron_ingot",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:titane_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:titane_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,43 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Massachusetts Institute of Technology (MIT)"
+
+[[mods]]
+modId="repalamod"
+version="0.19-alpha"
+displayName="Re-Palamod"
+displayURL="https://modrinth.com/mod/repalamod"
+logoFile="logo.png"
+credits="This mod is NOT affiliated with Paladium Games, Recube Studios, or any member of the Paladium team."
+authors="Mewcat07, and the MewTeam"
+description="Recreation of Paladium, built to let players play as they want."
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[dependencies.repalamod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.repalamod]]
+    modId="curios"
+    mandatory=false
+    versionRange="[5.2.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+    [[dependencies.repalamod]]
+    modId="jei"
+    mandatory=false
+    versionRange="[15,)"
+    ordering="NONE"
+    side="CLIENT"
+
+
+
+
+# Start of user code block dependencies configuration
+# End of user code block dependencies configuration

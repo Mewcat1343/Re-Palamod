@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/dead_wood_top",
+    "up": "repalamod:block/dead_wood_top",
+    "north": "repalamod:block/dead_wood",
+    "east": "repalamod:block/dead_wood",
+    "south": "repalamod:block/dead_wood",
+    "west": "repalamod:block/dead_wood",
+    "particle": "repalamod:block/dead_wood_top"
+  },
+  "render_type": "solid"
+}

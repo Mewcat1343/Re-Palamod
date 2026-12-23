@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "repalamod:block/lava_obsi",
+    "particle": "repalamod:block/lava_obsi"
+  },
+  "render_type": "solid"
+}

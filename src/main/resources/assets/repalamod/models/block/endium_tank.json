@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/endium_tank",
+    "up": "repalamod:block/endium_tank",
+    "north": "repalamod:block/endium_tank",
+    "east": "repalamod:block/endium_tank",
+    "south": "repalamod:block/endium_tank",
+    "west": "repalamod:block/endium_tank",
+    "particle": "repalamod:block/endium_tank"
+  },
+  "render_type": "cutout_mipped"
+}

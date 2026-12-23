@@ -1,0 +1,127 @@
+{
+  "amethyst_box_open": {
+    "subtitle": "subtitles.amethyst_box_open",
+    "sounds": [
+      {
+        "name": "repalamod:amethyst_open",
+        "stream": false
+      }
+    ]
+  },
+  "anti_fuze": {
+    "subtitle": "subtitles.anti_fuze",
+    "sounds": [
+      {
+        "name": "repalamod:anti_fuze",
+        "stream": true
+      }
+    ]
+  },
+  "fuze_reine_des_neiges": {
+    "subtitle": "subtitles.fuze_reine_des_neiges",
+    "sounds": [
+      {
+        "name": "repalamod:fuze_reine_des_neige",
+        "stream": true
+      }
+    ]
+  },
+  "on-m-appelle-fuzeiii": {
+    "subtitle": "subtitles.on-m-appelle-fuzeiii",
+    "sounds": [
+      {
+        "name": "repalamod:fuzeiii",
+        "stream": true
+      }
+    ]
+  },
+  "gangnam_style": {
+    "subtitle": "subtitles.gangnam_style",
+    "sounds": [
+      {
+        "name": "repalamod:gangnam_style",
+        "stream": true
+      }
+    ]
+  },
+  "kumiz": {
+    "sounds": [
+      {
+        "name": "repalamod:kumiz",
+        "stream": true
+      }
+    ]
+  },
+  "ng": {
+    "sounds": [
+      {
+        "name": "repalamod:nations_glory",
+        "stream": true
+      }
+    ]
+  },
+  "miichallgen": {
+    "sounds": [
+      {
+        "name": "repalamod:miichallenge",
+        "stream": true
+      }
+    ]
+  },
+  "roullettepala": {
+    "sounds": [
+      {
+        "name": "repalamod:roulettepala",
+        "stream": true
+      }
+    ]
+  },
+  "noel": {
+    "sounds": [
+      {
+        "name": "repalamod:noel",
+        "stream": true
+      }
+    ]
+  },
+  "paladium_go": {
+    "sounds": [
+      {
+        "name": "repalamod:paladium_go",
+        "stream": true
+      }
+    ]
+  },
+  "paladium_best_song": {
+    "sounds": [
+      {
+        "name": "repalamod:paladium_best_sound",
+        "stream": true
+      }
+    ]
+  },
+  "refuzay": {
+    "sounds": [
+      {
+        "name": "repalamod:refuzay",
+        "stream": true
+      }
+    ]
+  },
+  "halloween": {
+    "sounds": [
+      {
+        "name": "repalamod:halloween2",
+        "stream": true
+      }
+    ]
+  },
+  "modded_spawner_breaking_sound": {
+    "sounds": [
+      {
+        "name": "repalamod:monster_spawner_break1_je1_be1.wav",
+        "stream": false
+      }
+    ]
+  }
+}

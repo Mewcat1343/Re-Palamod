@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:raw_titane"
+    }
+  ],
+  "result": {
+    "item": "repalamod:raw_titane_nugget",
+    "count": 9
+  }
+}

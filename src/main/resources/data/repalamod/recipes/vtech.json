@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "aca",
+    "ddd"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "b": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "c": {
+      "item": "repalamod:titane_seedplanter"
+    },
+    "d": {
+      "item": "repalamod:paladium_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_seedplanter",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/shiny_erable_block",
+    "up": "repalamod:block/shiny_erable_block",
+    "north": "repalamod:block/shiny_erable_block",
+    "east": "repalamod:block/shiny_erable_block",
+    "south": "repalamod:block/shiny_erable_block",
+    "west": "repalamod:block/shiny_erable_block",
+    "particle": "repalamod:block/shiny_erable_block"
+  },
+  "render_type": "solid"
+}

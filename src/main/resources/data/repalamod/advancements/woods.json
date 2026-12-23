@@ -1,0 +1,73 @@
+{
+  "display": {
+    "icon": {
+      "item": "repalamod:maple_log"
+    },
+    "title": {
+      "translate": "advancements.woods.title"
+    },
+    "description": {
+      "translate": "advancements.woods.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "woods_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:maple_log"
+          }
+        ]
+      }
+    },
+    "woods_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:judeeceris_log"
+          }
+        ]
+      }
+    },
+    "woods_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:jacaranda_log"
+          }
+        ]
+      }
+    },
+    "woods_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:ostrya_log"
+          }
+        ]
+      }
+    },
+    "woods_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:water_oak_log"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 12
+  },
+  "parent": "repalamod:sp"
+}

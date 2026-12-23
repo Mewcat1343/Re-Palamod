@@ -1,0 +1,10 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "repalamod:block/dead_wood_2",
+    "bottom": "repalamod:block/dead_wood_2",
+    "top": "repalamod:block/dead_wood_2",
+    "side": "repalamod:block/dead_wood_2"
+  },
+  "render_type": "solid"
+}

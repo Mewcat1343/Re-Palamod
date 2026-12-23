@@ -1,0 +1,11 @@
+package net.mew.repalamod.block;
+
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.Block;
+
+public class CobblebreakerBlock extends Block {
+	public CobblebreakerBlock() {
+		super(BlockBehaviour.Properties.of().sound(SoundType.DEEPSLATE).strength(3f, 6f).requiresCorrectToolForDrops());
+	}
+}

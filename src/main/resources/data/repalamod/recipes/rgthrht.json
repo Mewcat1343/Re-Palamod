@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "iron_ingot",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:paladium_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:paladium_ingot",
+    "count": 9
+  }
+}

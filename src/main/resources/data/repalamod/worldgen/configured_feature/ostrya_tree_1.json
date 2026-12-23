@@ -1,0 +1,13 @@
+{
+  "type": "repalamod:structure_feature",
+  "config": {
+    "structure": "repalamod:ostrya_tree1",
+    "random_rotation": true,
+    "ignored_blocks": "#minecraft:dirt",
+    "offset": [
+      0,
+      -1,
+      0
+    ]
+  }
+}

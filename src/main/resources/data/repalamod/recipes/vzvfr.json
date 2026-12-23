@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "oak_wood",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:dead_wood"
+    },
+    {
+      "item": "repalamod:dead_wood"
+    },
+    {
+      "item": "repalamod:dead_wood"
+    },
+    {
+      "item": "repalamod:dead_wood"
+    }
+  ],
+  "result": {
+    "item": "repalamod:dead_woood",
+    "count": 3
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/amethyste_tank",
+    "up": "repalamod:block/amethyste_tank",
+    "north": "repalamod:block/amethyste_tank",
+    "east": "repalamod:block/amethyste_tank",
+    "south": "repalamod:block/amethyste_tank",
+    "west": "repalamod:block/amethyste_tank",
+    "particle": "repalamod:block/amethyste_tank"
+  },
+  "render_type": "cutout_mipped"
+}

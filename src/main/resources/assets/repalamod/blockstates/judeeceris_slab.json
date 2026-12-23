@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/judeeceris_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/judeeceris_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/judeeceris_slab_full"
+    }
+  }
+}

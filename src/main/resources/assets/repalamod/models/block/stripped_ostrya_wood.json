@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "repalamod:block/stripped_ostrya_log",
+    "particle": "repalamod:block/stripped_ostrya_log"
+  },
+  "render_type": "solid"
+}

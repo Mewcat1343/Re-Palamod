@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/judeecercis_top",
+    "up": "repalamod:block/judeecercis_top",
+    "north": "repalamod:block/judeeceris_log",
+    "east": "repalamod:block/judeeceris_log",
+    "south": "repalamod:block/judeeceris_log",
+    "west": "repalamod:block/judeeceris_log",
+    "particle": "repalamod:block/judeecercis_top"
+  },
+  "render_type": "solid"
+}

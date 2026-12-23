@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "repalamod:block/corrupted_luckydrawer",
+    "particle": "repalamod:block/corrupted_luckydrawer"
+  },
+  "render_type": "solid"
+}

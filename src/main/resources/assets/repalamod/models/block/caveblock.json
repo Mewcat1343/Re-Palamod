@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "repalamod:block/cave_block",
+    "particle": "repalamod:block/cave_block"
+  },
+  "render_type": "cutout_mipped"
+}

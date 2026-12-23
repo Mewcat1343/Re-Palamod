@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/slime_obsi_front",
+    "up": "repalamod:block/slime_obsi_front",
+    "north": "repalamod:block/slime_obsi",
+    "east": "repalamod:block/slime_obsi",
+    "south": "repalamod:block/slime_obsi",
+    "west": "repalamod:block/slime_obsi",
+    "particle": "repalamod:block/slime_obsi_front"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/guardian_box_frame",
+    "up": "repalamod:block/guardian_box_frame",
+    "north": "repalamod:block/guardian_box_frame",
+    "east": "repalamod:block/guardian_box_frame",
+    "south": "repalamod:block/guardian_box_frame",
+    "west": "repalamod:block/guardian_box_frame",
+    "particle": "repalamod:block/guardian_box_frame"
+  },
+  "render_type": "solid"
+}

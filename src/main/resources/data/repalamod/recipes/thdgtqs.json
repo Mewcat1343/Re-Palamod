@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aaa",
+    " b ",
+    " b "
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_shovel"
+    },
+    "b": {
+      "item": "repalamod:golden_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_excavator",
+    "count": 1
+  }
+}

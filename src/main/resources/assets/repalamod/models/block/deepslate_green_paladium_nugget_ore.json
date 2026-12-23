@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/deepslate_nugget_green_paladium_ore",
+    "up": "repalamod:block/deepslate_nugget_green_paladium_ore",
+    "north": "repalamod:block/deepslate_nugget_green_paladium_ore",
+    "east": "repalamod:block/deepslate_nugget_green_paladium_ore",
+    "south": "repalamod:block/deepslate_nugget_green_paladium_ore",
+    "west": "repalamod:block/deepslate_nugget_green_paladium_ore",
+    "particle": "repalamod:block/deepslate_nugget_green_paladium_ore"
+  },
+  "render_type": "solid"
+}

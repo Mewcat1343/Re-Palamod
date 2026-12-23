@@ -1,0 +1,33 @@
+{
+  "display": {
+    "background": "repalamod:textures/screens/cover.png",
+    "icon": {
+      "item": "repalamod:diamond_particles"
+    },
+    "title": {
+      "translate": "advancements.sp.title"
+    },
+    "description": {
+      "translate": "advancements.sp.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sp_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "repalamod:diamond_particles"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 7
+  }
+}

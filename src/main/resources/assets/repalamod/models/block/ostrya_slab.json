@@ -1,0 +1,10 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "repalamod:block/ostrya_wood",
+    "bottom": "repalamod:block/ostrya_wood",
+    "top": "repalamod:block/ostrya_wood",
+    "side": "repalamod:block/ostrya_wood"
+  },
+  "render_type": "solid"
+}

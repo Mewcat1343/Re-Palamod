@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "cdc",
+    "eee"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "b": {
+      "item": "repalamod:green_paladium_block"
+    },
+    "c": {
+      "item": "repalamod:endium_ingot"
+    },
+    "d": {
+      "item": "repalamod:green_paladium_seedplanter"
+    },
+    "e": {
+      "item": "repalamod:green_paladium_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_seedplanter",
+    "count": 1
+  }
+}

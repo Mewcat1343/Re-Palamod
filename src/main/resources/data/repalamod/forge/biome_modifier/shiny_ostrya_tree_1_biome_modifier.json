@@ -1,0 +1,18 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "badlands",
+    "eroded_badlands",
+    "flower_forest",
+    "forest",
+    "jungle",
+    "lush_caves",
+    "plains",
+    "river",
+    "savanna",
+    "savanna_plateau",
+    "taiga"
+  ],
+  "features": "repalamod:shiny_ostrya_tree_1",
+  "step": "surface_structures"
+}

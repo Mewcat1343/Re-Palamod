@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "bcb",
+    " b "
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:paladium_heart"
+    },
+    "b": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "c": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "item": "repalamod:extrapolated_bucket",
+    "count": 1
+  }
+}

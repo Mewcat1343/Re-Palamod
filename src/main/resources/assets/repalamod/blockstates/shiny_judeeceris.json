@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "repalamod:block/shiny_judeeceris",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "repalamod:block/shiny_judeeceris"
+    },
+    "axis=z": {
+      "model": "repalamod:block/shiny_judeeceris",
+      "x": 90
+    }
+  }
+}

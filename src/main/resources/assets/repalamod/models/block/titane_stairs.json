@@ -1,0 +1,10 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "particle": "repalamod:block/titane_block",
+    "bottom": "repalamod:block/titane_block",
+    "top": "repalamod:block/titane_block",
+    "side": "repalamod:block/titane_block"
+  },
+  "render_type": "solid"
+}

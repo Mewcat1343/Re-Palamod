@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "repalamod:block/flower_lucky",
+    "particle": "repalamod:block/flower_lucky"
+  },
+  "render_type": "cutout"
+}

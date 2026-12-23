@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/grinder_block_side",
+    "up": "repalamod:block/grinder_block_side",
+    "north": "repalamod:block/grinder_block_front",
+    "east": "repalamod:block/grinder_block_side",
+    "south": "repalamod:block/grinder_block_side",
+    "west": "repalamod:block/grinder_block_side",
+    "particle": "repalamod:block/grinder_block_side"
+  },
+  "render_type": "solid"
+}

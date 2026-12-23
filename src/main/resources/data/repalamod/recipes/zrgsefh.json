@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "aca",
+    "ddd"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:titane_ingot"
+    },
+    "b": {
+      "item": "repalamod:compressed_titane"
+    },
+    "c": {
+      "item": "repalamod:amethyst_seedplanter"
+    },
+    "d": {
+      "item": "repalamod:titane_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_seedplanter",
+    "count": 1
+  }
+}

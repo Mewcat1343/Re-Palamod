@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/drawbridge_top",
+    "up": "repalamod:block/drawbridge_top",
+    "north": "repalamod:block/drawbridge_front",
+    "east": "repalamod:block/drawbridge_side",
+    "south": "repalamod:block/drawbridge_side",
+    "west": "repalamod:block/drawbridge_side",
+    "particle": "repalamod:block/drawbridge_top"
+  },
+  "render_type": "solid"
+}

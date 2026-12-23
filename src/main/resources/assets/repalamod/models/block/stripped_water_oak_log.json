@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/stripped_water_log_top",
+    "up": "repalamod:block/stripped_water_log_top",
+    "north": "repalamod:block/stripped_water_log",
+    "east": "repalamod:block/stripped_water_log",
+    "south": "repalamod:block/stripped_water_log",
+    "west": "repalamod:block/stripped_water_log",
+    "particle": "repalamod:block/stripped_water_log_top"
+  },
+  "render_type": "solid"
+}

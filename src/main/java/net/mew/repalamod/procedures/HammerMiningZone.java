@@ -1,0 +1,82 @@
+package net.mew.repalamod.procedures;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.protocol.game.ClientboundLevelEventPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = "repalamod")
+public final class HammerMiningZone {
+    private static final TagKey<Item> HAMMERS = ItemTags.create(new ResourceLocation("repalamod", "hammers"));
+    private static final TagKey<Item> EXCAVATORS = ItemTags.create(new ResourceLocation("repalamod", "excavators"));
+    private static final TagKey<Item> DEEP = ItemTags.create(new ResourceLocation("repalamod", "deep_area"));
+    private static final int MAX_SOUNDS = 8;
+    private static boolean breaking;
+
+    private HammerMiningZone() {}
+
+    @SubscribeEvent
+    public static void onBreak(BlockEvent.BreakEvent event) {
+        if (breaking || !(event.getPlayer() instanceof ServerPlayer player) || player.isShiftKeyDown()) return;
+
+        ItemStack tool = player.getMainHandItem();
+        boolean hammer = tool.is(HAMMERS);
+        if (!hammer && !tool.is(EXCAVATORS)) return;
+
+        TagKey<Block> mineable = hammer ? BlockTags.MINEABLE_WITH_PICKAXE : BlockTags.MINEABLE_WITH_SHOVEL;
+        if (!event.getState().is(mineable)) return;
+
+        ServerLevel level = player.serverLevel();
+        BlockPos origin = event.getPos();
+        BlockHitResult hit = level.clip(new ClipContext(player.getEyePosition(), Vec3.atCenterOf(origin),
+                ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+        if (hit.getType() != HitResult.Type.BLOCK || !hit.getBlockPos().equals(origin)) return;
+
+        Direction face = hit.getDirection();
+        Direction inward = face.getOpposite();
+        Direction a = face.getAxis() == Direction.Axis.X ? Direction.UP : Direction.EAST;
+        Direction b = face.getAxis() == Direction.Axis.Z ? Direction.UP : Direction.SOUTH;
+        int depth = tool.is(DEEP) ? 3 : 1;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int sounds = 0;
+
+        breaking = true;
+        try {
+            for (int d = 0; d < depth; d++) {
+                for (int i = -1; i <= 1; i++) {
+                    for (int j = -1; j <= 1; j++) {
+                        if (d == 0 && i == 0 && j == 0) continue;
+                        if (tool.isEmpty()) return;
+                        cursor.set(origin).move(inward, d).move(a, i).move(b, j);
+                        BlockState state = level.getBlockState(cursor);
+                        if (!state.is(mineable) || state.hasBlockEntity()
+                                || state.getDestroySpeed(level, cursor) < 0
+                                || !tool.isCorrectToolForDrops(state)) continue;
+                        BlockPos target = cursor.immutable();
+                        if (player.gameMode.destroyBlock(target) && sounds++ < MAX_SOUNDS) {
+                            player.connection.send(new ClientboundLevelEventPacket(2001, target, Block.getId(state), false));
+                        }
+                    }
+                }
+            }
+        } finally {
+            breaking = false;
+        }
+    }
+}

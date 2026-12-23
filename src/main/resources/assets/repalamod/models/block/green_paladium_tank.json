@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/green_paladium_tank",
+    "up": "repalamod:block/green_paladium_tank",
+    "north": "repalamod:block/green_paladium_tank",
+    "east": "repalamod:block/green_paladium_tank",
+    "south": "repalamod:block/green_paladium_tank",
+    "west": "repalamod:block/green_paladium_tank",
+    "particle": "repalamod:block/green_paladium_tank"
+  },
+  "render_type": "cutout_mipped"
+}

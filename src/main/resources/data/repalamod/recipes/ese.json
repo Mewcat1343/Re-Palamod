@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "a a",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_armor_chestplate",
+    "count": 1
+  }
+}

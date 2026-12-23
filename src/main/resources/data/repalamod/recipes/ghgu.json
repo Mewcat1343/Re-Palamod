@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_stick"
+    },
+    "b": {
+      "item": "repalamod:paladium_pickaxe"
+    },
+    "c": {
+      "item": "repalamod:voidstone"
+    },
+    "d": {
+      "item": "repalamod:compressed_amethyst"
+    }
+  },
+  "result": {
+    "item": "repalamod:minage_voidstone",
+    "count": 1
+  }
+}
