@@ -1,0 +1,6 @@
+{
+  "parent": "repalamod:item/paladium_bow",
+  "textures": {
+    "layer0": "repalamod:item/paladium_bow_1"
+  }
+}

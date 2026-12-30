@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:amethyst_block",
+    "#forge:storage_blocks/titane",
+    "#forge:storage_blocks/paladium",
+    "#forge:storage_blocks/green_paladium",
+    "#forge:storage_blocks/endium",
+    "#forge:storage_blocks/findium",
+    "#forge:storage_blocks/trixium"
+  ]
+}

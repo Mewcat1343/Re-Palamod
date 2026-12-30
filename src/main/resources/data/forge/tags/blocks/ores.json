@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ores/amethyst",
+    "#forge:ores/titane",
+    "#forge:ores/paladium",
+    "#forge:ores/green_paladium",
+    "#forge:ores/endium",
+    "#forge:ores/findium",
+    "#forge:ores/trixium",
+    "#forge:ores/invoker",
+    "#forge:ores/xp"
+  ]
+}

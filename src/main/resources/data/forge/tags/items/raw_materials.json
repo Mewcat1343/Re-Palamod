@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:raw_materials/amethyst",
+    "#forge:raw_materials/titane",
+    "#forge:raw_materials/paladium",
+    "#forge:raw_materials/green_paladium"
+  ]
+}

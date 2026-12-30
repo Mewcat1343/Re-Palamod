@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "repalamod:block/paladium_furnace_side",
+    "up": "repalamod:block/paladium_furnace_side",
+    "north": "repalamod:block/paladium_furnace_front_on",
+    "east": "repalamod:block/paladium_furnace_side",
+    "south": "repalamod:block/paladium_furnace_side",
+    "west": "repalamod:block/paladium_furnace_side",
+    "particle": "repalamod:block/paladium_furnace_side"
+  },
+  "render_type": "solid"
+}

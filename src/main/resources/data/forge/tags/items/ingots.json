@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ingots/amethyst",
+    "#forge:ingots/titane",
+    "#forge:ingots/paladium",
+    "#forge:ingots/green_paladium",
+    "#forge:ingots/endium",
+    "#forge:ingots/mixed_endium"
+  ]
+}

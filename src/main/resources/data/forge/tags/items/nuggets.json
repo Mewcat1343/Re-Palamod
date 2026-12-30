@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:nuggets/amethyst",
+    "#forge:nuggets/titane",
+    "#forge:nuggets/paladium",
+    "#forge:nuggets/green_paladium",
+    "#forge:nuggets/endium"
+  ]
+}

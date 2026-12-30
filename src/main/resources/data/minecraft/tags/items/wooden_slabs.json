@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:maple_slab",
+    "repalamod:jacaranda_slab",
+    "repalamod:judeeceris_slab",
+    "repalamod:ostrya_slab",
+    "repalamod:dead_slabs",
+    "repalamod:water_birch_slab"
+  ]
+}
