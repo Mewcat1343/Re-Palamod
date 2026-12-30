@@ -4,7 +4,7 @@ license="Massachusetts Institute of Technology (MIT)"
 
 [[mods]]
 modId="repalamod"
-version="0.19-alpha"
+version="${mod_version}"
 displayName="Re-Palamod"
 displayURL="https://modrinth.com/mod/repalamod"
 logoFile="logo.png"

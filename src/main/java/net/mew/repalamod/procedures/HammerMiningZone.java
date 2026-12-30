@@ -18,6 +18,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -25,13 +26,14 @@ import net.minecraftforge.fml.common.Mod;
 public final class HammerMiningZone {
     private static final TagKey<Item> HAMMERS = ItemTags.create(new ResourceLocation("repalamod", "hammers"));
     private static final TagKey<Item> EXCAVATORS = ItemTags.create(new ResourceLocation("repalamod", "excavators"));
-    private static final TagKey<Item> DEEP = ItemTags.create(new ResourceLocation("repalamod", "deep_area"));
+    private static final TagKey<Item> DEEP = ItemTags.create(new ResourceLocation("repalamod", "deep_hammers"));
     private static final int MAX_SOUNDS = 8;
     private static boolean breaking;
 
     private HammerMiningZone() {}
 
-    @SubscribeEvent
+    /** Lowest priority: when a claim mod cancels the first block, the zone must not break either. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent event) {
         if (breaking || !(event.getPlayer() instanceof ServerPlayer player) || player.isShiftKeyDown()) return;
 

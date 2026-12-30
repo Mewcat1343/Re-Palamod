@@ -61,11 +61,11 @@ public final class Modifiers {
     }
 
     public static void tooltip(ItemStack stack, List<Component> lines) {
-        lines.add(Component.literal("Modifiers: " + used(stack) + "/" + slots(stack)).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("tooltip.repalamod.modifiers", used(stack), slots(stack)).withStyle(ChatFormatting.GRAY));
         for (Modifier modifier : Modifier.values()) {
             int count = count(stack, modifier);
             if (count > 0 && !modifier.expandsSlots()) {
-                lines.add(Component.literal(" " + modifier.display + (count > 1 ? " x" + count : ""))
+                lines.add(Component.literal(" ").append(modifier.displayName()).append(count > 1 ? " x" + count : "")
                         .withStyle(ChatFormatting.BLUE));
             }
         }

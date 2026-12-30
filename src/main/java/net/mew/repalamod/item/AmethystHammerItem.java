@@ -2,13 +2,13 @@ package net.mew.repalamod.item;
 
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 
 import net.mew.repalamod.init.RepalamodModItems;
+import net.mew.repalamod.modifier.ModifiableHammerItem;
 
-public class AmethystHammerItem extends PickaxeItem {
+public class AmethystHammerItem extends ModifiableHammerItem {
 	public AmethystHammerItem() {
 		super(new Tier() {
 			public int getUses() {

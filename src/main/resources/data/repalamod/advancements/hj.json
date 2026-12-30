@@ -20,7 +20,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_sword"
+            "items": [
+              "repalamod:amethyst_sword"
+            ]
           }
         ]
       }
@@ -30,7 +32,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_broadsword"
+            "items": [
+              "repalamod:amethyst_broadsword"
+            ]
           }
         ]
       }
@@ -40,7 +44,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_fastsword"
+            "items": [
+              "repalamod:amethyst_fastsword"
+            ]
           }
         ]
       }
@@ -50,7 +56,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_pickaxe"
+            "items": [
+              "repalamod:amethyst_pickaxe"
+            ]
           }
         ]
       }
@@ -60,7 +68,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_axe"
+            "items": [
+              "repalamod:amethyst_axe"
+            ]
           }
         ]
       }
@@ -70,7 +80,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_shovel"
+            "items": [
+              "repalamod:amethyst_shovel"
+            ]
           }
         ]
       }
@@ -80,7 +92,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_radius_hoe"
+            "items": [
+              "repalamod:amethyst_radius_hoe"
+            ]
           }
         ]
       }
@@ -90,7 +104,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_hammer"
+            "items": [
+              "repalamod:amethyst_hammer"
+            ]
           }
         ]
       }
@@ -100,7 +116,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_excavator"
+            "items": [
+              "repalamod:amethyst_excavator"
+            ]
           }
         ]
       }
@@ -110,7 +128,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:amethyst_builder_wand"
+            "items": [
+              "repalamod:amethyst_builder_wand"
+            ]
           }
         ]
       }

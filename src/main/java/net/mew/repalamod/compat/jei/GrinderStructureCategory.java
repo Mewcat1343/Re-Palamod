@@ -40,7 +40,7 @@ public class GrinderStructureCategory implements IRecipeCategory<GrinderStructur
 
     @Override
     public Component getTitle() {
-        return Component.translatable("Grinder Structure");
+        return Component.translatable("jei.repalamod.grinder.structure");
     }
 
     @Override
@@ -70,7 +70,7 @@ public class GrinderStructureCategory implements IRecipeCategory<GrinderStructur
         ItemStack lava = new ItemStack(Items.LAVA_BUCKET);
 
         for (int layer = 0; layer < 3; layer++) {
-            Component title = Component.translatable("Layer." + LAYER_KEYS[layer]);
+            Component title = Component.translatable("jei.repalamod.layer." + LAYER_KEYS[layer]);
             g.drawString(font, title, LAYER_X[layer] + 27 - font.width(title) / 2, 3, 0xFF555555, false);
             for (int row = 0; row < 3; row++) {
                 for (int col = 0; col < 3; col++) {

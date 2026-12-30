@@ -93,7 +93,7 @@ public class RepalamodModItems {
 	public static final RegistryObject<Item> JACARANDA_FENCE;
 	public static final RegistryObject<Item> JACARANDA_FENCEGATE;
 	public static final RegistryObject<Item> JACARANDA_PRESSURE_PLATE;
-	public static final RegistryObject<Item> JACARANDZ_BUTTON;
+	public static final RegistryObject<Item> JACARANDA_BUTTON;
 	public static final RegistryObject<Item> JUDEECERIS_STAIRS;
 	public static final RegistryObject<Item> JUDEECERIS_SLAB;
 	public static final RegistryObject<Item> JUDEECERIS_FENCE;
@@ -632,7 +632,7 @@ public class RepalamodModItems {
 		JACARANDA_FENCE = block(RepalamodModBlocks.JACARANDA_FENCE);
 		JACARANDA_FENCEGATE = block(RepalamodModBlocks.JACARANDA_FENCEGATE);
 		JACARANDA_PRESSURE_PLATE = block(RepalamodModBlocks.JACARANDA_PRESSURE_PLATE);
-		JACARANDZ_BUTTON = block(RepalamodModBlocks.JACARANDA_BUTTON);
+		JACARANDA_BUTTON = block(RepalamodModBlocks.JACARANDA_BUTTON);
 		JUDEECERIS_STAIRS = block(RepalamodModBlocks.JUDEECERIS_STAIRS);
 		JUDEECERIS_SLAB = block(RepalamodModBlocks.JUDEECERIS_SLAB);
 		JUDEECERIS_FENCE = block(RepalamodModBlocks.JUDEECERIS_FENCE);

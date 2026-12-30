@@ -2,14 +2,14 @@ package net.mew.repalamod.item;
 
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 
 import net.mew.repalamod.init.RepalamodModItems;
+import net.mew.repalamod.modifier.ModifiableExcavatorItem;
 
-public class GreenPaladiumExcavatorItem extends ShovelItem {
+public class GreenPaladiumExcavatorItem extends ModifiableExcavatorItem {
 	public GreenPaladiumExcavatorItem() {
 		super(new Tier() {
 			public int getUses() {

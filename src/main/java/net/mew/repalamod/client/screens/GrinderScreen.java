@@ -51,12 +51,12 @@ public class GrinderScreen extends AbstractContainerScreen<GrinderMenu> {
                 x + GrinderLayout.CLOSE_X + GrinderLayout.CLOSE_W, y + GrinderLayout.CLOSE_Y + GrinderLayout.CLOSE_H, RED);
         g.drawString(font, "x", x + GrinderLayout.CLOSE_X + 3, y + GrinderLayout.CLOSE_Y + 1, WHITE, false);
 
-        section(g, x + 10, y + 26, "CRAFT", GRAY, 108);
-        section(g, x + 116, y + 26, "MELT", RED, 216);
-        section(g, x + 10, y + 84, "UPGRADE", ORANGE, 108);
+        section(g, x + 10, y + 26, "craft", GRAY, 108);
+        section(g, x + 116, y + 26, "melt", RED, 216);
+        section(g, x + 10, y + 84, "upgrade", ORANGE, 108);
 
         if (!menu.formed()) {
-            g.drawString(font, "Invalid structure", x + 84, y + 12, RED, false);
+            g.drawString(font, Component.translatable("gui.repalamod.grinder.invalid_structure"), x + 84, y + 12, RED, false);
         }
 
         int color = menu.tankType() == 1 ? ORANGE : menu.tankType() == 2 ? GREEN : GRAY;
@@ -98,7 +98,8 @@ public class GrinderScreen extends AbstractContainerScreen<GrinderMenu> {
         return super.mouseClicked(mx, my, button);
     }
 
-    private void section(GuiGraphics g, int x, int y, String text, int iconColor, int lineEnd) {
+    private void section(GuiGraphics g, int x, int y, String key, int iconColor, int lineEnd) {
+        Component text = Component.translatable("gui.repalamod.grinder." + key);
         g.fill(x, y, x + 8, y + 8, iconColor);
         g.drawString(font, text, x + 12, y, WHITE, false);
         int lineStart = x + 12 + font.width(text) + 4;

@@ -1,5 +1,6 @@
 package net.mew.repalamod.modifier;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -7,20 +8,18 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.Locale;
 
 public enum Modifier {
-    AUTOREPAIR("autorepair_modifier", "Auto Repair"),
-    FLAME("flame_modifier", "Flame"),
-    FORTUNE("fortune_modifier", "Fortune"),
-    KNOCKBACK("knockback_modifier", "Knockback"),
-    SMELT("smelt_modifier", "Smelt"),
-    SPEED("speed_modifier", "Speed"),
-    MORE_UPGRADE("more_upgrade_modifier", "More Upgrade");
+    AUTOREPAIR("auto_repair_modifier"),
+    FLAME("flame_modifier"),
+    FORTUNE("fortune_modifier"),
+    KNOCKBACK("knockback_modifier"),
+    SMELT("smelt_modifier"),
+    SPEED("speed_modifier"),
+    MORE_UPGRADE("more_upgrade_modifier");
 
     public final String itemPath;
-    public final String display;
 
-    Modifier(String itemPath, String display) {
+    Modifier(String itemPath) {
         this.itemPath = itemPath;
-        this.display = display;
     }
 
     public boolean expandsSlots() {
@@ -29,6 +28,10 @@ public enum Modifier {
 
     public String id() {
         return name().toLowerCase(Locale.ROOT);
+    }
+
+    public Component displayName() {
+        return Component.translatable("modifier.repalamod." + id());
     }
 
     public static Modifier of(ItemStack stack) {

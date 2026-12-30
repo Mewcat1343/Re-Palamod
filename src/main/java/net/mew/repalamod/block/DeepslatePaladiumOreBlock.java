@@ -6,6 +6,6 @@ import net.minecraft.world.level.block.Block;
 
 public class DeepslatePaladiumOreBlock extends Block {
 	public DeepslatePaladiumOreBlock() {
-		super(BlockBehaviour.Properties.of().sound(SoundType.DEEPSLATE).strength(6.25f, 16.5f));
+		super(BlockBehaviour.Properties.of().sound(SoundType.DEEPSLATE).strength(6.25f, 16.5f).requiresCorrectToolForDrops());
 	}
 }

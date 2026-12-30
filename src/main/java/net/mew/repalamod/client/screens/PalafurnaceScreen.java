@@ -32,7 +32,7 @@ public class PalafurnaceScreen extends AbstractContainerScreen<PalafurnaceMenu> 
         if (mouseX >= arrowX && mouseX < arrowX + PalafurnaceLayout.ARROW_W
                 && mouseY >= arrowY && mouseY < arrowY + PalafurnaceLayout.ARROW_H) {
             graphics.renderTooltip(this.font,
-                    Component.literal("Vitesse x" + String.format(Locale.ROOT, "%.2f", this.menu.speed())),
+                    Component.translatable("gui.repalamod.palafurnace.speed", String.format(Locale.ROOT, "%.2f", this.menu.speed())),
                     mouseX, mouseY);
         }
     }

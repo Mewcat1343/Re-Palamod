@@ -6,6 +6,6 @@ import net.minecraft.world.level.block.Block;
 
 public class TitaneBlockBlock extends Block {
 	public TitaneBlockBlock() {
-		super(BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(6f, 30f));
+		super(BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(6f, 30f).requiresCorrectToolForDrops());
 	}
 }

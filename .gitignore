@@ -1,40 +1,53 @@
 ### Gradle ###
-.gradle
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/**/build/
 
+### Minecraft / Forge ###
+# Worlds, configs and logs of the development client and server
+/run/
+/runs/
+# Local Maven repository, if the mod is published to one
+/repo/
+# Data generator cache (the generated resources themselves are committed)
+**/src/generated/**/.cache/
+crash-reports/
+hs_err_pid*.log
+replay_pid*.log
+*.log
+
+### Raw assets ###
+# Source files not shipped as is: too heavy for Git. Final textures go in src/main/resources.
+/assets_to_use/
+
 ### IntelliJ IDEA ###
 .idea/
-*.iws
+.run/
 *.iml
 *.ipr
-out/
-!**/src/**/out/
-
-.run/
+*.iws
+/out/
 
 ### Eclipse ###
-.apt_generated
+.apt_generated/
 .classpath
 .eclipse/
 .factorypath
 .project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/**/bin/
+.settings/
+/bin/
 
 ### VS Code ###
 .vscode/
 
-### Mac OS ###
-.DS_Store
+### Secrets ###
+# Publishing tokens (Modrinth, CurseForge...)
+.env
+.env.*
+secrets.properties
 
-### Minecraft Modding ###
-run/
-!**/src/**/run/
-**/src/generated/**/.cache/
-repo/
-!**/src/**/repo/
+### Operating systems ###
+.DS_Store
+Thumbs.db
+desktop.ini

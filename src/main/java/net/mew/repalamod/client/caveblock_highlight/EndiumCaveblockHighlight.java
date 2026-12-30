@@ -36,7 +36,7 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = "repalamod", value = Dist.CLIENT)
 public final class EndiumCaveblockHighlight {
     private static final TagKey<Block> CAVEBLOCK =
-            TagKey.create(Registries.BLOCK, new ResourceLocation("repalamod", "endium_caveblock"));
+            TagKey.create(Registries.BLOCK, new ResourceLocation("repalamod", "endium_cave_block"));
     private static final int RANGE = 32;
     private static final int REFRESH_TICKS = 10;
     private static final int MAX_OUTLINES = 256;

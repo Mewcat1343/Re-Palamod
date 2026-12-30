@@ -77,7 +77,8 @@ public class GrinderBlock extends BaseEntityBlock {
                                  InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!GrinderStructure.isValid(level, pos)) {
-            player.displayClientMessage(Component.literal("The Grinder isn't built correctly."), true);            return InteractionResult.CONSUME;
+            player.displayClientMessage(Component.translatable("message.repalamod.grinder.invalid_structure"), true);
+            return InteractionResult.CONSUME;
         }
         if (level.getBlockEntity(pos) instanceof GrinderBlockEntity be && player instanceof ServerPlayer sp) {
             NetworkHooks.openScreen(sp, be, pos);

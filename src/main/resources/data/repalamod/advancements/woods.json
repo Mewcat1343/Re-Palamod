@@ -20,7 +20,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:maple_log"
+            "items": [
+              "repalamod:maple_log"
+            ]
           }
         ]
       }
@@ -30,7 +32,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:judeeceris_log"
+            "items": [
+              "repalamod:judeeceris_log"
+            ]
           }
         ]
       }
@@ -40,7 +44,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:jacaranda_log"
+            "items": [
+              "repalamod:jacaranda_log"
+            ]
           }
         ]
       }
@@ -50,7 +56,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:ostrya_log"
+            "items": [
+              "repalamod:ostrya_log"
+            ]
           }
         ]
       }
@@ -60,7 +68,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:water_oak_log"
+            "items": [
+              "repalamod:water_oak_log"
+            ]
           }
         ]
       }

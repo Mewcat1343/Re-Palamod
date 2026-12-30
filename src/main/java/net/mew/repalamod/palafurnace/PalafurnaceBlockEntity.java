@@ -28,6 +28,7 @@ import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -226,7 +227,13 @@ public class PalafurnaceBlockEntity extends BaseContainerBlockEntity implements 
     }
 
     public void awardStoredExperience(Player player) {
-        if (storedXp <= 0.0F || !(player.level() instanceof ServerLevel serverLevel)) {
+        if (player.level() instanceof ServerLevel serverLevel) {
+            awardStoredExperience(serverLevel, player.position());
+        }
+    }
+
+    public void awardStoredExperience(ServerLevel serverLevel, Vec3 position) {
+        if (storedXp <= 0.0F) {
             return;
         }
         int amount = Mth.floor(storedXp);
@@ -234,7 +241,7 @@ public class PalafurnaceBlockEntity extends BaseContainerBlockEntity implements 
         if (fraction != 0.0F && Math.random() < fraction) {
             amount++;
         }
-        ExperienceOrb.award(serverLevel, player.position(), amount);
+        ExperienceOrb.award(serverLevel, position, amount);
         storedXp = 0.0F;
         setChanged();
     }

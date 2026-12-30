@@ -26,7 +26,7 @@ public class GrinderBlockEntity extends BlockEntity implements MenuProvider {
     private static final boolean REQUIRE_SOCKET = false;
     private static final ResourceLocation PALADIUM = new ResourceLocation("repalamod", "paladium_ingot");
     private static final ResourceLocation GREEN = new ResourceLocation("repalamod", "green_paladium_ingot");
-    private static final ResourceLocation SOCKET_PATTERN = new ResourceLocation("repalamod", "socket_pattern");
+    private static final ResourceLocation SOCKET_ITEM = new ResourceLocation("repalamod", "socket");
 
     private int tank, tankType, meltProgress, craftProgress, craftTotal = CRAFT_TICKS, upgradeProgress;
     private boolean formed, checked;
@@ -105,7 +105,7 @@ public class GrinderBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public static boolean isSocket(ItemStack stack) {
-        return SOCKET_PATTERN.equals(ForgeRegistries.ITEMS.getKey(stack.getItem()));
+        return SOCKET_ITEM.equals(ForgeRegistries.ITEMS.getKey(stack.getItem()));
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, GrinderBlockEntity be) {
@@ -241,7 +241,7 @@ public class GrinderBlockEntity extends BlockEntity implements MenuProvider {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Grinder");
+        return Component.translatable("container.repalamod.grinder");
     }
 
     @Override

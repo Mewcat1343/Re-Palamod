@@ -6,33 +6,17 @@
     "targets": [
       {
         "target": {
-          "predicate_type": "tag_match",
-          "tag": "stone_ore_replaceables"
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:stone_ore_replaceables"
         },
         "state": {
-          "Name": "repalamod:deepslate_endium_fragment_ore"
+          "Name": "repalamod:endium_fragment_ore"
         }
       },
       {
         "target": {
-          "predicate_type": "blockstate_match",
-          "block_state": {
-            "Name": "minecraft:deepslate",
-            "Properties": {
-              "axis": "y"
-            }
-          }
-        },
-        "state": {
-          "Name": "repalamod:deepslate_endium_fragment_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "blockstate_match",
-          "block_state": {
-            "Name": "minecraft:tuff"
-          }
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:deepslate_ore_replaceables"
         },
         "state": {
           "Name": "repalamod:deepslate_endium_fragment_ore"

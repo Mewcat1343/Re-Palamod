@@ -108,10 +108,10 @@ public class RepalamodMod {
         PalafurnaceRegistry.MENU_TYPES.register(bus);
         GrinderRegistry.BLOCK_ENTITIES.register(bus);
         GrinderRegistry.MENUS.register(bus);
+        ModLootModifiers.LOOT_MODIFIERS.register(bus);
 
         if (ModList.get().isLoaded("curios")) {
             MinecraftForge.EVENT_BUS.register(new net.mew.repalamod.compat.curios.CuriosRingRepair());
-            ModLootModifiers.LOOT_MODIFIERS.register(bus);
         }
     }
 

@@ -67,8 +67,21 @@ public final class ArmorEffects {
             player.addEffect(new MobEffectInstance(effect, DURATION, amplifier, false, false, false));
             data.putBoolean(flag, true);
         } else if (data.getBoolean(flag)) {
-            player.removeEffect(effect);
+            removeOwnEffect(player, effect, amplifier);
             data.putBoolean(flag, false);
+        }
+    }
+
+    /** Removes the armour's effect only, and gives back the potion or beacon effect it was covering. */
+    private static void removeOwnEffect(ServerPlayer player, MobEffect effect, int amplifier) {
+        MobEffectInstance current = player.getEffect(effect);
+        if (current == null || current.isVisible() || current.getAmplifier() != amplifier
+                || current.getDuration() > DURATION) return;
+        CompoundTag saved = current.save(new CompoundTag());
+        player.removeEffect(effect);
+        if (saved.contains("HiddenEffect")) {
+            MobEffectInstance covered = MobEffectInstance.load(saved.getCompound("HiddenEffect"));
+            if (covered != null) player.addEffect(covered);
         }
     }
 }

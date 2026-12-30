@@ -20,7 +20,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:xp_berry"
+            "items": [
+              "repalamod:xp_berry"
+            ]
           }
         ]
       }

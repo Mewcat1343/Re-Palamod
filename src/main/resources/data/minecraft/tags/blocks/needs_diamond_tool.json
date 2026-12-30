@@ -51,6 +51,9 @@
     "repalamod:lava_obsidian",
     "repalamod:titane_tank",
     "repalamod:deepslate_xp_ore",
-    "repalamod:titane_spawner"
+    "repalamod:titane_spawner",
+    "repalamod:titane_block",
+    "repalamod:deepslate_paladium_ore",
+    "repalamod:grinder_casing_block"
   ]
 }

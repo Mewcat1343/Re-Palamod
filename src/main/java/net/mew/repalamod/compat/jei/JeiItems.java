@@ -9,15 +9,12 @@ import net.minecraftforge.registries.ForgeRegistries;
 final class JeiItems {
     private JeiItems() {}
 
-    static ItemStack first(String... paths) {
-        for (String path : paths) {
-            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("repalamod", path));
-            if (item != null && item != Items.AIR) return new ItemStack(item);
-        }
-        return new ItemStack(Items.BARRIER);
+    private static ItemStack item(String path) {
+        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("repalamod", path));
+        return new ItemStack(item == null || item == Items.AIR ? Items.BARRIER : item);
     }
 
-    static ItemStack frame() { return first("Grinder Frame Block", "Grinder Frame"); }
-    static ItemStack casing() { return first("Grinder Casing Block", "Grinder Casing"); }
-    static ItemStack grinder() { return first("Grinder Block"); }
+    static ItemStack frame() { return item("grinder_frame_block"); }
+    static ItemStack casing() { return item("grinder_casing_block"); }
+    static ItemStack grinder() { return item("grinder_block"); }
 }

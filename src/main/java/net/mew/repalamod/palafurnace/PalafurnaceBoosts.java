@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 public final class PalafurnaceBoosts {
 
     public static final double UPGRADE_SPEED = 2.0D;
-    public static final int COAL_BURN_TIME = 1600;
 
     public static double coalBoost(ItemStack stack) {
         Item item = stack.getItem();
@@ -25,10 +24,6 @@ public final class PalafurnaceBoosts {
             return 2.5D;
         }
         return 1.0D;
-    }
-
-    public static boolean isMixedCoal(ItemStack stack) {
-        return coalBoost(stack) > 1.0D;
     }
 
     private PalafurnaceBoosts() {

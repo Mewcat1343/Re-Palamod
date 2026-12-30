@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 
 public class TrixiumOreBlock extends Block {
 	public TrixiumOreBlock() {
-		super(BlockBehaviour.Properties.of().strength(5f, 15f));
+		super(BlockBehaviour.Properties.of().strength(5f, 15f).requiresCorrectToolForDrops());
 	}
 
 	@Override

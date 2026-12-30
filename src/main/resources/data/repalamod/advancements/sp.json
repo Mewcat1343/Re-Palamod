@@ -21,7 +21,9 @@
       "conditions": {
         "items": [
           {
-            "items": "repalamod:diamond_particles"
+            "items": [
+              "repalamod:diamond_particles"
+            ]
           }
         ]
       }

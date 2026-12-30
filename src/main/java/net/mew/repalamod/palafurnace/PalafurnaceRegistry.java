@@ -22,7 +22,7 @@ public class PalafurnaceRegistry {
             BLOCK_ENTITY_TYPES.register("palafurnace", () -> {
                 Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("repalamod", "paladium_furnace"));
                 if (block == null || block == Blocks.AIR) {
-                    throw new IllegalStateException("Bloc introuvable : repalamod:paladium_furnace");
+                    throw new IllegalStateException("Missing block: repalamod:paladium_furnace");
                 }
                 return BlockEntityType.Builder.of(PalafurnaceBlockEntity::new, block).build(null);
             });

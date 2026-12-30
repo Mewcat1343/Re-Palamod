@@ -1,6 +1,5 @@
 package net.mew.repalamod.client.configpanel;
 
-import com.mojang.logging.LogUtils;
 import net.mew.repalamod.config.ProfileDraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
@@ -9,11 +8,9 @@ import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
-import org.slf4j.Logger;
 
 @Mod.EventBusSubscriber(modid = "repalamod", value = Dist.CLIENT)
 public final class ConfigPanelEvents {
-    private static final Logger LOG = LogUtils.getLogger();
     private static ConfigPanel panel;
     private static CreateWorldScreen owner;
 
@@ -25,7 +22,6 @@ public final class ConfigPanelEvents {
 
     @SubscribeEvent
     public static void onInit(ScreenEvent.Init.Post e) {
-        LOG.info("[RePalamod] init sur {}", e.getScreen().getClass().getName());
         if (!(e.getScreen() instanceof CreateWorldScreen screen)) return;
         if (owner != screen) {
             owner = screen;

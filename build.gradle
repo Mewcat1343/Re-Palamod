@@ -4,10 +4,18 @@ plugins {
 }
 
 group = 'net.mew.repalamod'
-version = '0.18-beta'
+version = mod_version
 base.archivesName = 'repalamod'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// In-game tests ("/test runall" in the dev client). Kept out of the published jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
 
 legacyForge {
     version = "1.20.1-47.4.22"
@@ -22,6 +30,8 @@ legacyForge {
 
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
+            systemProperty 'forge.enableGameTest', 'true'
+            systemProperty 'forge.enabledGameTestNamespaces', 'repalamod'
             logLevel = org.slf4j.event.Level.DEBUG
         }
     }
@@ -29,8 +39,11 @@ legacyForge {
     mods {
         repalamod {
             sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
         }
     }
+
+    addModdingDependenciesTo sourceSets.gametest
 }
 
     repositories {
@@ -42,6 +55,25 @@ legacyForge {
     dependencies {
     modImplementation "mezz.jei:jei-1.20.1-forge:15.20.0.106"
     modImplementation "top.theillusivec4.curios:curios-forge:5.10.0+1.20.1"
+
+    testImplementation platform("org.junit:junit-bom:5.10.2")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testImplementation "com.google.code.gson:gson:2.10"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    inputs.dir('src/main') // the tests read the sources and resources directly
+    testLogging { exceptionFormat = 'full' }
+}
+
+tasks.named('check') { dependsOn 'gametestClasses' }
+
+tasks.named('processResources', ProcessResources) {
+    var properties = [mod_version: mod_version]
+    inputs.properties(properties)
+    filesMatching('META-INF/mods.toml') { expand(properties) }
 }
 
 tasks.withType(JavaCompile).configureEach {

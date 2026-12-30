@@ -3,6 +3,7 @@ package net.mew.repalamod.builder_wand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,7 +61,7 @@ public class BuilderWandItem extends Item {
 
         int available = WandShape.available(player, blockItem);
         if (available == 0) {
-            player.displayClientMessage(Component.translatable("§cYou don't have enough blocks"), true);
+            player.displayClientMessage(Component.translatable("message.repalamod.builder_wand.not_enough_blocks").withStyle(ChatFormatting.RED), true);
             return InteractionResult.FAIL;
         }
 

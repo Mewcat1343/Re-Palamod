@@ -21,7 +21,7 @@ public final class GrinderRecipes {
         head("shovel_pattern", 1, "shovel");
         head("fastsword_pattern", 1, "fastsword");
         head("sword_pattern", 2, "sword");
-        head("radius_hoe_pattern", 2, "radius_hoe");
+        head("radius_hoe_pattern", 2, "hoe");
         head("broadsword_pattern", 4, "broadsword");
         head("hammer_pattern", 4, "hammer");
         head("excavator_pattern", 4, "excavator");
@@ -68,8 +68,9 @@ public final class GrinderRecipes {
     public static ItemStack assemble(ItemStack head, ItemStack stick) {
         if (!isHead(head) || !isStick(stick)) return ItemStack.EMPTY;
         String headPath = path(head);
-        Item tool = ForgeRegistries.ITEMS.getValue(
-                new ResourceLocation("repalamod", headPath.substring(0, headPath.length() - "_head".length())));
+        // The hoe heads are named "*_hoe_head" but assemble into "*_radius_hoe".
+        String toolPath = headPath.substring(0, headPath.length() - "_head".length()).replace("_hoe", "_radius_hoe");
+        Item tool = ForgeRegistries.ITEMS.getValue(new ResourceLocation("repalamod", toolPath));
         return tool == null || tool == Items.AIR ? ItemStack.EMPTY : new ItemStack(tool);
     }
 }
