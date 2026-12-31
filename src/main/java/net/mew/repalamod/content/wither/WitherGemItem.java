@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.wither;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.minecraft.ChatFormatting;
@@ -61,6 +62,6 @@ public class WitherGemItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(kind.translationKey() + ".help").withStyle(ChatFormatting.GRAY));
+        lines.add(Details.line(kind.translationKey() + ".help"));
     }
 }

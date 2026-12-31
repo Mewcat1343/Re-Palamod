@@ -1,8 +1,8 @@
 package net.mew.repalamod.content.amulet;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -41,7 +41,6 @@ public class AmuletItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(onlySneaking ? "tooltip.repalamod.amulet.sneaking" : "tooltip.repalamod.amulet",
-                effect.get().getDisplayName()).withStyle(ChatFormatting.GRAY));
+        lines.add(Details.line(onlySneaking ? "tooltip.repalamod.amulet.sneaking" : "tooltip.repalamod.amulet", effect.get().getDisplayName()));
     }
 }

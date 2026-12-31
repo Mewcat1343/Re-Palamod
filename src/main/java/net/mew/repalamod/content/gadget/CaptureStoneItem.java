@@ -87,6 +87,6 @@ public class CaptureStoneItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
         Component captive = holds(stack) ? EntityType.by(stack.getTagElement(CAPTIVE)).map(EntityType::getDescription).orElse(null) : null;
-        lines.add((captive == null ? Component.translatable(getDescriptionId() + ".info") : Component.translatable("tooltip.repalamod.captive", captive)).withStyle(ChatFormatting.GRAY));
+        if (captive != null) lines.add(Component.translatable("tooltip.repalamod.captive", captive).withStyle(ChatFormatting.GRAY));
     }
 }

@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.gadget;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.minecraft.ChatFormatting;
@@ -69,6 +70,6 @@ public class UnclaimFinderItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
         int side = 2 * radius + 1;
-        lines.add(Component.translatable("tooltip.repalamod.unclaim_finder", side * side).withStyle(ChatFormatting.GRAY));
+        lines.add(Details.line("tooltip.repalamod.unclaim_finder", side * side));
     }
 }

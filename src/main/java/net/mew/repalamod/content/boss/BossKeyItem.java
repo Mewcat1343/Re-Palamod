@@ -13,14 +13,9 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 /** Used on the ground, calls its guardian and breaks. */
 public class BossKeyItem extends Item {
@@ -54,10 +49,5 @@ public class BossKeyItem extends Item {
     private static InteractionResult refuse(@Nullable Player player, String message) {
         if (player != null) player.displayClientMessage(Component.translatable(message).withStyle(ChatFormatting.RED), true);
         return InteractionResult.FAIL;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
     }
 }

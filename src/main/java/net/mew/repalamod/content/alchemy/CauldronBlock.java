@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.alchemy;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.content.contract.Contract;
 import net.mew.repalamod.content.contract.Contracts;
 import net.mew.repalamod.content.job.Job;
@@ -128,6 +129,6 @@ public class CauldronBlock extends Block implements EntityBlock {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.repalamod.cauldron_core").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Details.line("tooltip.repalamod.cauldron_core"));
     }
 }

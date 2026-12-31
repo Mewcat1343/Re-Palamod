@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.safe;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.content.chest.MetalChestBlock;
 import net.mew.repalamod.content.faction.Faction;
 import net.mew.repalamod.content.faction.Factions;
@@ -117,6 +118,6 @@ public class SafeBlock extends MetalChestBlock {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("tooltip.repalamod.safe", slots).withStyle(ChatFormatting.GRAY));
+        lines.add(Details.line("tooltip.repalamod.safe", slots));
     }
 }

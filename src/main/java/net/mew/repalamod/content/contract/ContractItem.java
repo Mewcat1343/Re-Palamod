@@ -113,10 +113,5 @@ public class ContractItem extends Item {
             if (!player.getInventory().add(scroll)) player.drop(scroll, false);
             return InteractionResultHolder.consume(stack);
         }
-
-        @Override
-        public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-            lines.add(Component.translatable("item.repalamod.parchment.info").withStyle(ChatFormatting.GRAY));
-        }
     }
 }

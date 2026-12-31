@@ -1,9 +1,9 @@
 package net.mew.repalamod.content.treasure;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.content.faction.FactionEvents;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -52,6 +52,6 @@ public class PollenItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("tooltip.repalamod.pollen", 2 * radius + 1, 2 * radius + 1).withStyle(ChatFormatting.GRAY));
+        lines.add(Details.line("tooltip.repalamod.pollen", 2 * radius + 1, 2 * radius + 1));
     }
 }

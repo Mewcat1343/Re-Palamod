@@ -48,7 +48,6 @@ public class SwitchableItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
         lines.add(state(stack));
-        lines.add(Component.translatable(getDescriptionId() + ".help").withStyle(ChatFormatting.GRAY));
     }
 
     private static Component state(ItemStack stack) {

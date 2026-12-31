@@ -1,6 +1,6 @@
 package net.mew.repalamod.content.legendary;
 
-import net.minecraft.ChatFormatting;
+import net.mew.repalamod.content.Details;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
@@ -40,7 +40,6 @@ public class GodUpgradeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("tooltip.repalamod.god_upgrade", upgrade.level).withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Details.line("tooltip.repalamod.god_upgrade", upgrade.level));
     }
 }

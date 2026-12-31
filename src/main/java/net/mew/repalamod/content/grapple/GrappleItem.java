@@ -12,12 +12,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 /** A click throws the rope, another lets it go. */
 public class GrappleItem extends Item {
@@ -52,10 +49,5 @@ public class GrappleItem extends Item {
         if (!(holder instanceof Player player) || !(stack.getItem() instanceof GrappleItem item) || player.getMainHandItem() != stack && player.getOffhandItem() != stack) return 0.0F;
         GrappleEntity rope = GrappleEntity.of(player);
         return rope != null && rope.isWeb() == item.web ? rope.isHooked() ? 1.0F : 0.5F : 0.0F;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
     }
 }

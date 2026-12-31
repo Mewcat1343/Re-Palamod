@@ -151,7 +151,7 @@ public class KeyringItem extends Item {
     @Override
     public void appendHoverText(ItemStack ring, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
         List<ItemStack> keys = keys(ring);
-        lines.add(Component.translatable("item.repalamod.keyring.info", count(keys), CAPACITY).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("tooltip.repalamod.keyring", count(keys), CAPACITY).withStyle(ChatFormatting.GRAY));
         for (ItemStack key : keys) lines.add(Component.literal(" " + key.getCount() + " x ").append(key.getHoverName()).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

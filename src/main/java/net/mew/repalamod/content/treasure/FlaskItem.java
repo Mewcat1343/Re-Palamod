@@ -75,6 +75,5 @@ public class FlaskItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("tooltip.repalamod.flask", stored(stack), CAPACITY).withStyle(ChatFormatting.GREEN));
-        lines.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
     }
 }

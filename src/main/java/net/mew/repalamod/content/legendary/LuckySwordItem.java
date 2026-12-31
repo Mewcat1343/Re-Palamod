@@ -8,8 +8,6 @@ import net.mew.repalamod.content.lucky.LuckyOpenings;
 import net.mew.repalamod.content.lucky.LuckyPool;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,12 +16,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 /** Each hit draws the strength of the next one, which the colour of the blade shows. */
 public class LuckySwordItem extends ModSwordItem {
@@ -68,11 +60,5 @@ public class LuckySwordItem extends ModSwordItem {
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || !newStack.is(this);
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        super.appendHoverText(stack, level, lines, flag);
-        lines.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
     }
 }

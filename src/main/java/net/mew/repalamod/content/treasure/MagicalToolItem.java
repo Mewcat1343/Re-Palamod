@@ -4,26 +4,19 @@ import net.mew.repalamod.content.faction.FactionEvents;
 import net.mew.repalamod.content.machine.DrawbridgeBlockEntity;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
-
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 /** Turns a block a quarter of a turn, the other way when sneaking. What is made of two blocks stays in place. */
 public class MagicalToolItem extends Item {
@@ -51,10 +44,5 @@ public class MagicalToolItem extends Item {
             level.playSound(null, pos, SoundEvents.SPYGLASS_USE, SoundSource.BLOCKS, 1.0F, 1.3F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
     }
 }

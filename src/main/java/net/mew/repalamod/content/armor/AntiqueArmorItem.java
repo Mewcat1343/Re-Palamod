@@ -1,12 +1,12 @@
 package net.mew.repalamod.content.armor;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.armor.GeoArmorModel;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.material.ModArmorMaterial;
 import net.mew.repalamod.registry.ModItems;
 import net.mew.repalamod.registry.ModSounds;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
@@ -61,7 +61,7 @@ public class AntiqueArmorItem extends ArmorItem {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("tooltip.repalamod.antique_armor").withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Details.line("tooltip.repalamod.antique_armor"));
     }
 
     @Override

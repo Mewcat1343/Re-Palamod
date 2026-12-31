@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.gadget;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.minecraft.ChatFormatting;
@@ -74,7 +75,7 @@ public class HangGliderItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(isOpen(stack) ? "tooltip.repalamod.hang_glider.on" : "tooltip.repalamod.hang_glider.off").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.repalamod.hang_glider").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Details.line("tooltip.repalamod.hang_glider"));
     }
 
     private static boolean inHand(Player player, ItemStack stack) {

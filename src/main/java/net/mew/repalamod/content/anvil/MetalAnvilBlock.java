@@ -1,7 +1,7 @@
 package net.mew.repalamod.content.anvil;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.content.machine.MachineRegistry;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
@@ -42,7 +42,7 @@ public class MetalAnvilBlock extends AnvilBlock {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.repalamod.metal_anvil", 100 - kept).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Details.line("tooltip.repalamod.metal_anvil", 100 - kept));
     }
 
     /** The vanilla menu, whose screen only has to be told the price. */

@@ -10,17 +10,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
-
-import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 /** Tells a moderator what a block holds or how a creature is doing. Does nothing for the others, and changes nothing. */
 public class ModeratorStickItem extends Item {
@@ -66,10 +60,5 @@ public class ModeratorStickItem extends Item {
         if (player.hasPermissions(LEVEL)) return true;
         player.displayClientMessage(Component.translatable("message.repalamod.moderator.refused").withStyle(ChatFormatting.RED), true);
         return false;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
     }
 }

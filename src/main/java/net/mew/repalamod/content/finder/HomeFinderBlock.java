@@ -1,11 +1,11 @@
 package net.mew.repalamod.content.finder;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.content.block.FacingBlock;
 import net.mew.repalamod.content.faction.Faction;
 import net.mew.repalamod.content.faction.Factions;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -148,6 +148,6 @@ public class HomeFinderBlock extends FacingBlock {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.repalamod.home_finder").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Details.line("tooltip.repalamod.home_finder"));
     }
 }

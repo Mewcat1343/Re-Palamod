@@ -1,7 +1,7 @@
 package net.mew.repalamod.content.travel;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.content.block.FacingBlock;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
@@ -66,6 +66,6 @@ public class GateBlock extends FacingBlock {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.repalamod." + asItem()).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Details.line("tooltip.repalamod." + asItem()));
     }
 }

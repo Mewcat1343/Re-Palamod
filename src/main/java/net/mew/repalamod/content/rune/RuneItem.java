@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.rune;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -40,7 +41,7 @@ public class RuneItem extends Item {
         lines.add(Component.translatable("tooltip.repalamod.rune.tier", tier).withStyle(Runes.COLORS[tier - 1]));
         if (rune != null) lines.addAll(Runes.lines(rune));
         else lines.add(Component.translatable("tooltip.repalamod.rune.unknown").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("tooltip.repalamod.rune").withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Details.line("tooltip.repalamod.rune"));
     }
 
     @Override

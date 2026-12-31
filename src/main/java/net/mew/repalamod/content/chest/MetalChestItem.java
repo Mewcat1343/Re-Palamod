@@ -1,7 +1,7 @@
 package net.mew.repalamod.content.chest;
 
+import net.mew.repalamod.content.Details;
 import net.mew.repalamod.client.chest.MetalChestItemRenderer;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +26,7 @@ public class MetalChestItem extends BlockItem {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("tooltip.repalamod.chest", ((MetalChestBlock) getBlock()).slots).withStyle(ChatFormatting.GRAY));
+        lines.add(Details.line("tooltip.repalamod.chest", ((MetalChestBlock) getBlock()).slots));
         super.appendHoverText(stack, level, lines, flag);
     }
 }

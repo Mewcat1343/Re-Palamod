@@ -96,7 +96,6 @@ public class PortalKeyItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
         first(stack).ifPresent(first -> lines.add(Component.translatable("tooltip.repalamod.portal_key", first.pos().getX(), first.pos().getY(), first.pos().getZ()).withStyle(ChatFormatting.GOLD)));
     }
 }
