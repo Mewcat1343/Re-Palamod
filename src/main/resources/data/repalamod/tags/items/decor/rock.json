@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:light_rock",
+    "repalamod:cracked_light_rock",
+    "repalamod:light_orcish_rock",
+    "repalamod:cracked_light_orcish_rock",
+    "repalamod:light_viking_rock",
+    "repalamod:cracked_light_viking_rock",
+    "repalamod:dark_rock",
+    "repalamod:cracked_dark_rock",
+    "repalamod:dark_orcish_rock",
+    "repalamod:cracked_dark_orcish_rock",
+    "repalamod:dark_viking_rock",
+    "repalamod:cracked_dark_viking_rock"
+  ]
+}

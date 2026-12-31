@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "repalamod:block/decor/paving_0"
+      },
+      {
+        "model": "repalamod:block/decor/paving_1"
+      },
+      {
+        "model": "repalamod:block/decor/paving_2"
+      },
+      {
+        "model": "repalamod:block/decor/paving_3"
+      },
+      {
+        "model": "repalamod:block/decor/paving_4"
+      },
+      {
+        "model": "repalamod:block/decor/paving_5"
+      },
+      {
+        "model": "repalamod:block/decor/paving_6"
+      },
+      {
+        "model": "repalamod:block/decor/paving_7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "iki",
+    "kck",
+    "iki"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:endium_nugget"
+    },
+    "k": {
+      "item": "minecraft:obsidian"
+    },
+    "c": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_portal_block",
+    "count": 4
+  }
+}

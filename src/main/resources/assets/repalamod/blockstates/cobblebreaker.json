@@ -1,7 +1,64 @@
 {
   "variants": {
-    "": {
+    "facing=north,upgrade=none": {
       "model": "repalamod:block/cobblebreaker"
+    },
+    "facing=east,upgrade=none": {
+      "model": "repalamod:block/cobblebreaker",
+      "y": 90
+    },
+    "facing=south,upgrade=none": {
+      "model": "repalamod:block/cobblebreaker",
+      "y": 180
+    },
+    "facing=west,upgrade=none": {
+      "model": "repalamod:block/cobblebreaker",
+      "y": 270
+    },
+    "facing=north,upgrade=amethyst": {
+      "model": "repalamod:block/cobblebreaker_amethyst"
+    },
+    "facing=east,upgrade=amethyst": {
+      "model": "repalamod:block/cobblebreaker_amethyst",
+      "y": 90
+    },
+    "facing=south,upgrade=amethyst": {
+      "model": "repalamod:block/cobblebreaker_amethyst",
+      "y": 180
+    },
+    "facing=west,upgrade=amethyst": {
+      "model": "repalamod:block/cobblebreaker_amethyst",
+      "y": 270
+    },
+    "facing=north,upgrade=titane": {
+      "model": "repalamod:block/cobblebreaker_titane"
+    },
+    "facing=east,upgrade=titane": {
+      "model": "repalamod:block/cobblebreaker_titane",
+      "y": 90
+    },
+    "facing=south,upgrade=titane": {
+      "model": "repalamod:block/cobblebreaker_titane",
+      "y": 180
+    },
+    "facing=west,upgrade=titane": {
+      "model": "repalamod:block/cobblebreaker_titane",
+      "y": 270
+    },
+    "facing=north,upgrade=paladium": {
+      "model": "repalamod:block/cobblebreaker_paladium"
+    },
+    "facing=east,upgrade=paladium": {
+      "model": "repalamod:block/cobblebreaker_paladium",
+      "y": 90
+    },
+    "facing=south,upgrade=paladium": {
+      "model": "repalamod:block/cobblebreaker_paladium",
+      "y": 180
+    },
+    "facing=west,upgrade=paladium": {
+      "model": "repalamod:block/cobblebreaker_paladium",
+      "y": 270
     }
   }
 }

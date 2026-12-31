@@ -1,0 +1,206 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "repalamod:item/compass_amethyst16"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "angle": 0.0
+      },
+      "model": "repalamod:item/amethyst_compass"
+    },
+    {
+      "predicate": {
+        "angle": 0.015625
+      },
+      "model": "repalamod:item/states/compass_amethyst17"
+    },
+    {
+      "predicate": {
+        "angle": 0.046875
+      },
+      "model": "repalamod:item/states/compass_amethyst18"
+    },
+    {
+      "predicate": {
+        "angle": 0.078125
+      },
+      "model": "repalamod:item/states/compass_amethyst19"
+    },
+    {
+      "predicate": {
+        "angle": 0.109375
+      },
+      "model": "repalamod:item/states/compass_amethyst20"
+    },
+    {
+      "predicate": {
+        "angle": 0.140625
+      },
+      "model": "repalamod:item/states/compass_amethyst21"
+    },
+    {
+      "predicate": {
+        "angle": 0.171875
+      },
+      "model": "repalamod:item/states/compass_amethyst22"
+    },
+    {
+      "predicate": {
+        "angle": 0.203125
+      },
+      "model": "repalamod:item/states/compass_amethyst23"
+    },
+    {
+      "predicate": {
+        "angle": 0.234375
+      },
+      "model": "repalamod:item/states/compass_amethyst24"
+    },
+    {
+      "predicate": {
+        "angle": 0.265625
+      },
+      "model": "repalamod:item/states/compass_amethyst25"
+    },
+    {
+      "predicate": {
+        "angle": 0.296875
+      },
+      "model": "repalamod:item/states/compass_amethyst26"
+    },
+    {
+      "predicate": {
+        "angle": 0.328125
+      },
+      "model": "repalamod:item/states/compass_amethyst27"
+    },
+    {
+      "predicate": {
+        "angle": 0.359375
+      },
+      "model": "repalamod:item/states/compass_amethyst28"
+    },
+    {
+      "predicate": {
+        "angle": 0.390625
+      },
+      "model": "repalamod:item/states/compass_amethyst29"
+    },
+    {
+      "predicate": {
+        "angle": 0.421875
+      },
+      "model": "repalamod:item/states/compass_amethyst30"
+    },
+    {
+      "predicate": {
+        "angle": 0.453125
+      },
+      "model": "repalamod:item/states/compass_amethyst31"
+    },
+    {
+      "predicate": {
+        "angle": 0.484375
+      },
+      "model": "repalamod:item/states/compass_amethyst00"
+    },
+    {
+      "predicate": {
+        "angle": 0.515625
+      },
+      "model": "repalamod:item/states/compass_amethyst01"
+    },
+    {
+      "predicate": {
+        "angle": 0.546875
+      },
+      "model": "repalamod:item/states/compass_amethyst02"
+    },
+    {
+      "predicate": {
+        "angle": 0.578125
+      },
+      "model": "repalamod:item/states/compass_amethyst03"
+    },
+    {
+      "predicate": {
+        "angle": 0.609375
+      },
+      "model": "repalamod:item/states/compass_amethyst04"
+    },
+    {
+      "predicate": {
+        "angle": 0.640625
+      },
+      "model": "repalamod:item/states/compass_amethyst05"
+    },
+    {
+      "predicate": {
+        "angle": 0.671875
+      },
+      "model": "repalamod:item/states/compass_amethyst06"
+    },
+    {
+      "predicate": {
+        "angle": 0.703125
+      },
+      "model": "repalamod:item/states/compass_amethyst07"
+    },
+    {
+      "predicate": {
+        "angle": 0.734375
+      },
+      "model": "repalamod:item/states/compass_amethyst08"
+    },
+    {
+      "predicate": {
+        "angle": 0.765625
+      },
+      "model": "repalamod:item/states/compass_amethyst09"
+    },
+    {
+      "predicate": {
+        "angle": 0.796875
+      },
+      "model": "repalamod:item/states/compass_amethyst10"
+    },
+    {
+      "predicate": {
+        "angle": 0.828125
+      },
+      "model": "repalamod:item/states/compass_amethyst11"
+    },
+    {
+      "predicate": {
+        "angle": 0.859375
+      },
+      "model": "repalamod:item/states/compass_amethyst12"
+    },
+    {
+      "predicate": {
+        "angle": 0.890625
+      },
+      "model": "repalamod:item/states/compass_amethyst13"
+    },
+    {
+      "predicate": {
+        "angle": 0.921875
+      },
+      "model": "repalamod:item/states/compass_amethyst14"
+    },
+    {
+      "predicate": {
+        "angle": 0.953125
+      },
+      "model": "repalamod:item/states/compass_amethyst15"
+    },
+    {
+      "predicate": {
+        "angle": 0.984375
+      },
+      "model": "repalamod:item/amethyst_compass"
+    }
+  ]
+}

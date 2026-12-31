@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/carved_wood"
+  },
+  "result": "repalamod:carved_wood_1",
+  "count": 1
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/decor/sea_stone_bricks_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/decor/sea_stone_bricks_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/decor/sea_stone_bricks"
+    }
+  }
+}

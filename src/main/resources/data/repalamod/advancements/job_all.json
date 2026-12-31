@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:job_master",
+  "display": {
+    "icon": {
+      "item": "repalamod:x10_xp_potion"
+    },
+    "title": {
+      "translate": "advancements.repalamod.job_all.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.job_all.descr"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

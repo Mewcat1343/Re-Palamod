@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "sts",
+    " s "
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:wither_rose"
+    },
+    "t": {
+      "item": "repalamod:big_tnt"
+    }
+  },
+  "result": {
+    "item": "repalamod:wither_tnt",
+    "count": 1
+  }
+}

@@ -1,0 +1,818 @@
+package net.mew.repalamod.gametest;
+
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.runtime.IJeiRuntime;
+import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.expedition.ExpeditionCardsScreen;
+import net.mew.repalamod.client.expedition.ExpeditionLobbyScreen;
+import net.mew.repalamod.client.expedition.ExpeditionResultScreen;
+import net.mew.repalamod.client.hub.FactionScreen;
+import net.mew.repalamod.client.hub.MarketScreen;
+import net.mew.repalamod.client.hub.ShopScreen;
+import net.mew.repalamod.content.economy.Economy;
+import net.mew.repalamod.content.faction.Faction;
+import net.mew.repalamod.content.faction.Factions;
+import net.mew.repalamod.content.expedition.ExpeditionNetwork;
+import net.mew.repalamod.content.expedition.Expeditions;
+import net.mew.repalamod.content.expedition.Rarity;
+import net.mew.repalamod.content.furnace.PalafurnaceBlockEntity;
+import net.mew.repalamod.content.grinder.GrinderBlockEntity;
+import net.mew.repalamod.client.job.JobsScreen;
+import net.mew.repalamod.content.job.Job;
+import net.mew.repalamod.content.job.Jobs;
+import net.mew.repalamod.content.machine.CobblebreakerBlockEntity;
+import net.mew.repalamod.content.machine.CrusherBlockEntity;
+import net.mew.repalamod.content.machine.PalamachineBlockEntity;
+import net.mew.repalamod.content.boss.BossKind;
+import net.mew.repalamod.content.boss.GuardianBossEntity;
+import net.mew.repalamod.content.dungeon.SanctuaryFeature;
+import net.mew.repalamod.content.pet.PetEntity;
+import net.mew.repalamod.content.pet.PetSpecies;
+import net.mew.repalamod.content.treasure.FlaskItem;
+import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.registry.ModEntities;
+import net.mew.repalamod.registry.ModItems;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.List;
+import java.util.stream.Stream;
+
+/**
+ * With "-Drepalamod.screenPhotos=true", opens every machine, filled and at work, photographs it, then the JEI pages, then
+ * closes the game. "-Drepalamod.onlyPhotos=chests,jobs" takes only these, after the first one, which builds the stage.
+ */
+@JeiPlugin
+@Mod.EventBusSubscriber(modid = "repalamod", value = Dist.CLIENT)
+public final class ScreenPhotos implements IModPlugin {
+    private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
+    private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
+    private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_go", "corrupt_wait", "corrupt_land", "corrupt_view", "corrupt_mobs", "corrupt_ruin", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "drawers", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
+            "hub_shop", "hub_market", "hub_alone", "hub_faction", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_theme1", "exp_theme2", "exp_theme3");
+    private static final List<String> PAGES = wanted("grinder_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "info");
+    private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
+    private static final List<RegistryObject<Block>> LUCKY = List.of(ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK, ModBlocks.JUNE_LUCKY_BLOCK, ModBlocks.JULY_LUCKY_BLOCK,
+            ModBlocks.AUGUST_LUCKY_BLOCK, ModBlocks.SEPTEMBER_LUCKY_BLOCK, ModBlocks.HALLOWEEN_LUCKY_BLOCK, ModBlocks.NOVEMBER_LUCKY_BLOCK, ModBlocks.CHRISTMAS_LUCKY_BLOCK);
+    private static final int WAIT = 50;
+    private static final RegistryObject<Item> PALADIUM_BLOCK = RegistryObject.create(new ResourceLocation("repalamod", "paladium_block"), ForgeRegistries.ITEMS);
+
+    private static List<String> wanted(String... names) {
+        return Stream.of(names).filter(name -> ONLY.get(0).isEmpty() || name.equals("world") || ONLY.contains(name)).toList();
+    }
+
+    private static IJeiRuntime jei;
+    private static BlockPos ground;
+    private static int ticks = -100;
+
+    @Override
+    public ResourceLocation getPluginUid() {
+        return new ResourceLocation(RepalamodMod.MODID, "screen_photos");
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        jei = runtime;
+    }
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.ClientTickEvent event) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (!ACTIVE || event.phase != TickEvent.Phase.END || minecraft.player == null) return;
+        if (++ticks < 0) return;
+        int index = ticks / WAIT, step = ticks % WAIT;
+        if (index < SCREENS.size()) {
+            String name = SCREENS.get(index);
+            if (step == 0) onServer(minecraft, player -> open(player, name));
+            if (step == 1 && List.of("glider", "web").contains(name)) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            if (step == WAIT - 1 && List.of("glider", "web").contains(name)) minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            if (step == 20 && List.of("blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_go", "corrupt_wait", "corrupt_land", "corrupt_view", "corrupt_mobs", "corrupt_ruin", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "armor", "armor_trims", "armor_sets", "armor_single", "glider", "grapple", "web", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys").contains(name)) minecraft.setScreen(null);
+            if (step == 20 && name.equals("legend")) minecraft.setScreen(new Tooltips(true));
+            if (step == WAIT - 12 && List.of("grapple", "web").contains(name)) minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
+            if (step == 20 && name.equals("runes")) minecraft.setScreen(new Tooltips(false));
+            if (step == 20 && name.equals("job_gain")) minecraft.setScreen(null);
+            if (step == 20 && name.startsWith("hub_")) minecraft.setScreen(name.equals("hub_shop") ? new ShopScreen() : name.equals("hub_market") ? new MarketScreen() : name.equals("hub_quests") ? new net.mew.repalamod.client.hub.QuestScreen() : name.equals("hub_pass") ? new net.mew.repalamod.client.hub.PassScreen() : name.equals("hub_ranking") ? new net.mew.repalamod.client.hub.RankingScreen() : name.equals("hub_clicker") ? new net.mew.repalamod.client.hub.ClickerScreen() : name.startsWith("hub_guide") ? new net.mew.repalamod.client.hub.GuideScreen() : new FactionScreen());
+            if (step == 30 && name.equals("hub_guide3")) minecraft.screen.mouseClicked(minecraft.getWindow().getGuiScaledWidth() / 2 - 165 + 13 + 60, minecraft.getWindow().getGuiScaledHeight() / 2 - 107 + 42 + 17 * 5 + 5, 0);
+            if (step == 30 && name.equals("hub_guide2")) minecraft.screen.mouseClicked(minecraft.getWindow().getGuiScaledWidth() / 2 - 165 + 13 + 60, minecraft.getWindow().getGuiScaledHeight() / 2 - 107 + 42 + 17 * 7 + 5, 0);
+            if (step >= 40 && step < 58 && step % 2 == 0 && name.equals("hub_clicker")) minecraft.screen.mouseClicked(minecraft.getWindow().getGuiScaledWidth() / 2 - 165 + 13 + 40 + step, minecraft.getWindow().getGuiScaledHeight() / 2 - 107 + 110 - step % 7, 0);
+            if (step == 32 && name.equals("hub_shop")) minecraft.screen.mouseClicked(minecraft.getWindow().getGuiScaledWidth() / 2 - 165 + 13 + 52 + 170 - 60, minecraft.getWindow().getGuiScaledHeight() / 2 - 107 + 50, 0);
+            if (step == 20 && name.startsWith("exp_")) expedition(minecraft, name);
+            if (step == 20 && name.equals("jobs")) minecraft.setScreen(new JobsScreen());
+            if (step == 20 && name.equals("advancements")) {
+                AdvancementsScreen screen = new AdvancementsScreen(minecraft.player.connection.getAdvancements());
+                minecraft.setScreen(screen);
+                screen.onSelectedTabChanged(minecraft.player.connection.getAdvancements().getAdvancements().get(RepalamodMod.id("sp")));
+            }
+            minecraft.getToasts().clear();
+            minecraft.gui.getChat().clearMessages(true);
+            if (step == WAIT - 2) photo(minecraft, "screen-" + name);
+        } else if (index < SCREENS.size() + PAGES.size()) {
+            String name = PAGES.get(index - SCREENS.size());
+            if (step == 0) show(name);
+            if (step == WAIT - 2) photo(minecraft, "jei-" + name);
+        } else {
+            minecraft.stop();
+        }
+    }
+
+    /** The screens filled with what the server could send. */
+    private static void expedition(Minecraft minecraft, String name) {
+        var cards = List.of(new ExpeditionNetwork.Card(Rarity.COMMON, new ItemStack(ModItems.TITANE_INGOT.get(), 5)), new ExpeditionNetwork.Card(Rarity.RARE, new ItemStack(ModItems.PALADIUM_INGOT.get(), 3)),
+                new ExpeditionNetwork.Card(Rarity.LEGENDARY, new ItemStack(ModItems.ENDIUM_HEART.get())), new ExpeditionNetwork.Card(Rarity.EPIC, new ItemStack(ModItems.ENDIUM_FRAGMENT.get(), 2)), new ExpeditionNetwork.Card(Rarity.COMMON, new ItemStack(Items.GOLD_INGOT, 8)));
+        switch (name) {
+            case "exp_lobby" -> minecraft.setScreen(new ExpeditionLobbyScreen(new ExpeditionNetwork.Lobby(ground, List.of("Mewcat", "Alex", "Steve"), 0, 2, false, 3, new int[] {5, 3, -1, -1})));
+            case "exp_rooms" -> minecraft.setScreen(new ExpeditionCardsScreen(new ExpeditionNetwork.Offer(ExpeditionNetwork.OfferKind.ROOMS, new int[] {1, 2, 4}, new int[0], 12)));
+            case "exp_boosts" -> minecraft.setScreen(new ExpeditionCardsScreen(new ExpeditionNetwork.Offer(ExpeditionNetwork.OfferKind.BOOSTS, new int[] {0, 7, 10}, new int[0], 12)));
+            case "exp_shop" -> minecraft.setScreen(new ExpeditionCardsScreen(new ExpeditionNetwork.Offer(ExpeditionNetwork.OfferKind.SHOP, new int[] {0, 1, 2}, new int[] {8, 18, 25}, 19)));
+            case "exp_result" -> {
+                var screen = new ExpeditionResultScreen(new ExpeditionNetwork.Result(true, 4, 412, 91, cards));
+                minecraft.setScreen(screen);
+                for (int i = 0; i < 4; i++) for (int x = 0; x < minecraft.getWindow().getGuiScaledWidth(); x += 90) if (x < minecraft.getWindow().getGuiScaledWidth() * 0.7) screen.mouseClicked(x, minecraft.getWindow().getGuiScaledHeight() / 2 + 20, 0);
+            }
+            case "exp_lost" -> minecraft.setScreen(new ExpeditionResultScreen(new ExpeditionNetwork.Result(false, 0, 188, 35, List.of())));
+            default -> minecraft.setScreen(null);
+        }
+    }
+
+    private static void hub(ServerPlayer player, String name) {
+        Economy economy = Economy.of(player.server);
+        Factions factions = Factions.of(player.server);
+        if (name.equals("hub_quests")) {
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            for (var kind : net.mew.repalamod.content.contract.Contract.values()) for (int i = 0; i < 9; i++) net.mew.repalamod.content.quest.Quests.count(player, kind);
+            for (int i = 0; i < 24; i++) for (var block : List.of(Blocks.IRON_ORE, Blocks.GOLD_ORE, Blocks.COAL_ORE, Blocks.REDSTONE_ORE, Blocks.DIAMOND_ORE, Blocks.LAPIS_ORE, ModBlocks.TITANE_ORE.get(), ModBlocks.PALADIUM_ORE.get(), ModBlocks.AMETHYST_ORE.get())) net.mew.repalamod.content.quest.Quests.count(player, block.defaultBlockState());
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            return;
+        }
+        if (name.equals("hub_ranking")) {
+            var tag = new net.minecraft.nbt.CompoundTag();
+            var list = new net.minecraft.nbt.ListTag();
+            String[] names = {"Miner", "Farmer", "Hunter", "Alchemist", "Builder", "Raider", "Trader"};
+            for (int i = 0; i < names.length; i++) {
+                var score = new net.minecraft.nbt.CompoundTag();
+                score.putUUID("Player", java.util.UUID.randomUUID());
+                score.putString("Name", names[i]);
+                score.putInt("Levels", 71 - i * i);
+                list.add(score);
+            }
+            var own = new net.minecraft.nbt.CompoundTag();
+            own.putUUID("Player", player.getUUID());
+            own.putString("Name", player.getGameProfile().getName());
+            own.putInt("Levels", 58);
+            list.add(own);
+            tag.put("Players", list);
+            player.server.overworld().getDataStorage().set("repalamod_ranking", net.mew.repalamod.content.quest.Ranking.load(tag));
+            return;
+        }
+        if (name.equals("hub_pass")) {
+            var pass = net.mew.repalamod.content.quest.SeasonPass.of(player.server);
+            net.mew.repalamod.content.quest.SeasonPass.earn(player, 9 * 80);
+            pass.answer(player, new net.mew.repalamod.content.hub.Hub.Ask(net.mew.repalamod.content.hub.Hub.Page.PASS, net.mew.repalamod.content.hub.Hub.Action.TAKE, "", 0, 0));
+            net.mew.repalamod.content.quest.SeasonPass.earn(player, 4 * 80 + 47);
+            return;
+        }
+        if (name.equals("hub_clicker")) {
+            var tag = new net.minecraft.nbt.CompoundTag();
+            var clicker = net.mew.repalamod.content.clicker.Clicker.of(player.server);
+            clicker.answer(player, new net.mew.repalamod.content.hub.Hub.Ask(net.mew.repalamod.content.hub.Hub.Page.CLICKER, net.mew.repalamod.content.hub.Hub.Action.SHOW, "", 0, 0));
+            var game = clicker.save(tag).getList("Games", 10).getCompound(0);
+            game.putDouble("Nuggets", 3_456_789);
+            game.putIntArray("Owned", new int[] {24, 18, 15, 11, 7, 3, 0, 0});
+            game.putInt("Glove", 6);
+            player.server.overworld().getDataStorage().set("repalamod_clicker", net.mew.repalamod.content.clicker.Clicker.load(tag));
+            return;
+        }
+        if (name.equals("hub_shop")) {
+            economy.change(player, 12_480 - economy.money(player));
+            player.getInventory().clearContent();
+            player.getInventory().add(new ItemStack(Items.DIAMOND, 21));
+        }
+        if (name.equals("hub_market")) {
+            if (economy.listings(player, false, Economy.Order.RECENT).isEmpty()) {
+                int i = 0;
+                for (ItemStack stack : List.of(new ItemStack(ModItems.PALADIUM_SWORD.get()), new ItemStack(ModItems.ENDIUM_NUGGET.get(), 3), new ItemStack(Items.OBSIDIAN, 64), new ItemStack(ModItems.GOD_PICKAXE.get()), new ItemStack(Items.GOLDEN_APPLE, 12), new ItemStack(ModItems.EPIC_RUNE.get()))) {
+                    ServerPlayer seller = i % 3 == 2 ? player : other(player, i % 2 == 0 ? "Alex" : "Steve");
+                    seller.setItemInHand(InteractionHand.MAIN_HAND, stack);
+                    economy.list(seller, List.of(4500L, 9000L, 1200L, 250000L, 9600L, 7000L).get(i++));
+                }
+            }
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PALADIUM_INGOT.get(), 16));
+        }
+        if (name.equals("hub_faction") && factions.of(player) == null) {
+            Faction.Claim here = Faction.Claim.of(player.level(), player.blockPosition());
+            ServerPlayer rival = other(player, "Herobrine"), friend = other(player, "Alex"), second = other(player, "Steve");
+            factions.create(player, "Mewcats");
+            for (ServerPlayer each : List.of(friend, second)) {
+                factions.invite(player, each);
+                factions.join(each, "Mewcats");
+            }
+            factions.rank(player, "Alex", Faction.Rank.OFFICER);
+            factions.create(rival, "Nether");
+            for (int i = 0; i < 9; i++) factions.claim(player, here.offset(i % 3 - 1, i / 3 - 1));
+            for (int i = 0; i < 6; i++) factions.claim(rival, here.offset(4 + i % 2, -4 + i / 2));
+        }
+    }
+
+    private static ServerPlayer other(ServerPlayer player, String name) {
+        return new ServerPlayer(player.server, player.serverLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(name.getBytes()), name));
+    }
+
+    private static void show(String name) {
+        if (name.equals("info")) {
+            jei.getRecipesGui().show(jei.getJeiHelpers().getFocusFactory().createFocus(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, new ItemStack(ModItems.TALIKUS_KEY.get())));
+            return;
+        }
+        RecipeType<?> type = jei.getRecipeManager().getRecipeType(new ResourceLocation(RepalamodMod.MODID, name)).orElseThrow();
+        jei.getRecipesGui().showTypes(List.of(type));
+    }
+
+    private static void onServer(Minecraft minecraft, java.util.function.Consumer<ServerPlayer> action) {
+        minecraft.getSingleplayerServer().execute(() -> action.accept(minecraft.getSingleplayerServer().getPlayerList().getPlayers().get(0)));
+    }
+
+    private static void photo(Minecraft minecraft, String name) {
+        Screenshot.grab(minecraft.gameDirectory, name + ".png", minecraft.getMainRenderTarget(), message -> {});
+    }
+
+    private static void open(ServerPlayer player, String name) {
+        ServerLevel level = player.serverLevel();
+        player.closeContainer();
+        if (name.equals("world")) {
+            build(level, player);
+            return;
+        }
+        if (name.equals("pots")) {
+            BlockPos corner = ground.offset(-140, 0, 0);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-6, -1, -8), corner.offset(14, 6, 6))) level.setBlockAndUpdate(pos, (pos.getY() < corner.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState());
+            int i = 0;
+            for (var pot : ModBlocks.POTTED.values()) {
+                BlockPos pos = corner.offset(8 - i % 9, i / 9, i / 9);
+                level.setBlockAndUpdate(pos.below(), Blocks.SMOOTH_STONE.defaultBlockState());
+                level.setBlockAndUpdate(pos, pot.get().defaultBlockState());
+                i++;
+            }
+            player.teleportTo(level, corner.getX() + 4.5, corner.getY() + 1, corner.getZ() - 3.5, 0, 22);
+            return;
+        }
+        if (name.startsWith("armor")) {
+            BlockPos corner = ground.offset(-80, 0, 0);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-9, -1, -12), corner.offset(11, 5, 5))) {
+                level.setBlockAndUpdate(pos, (pos.getY() < corner.getY() || pos.getZ() > corner.getZ() + 1 ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState());
+            }
+            List<List<RegistryObject<Item>>> sets = !name.equals("armor") && !name.equals("armor_trims") ? null : List.of(
+                    List.of(ModItems.AMETHYST_ARMOR_HELMET, ModItems.AMETHYST_ARMOR_CHESTPLATE, ModItems.AMETHYST_ARMOR_LEGGINGS, ModItems.AMETHYST_ARMOR_BOOTS, ModItems.AMETHYST_SWORD),
+                    List.of(ModItems.TITANE_ARMOR_HELMET, ModItems.TITANE_ARMOR_CHESTPLATE, ModItems.TITANE_ARMOR_LEGGINGS, ModItems.TITANE_ARMOR_BOOTS, ModItems.TITANE_HAMMER),
+                    List.of(ModItems.PALADIUM_HELMET, ModItems.PALADIUM_CHESTPLATE, ModItems.PALADIUM_LEGGINGS, ModItems.PALADIUM_BOOTS, ModItems.PALADIUM_BROADSWORD),
+                    List.of(ModItems.GREEN_PALADIUM_HELMET, ModItems.GREEN_PALADIUM_CHESTPLATE, ModItems.GREEN_PALADIUM_LEGGINGS, ModItems.GREEN_PALADIUM_BOOTS, ModItems.GREEN_PALADIUM_AXE),
+                    List.of(ModItems.ENDIUM_HELMET, ModItems.ENDIUM_CHESTPLATE, ModItems.ENDIUM_LEGGINGS, ModItems.ENDIUM_BOOTS, ModItems.ENDIUM_SPEAR),
+                    List.of(ModItems.SYMBIOTIC_ARMOR_HELMET, ModItems.SYMBIOTIC_ARMOR_CHESTPLATE, ModItems.SYMBIOTIC_ARMOR_LEGGINGS, ModItems.SYMBIOTIC_ARMOR_BOOTS, ModItems.IRON_SPEAR));
+            if (name.equals("armor_sets")) sets = List.of(
+                    List.of(ModItems.INVOKER_HELMET, ModItems.INVOKER_CHESTPLATE, ModItems.INVOKER_LEGGINGS, ModItems.INVOKER_BOOTS, ModItems.INVOKER_STONE),
+                    List.of(ModItems.MIXED_ENDIUM_HELMET, ModItems.MIXED_ENDIUM_CHESTPLATE, ModItems.MIXED_ENDIUM_LEGGINGS, ModItems.MIXED_ENDIUM_BOOTS, ModItems.ENDIUM_SWORD),
+                    List.of(ModItems.CHRISTMAS_HELMET, ModItems.CHRISTMAS_CHESTPLATE, ModItems.CHRISTMAS_LEGGINGS, ModItems.CHRISTMAS_BOOTS, ModItems.CANDY),
+                    List.of(ModItems.TOURNAMENT_BLUE_HELMET, ModItems.TOURNAMENT_BLUE_CHESTPLATE, ModItems.TOURNAMENT_BLUE_LEGGINGS, ModItems.TOURNAMENT_BLUE_BOOTS, ModItems.TOURNAMENT_BLUE_SWORD),
+                    List.of(ModItems.TOURNAMENT_RED_HELMET, ModItems.TOURNAMENT_RED_CHESTPLATE, ModItems.TOURNAMENT_RED_LEGGINGS, ModItems.TOURNAMENT_RED_BOOTS, ModItems.TOURNAMENT_RED_SWORD));
+            if (name.equals("armor_single")) sets = List.of(
+                    List.of(ModItems.SCUBA_HELMET, ModItems.JUMP_CHEST, ModItems.TRAVEL_LEGGINGS, ModItems.TRAVEL_BOOTS, ModItems.WING),
+                    List.of(ModItems.SLIMY_HELMET, ModItems.SLIMY_HELMET, ModItems.TRAVEL_LEGGINGS, ModItems.ROLLER_SKATES, ModItems.WING),
+                    List.of(ModItems.CAVE_HELMET, ModItems.JETPACK, ModItems.TRAVEL_LEGGINGS, ModItems.WEIGHTED_BOOTS, ModItems.PALADIUM_HAMMER),
+                    List.of(ModItems.CAVE_HELMET, ModItems.JETPACK, ModItems.TITANE_ARMOR_LEGGINGS, ModItems.ROLLER_SKATES, ModItems.PALADIUM_HAMMER));
+            var slots = List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+            level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, new net.minecraft.world.phys.AABB(corner).inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
+            for (int i = 0; i < sets.size(); i++) {
+                boolean back = name.equals("armor_single") && i == 3;
+                var wearer = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+                wearer.setNoAi(true);
+                wearer.setPersistenceRequired();
+                wearer.moveTo(corner.getX() + 4.5 - i * 1.7, corner.getY(), corner.getZ() - 1, back ? 20 : 180, 0);
+                wearer.setYHeadRot(back ? 20 : 180);
+                wearer.yBodyRot = back ? 20 : 180;
+                for (int j = 0; j < 5; j++) wearer.setItemSlot(slots.get(j), of(sets.get(i).get(j), 1));
+                if (name.equals("armor_trims")) {
+                    var ingots = List.of(ModItems.PALADIUM_INGOT, ModItems.ENDIUM_INGOT, ModItems.GREEN_PALADIUM_INGOT, ModItems.AMETHYST_INGOT, ModItems.TITANE_INGOT, ModItems.PALADIUM_INGOT);
+                    var patterns = List.of(net.minecraft.world.item.Items.SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE, net.minecraft.world.item.Items.VEX_ARMOR_TRIM_SMITHING_TEMPLATE, net.minecraft.world.item.Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE);
+                    var access = level.registryAccess();
+                    var trim = new net.minecraft.world.item.armortrim.ArmorTrim(net.minecraft.world.item.armortrim.TrimMaterials.getFromIngredient(access, of(ingots.get(i), 1)).orElseThrow(),
+                            net.minecraft.world.item.armortrim.TrimPatterns.getFromTemplate(access, new ItemStack(patterns.get(i % 3))).orElseThrow());
+                    for (int j = 0; j < 4; j++) net.minecraft.world.item.armortrim.ArmorTrim.setTrim(access, wearer.getItemBySlot(slots.get(j)), trim);
+                }
+                level.addFreshEntity(wearer);
+            }
+            for (int i = 0; i < 2 && name.equals("armor"); i++) {
+                var spear = ModEntities.SPEAR.get().create(level);
+                var tag = new net.minecraft.nbt.CompoundTag();
+                spear.saveWithoutId(tag);
+                tag.put("Spear", of(i == 0 ? ModItems.IRON_SPEAR : ModItems.ENDIUM_SPEAR, 1).save(new net.minecraft.nbt.CompoundTag()));
+                spear.load(tag);
+                spear.setNoGravity(true);
+                spear.moveTo(corner.getX() + 2.5 - 4 * i, corner.getY() + 3.2, corner.getZ() - 1, -90, 0);
+                level.addFreshEntity(spear);
+            }
+            player.getInventory().clearContent();
+            level.setDayTime(6000);
+            player.teleportTo(level, corner.getX() + 0.5, corner.getY() + 1.2, corner.getZ() - 6.5, 0, 12);
+            return;
+        }
+        if (name.equals("legend")) return;
+        if (name.startsWith("hub_")) {
+            hub(player, name);
+            return;
+        }
+        if (name.startsWith("exp_")) {
+            if (name.equals("exp_start") || name.startsWith("exp_theme")) {
+                ServerPlayer explorer = player;
+                if (Expeditions.of(player) != null) {
+                    var spawn = player.server.overworld().getSharedSpawnPos();
+                    player.teleportTo(player.server.overworld(), spawn.getX(), 200, spawn.getZ(), 0, 0);
+                }
+                explorer.getInventory().clearContent();
+                Expeditions.start(List.of(explorer), 3);
+            }
+            return;
+        }
+        if (name.equals("blocks")) {
+            BlockPos corner = ground.offset(-60, 0, 60);
+            level.getChunk(corner);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-12, -1, -14), corner.offset(12, 8, 3))) level.setBlock(pos, (pos.getY() < corner.getY() ? Blocks.GRASS_BLOCK : Blocks.AIR).defaultBlockState(), 2);
+            var row = List.of(ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE, ModBlocks.PALADIUM_HOPPER, ModBlocks.REDSTONE_OBSIDIAN, ModBlocks.UNSTABLE_ORE, ModBlocks.DEEPSLATE_FINDIUM_ORE);
+            for (int i = 0; i < row.size(); i++) level.setBlock(corner.offset(6 - 2 * i, 0, 0), row.get(i).get().defaultBlockState(), 2);
+            level.setBlock(corner.offset(-2, 1, 0), ModBlocks.REDSTONE_OBSIDIAN.get().defaultBlockState().setValue(net.mew.repalamod.content.block.RedstoneObsidianBlock.POWERED, true), 2);
+            var plants = List.of(ModBlocks.MAPLE_SAPLING, ModBlocks.JACARANDA_SAPLING, ModBlocks.JUDEECERCIS_SAPLING, ModBlocks.WATER_BIRCH_SAPLING, ModBlocks.CLOVER, ModBlocks.XP_BUSH);
+            for (int i = 0; i < plants.size(); i++) level.setBlock(corner.offset(6 - 2 * i, 0, -3), plants.get(i).get().defaultBlockState(), 2);
+            level.setBlock(corner.offset(-6, 0, -3), ModBlocks.XP_BUSH.get().defaultBlockState().setValue(net.mew.repalamod.content.block.XpBushBlock.RIPE, true), 2);
+            player.getInventory().clearContent();
+            var held = List.of(ModItems.AMETHYST_COMPASS, ModItems.TITANE_COMPASS, ModItems.PALADIUM_COMPASS, ModItems.ENDIUM_COMPASS, ModItems.PORTAL_KEY);
+            for (int i = 0; i < held.size(); i++) player.getInventory().setItem(i, new ItemStack(held.get(i).get()));
+            player.teleportTo(level, corner.getX() + 0.5, corner.getY() + 2.4, corner.getZ() - 9, 0, 20);
+            return;
+        }
+        if (name.equals("portals")) {
+            BlockPos corner = ground.offset(-60, 0, 90);
+            level.getChunk(corner);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-16, -1, -14), corner.offset(16, 10, 3))) level.setBlock(pos, (pos.getY() < corner.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
+            for (var metal : net.mew.repalamod.content.portal.PortalMetal.values()) {
+                var frame = new net.mew.repalamod.content.portal.PortalFrame(corner.offset(9 - 6 * metal.ordinal(), 1, 0), Direction.Axis.X, metal);
+                frame.build(level);
+                frame.light(level);
+            }
+            player.teleportTo(level, corner.getX() + 0.5, corner.getY() + 3, corner.getZ() - 12, 0, 8);
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            return;
+        }
+        if (name.startsWith("corrupt_")) {
+            net.mew.repalamod.content.corruption.CorruptionPhotos.show(player, name.substring(8));
+            return;
+        }
+        if (name.equals("mining_there")) return;
+        if (name.equals("mining")) {
+            ServerLevel mine = level.getServer().getLevel(net.mew.repalamod.content.mining.MiningWorld.KEY);
+            BlockPos gate = ground.offset(3, 0, 3);
+            level.setBlock(gate, ModBlocks.MINING_GATE.get().defaultBlockState(), 2);
+            level.getBlockState(gate).use(level, player, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(gate.getCenter(), Direction.UP, gate, false));
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            player.teleportTo(mine, player.getX() + 1.5, player.getY() + 2.5, player.getZ() - 7.5, 12, 25);
+            return;
+        }
+        if (name.startsWith("outpost")) {
+            BlockPos floor = ground.offset(90, 0, 0);
+            if (name.equals("outpost")) {
+                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-30, -2, -30), floor.offset(30, -1, 30))) level.setBlock(pos, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-26, 0, -26), floor.offset(26, 22, 26))) if (!level.isEmptyBlock(pos)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                net.mew.repalamod.content.outpost.OutpostFeature.build(level, net.minecraft.util.RandomSource.create(3), floor.below());
+                player.teleportTo(level, floor.getX() + 0.5, floor.getY() + 11, floor.getZ() - 21, 0, 30);
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+            } else {
+                player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 1200, 4, false, false));
+                player.teleportTo(level, floor.getX() + 0.5, floor.getY(), floor.getZ() - 6.5, 0, 0);
+            }
+            return;
+        }
+        if (name.equals("anvils")) {
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            BlockPos at = ground.offset(-20, 0, 40);
+            for (BlockPos pos : BlockPos.betweenClosed(at.offset(-4, -1, -4), at.offset(4, 5, 4))) level.setBlock(pos, (pos.getY() < at.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
+            for (int i = 0; i < 3; i++) level.setBlock(at.offset(2 - i * 2, 0, 1), List.of(ModBlocks.AMETHYST_ANVIL, ModBlocks.TITANE_ANVIL, ModBlocks.PALADIUM_ANVIL).get(i).get().defaultBlockState().setValue(net.minecraft.world.level.block.AnvilBlock.FACING, i == 1 ? Direction.NORTH : Direction.EAST), 2);
+            player.teleportTo(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() - 2.5, 0, 25);
+            return;
+        }
+        if (name.startsWith("event_")) {
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            BlockPos at = ground.offset(-70, 0, -40);
+            net.mew.repalamod.content.event.EventPhotos.show(level, at, name.substring(6));
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            player.teleportTo(level, at.getX() + 0.5, at.getY() + (name.endsWith("meteor") ? 4 : 1), at.getZ() - (name.endsWith("meteor") ? 8.5 : 4.5), 0, name.endsWith("meteor") ? 25 : 14);
+            return;
+        }
+        if (name.equals("cauldron")) {
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            BlockPos at = ground.offset(-20, 0, 72);
+            for (BlockPos pos : BlockPos.betweenClosed(at.offset(-8, -2, -6), at.offset(8, 7, 6))) level.setBlock(pos, (pos.getY() < at.getY() ? Blocks.POLISHED_BLACKSTONE_BRICKS : Blocks.AIR).defaultBlockState(), 2);
+            for (int i = 0; i < 2; i++) {
+                BlockPos core = at.offset(3 - 5 * i, 0, 1);
+                level.setBlock(core.below(), Blocks.MAGMA_BLOCK.defaultBlockState(), 2);
+                level.setBlock(core, ModBlocks.CAULDRON_CORE.get().defaultBlockState(), 2);
+                for (Direction side : Direction.Plane.HORIZONTAL) level.setBlock(core.relative(side), ModBlocks.CAULDRON_CASING.get().defaultBlockState(), 2);
+                level.setBlock(core.south().above(), (i == 0 ? ModBlocks.AMETHYST_TANK : ModBlocks.ENDIUM_TANK).get().defaultBlockState(), 2);
+                ((net.mew.repalamod.content.machine.TankBlockEntity) level.getBlockEntity(core.south().above())).tank().fill(new net.minecraftforge.fluids.FluidStack(i == 0 ? net.minecraft.world.level.material.Fluids.WATER : net.mew.repalamod.registry.ModFluids.ANGELIC_WATER.get(), i == 0 ? 6000 : 1000000), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                var hit = new BlockHitResult(core.getCenter(), Direction.UP, core, false);
+                for (Block flower : List.of(i == 0 ? ModBlocks.SAUGE.get() : ModBlocks.MINT_FLOWER.get(), ModBlocks.LUCKY_FLOWER.get(), ModBlocks.PALADIUM_FLOWER.get())) {
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(flower));
+                    level.getBlockState(core).use(level, player, InteractionHand.MAIN_HAND, hit);
+                }
+            }
+            List<RegistryObject<Block>> tanks = List.of(ModBlocks.TITANE_TANK, ModBlocks.PALADIUM_TANK, ModBlocks.GREEN_PALADIUM_TANK);
+            for (int i = 0; i < 3; i++) {
+                level.setBlock(at.offset(-5, i, 3), tanks.get(i).get().defaultBlockState(), 2);
+                ((net.mew.repalamod.content.machine.TankBlockEntity) level.getBlockEntity(at.offset(-5, i, 3))).tank().fill(new net.minecraftforge.fluids.FluidStack(i == 1 ? net.minecraft.world.level.material.Fluids.LAVA : net.mew.repalamod.registry.ModFluids.SULFURIC_WATER.get(), 5000 * (i + 1)), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            }
+            List<Block> row = List.of(ModBlocks.BROKEN_SPAWNER.get(), ModBlocks.LEGACY_PALADIUM_LUCKY_BLOCK.get(), net.mew.repalamod.registry.DecorBlocks.all().get("legacy_paladium").get(), net.mew.repalamod.registry.DecorBlocks.all().get("legacy_green_paladium").get(), net.mew.repalamod.registry.DecorBlocks.all().get("legacy_endium").get());
+            for (int i = 0; i < row.size(); i++) level.setBlock(at.offset(6 - 2 * i, 0, 4), row.get(i).defaultBlockState(), 2);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.VOLLEY_BALL.get()));
+            player.teleportTo(level, at.getX() + 0.5, at.getY() + 1.6, at.getZ() - 4.5, 0, 20);
+            return;
+        }
+        if (name.equals("drawers")) {
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            BlockPos at = ground.offset(-20, 0, 52);
+            for (BlockPos pos : BlockPos.betweenClosed(at.offset(-6, -1, -5), at.offset(6, 5, 4))) level.setBlock(pos, (pos.getY() < at.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
+            List<net.minecraft.world.item.Item> items = List.of(Items.COBBLESTONE, Items.DIAMOND, ModItems.PALADIUM_INGOT.get(), ModItems.AMETHYST_INGOT.get(), Items.WHEAT, Items.OAK_LOG, ModItems.ENDIUM_NUGGET.get(), Items.REDSTONE, Items.BONE, Items.ENDER_PEARL, ModBlocks.PALADIUM_ORE.get().asItem(), Items.CARROT);
+            for (int i = 0; i < 18; i++) {
+                BlockPos pos = at.offset(4 - i % 6, i / 6, 1);
+                if (i == 17) level.setBlock(pos, ModBlocks.HOME_FINDER.get().defaultBlockState().setValue(net.mew.repalamod.content.finder.HomeFinderBlock.MODE, net.mew.repalamod.content.finder.HomeFinderBlock.Mode.SEARCHING), 2);
+                else level.setBlock(pos, ModBlocks.DRAWERS.get(i).get().defaultBlockState(), 2);
+                if (i < 12 && level.getBlockEntity(pos) instanceof net.mew.repalamod.content.drawer.DrawerEntity drawer) for (int k = 0; k <= i * i / 5; k++) drawer.put(new ItemStack(items.get(i), Math.min(items.get(i).getMaxStackSize(), 64 - i)), false);
+            }
+            level.setBlock(at.offset(-2, 0, 1), ModBlocks.ELEVATOR.get().defaultBlockState(), 2);
+            level.setBlock(at.offset(-3, 0, 0), ModBlocks.HOME_FINDER.get().defaultBlockState(), 2);
+            level.setBlock(at.offset(-4, 0, 0), ModBlocks.HOME_FINDER.get().defaultBlockState().setValue(net.mew.repalamod.content.finder.HomeFinderBlock.MODE, net.mew.repalamod.content.finder.HomeFinderBlock.Mode.PROTECTION), 2);
+            for (int x = 3; x <= 5; x++) { level.setBlock(at.offset(x, -1, -1), ModBlocks.FERTILE_SOIL.get().defaultBlockState(), 2); if (x > 3) level.setBlock(at.offset(x, 0, -1), Blocks.WHEAT.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 3 * x - 8), 2); }
+            player.teleportTo(level, at.getX() + 0.5, at.getY() + 0.3, at.getZ() - 3.2, 0, 8);
+            return;
+        }
+        if (name.equals("joinery")) {
+            BlockPos corner = ground.offset(-60, 0, 170);
+            level.getChunk(corner);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-10, -1, -8), corner.offset(10, 6, 6))) level.setBlock(pos, (pos.getY() < corner.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-9, -1, -5), corner.offset(9, -1, -3))) level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
+            for (int i = 0; i < ModBlocks.JOINERY.size(); i++) {
+                var wood = ModBlocks.JOINERY.get(i);
+                BlockPos at = corner.offset(8 - i * 3, 0, 2);
+                for (int x = -1; x <= 1; x++) for (int y = 0; y < 4; y++) level.setBlock(at.offset(x, y, 0), net.mew.repalamod.material.WoodSet.all().stream().filter(set -> set.name().equals(wood.name())).findFirst().orElseThrow().planks().get().defaultBlockState(), 2);
+                var door = wood.door().get().defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, Direction.SOUTH);
+                level.setBlock(at, door, 2);
+                level.setBlock(at.above(), door.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 2);
+                level.setBlock(at.offset(-1, 2, 0), wood.trapdoor().get().defaultBlockState().setValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN, true).setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.NORTH), 2);
+                level.setBlock(at.offset(0, 2, -1), wood.wallSign().get().defaultBlockState().setValue(net.minecraft.world.level.block.WallSignBlock.FACING, Direction.NORTH), 2);
+                level.setBlock(at.offset(1, 0, -1), wood.sign().get().defaultBlockState().setValue(net.minecraft.world.level.block.StandingSignBlock.ROTATION, 8), 2);
+                for (BlockPos pos : List.of(at.offset(0, 2, -1), at.offset(1, 0, -1))) if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) sign.setText(sign.getFrontText().setMessage(1, net.minecraft.network.chat.Component.literal("Paladium")), true);
+                var boat = ModEntities.BOAT.get().create(level);
+                var tag = boat.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+                tag.putString("Wood", wood.name());
+                boat.load(tag);
+                boat.moveTo(at.getX() + 0.5, corner.getY(), corner.getZ() - 3.5, 150, 0);
+                level.addFreshEntity(boat);
+            }
+            player.teleportTo(level, corner.getX() + 0.5, corner.getY() + 2.5, corner.getZ() - 10, 0, 14);
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            return;
+        }
+        if (name.equals("tiles")) {
+            // every big picture laid as a player would, four blocks each, then the rugs and carpets
+            BlockPos corner = ground.offset(-60, 0, 130);
+            level.getChunk(corner);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-14, -1, -14), corner.offset(14, 10, 14))) level.setBlock(pos, (pos.getY() < corner.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
+            int n = 0;
+            for (var entry : net.mew.repalamod.registry.DecorBlocks.all().entrySet()) {
+                var block = entry.getValue().get();
+                boolean tile = block instanceof net.mew.repalamod.content.decor.TileBlock, flat = entry.getKey().contains("carpet") || block instanceof net.mew.repalamod.content.decor.RugBlock || block instanceof net.mew.repalamod.content.decor.TileCarpetBlock;
+                if (!tile && !flat || n >= 40) continue;
+                BlockPos at = corner.offset(11 - n % 8 * 3, flat ? 0 : -1, 6 - n / 8 * 3);
+                for (BlockPos pos : BlockPos.betweenClosed(at, at.offset(1, 0, 1))) {
+                    var context = new net.minecraft.world.item.context.BlockPlaceContext(level, player, InteractionHand.MAIN_HAND, new ItemStack(block), new BlockHitResult(Vec3.atBottomCenterOf(pos), Direction.UP, pos, false));
+                    var state = block.getStateForPlacement(context);
+                    level.setBlock(pos, state == null ? block.defaultBlockState() : state, 3);
+                }
+                n++;
+            }
+            player.teleportTo(level, corner.getX() + 0.5, corner.getY() + 9, corner.getZ() - 11, 0, 45);
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            return;
+        }
+        if (name.startsWith("decor_")) {
+            // a wall of full blocks, four screens of it
+            int page = name.charAt(6) - '1';
+            BlockPos corner = ground.offset(0, 0, 90 + 30 * page);
+            List<net.minecraft.world.level.block.Block> all = net.mew.repalamod.registry.DecorBlocks.all().entrySet().stream()
+                    .filter(entry -> !entry.getKey().matches(".*(_slab|_stairs|_wall|carpet.*)") || entry.getKey().equals("bone_wall")).map(entry -> entry.getValue().get()).toList();
+            level.getChunk(corner);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-22, -1, -14), corner.offset(22, 14, 2))) level.setBlock(pos, (pos.getY() < corner.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
+            for (int i = 0; i < 60 && page * 60 + i < all.size(); i++) {
+                int x = 11 - (i % 12) * 2, y = (4 - i / 12) * 2;
+                for (BlockPos pos : BlockPos.betweenClosed(corner.offset(x, y, 0), corner.offset(x + 1, y + 1, 0))) {
+                    var state = all.get(page * 60 + i).defaultBlockState();
+                    if (state.getBlock() instanceof net.mew.repalamod.content.decor.TileBlock) {
+                        // seen on a wall: the picture is laid flat in the game
+                        state = (net.minecraft.world.level.block.state.BlockState) state.setValue((net.minecraft.world.level.block.state.properties.IntegerProperty) state.getProperties().iterator().next(), (x + 1 - (pos.getX() - corner.getX())) + 2 * (y + 1 - (pos.getY() - corner.getY())));
+                    }
+                    level.setBlock(pos, state, 2);
+                }
+            }
+            player.getInventory().clearContent();
+            player.teleportTo(level, corner.getX() + 1, corner.getY() + 3.4, corner.getZ() - 9.5, 0, 0);
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            return;
+        }
+        if (name.startsWith("sanctuary_")) {
+            var kind = net.mew.repalamod.content.boss.BossKind.valueOf(name.substring(10).toUpperCase(java.util.Locale.ROOT));
+            BlockPos floor = ground.offset(90, 0, 60 * kind.ordinal());
+            for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-30, -2, -30), floor.offset(30, -1, 30))) level.setBlock(pos, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+            for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-26, 0, -26), floor.offset(26, 22, 26))) if (!level.isEmptyBlock(pos)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+            net.mew.repalamod.content.dungeon.SanctuaryFeature.build(level, net.minecraft.util.RandomSource.create(3), floor.below(), kind);
+            player.teleportTo(level, floor.getX() + 0.5, floor.getY() + 10, floor.getZ() - 21, 0, 27);
+            player.getAbilities().flying = true;
+            player.onUpdateAbilities();
+            return;
+        }
+        if (List.of("grapple", "web").contains(name)) {
+            player.getInventory().clearContent();
+            player.setItemInHand(InteractionHand.MAIN_HAND, of(name.equals("web") ? ModItems.SPIDER_GLOVE : ModItems.GRAPPLE, 1));
+            player.teleportTo(level, ground.getX() - 79.5, ground.getY(), ground.getZ() - 10, name.equals("web") ? 12 : 0, name.equals("web") ? -6 : -12);
+            return;
+        }
+        if (name.equals("glider")) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, of(ModItems.HANG_GLIDER, 1));
+            player.teleportTo(level, ground.getX() - 80.5, ground.getY() + 5, ground.getZ() - 20, 30, 10);
+            return;
+        }
+        if (name.equals("chests")) {
+            BlockPos corner = ground.offset(-40, 0, 0);
+            for (BlockPos pos : BlockPos.betweenClosed(corner.offset(-9, -1, -12), corner.offset(11, 5, 5))) {
+                level.setBlockAndUpdate(pos, (pos.getY() < corner.getY() || pos.getZ() > corner.getZ() + 1 ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState());
+            }
+            for (int i = 0; i < 5; i++) {
+                level.setBlockAndUpdate(corner.offset(2 * i - 4, 0, -3), CHESTS.get(i).get().defaultBlockState());
+                level.blockEvent(corner.offset(2 * i - 4, 0, -3), CHESTS.get(i).get(), 1, i % 2);
+                player.getInventory().setItem(i, new ItemStack(CHESTS.get(i).get()));
+            }
+            for (int i = 0; i < LUCKY.size(); i++) level.setBlockAndUpdate(corner.offset(i % 5 * 2 - 4, i / 5 * 2, i / 5), LUCKY.get(i).get().defaultBlockState());
+            player.teleportTo(level, corner.getX() + 0.5, corner.getY() + 2.2, corner.getZ() - 7.5, 0, 22);
+            return;
+        }
+        if (name.equals("endium_chest")) {
+            BlockPos pos = ground.offset(-36, 0, -3);
+            var chest = (net.mew.repalamod.content.chest.MetalChestBlockEntity) level.getBlockEntity(pos);
+            for (int i = 0; i < 40; i++) chest.setItem(i, new ItemStack(i % 3 == 0 ? ModItems.PALADIUM_INGOT.get() : i % 3 == 1 ? ModItems.TITANE_INGOT.get() : ModItems.ENDIUM_NUGGET.get(), 1 + i));
+            level.getBlockState(pos).use(level, player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+            return;
+        }
+        if (name.equals("bosses")) {
+            int x = -5;
+            for (var type : ModEntities.BOSSES.values()) {
+                var boss = type.get().create(level);
+                boss.setNoAi(true);
+                boss.moveTo(ground.getX() + 0.5 + x, ground.getY(), ground.getZ() - 1, 180, 0);
+                boss.setYHeadRot(180);
+                boss.yBodyRot = 180;
+                level.addFreshEntity(boss);
+                x += 4;
+            }
+            for (int i = -9; i < 15; i++) for (int y = 0; y < 6; y++) level.setBlockAndUpdate(ground.offset(i, y, 0), Blocks.SMOOTH_STONE.defaultBlockState());
+            player.teleportTo(level, ground.getX() + 3.5, ground.getY() + 1.2, ground.getZ() - 11.5, 0, 6);
+            return;
+        }
+        if (name.equals("pets")) {
+            level.getEntitiesOfClass(GuardianBossEntity.class, new AABB(ground).inflate(40)).forEach(Entity::discard);
+            for (PetSpecies species : PetSpecies.values()) {
+                PetEntity pet = (species == PetSpecies.CRAB ? ModEntities.CRAB : ModEntities.SNAIL).get().create(level);
+                pet.setSpecies(species);
+                pet.setNoAi(true);
+                pet.moveTo(ground.getX() + 4.0 - species.ordinal() * 1.3, ground.getY(), ground.getZ() - 6.5, 215, 0);
+                pet.setYHeadRot(215);
+                pet.yBodyRot = 215;
+                level.addFreshEntity(pet);
+            }
+            player.teleportTo(level, ground.getX() + 1.4, ground.getY() + 0.3, ground.getZ() - 10.0, 0, 22);
+            return;
+        }
+        if (name.equals("grinder")) {
+            for (int i = -9; i < 15; i++) for (int y = 0; y < 6; y++) level.setBlockAndUpdate(ground.offset(i, y, 0), Blocks.AIR.defaultBlockState());
+            level.getEntitiesOfClass(PetEntity.class, new AABB(ground).inflate(40)).forEach(Entity::discard);
+            build(level, player);
+        }
+        if (name.equals("backpack")) {
+            ItemStack bag = new ItemStack(ModItems.PALADIUM_BACKPACK.get());
+            player.setItemInHand(InteractionHand.MAIN_HAND, bag);
+            bag.use(level, player, InteractionHand.MAIN_HAND);
+            return;
+        }
+        if (name.startsWith("sanctuary")) {
+            BossKind kind = BossKind.values()[name.charAt(9) - '0'];
+            BlockPos floor = ground.offset(60, 0, 60 + 48 * kind.ordinal());
+            SanctuaryFeature.build(level, level.getRandom(), floor, kind);
+            var boss = ModEntities.BOSSES.get(kind).get().create(level);
+            boss.setNoAi(true);
+            boss.moveTo(floor.getX() + 0.5, floor.getY() + 2, floor.getZ() + 0.5, 160, 0);
+            boss.setYHeadRot(160);
+            boss.yBodyRot = 160;
+            level.addFreshEntity(boss);
+            player.teleportTo(level, floor.getX() + 6, floor.getY() + 7, floor.getZ() - 18, 18, 22);
+            return;
+        }
+        if (name.equals("job_gain")) {
+            Jobs.give(player, Job.FARMER, 5200);
+            Jobs.give(player, Job.HUNTER, 700);
+            Jobs.give(player, Job.MINER, 14000);
+            Jobs.give(player, Job.MINER, 25);
+            return;
+        }
+        if (name.equals("jobs")) return;
+        if (name.equals("runes")) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ENDIUM_SPEAR.get()));
+            return;
+        }
+        if (name.equals("flasks")) {
+            for (int i = 0; i < 9; i++) {
+                ItemStack flask = new ItemStack(ModItems.FLASK_BOTTLE.get());
+                flask.getOrCreateTag().putInt("StoredXp", FlaskItem.CAPACITY * i / 8);
+                player.getInventory().setItem(i, flask);
+            }
+            return;
+        }
+        if (name.equals("advancements")) {
+            for (var advancement : player.server.getAdvancements().getAllAdvancements()) {
+                if (!advancement.getId().getNamespace().equals(RepalamodMod.MODID)) continue;
+                for (String criterion : advancement.getCriteria().keySet()) player.getAdvancements().award(advancement, criterion);
+            }
+            return;
+        }
+        BlockPos pos = ground.offset(at(name), name.equals("grinder") ? 1 : 0, 0);
+        fill(level, pos, name);
+        level.getBlockState(pos).use(level, player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+    }
+
+    private static int at(String name) {
+        return switch (name) {
+            case "palafurnace" -> -2;
+            case "cobblebreaker" -> -1;
+            case "palamachine" -> 0;
+            case "crusher" -> 1;
+            default -> 4;
+        };
+    }
+
+    /** A stage above the ground with the new blocks in two rows, the player in front of it. */
+    private static void build(ServerLevel level, ServerPlayer player) {
+        if (ground == null) ground = new BlockPos(player.getBlockX(), 150, player.getBlockZ());
+        for (BlockPos pos : BlockPos.betweenClosed(ground.offset(-9, -1, -12), ground.offset(11, -1, 5))) level.setBlockAndUpdate(pos, Blocks.SMOOTH_STONE.defaultBlockState());
+        set(level, at("palafurnace"), 0, ModBlocks.PALADIUM_FURNACE.get());
+        set(level, at("cobblebreaker"), 0, ModBlocks.COBBLEBREAKER.get());
+        set(level, at("palamachine"), 0, ModBlocks.PALAMACHINE.get());
+        set(level, at("crusher"), 0, ModBlocks.CRUSHER.get());
+        BlockPos center = ground.offset(4, 1, 1);
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
+            level.setBlockAndUpdate(pos, (pos.distManhattan(center) == 1 ? ModBlocks.GRINDER_CASING_BLOCK : ModBlocks.GRINDER_FRAME_BLOCK).get().defaultBlockState());
+        }
+        level.setBlockAndUpdate(center, Blocks.LAVA.defaultBlockState());
+        level.setBlockAndUpdate(center.north(), ModBlocks.GRINDER_BLOCK.get().defaultBlockState());
+        List<RegistryObject<Block>> spikes = List.of(ModBlocks.WOODEN_SPIKE, ModBlocks.IRON_SPIKE, ModBlocks.GOLDEN_SPIKE, ModBlocks.DIAMOND_SPIKE, ModBlocks.AMETHYST_SPIKE, ModBlocks.TITANE_SPIKE, ModBlocks.PALADIUM_SPIKE, ModBlocks.SLIMEPAD);
+        for (int i = 0; i < spikes.size(); i++) set(level, i - 4, -2, spikes.get(i).get());
+        List<RegistryObject<Block>> crops = List.of(ModBlocks.EGGPLANT_CROP, ModBlocks.CHERVIL_CROP, ModBlocks.KIWANO_CROP, ModBlocks.ORANGEBLUE_CROP);
+        for (int i = 0; i < crops.size(); i++) {
+            level.setBlockAndUpdate(ground.offset(i * 2 - 4, -1, -3), Blocks.FARMLAND.defaultBlockState());
+            level.setBlock(ground.offset(i * 2 - 4, 0, -3), ((CropBlock) crops.get(i).get()).getStateForAge(7), 2);
+        }
+        level.setDayTime(6000);
+        player.getInventory().clearContent();
+        player.teleportTo(level, ground.getX() + 1, ground.getY() + 1.5, ground.getZ() - 5.5, 0, 28);
+        player.getAbilities().flying = true;
+        player.onUpdateAbilities();
+    }
+
+    private static void set(ServerLevel level, int x, int z, Block block) {
+        level.setBlockAndUpdate(ground.offset(x, 0, z), block.defaultBlockState());
+    }
+
+    private static void fill(ServerLevel level, BlockPos pos, String name) {
+        switch (name) {
+            case "grinder" -> {
+                ItemStackHandler items = ((GrinderBlockEntity) level.getBlockEntity(pos)).items;
+                items.setStackInSlot(GrinderBlockEntity.INPUT, of(ModItems.PALADIUM_INGOT, 40));
+                items.setStackInSlot(GrinderBlockEntity.PATTERN, of(ModItems.SWORD_PATTERN, 1));
+                items.setStackInSlot(GrinderBlockEntity.SOCKET, of(ModItems.SOCKET, 1));
+                items.setStackInSlot(GrinderBlockEntity.TOOL, of(ModItems.PALADIUM_HAMMER, 1));
+                items.setStackInSlot(GrinderBlockEntity.MODIFIER, of(ModItems.FORTUNE_MODIFIER, 1));
+            }
+            case "palafurnace" -> {
+                PalafurnaceBlockEntity furnace = (PalafurnaceBlockEntity) level.getBlockEntity(pos);
+                furnace.setItem(PalafurnaceBlockEntity.SLOT_INPUT, new ItemStack(Items.RAW_GOLD, 32));
+                furnace.setItem(PalafurnaceBlockEntity.SLOT_FUEL, new ItemStack(Items.COAL, 5));
+                furnace.setItem(PalafurnaceBlockEntity.SLOT_OUTPUT, new ItemStack(Items.GOLD_INGOT, 5));
+            }
+            case "cobblebreaker" -> {
+                ItemStackHandler items = ((CobblebreakerBlockEntity) level.getBlockEntity(pos)).items;
+                items.setStackInSlot(CobblebreakerBlockEntity.INPUT, new ItemStack(Items.COBBLESTONE, 64));
+                items.setStackInSlot(CobblebreakerBlockEntity.UPGRADE, of(ModItems.TITANE_COBBLEBREAKER_UPGRADE, 1));
+                for (int i = 0; i < CobblebreakerBlockEntity.PARTICLES.size(); i++) {
+                    items.setStackInSlot(CobblebreakerBlockEntity.FIRST_OUTPUT + i, new ItemStack(CobblebreakerBlockEntity.PARTICLES.get(i).get(), 20 - 3 * i));
+                }
+            }
+            case "palamachine" -> {
+                ItemStackHandler items = ((PalamachineBlockEntity) level.getBlockEntity(pos)).items;
+                items.setStackInSlot(0, new ItemStack(PALADIUM_BLOCK.get()));
+                for (int i = 1; i < 5; i++) items.setStackInSlot(i, of(ModItems.PALADIUM_INGOT, 1));
+            }
+            case "crusher" -> {
+                ItemStackHandler items = ((CrusherBlockEntity) level.getBlockEntity(pos)).items;
+                items.setStackInSlot(CrusherBlockEntity.INPUT, of(ModItems.EGGPLANT, 64));
+                items.setStackInSlot(CrusherBlockEntity.FUEL, of(ModItems.GOLD_MIXED_COAL, 6));
+            }
+            default -> throw new IllegalArgumentException(name);
+        }
+    }
+
+    private static ItemStack of(RegistryObject<Item> item, int count) {
+        return new ItemStack(item.get(), count);
+    }
+
+    /** Three objects with their description, side by side. */
+    private static final class Tooltips extends net.minecraft.client.gui.screens.Screen {
+        private final ItemStack sword = of(ModItems.PALADIUM_SWORD, 1), scroll = net.mew.repalamod.content.contract.ContractItem.of(net.mew.repalamod.content.contract.Contract.TITANE), ring = of(ModItems.KEYRING, 1);
+
+        private final boolean legend;
+        private final ItemStack pickaxe = of(ModItems.GOD_PICKAXE, 1), gauntlet = of(ModItems.INFINITE_GAUNTLET, 1);
+
+        private Tooltips(boolean legend) {
+            super(net.minecraft.network.chat.Component.empty());
+            this.legend = legend;
+            net.mew.repalamod.content.legendary.GodPickaxeItem.setMined(pickaxe, 9000);
+            for (var upgrade : net.mew.repalamod.content.legendary.GodPickaxeItem.Upgrade.values()) net.mew.repalamod.content.legendary.GodPickaxeItem.add(pickaxe, upgrade);
+            var random = net.minecraft.util.RandomSource.create(7);
+            net.mew.repalamod.content.rune.Runes.add(sword, 3, random);
+            net.mew.repalamod.content.rune.Runes.add(sword, 1, random);
+            scroll.getOrCreateTag().putInt("Done", 9);
+            net.mew.repalamod.content.treasure.KeyringItem.add(ring, of(ModItems.PALADIUM_KEY, 3));
+            net.mew.repalamod.content.treasure.KeyringItem.add(ring, of(ModItems.TALIKUS_KEY, 1));
+        }
+
+        @Override
+        public void render(net.minecraft.client.gui.GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+            if (legend) {
+                for (int i = 0; i < 20; i++) {
+                    ItemStack step = of(ModItems.GOD_PICKAXE, 1);
+                    net.mew.repalamod.content.legendary.GodPickaxeItem.setMined(step, net.mew.repalamod.content.legendary.GodPickaxeItem.needed(i + 1));
+                    g.renderItem(step, 10 + 20 * i, 8);
+                }
+                List<RegistryObject<Item>> all = List.of(ModItems.GOD_SMELT_UPGRADE, ModItems.GOD_WIDE_UPGRADE, ModItems.OBSIDIAN_PICKAXE, ModItems.LUCKY_SWORD, ModItems.ENDIUM_GAUNTLET, ModItems.INFINITE_GAUNTLET, ModItems.GRAPPLE, ModItems.SPIDER_GLOVE, ModItems.GOLEM_SPAWNER, ModItems.WITHER_SKULL_FRAGMENT, ModItems.SPACE_BURGER, ModItems.LUCKY_BEANS);
+                for (int i = 0; i < all.size(); i++) g.renderItem(of(all.get(i), 1), 10 + 24 * i, 30);
+                for (int i = 0; i < 4; i++) {
+                    ItemStack step = of(ModItems.LUCKY_SWORD, 1);
+                    net.mew.repalamod.content.legendary.LuckySwordItem.setLuck(step, i);
+                    g.renderItem(step, 310 + 20 * i, 30);
+                }
+                g.renderTooltip(font, pickaxe, 0, 70);
+                return;
+            }
+            List<RegistryObject<Item>> row = List.of(ModItems.IRON_SPEAR, ModItems.ENDIUM_SPEAR, ModItems.COMMON_RUNE_FRAGMENT, ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModItems.PARCHMENT, ModItems.SCROLL, ModItems.KEYRING);
+            for (int i = 0; i < row.size(); i++) g.renderItem(of(row.get(i), 1), 20 + 24 * i, 12);
+            g.renderTooltip(font, sword, 8, 60);
+            g.renderTooltip(font, scroll, 210, 60);
+            g.renderTooltip(font, ring, 210, 120);
+        }
+    }
+}

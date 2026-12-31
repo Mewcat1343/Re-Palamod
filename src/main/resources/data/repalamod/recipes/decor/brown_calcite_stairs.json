@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:brown_calcite"
+  },
+  "result": "repalamod:brown_calcite_stairs",
+  "count": 1
+}

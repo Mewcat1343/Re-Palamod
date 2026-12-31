@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    "cvc",
+    "cfc"
+  ],
+  "key": {
+    "c": {
+      "item": "minecraft:cobblestone"
+    },
+    "v": {
+      "item": "repalamod:voidstone"
+    },
+    "f": {
+      "item": "repalamod:fortune_modifier"
+    }
+  },
+  "result": {
+    "item": "repalamod:cobblebreaker",
+    "count": 1
+  }
+}

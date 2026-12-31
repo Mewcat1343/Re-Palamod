@@ -1,0 +1,24 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:endium_small_ring"
+    },
+    {
+      "item": "repalamod:endium_fragment"
+    },
+    {
+      "item": "repalamod:endium_fragment"
+    },
+    {
+      "item": "repalamod:compressed_paladium"
+    },
+    {
+      "item": "repalamod:compressed_paladium"
+    }
+  ],
+  "result": {
+    "item": "repalamod:endium_small_ring"
+  }
+}

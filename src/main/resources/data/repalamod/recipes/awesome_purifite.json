@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:medium_purifite"
+    },
+    {
+      "item": "repalamod:medium_purifite"
+    },
+    {
+      "item": "repalamod:titane_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:awesome_purifite",
+    "count": 1
+  }
+}

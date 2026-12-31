@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:titane_sword"
+    },
+    {
+      "item": "repalamod:amethyst_stick"
+    },
+    {
+      "item": "repalamod:amethyst_stick"
+    },
+    {
+      "item": "repalamod:paladium_spike"
+    },
+    {
+      "item": "repalamod:paladium_spike"
+    }
+  ],
+  "result": {
+    "item": "repalamod:damage_stick"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:chaos_metal_scrap"
+  },
+  "result": "repalamod:chaos_metal_scrap_stairs",
+  "count": 1
+}

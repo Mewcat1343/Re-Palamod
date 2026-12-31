@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "xcx",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "c": {
+      "item": "minecraft:flint_and_steel"
+    }
+  },
+  "result": {
+    "item": "repalamod:flame_modifier",
+    "count": 1
+  }
+}

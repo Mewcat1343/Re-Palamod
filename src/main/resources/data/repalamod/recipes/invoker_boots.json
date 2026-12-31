@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    "x x"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:invoker_stone"
+    }
+  },
+  "result": {
+    "item": "repalamod:invoker_boots",
+    "count": 1
+  }
+}

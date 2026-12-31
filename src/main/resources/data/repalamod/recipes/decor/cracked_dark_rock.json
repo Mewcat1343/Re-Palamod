@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/rock"
+  },
+  "result": "repalamod:cracked_dark_rock",
+  "count": 1
+}

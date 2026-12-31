@@ -1,0 +1,25 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:stick_of_the_gods"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:stick_of_the_gods"
+  },
+  "max_repairs": 5
+}

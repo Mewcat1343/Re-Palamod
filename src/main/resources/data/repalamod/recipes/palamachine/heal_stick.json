@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:heal_orb"
+    },
+    {
+      "item": "repalamod:paladium_stick"
+    },
+    {
+      "item": "repalamod:paladium_stick"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:heal_stick"
+  }
+}

@@ -12,6 +12,18 @@
     "repalamod:emerald_tank",
     "repalamod:amethyst_ore",
     "repalamod:golden_tank",
-    "repalamod:trixium_ore"
+    "repalamod:trixium_ore",
+    "repalamod:safe",
+    "repalamod:megasafe",
+    "repalamod:ultrasafe",
+    "repalamod:unstable_ore",
+    "repalamod:deepslate_findium_ore",
+    "repalamod:amethyst_portal_block",
+    "repalamod:titane_portal_block",
+    "repalamod:paladium_portal_block",
+    "repalamod:endium_portal_block",
+    "repalamod:endium_portal_angle",
+    "repalamod:endium_portal_heart",
+    "repalamod:expedition_gate"
   ]
 }

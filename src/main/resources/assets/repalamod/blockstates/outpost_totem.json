@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "repalamod:block/outpost_totem"
+    },
+    "lit=true": {
+      "model": "repalamod:block/outpost_totem_lit"
+    }
+  }
+}

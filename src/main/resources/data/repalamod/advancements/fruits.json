@@ -1,0 +1,82 @@
+{
+  "parent": "repalamod:crusher",
+  "display": {
+    "icon": {
+      "item": "repalamod:orangeblue"
+    },
+    "title": {
+      "translate": "advancements.repalamod.fruits.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.fruits.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "eggplant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:eggplant"
+            ]
+          }
+        ]
+      }
+    },
+    "chervil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:chervil"
+            ]
+          }
+        ]
+      }
+    },
+    "kiwano": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:kiwano"
+            ]
+          }
+        ]
+      }
+    },
+    "orangeblue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:orangeblue"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "eggplant"
+    ],
+    [
+      "chervil"
+    ],
+    [
+      "kiwano"
+    ],
+    [
+      "orangeblue"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

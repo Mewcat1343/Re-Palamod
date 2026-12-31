@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "ara",
+    " t "
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "r": {
+      "item": "repalamod:radio"
+    },
+    "t": {
+      "item": "repalamod:trixium"
+    }
+  },
+  "result": {
+    "item": "repalamod:paralyzing_radio",
+    "count": 1
+  }
+}

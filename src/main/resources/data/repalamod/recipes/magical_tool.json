@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  a",
+    " p ",
+    "s  "
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:magical_tool",
+    "count": 1
+  }
+}

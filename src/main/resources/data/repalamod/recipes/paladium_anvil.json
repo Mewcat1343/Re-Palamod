@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "iai",
+    "iii"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "a": {
+      "item": "repalamod:titane_anvil"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_anvil",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:compressed_endium"
+  },
+  "result": "repalamod:legacy_endium",
+  "count": 1
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:expedition_gate",
+  "display": {
+    "icon": {
+      "item": "repalamod:titane_key"
+    },
+    "title": {
+      "translate": "advancements.repalamod.expedition.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.expedition.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "p p",
+    "pup",
+    "p p"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "u": {
+      "item": "repalamod:titane_cobblebreaker_upgrade"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_cobblebreaker_upgrade",
+    "count": 1
+  }
+}

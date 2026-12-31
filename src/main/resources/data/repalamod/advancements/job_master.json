@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:job",
+  "display": {
+    "icon": {
+      "item": "repalamod:legendary_stone_of_jobs"
+    },
+    "title": {
+      "translate": "advancements.repalamod.job_master.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.job_master.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

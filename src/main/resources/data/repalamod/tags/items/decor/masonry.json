@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:large_bricks_1",
+    "repalamod:large_bricks_2",
+    "repalamod:old_bricks",
+    "repalamod:gray_cobble",
+    "repalamod:brown_cobble",
+    "repalamod:mossy_gray_cobble",
+    "repalamod:mossy_brown_cobble",
+    "repalamod:flagstone_wall",
+    "repalamod:orc_rock",
+    "repalamod:carved_rune_stone",
+    "repalamod:gold_rune_stone"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "ccc",
+    "ccc"
+  ],
+  "key": {
+    "c": {
+      "item": "repalamod:corrupted_powder"
+    }
+  },
+  "result": {
+    "item": "repalamod:corrupted_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:speed_stick"
+    },
+    {
+      "item": "repalamod:titane_block"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    },
+    {
+      "item": "repalamod:compressed_amethyst"
+    },
+    {
+      "item": "repalamod:titane_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:speed_stick"
+  },
+  "max_repairs": 5
+}

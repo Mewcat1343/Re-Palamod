@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "repalamod:block/berry_xp_bush_ripe_fancy"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "repalamod:jacaranda_log"
+      },
+      {
+        "item": "repalamod:jacaranda_wood"
+      },
+      {
+        "item": "repalamod:stripped_jacaranda_log"
+      },
+      {
+        "item": "repalamod:stripped_jacaranda_wood"
+      },
+      {
+        "item": "repalamod:shiny_jacaranda_log"
+      },
+      {
+        "item": "repalamod:shiny_jacaranda_wood"
+      }
+    ]
+  ],
+  "result": {
+    "item": "repalamod:jacaranda_planks",
+    "count": 4
+  }
+}

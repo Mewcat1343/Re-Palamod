@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:job",
+  "display": {
+    "icon": {
+      "item": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancements.repalamod.quests.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.quests.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

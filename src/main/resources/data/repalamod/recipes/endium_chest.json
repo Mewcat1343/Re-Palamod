@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gig",
+    "gcg",
+    "gig"
+  ],
+  "key": {
+    "g": {
+      "item": "repalamod:green_paladium_ingot"
+    },
+    "i": {
+      "item": "repalamod:endium_ingot"
+    },
+    "c": {
+      "item": "repalamod:green_paladium_chest"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_chest",
+    "count": 1
+  }
+}

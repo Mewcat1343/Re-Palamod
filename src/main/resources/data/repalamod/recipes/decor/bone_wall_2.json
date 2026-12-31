@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/bones"
+  },
+  "result": "repalamod:bone_wall_2",
+  "count": 1
+}

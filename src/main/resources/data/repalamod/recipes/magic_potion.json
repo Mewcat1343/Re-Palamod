@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "repalamod:heal_orb"
+    },
+    {
+      "item": "repalamod:amethyst_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:magic_potion",
+    "count": 1
+  }
+}

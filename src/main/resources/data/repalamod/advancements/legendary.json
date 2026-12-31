@@ -1,0 +1,43 @@
+{
+  "parent": "repalamod:lucky",
+  "display": {
+    "icon": {
+      "item": "repalamod:legendary_stone_random"
+    },
+    "title": {
+      "translate": "advancements.repalamod.legendary.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.legendary.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:legendary_stone_random",
+              "repalamod:legendary_stone_of_chaos",
+              "repalamod:legendary_stone_of_fortune",
+              "repalamod:legendary_stone_of_teleportation",
+              "repalamod:legendary_stone_of_jobs",
+              "repalamod:legendary_stone_of_power",
+              "repalamod:legendary_stone_of_invisibility"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

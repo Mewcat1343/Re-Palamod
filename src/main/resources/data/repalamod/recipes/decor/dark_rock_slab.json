@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:dark_rock"
+  },
+  "result": "repalamod:dark_rock_slab",
+  "count": 2
+}

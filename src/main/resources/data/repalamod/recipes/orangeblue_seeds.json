@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:orangeblue"
+    }
+  ],
+  "result": {
+    "item": "repalamod:orangeblue_seeds",
+    "count": 1
+  }
+}

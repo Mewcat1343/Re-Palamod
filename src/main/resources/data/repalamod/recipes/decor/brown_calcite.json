@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/brown_calcite"
+  },
+  "result": "repalamod:brown_calcite",
+  "count": 1
+}

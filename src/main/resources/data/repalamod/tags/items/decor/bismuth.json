@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:bismuth_stone",
+    "repalamod:bismuth_bricks",
+    "repalamod:dark_bismuth_stone",
+    "repalamod:bismuth_panel",
+    "repalamod:bismuth_column_1",
+    "repalamod:bismuth_column_2"
+  ]
+}

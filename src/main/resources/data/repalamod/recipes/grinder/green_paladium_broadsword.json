@@ -1,0 +1,17 @@
+{
+  "type": "repalamod:grinder_assembly",
+  "head": {
+    "item": "repalamod:green_paladium_broadsword_head"
+  },
+  "handle": [
+    {
+      "item": "repalamod:paladium_stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "item": "repalamod:green_paladium_broadsword"
+  }
+}

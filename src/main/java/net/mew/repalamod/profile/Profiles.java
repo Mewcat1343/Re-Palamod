@@ -1,0 +1,135 @@
+package net.mew.repalamod.profile;
+
+import com.google.gson.JsonParseException;
+
+import net.mew.repalamod.RepalamodMod;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerAboutToStartEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.fml.util.thread.EffectiveSide;
+import net.minecraftforge.network.PacketDistributor;
+
+import org.jetbrains.annotations.Nullable;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/**
+ * Which profile applies. It is copied into the world folder the first time the world starts, and that copy decides from
+ * then on. A dedicated server reads "config/repalamod-server-profile.json" for a new world only.
+ */
+@Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
+public final class Profiles {
+    private static final String WORLD_FILE = "repalamod-profile.json";
+    private static final String SERVER_FILE = "repalamod-server-profile.json";
+
+    /** Set by the world creation screen, used by the next new world. */
+    @Nullable
+    private static volatile Profile.Draft pending;
+    private static volatile Profile server = Profile.CLASSIC;
+    private static volatile Profile client = Profile.CLASSIC;
+
+    private Profiles() {}
+
+    public static Profile server() {
+        return server;
+    }
+
+    public static Profile of(Level level) {
+        return level.isClientSide ? client : server;
+    }
+
+    /** For code that knows neither the level nor the side, such as the durability of an item. */
+    public static Profile current() {
+        return EffectiveSide.get().isClient() ? client : server;
+    }
+
+    public static void setPending(@Nullable Profile.Draft draft) {
+        pending = draft;
+    }
+
+    public static void setClient(Profile profile) {
+        client = profile;
+    }
+
+    @SubscribeEvent
+    public static void onServerStart(ServerAboutToStartEvent event) {
+        MinecraftServer minecraft = event.getServer();
+        Path root = minecraft.getWorldPath(LevelResource.ROOT);
+        Path file = root.resolve(WORLD_FILE);
+        Profile.Draft draft = pending;
+        pending = null;
+        if (Files.exists(file)) {
+            server = read(file);
+        } else {
+            boolean newWorld = !Files.isDirectory(root.resolve("region"));
+            if (!newWorld) server = Profile.CLASSIC;
+            else if (minecraft.isDedicatedServer()) server = readServerFile();
+            else server = draft == null ? Profile.CLASSIC : draft.build();
+            write(file, server);
+        }
+        RepalamodMod.LOGGER.info("Re-Palamod profile of this world: {}", server.preset());
+    }
+
+    @SubscribeEvent
+    public static void onServerStop(ServerStoppedEvent event) {
+        server = Profile.CLASSIC;
+    }
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            RepalamodMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new Sync(server.toJson()));
+        }
+    }
+
+    public static void registerPacket() {
+        RepalamodMod.addNetworkMessage(Sync.class, Sync::write, Sync::new, (message, context) -> {
+            context.get().enqueueWork(() -> setClient(Profile.fromJson(message.json)));
+            context.get().setPacketHandled(true);
+        });
+    }
+
+    private static Profile readServerFile() {
+        Path file = FMLPaths.CONFIGDIR.get().resolve(SERVER_FILE);
+        if (Files.exists(file)) return read(file);
+        write(file, Profile.CLASSIC);
+        return Profile.CLASSIC;
+    }
+
+    private static Profile read(Path file) {
+        try {
+            return Profile.fromJson(Files.readString(file));
+        } catch (IOException | JsonParseException e) {
+            RepalamodMod.LOGGER.error("Unreadable profile {}: the classic one is used", file, e);
+            return Profile.CLASSIC;
+        }
+    }
+
+    private static void write(Path file, Profile profile) {
+        try {
+            Files.writeString(file, profile.toJson());
+        } catch (IOException e) {
+            RepalamodMod.LOGGER.error("Could not save the profile {}", file, e);
+        }
+    }
+
+    private record Sync(String json) {
+        Sync(FriendlyByteBuf buffer) {
+            this(buffer.readUtf());
+        }
+
+        void write(FriendlyByteBuf buffer) {
+            buffer.writeUtf(json);
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "p p",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:ostrya_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:ostrya_boat",
+    "count": 1
+  }
+}

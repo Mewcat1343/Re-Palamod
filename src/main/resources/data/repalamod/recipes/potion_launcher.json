@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tit",
+    "gcg",
+    " s "
+  ],
+  "key": {
+    "t": {
+      "item": "repalamod:titane_ingot"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    },
+    "c": {
+      "item": "minecraft:crossbow"
+    },
+    "s": {
+      "item": "repalamod:titane_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:potion_launcher",
+    "count": 1
+  }
+}

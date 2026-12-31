@@ -9,6 +9,8 @@
     "#forge:ores/findium",
     "#forge:ores/trixium",
     "#forge:ores/invoker",
-    "#forge:ores/xp"
+    "#forge:ores/xp",
+    "repalamod:unstable_ore",
+    "repalamod:deepslate_random_ore"
   ]
 }

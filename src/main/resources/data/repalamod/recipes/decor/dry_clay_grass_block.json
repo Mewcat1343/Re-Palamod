@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/ground"
+  },
+  "result": "repalamod:dry_clay_grass_block",
+  "count": 1
+}

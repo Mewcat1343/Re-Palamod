@@ -1,0 +1,84 @@
+package net.mew.repalamod.content.machine;
+
+import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.event.EventEntity;
+import net.mew.repalamod.content.alchemy.CauldronEntity;
+import net.mew.repalamod.content.block.MetalSpawnerBlock;
+import net.mew.repalamod.content.chest.MetalChestBlockEntity;
+import net.mew.repalamod.content.chest.MetalChestMenu;
+import net.mew.repalamod.content.safe.SafeBlockEntity;
+import net.mew.repalamod.content.anvil.MetalAnvilBlock;
+import net.mew.repalamod.content.drawer.DrawerEntity;
+import net.mew.repalamod.content.outpost.OutpostTotemEntity;
+import net.mew.repalamod.content.wood.ModSigns;
+import net.minecraft.world.flag.FeatureFlags;
+import net.mew.repalamod.registry.ModBlocks;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.stream.Stream;
+
+public final class MachineRegistry {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, RepalamodMod.MODID);
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, RepalamodMod.MODID);
+    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, RepalamodMod.MODID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, RepalamodMod.MODID);
+
+    public static final RegistryObject<BlockEntityType<TankBlockEntity>> TANK = BLOCK_ENTITIES.register("tank",
+            () -> BlockEntityType.Builder.of(TankBlockEntity::new, Stream.of(ModBlocks.GOLDEN_TANK, ModBlocks.DIAMOND_TANK, ModBlocks.EMERALD_TANK,
+                    ModBlocks.AMETHYST_TANK, ModBlocks.TITANE_TANK, ModBlocks.PALADIUM_TANK, ModBlocks.GREEN_PALADIUM_TANK, ModBlocks.ENDIUM_TANK)
+                    .map(RegistryObject::get).toArray(Block[]::new)).build(null));
+    public static final RegistryObject<BlockEntityType<CobblebreakerBlockEntity>> COBBLEBREAKER = BLOCK_ENTITIES.register("cobblebreaker",
+            () -> BlockEntityType.Builder.of(CobblebreakerBlockEntity::new, ModBlocks.COBBLEBREAKER.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<MetalSpawnerBlock.Entity>> SPAWNER = BLOCK_ENTITIES.register("metal_spawner",
+            () -> BlockEntityType.Builder.of(MetalSpawnerBlock.Entity::new, ModBlocks.AMETHYST_SPAWNER.get(), ModBlocks.TITANE_SPAWNER.get(),
+                    ModBlocks.PALADIUM_SPAWNER.get(), ModBlocks.ENDIUM_SPAWNER.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<DrawbridgeBlockEntity>> DRAWBRIDGE = BLOCK_ENTITIES.register("drawbridge",
+            () -> BlockEntityType.Builder.of(DrawbridgeBlockEntity::new, ModBlocks.DRAWBRIDGE.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<PalamachineBlockEntity>> PALAMACHINE = BLOCK_ENTITIES.register("palamachine",
+            () -> BlockEntityType.Builder.of(PalamachineBlockEntity::new, ModBlocks.PALAMACHINE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<CrusherBlockEntity>> CRUSHER = BLOCK_ENTITIES.register("crusher",
+            () -> BlockEntityType.Builder.of(CrusherBlockEntity::new, ModBlocks.CRUSHER.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<MetalChestBlockEntity>> METAL_CHEST = BLOCK_ENTITIES.register("metal_chest",
+            () -> BlockEntityType.Builder.of(MetalChestBlockEntity::new, ModBlocks.AMETHYST_CHEST.get(), ModBlocks.TITANE_CHEST.get(), ModBlocks.PALADIUM_CHEST.get(),
+                    ModBlocks.GREEN_PALADIUM_CHEST.get(), ModBlocks.ENDIUM_CHEST.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<SafeBlockEntity>> SAFE = BLOCK_ENTITIES.register("safe",
+            () -> BlockEntityType.Builder.of(SafeBlockEntity::new, ModBlocks.SAFE.get(), ModBlocks.MEGASAFE.get(), ModBlocks.ULTRASAFE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<FastHopperBlock.Entity>> FAST_HOPPER = BLOCK_ENTITIES.register("fast_hopper",
+            () -> BlockEntityType.Builder.of(FastHopperBlock.Entity::new, ModBlocks.PALADIUM_HOPPER.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<ModSigns.Entity>> SIGN = BLOCK_ENTITIES.register("sign",
+            () -> BlockEntityType.Builder.of(ModSigns.Entity::new, ModBlocks.JOINERY.stream().flatMap(wood -> Stream.of(wood.sign(), wood.wallSign())).map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+    public static final RegistryObject<BlockEntityType<DrawerEntity>> DRAWER = BLOCK_ENTITIES.register("drawer",
+            () -> BlockEntityType.Builder.of(DrawerEntity::new, ModBlocks.DRAWERS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+    public static final RegistryObject<BlockEntityType<EventEntity>> EVENT = BLOCK_ENTITIES.register("event",
+            () -> BlockEntityType.Builder.of(EventEntity::new, ModBlocks.EVENT_BLOCK.get()).build(null));
+    public static final RegistryObject<BlockEntityType<CauldronEntity>> CAULDRON = BLOCK_ENTITIES.register("cauldron",
+            () -> BlockEntityType.Builder.of(CauldronEntity::new, ModBlocks.CAULDRON_CORE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<OutpostTotemEntity>> OUTPOST_TOTEM = BLOCK_ENTITIES.register("outpost_totem",
+            () -> BlockEntityType.Builder.of(OutpostTotemEntity::new, ModBlocks.OUTPOST_TOTEM.get()).build(null));
+
+    public static final RegistryObject<MenuType<MetalAnvilBlock.Menu>> METAL_ANVIL_MENU = MENUS.register("metal_anvil", () -> new MenuType<>(MetalAnvilBlock.Menu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final RegistryObject<MenuType<MetalChestMenu>> METAL_CHEST_MENU = MENUS.register("metal_chest", () -> IForgeMenuType.create(MetalChestMenu::fromNetwork));
+    public static final RegistryObject<MenuType<CobblebreakerMenu>> COBBLEBREAKER_MENU = MENUS.register("cobblebreaker", () -> IForgeMenuType.create(CobblebreakerMenu::fromNetwork));
+    public static final RegistryObject<MenuType<PalamachineMenu>> PALAMACHINE_MENU = MENUS.register("palamachine", () -> IForgeMenuType.create(PalamachineMenu::fromNetwork));
+    public static final RegistryObject<MenuType<CrusherMenu>> CRUSHER_MENU = MENUS.register("crusher", () -> IForgeMenuType.create(CrusherMenu::fromNetwork));
+
+    public static final RegistryObject<RecipeType<PalamachineRecipe>> PALAMACHINE_RECIPE = RECIPE_TYPES.register("palamachine", () -> RecipeType.simple(RepalamodMod.id("palamachine")));
+    public static final RegistryObject<RecipeSerializer<PalamachineRecipe>> PALAMACHINE_SERIALIZER = RECIPE_SERIALIZERS.register("palamachine", PalamachineRecipe.Serializer::new);
+
+    private MachineRegistry() {}
+}

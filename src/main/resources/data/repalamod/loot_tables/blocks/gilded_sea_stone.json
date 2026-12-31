@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "repalamod:blocks/gilded_sea_stone",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:gilded_sea_stone"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

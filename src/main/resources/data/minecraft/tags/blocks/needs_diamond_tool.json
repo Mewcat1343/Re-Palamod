@@ -54,6 +54,7 @@
     "repalamod:titane_spawner",
     "repalamod:titane_block",
     "repalamod:deepslate_paladium_ore",
-    "repalamod:grinder_casing_block"
+    "repalamod:grinder_casing_block",
+    "repalamod:redstone_obsidian"
   ]
 }

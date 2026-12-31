@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:sea_stone",
+    "repalamod:polished_sea_stone",
+    "repalamod:sea_stone_bricks",
+    "repalamod:cracked_sea_stone_bricks",
+    "repalamod:mossy_sea_stone_bricks",
+    "repalamod:coral_sea_stone",
+    "repalamod:polished_coral_sea_stone",
+    "repalamod:gilded_sea_stone",
+    "repalamod:gilded_sea_stone_tiles"
+  ]
+}

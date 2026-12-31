@@ -1,0 +1,48 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "repalamod:block/decor/red_carpet"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "repalamod:block/decor/red_carpet_border",
+        "uvlock": false
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "repalamod:block/decor/red_carpet_border",
+        "y": 90,
+        "uvlock": false
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "repalamod:block/decor/red_carpet_border",
+        "y": 180,
+        "uvlock": false
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "repalamod:block/decor/red_carpet_border",
+        "y": 270,
+        "uvlock": false
+      }
+    }
+  ]
+}

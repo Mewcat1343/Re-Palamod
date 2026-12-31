@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lbl",
+    "xcx",
+    "lbl"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "b": {
+      "item": "repalamod:compressed_green_paladium"
+    },
+    "x": {
+      "item": "repalamod:endium_nugget"
+    },
+    "c": {
+      "item": "minecraft:ender_chest"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_backpack",
+    "count": 1
+  }
+}

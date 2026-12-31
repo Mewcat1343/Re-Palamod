@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/order"
+  },
+  "result": "repalamod:optical_order_marble",
+  "count": 1
+}

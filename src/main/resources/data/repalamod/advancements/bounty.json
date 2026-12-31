@@ -1,0 +1,20 @@
+{
+  "parent": "repalamod:faction",
+  "display": {
+    "icon": {
+      "item": "minecraft:player_head"
+    },
+    "title": {
+      "translate": "advancements.repalamod.bounty.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.bounty.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lbl",
+    "xcx",
+    "lbl"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "b": {
+      "item": "repalamod:titane_block"
+    },
+    "x": {
+      "item": "repalamod:titane_ingot"
+    },
+    "c": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_backpack",
+    "count": 1
+  }
+}

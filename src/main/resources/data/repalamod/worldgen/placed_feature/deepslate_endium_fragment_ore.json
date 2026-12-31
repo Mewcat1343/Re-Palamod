@@ -2,6 +2,10 @@
   "feature": "repalamod:deepslate_endium_fragment_ore",
   "placement": [
     {
+      "type": "repalamod:profile_rate",
+      "rate": "endium_ore"
+    },
+    {
       "type": "minecraft:count",
       "count": 2
     },

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "repalamod:block/decor/nimbria_gray_stone",
+    "top": "repalamod:block/decor/nimbria_gray_stone",
+    "side": "repalamod:block/decor/nimbria_gray_stone"
+  }
+}

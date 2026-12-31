@@ -1,0 +1,25 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:heal_stick"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:titane_block"
+    },
+    {
+      "item": "repalamod:titane_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:heal_stick"
+  },
+  "max_repairs": 5
+}

@@ -1,0 +1,198 @@
+{
+  "icon": "minecraft:bricks",
+  "order": 4,
+  "entries": [
+    {
+      "item": "minecraft:dirt",
+      "buy": 4,
+      "sell": 1
+    },
+    {
+      "item": "minecraft:grass_block",
+      "buy": 12
+    },
+    {
+      "item": "minecraft:sand",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:gravel",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:clay_ball",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:stone",
+      "buy": 8
+    },
+    {
+      "item": "minecraft:deepslate",
+      "buy": 8
+    },
+    {
+      "item": "minecraft:granite",
+      "buy": 8
+    },
+    {
+      "item": "minecraft:diorite",
+      "buy": 8
+    },
+    {
+      "item": "minecraft:andesite",
+      "buy": 8
+    },
+    {
+      "item": "minecraft:calcite",
+      "buy": 12
+    },
+    {
+      "item": "minecraft:tuff",
+      "buy": 8
+    },
+    {
+      "item": "minecraft:netherrack",
+      "buy": 4,
+      "sell": 1
+    },
+    {
+      "item": "minecraft:soul_sand",
+      "buy": 12,
+      "sell": 3
+    },
+    {
+      "item": "minecraft:basalt",
+      "buy": 8
+    },
+    {
+      "item": "minecraft:blackstone",
+      "buy": 8
+    },
+    {
+      "item": "minecraft:end_stone",
+      "buy": 12,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:obsidian",
+      "buy": 120,
+      "sell": 25
+    },
+    {
+      "item": "minecraft:snow_block",
+      "buy": 16
+    },
+    {
+      "item": "minecraft:ice",
+      "buy": 16
+    },
+    {
+      "item": "minecraft:glass",
+      "buy": 12
+    },
+    {
+      "item": "minecraft:bricks",
+      "buy": 40
+    },
+    {
+      "item": "minecraft:terracotta",
+      "buy": 40
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "buy": 90
+    },
+    {
+      "item": "minecraft:white_concrete",
+      "buy": 20
+    },
+    {
+      "item": "minecraft:white_wool",
+      "buy": 70,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:sea_lantern",
+      "buy": 200
+    },
+    {
+      "item": "minecraft:oak_log",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:spruce_log",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:birch_log",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:jungle_log",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:acacia_log",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:dark_oak_log",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:mangrove_log",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:cherry_log",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:crimson_stem",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:warped_stem",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "repalamod:maple_log",
+      "sell": 6
+    },
+    {
+      "item": "repalamod:jacaranda_log",
+      "sell": 6
+    },
+    {
+      "item": "repalamod:judeecercis_log",
+      "sell": 6
+    },
+    {
+      "item": "repalamod:ostrya_log",
+      "sell": 8
+    },
+    {
+      "item": "repalamod:water_birch_log",
+      "sell": 6
+    }
+  ]
+}

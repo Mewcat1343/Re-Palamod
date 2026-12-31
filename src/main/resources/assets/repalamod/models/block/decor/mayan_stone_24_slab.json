@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "repalamod:block/decor/maya24",
+    "top": "repalamod:block/decor/maya24",
+    "side": "repalamod:block/decor/maya24"
+  }
+}

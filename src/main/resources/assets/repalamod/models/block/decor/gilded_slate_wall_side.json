@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "repalamod:block/decor/order_gilded_slate"
+  }
+}

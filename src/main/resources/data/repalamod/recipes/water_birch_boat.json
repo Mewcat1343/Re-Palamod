@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "p p",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:water_birch_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:water_birch_boat",
+    "count": 1
+  }
+}

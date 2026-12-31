@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:dark_forest",
+    "minecraft:savanna"
+  ],
+  "features": "repalamod:dead_tree",
+  "step": "vegetal_decoration"
+}

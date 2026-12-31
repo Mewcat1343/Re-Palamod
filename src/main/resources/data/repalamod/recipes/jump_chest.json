@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    "tct",
+    "pfp"
+  ],
+  "key": {
+    "r": {
+      "item": "minecraft:rabbit_foot"
+    },
+    "t": {
+      "item": "repalamod:titane_ingot"
+    },
+    "c": {
+      "item": "repalamod:titane_armor_chestplate"
+    },
+    "p": {
+      "item": "minecraft:piston"
+    },
+    "f": {
+      "item": "repalamod:wing"
+    }
+  },
+  "result": {
+    "item": "repalamod:jump_chest",
+    "count": 1
+  }
+}

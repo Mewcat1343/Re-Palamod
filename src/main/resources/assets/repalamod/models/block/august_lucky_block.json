@@ -1,0 +1,84 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "all": "repalamod:block/august_lucky_block",
+    "particle": "minecraft:block/blue_wool"
+  },
+  "render_type": "minecraft:cutout",
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2.0,
+            3.0,
+            4.0,
+            5.0
+          ],
+          "texture": "#all",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            4.0,
+            3.0,
+            6.0,
+            5.0
+          ],
+          "texture": "#all",
+          "cullface": "down"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            5.0,
+            2.0,
+            7.0
+          ],
+          "texture": "#all",
+          "cullface": "east"
+        },
+        "north": {
+          "uv": [
+            2.0,
+            5.0,
+            4.0,
+            7.0
+          ],
+          "texture": "#all",
+          "cullface": "north"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "texture": "#all",
+          "cullface": "west"
+        },
+        "south": {
+          "uv": [
+            6.0,
+            5.0,
+            8.0,
+            7.0
+          ],
+          "texture": "#all",
+          "cullface": "south"
+        }
+      }
+    }
+  ]
+}

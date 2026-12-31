@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "xcx",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "c": {
+      "item": "repalamod:speed_orb"
+    }
+  },
+  "result": {
+    "item": "repalamod:speed_modifier",
+    "count": 1
+  }
+}

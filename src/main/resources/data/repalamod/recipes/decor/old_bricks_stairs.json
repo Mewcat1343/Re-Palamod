@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:old_bricks"
+  },
+  "result": "repalamod:old_bricks_stairs",
+  "count": 1
+}

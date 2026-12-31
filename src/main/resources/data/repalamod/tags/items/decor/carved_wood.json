@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:carved_wood_1",
+    "repalamod:carved_wood_2",
+    "repalamod:library_panel_1",
+    "repalamod:library_panel_2",
+    "repalamod:library_panel_3",
+    "repalamod:library_panel_4",
+    "repalamod:library_panel_5",
+    "repalamod:old_library",
+    "repalamod:wood_wall",
+    "repalamod:red_pillar",
+    "repalamod:blue_viking_panel",
+    "repalamod:ornate_red_viking_panel",
+    "repalamod:red_viking_panel",
+    "repalamod:dark_viking_panel",
+    "repalamod:oak_viking_panel"
+  ]
+}

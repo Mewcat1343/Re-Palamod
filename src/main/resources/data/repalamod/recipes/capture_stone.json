@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aea",
+    "ete",
+    "aea"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "e": {
+      "item": "minecraft:ender_pearl"
+    },
+    "t": {
+      "item": "repalamod:trixium"
+    }
+  },
+  "result": {
+    "item": "repalamod:capture_stone",
+    "count": 1
+  }
+}

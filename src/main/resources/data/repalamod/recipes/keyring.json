@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "c c",
+    "ci "
+  ],
+  "key": {
+    "c": {
+      "item": "minecraft:chain"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:keyring",
+    "count": 1
+  }
+}

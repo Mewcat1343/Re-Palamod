@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " o ",
+    "oxo",
+    " o "
+  ],
+  "key": {
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "x": {
+      "item": "repalamod:big_tnt"
+    }
+  },
+  "result": {
+    "item": "repalamod:mega_boom_obsidian",
+    "count": 4
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "repalamod:block/cobblebreaker_titane_front",
+    "side": "repalamod:block/cobblebreaker_titane_side",
+    "top": "repalamod:block/cobblebreaker_titane_top"
+  }
+}

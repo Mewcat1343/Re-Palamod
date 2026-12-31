@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:draconic_stone_8"
+  },
+  "result": "repalamod:draconic_stone_8_wall",
+  "count": 1
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "repalamod:block/decor/sombre_roche_orc_break_2"
+  }
+}

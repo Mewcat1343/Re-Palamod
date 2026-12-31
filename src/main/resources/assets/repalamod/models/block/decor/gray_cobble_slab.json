@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "repalamod:block/decor/cobblestone_var_1",
+    "top": "repalamod:block/decor/cobblestone_var_1",
+    "side": "repalamod:block/decor/cobblestone_var_1"
+  }
+}

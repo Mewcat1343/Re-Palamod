@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:polished_sea_stone"
+  },
+  "result": "repalamod:polished_sea_stone_wall",
+  "count": 1
+}

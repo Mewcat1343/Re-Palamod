@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "repalamod:block/decor/claire_roche_orc_break_1"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "x x",
+    "x x"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:invoker_stone"
+    }
+  },
+  "result": {
+    "item": "repalamod:invoker_leggings",
+    "count": 1
+  }
+}

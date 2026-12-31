@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "repalamod:item/tournament_red_sword"
+  }
+}

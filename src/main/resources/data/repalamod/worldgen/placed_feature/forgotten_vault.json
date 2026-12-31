@@ -1,0 +1,28 @@
+{
+  "feature": "repalamod:forgotten_vault",
+  "placement": [
+    {
+      "type": "repalamod:profile_rate",
+      "rate": "dungeons"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 90
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": -45
+        },
+        "max_inclusive": {
+          "absolute": 25
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

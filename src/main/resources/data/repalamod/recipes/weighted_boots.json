@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a a",
+    "obo"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:anvil"
+    },
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "b": {
+      "item": "repalamod:titane_armor_boots"
+    }
+  },
+  "result": {
+    "item": "repalamod:weighted_boots",
+    "count": 1
+  }
+}

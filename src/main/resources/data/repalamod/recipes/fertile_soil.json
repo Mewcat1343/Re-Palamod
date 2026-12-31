@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bdb",
+    "dpd",
+    "bdb"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:bone_block"
+    },
+    "d": {
+      "item": "minecraft:rooted_dirt"
+    },
+    "p": {
+      "item": "repalamod:amethyst_pollen"
+    }
+  },
+  "result": {
+    "item": "repalamod:fertile_soil",
+    "count": 4
+  }
+}

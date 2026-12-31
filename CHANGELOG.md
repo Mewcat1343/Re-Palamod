@@ -1,0 +1,319 @@
+# Changelog
+
+## 0.19.2
+
+Aucun identifiant ne change : les mondes de la 0.19.1 restent compatibles.
+
+### Les quatre gardiens
+
+Créations originales de ce mod, invoquées avec les clés déjà présentes (Manelios, Nimbria, Talikus, Vitalys). Noms à part, tout est un choix du mod.
+
+- Chaque gardien sort du sol en trois secondes, frappe au corps à corps et alterne deux pouvoirs, annoncés au sol une seconde à l'avance.
+  Manelios : vague et geyser. Nimbria : foudre et téléportation dans le dos. Talikus : spores et renforts. Vitalys : anneau de feu et boules de feu.
+- Un coup ne retire jamais plus de 40 points de vie. Ils ne se capturent pas et ne craignent ni poison ni paralysie.
+- Butin : paladium compressé, endium, potions d'XP, un objet à leur thème, parfois une pierre légendaire ou un cœur d'endium.
+- Interrupteur « Gardiens » et réglage « Vie des gardiens ».
+
+### Donjon : le Sanctuaire
+
+Une arène ronde à ciel ouvert, avec l'autel où invoquer un gardien. Le biome décide duquel : plages et marais, montagnes et froid, forêts et jungles, déserts et badlands. Deux coffres, avec parfois la clé.
+
+### Expéditions
+
+- Une porte à fabriquer, ou à trouver dans un sanctuaire. Jusqu'à quatre joueurs s'y rejoignent ; le chef choisit parmi quatre difficultés, payées avec une clé de coffre-fort.
+- Six salles dans une dimension à part, chacune pour la seule équipe : vagues de monstres, champions, énigmes de lumière et de son, cartes de pouvoir, marchand, et un gardien pour finir. L'équipe vote pour la salle suivante.
+- Douze pouvoirs, sept décors. Tomber coûte une vie de l'équipe, jamais un objet.
+- Un rang de D à S+ selon le temps et les chutes, puis des cartes à retourner : quatre raretés de lots.
+- Interrupteur « Expéditions », coupé dans le profil V4.
+
+### Familiers
+
+- Escargots sauvages dans les forêts, jungles, marais et grottes luxuriantes : normal, améthyste, titane et, très rare, paladium.
+- Une friandise les apprivoise ; les potions d'XP pour familier les font monter jusqu'au niveau 10. Dès le niveau 3, ils donnent un effet à leur maître quand il est proche.
+- L'œuf de crabe (pêche, tickets) donne un crabe qui se bat avec son maître.
+
+### Métiers
+
+- Mineur, fermier, chasseur et alchimiste, 20 niveaux chacun. Touche J pour le menu ; une petite barre montre chaque gain.
+- Mineur et fermier : chances de doubler un minerai ou une récolte. Chasseur : plus de dégâts aux monstres. Alchimiste : potions bénéfiques plus longues.
+- Le toucher de soie ne rapporte rien, les monstres de spawners quatre fois moins, et une potion n'est payée qu'une fois.
+- Un cadeau tous les 5 niveaux, une pierre légendaire au niveau 20. Les fioles d'XP de métier donnent 150 points à leur métier et la pierre légendaire des métiers double les gains.
+
+### Factions
+
+- Commande `/f` (la liste s'affiche avec `/f` seul) : créer, inviter, rangs, territoire, carte, base, alliances, discussion, classement.
+- Un joueur a jusqu'à 10 points de power, en perd 2 à chaque mort et en regagne 1 par demi-heure de jeu. Un point tient un chunk. Une faction qui a plus de chunks que de power peut se faire prendre sa bordure.
+- Chez les autres : ni casser, ni poser, ni ouvrir. Les alliés peuvent ouvrir. Les explosifs passent, sauf si l'interrupteur « Raids aux explosifs » est coupé.
+
+### Avant-postes
+
+- Des camps fortifiés apparaissent dans la nature. Rester 90 secondes seul (ou avec sa faction) près du totem et battre trois vagues de gardes donne le lieu.
+- L'avant-poste est imprenable pendant 10 minutes, puis d'autres joueurs peuvent le reprendre. Il rassemble des biens toutes les 20 minutes (3 fois au plus) : clic sur le totem.
+- On ne peut ni construire, ni casser, ni revendiquer le terrain autour. Interrupteur « Avant-postes » dans le panneau.
+
+### Événements
+
+- Toutes les 40 à 80 minutes, un événement s'annonce dans le chat puis une barre montre sa distance et sa direction : largage gardé, météorite pleine de minerais, colline à tenir 90 secondes, totem à abattre, ou œuf de dragon à prendre et à garder 90 secondes (qui bat son porteur le prend).
+- Il ne tombe que sur un terrain naturel et plat, loin des territoires, des constructions et des avant-postes, et dure 15 minutes. Le gagnant reçoit des objets et 400 $.
+- `/event` dit où il est ; `/event start` et `/event stop` pour les opérateurs. Interrupteur « Événements » et réglage de leur fréquence.
+
+### Terres corrompues
+
+- Le portail des Terres corrompues (obsidienne pleureuse, parasites, paladium, œil de l'ender) mène à une terre de nuit et de brume : arbres morts, épines de pierre, tours en ruine avec coffre et générateur.
+- L'air corrompt : une jauge monte en sept minutes environ, plus vite sous les coups, et des racines gagnent les bords de l'écran. À 100 %, elle blesse et affaiblit.
+- Elle redescend près d'un portail, hors de ces terres ou en tuant leurs monstres. L'armure symbiotique la ralentit, et la potion d'immunité protège 4 minutes.
+- **Voragos**, le plus fort des gardiens (550 points de vie), ne vient que là, appelé avec sa clé : il nourrit la corruption, s'en soigne et appelle ses créatures.
+- Zombies, squelettes et slimes corrompus, avec leur butin et leurs œufs. Beaucoup de minerai corrompu, même dans les profils où il n'existe pas ailleurs, et de l'endium en profondeur.
+- Ni terrain de faction, ni `/home`, ni `/spawn` là-bas. Interrupteur « Terres corrompues » et taux « Vitesse de la corruption ».
+
+### Menu Paladium et économie
+
+- La touche J ouvre un menu à onglets : métiers, faction, boutique et marché.
+- Faction : fonder, inviter, promouvoir, exclure, et une carte des environs où un clic prend ou rend un chunk. Tout ce qui passait par `/f` marche encore.
+- La faction a un **niveau** (10 au plus) : contrats, quêtes, avant-postes, événements et expéditions des membres le font monter. Chaque niveau donne 5 de power, et un niveau sur deux une rangée de plus au **coffre commun** (`/f chest`). La **banque** garde l'argent de tous (`/f deposit`, `/f withdraw` pour les officiers).
+- Boutique : 136 objets dans cinq rayons, à acheter ou à vendre par 1, 16, 64 ou tout d'un coup. Un objet nommé, enchanté ou usé n'est jamais vendu par erreur. Les prix sont dans `data/repalamod/repalamod_shop/`, modifiables par un pack de données.
+- Marché : l'objet en main est mis en vente au prix choisi, pendant 7 jours, 8 ventes au plus. Le vendeur est payé même absent, moins 5 %. Une vente finie se reprend.
+- Chacun commence avec 250 $. Les niveaux de métier et les contrats en rapportent.
+- Commandes `/money`, `/pay`, `/sell`, `/baltop`, et `/money give` pour les opérateurs.
+- Interrupteur « Économie » et réglage « Rachats de la boutique ». Les montants sont des choix du mod.
+- **Monde de minage** : le portail de minage mène à une seconde terre, au même endroit de la carte, avec moitié plus de minerais et ni donjon, ni village, ni terrain de faction. `/mining reset confirm` (opérateur) en fait une neuve au prochain démarrage.
+- **Voyage** : `/sethome` (3 lieux), `/home`, `/homes`, `/delhome`, `/spawn`, `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, après 5 secondes sans bouger. `/f home` suit la même règle. Qui arrive en plein vol descend doucement.
+- **Mode combat** : 15 secondes après un coup entre joueurs, plus de téléportation, ni par commande ni par les portails du mod, et quitter le jeu tue sur place.
+- **Guide** : un onglet du menu explique le mod en 26 sujets, sans sortir du jeu.
+- **Quêtes du jour** : trois missions par jour et par joueur, de trois métiers différents, payées dans le menu. Les trois ouvrent un coffre, et sept jours de suite donnent une pierre légendaire.
+- **Passe de saison** : trente paliers de cadeaux par mois. Les quêtes, contrats, avant-postes, événements et expéditions donnent les points. Les cadeaux sont dans `data/repalamod/repalamod_pass/season.json`, qu'un pack de données peut changer.
+- **Classement** : métiers, fortune, combats, primes, quêtes et factions, avec sa propre place.
+- **Clicker** : le petit jeu du menu. Les pépites achètent des machines qui en ramassent d'autres, et s'échangent contre 1 000 $ par jour au plus. C'est le serveur qui compte les clics.
+- **Primes** : `/bounty joueur somme` met la tête d'un joueur à prix (100 $ au moins, les sommes s'ajoutent). Qui le bat touche tout, même s'il fuit ou tombe. Classement des primes dans le menu.
+
+### Rangement
+
+- Coffres en améthyste, titane, paladium, paladium vert et endium, plus grands qu'un double coffre, en un seul bloc.
+- Coffre-fort, méga et ultra coffre-fort (27, 54 et 84 cases) : seuls leur propriétaire et sa faction les ouvrent et les cassent. Ni entonnoir ni explosion n'en viennent à bout.
+- Entonnoir en paladium, quatre fois plus rapide. Porte-clés pour ranger les clés.
+
+### Portails et boussoles
+
+- Un cadre debout de 5x5 et une clé de portail : le premier clic allume et retient, le second relie. L'améthyste porte à 1 000 blocs, le titane à 5 000, le paladium à 20 000 ; l'endium n'a pas de limite et traverse les dimensions, mais veut quatre angles et un cœur.
+- Boussole en améthyste : la maison. En titane : la dernière mort. En paladium : les donjons des terres explorées depuis cette version. En endium : le joueur ennemi le plus proche.
+
+### Équipement
+
+- Armures complètes : invocateur (les morts-vivants vous ignorent), endium mixte, Noël (jamais gelé), tournoi bleu et tournoi rouge (pas de dégâts entre coéquipiers).
+- Pièces à pouvoir : casques de plongée, gluant et de grotte, plastron de saut, jetpack au charbon, jambières et bottes de voyage, patins à roulettes, bottes lestées.
+- Pioche des dieux : ne casse jamais, 20 niveaux, deux améliorations (fonte et 3x3). Pioche en obsidienne, épée chanceuse, gantelet en endium, gantelet infini et ses six pierres.
+- Grappin et gant d'araignée. Golem de poche, burger spatial, haricots chanceux, fragments de crâne de Wither.
+- Lances à lancer, runes à poser sur l'équipement, contrats de mission sur parchemin.
+- Dix Lucky Blocks de saison, un par mois ou par fête.
+
+### Blocs
+
+- 246 blocs de décoration en 405 formes (aztèque, inca, maya, gothique, cathédrale, bismuth, givre, marbres, ardoises, tapis et grands carrelages), dans un second onglet créatif. Une recette par famille, puis le tailleur de pierre.
+- Pousses d'érable, de jacaranda, de judeecercis et de bouleau d'eau, données par leurs feuilles. Trèfle à quatre feuilles, buisson de baies d'expérience.
+- Minerai instable : riche, mais il explose une fois sur trois sans toucher de soie. Minerai de findium des abîmes. Minerai aléatoire, qui se trouve enfin : une à trois trouvailles des autres minerais. Obsidienne de redstone, un levier caché.
+- Les quatre sanctuaires sont rebâtis avec ces blocs, un style par gardien.
+
+- **Portes, trappes, panneaux et bateaux** pour les six bois du mod.
+- **Tiroirs** dans les 17 bois : 32 piles d'un même objet, jusqu'à 2 080 avec quatre améliorations (améthyste à endium). L'objet et son nombre se voient sur la façade, les entonnoirs marchent, et le tiroir cassé garde son contenu.
+- **Ascenseur** : sauter pour monter, s'accroupir pour descendre, jusqu'à 48 blocs. **Terre fertile** : jamais sèche, jamais piétinée, pousse environ trois fois plus rapide.
+- **Chercheur de base** : indique à peu près où se trouve la base de faction la plus proche, ou cache la vôtre.
+- **Enclumes en améthyste, titane et paladium** : elles ne s'usent pas et font oublier 25, 50 ou 75 % du surcoût des réparations passées.
+
+### Nouveaux objets utiles
+
+- Fiole : garde jusqu'à 30 niveaux d'expérience et se remplit à vue d'œil. Accroupi, elle les rend.
+- Cœur d'endium : un cœur de plus, cinq au maximum, conservés après la mort.
+- Pollens : font pousser les cultures sur 3x3 (améthyste), 5x5, 7x7 ou 9x9 (endium).
+- Outil magique : tourne un bloc. Batterie en endium : brûle deux fois plus longtemps qu'un bloc de charbon.
+- Morceau de lune (phantoms, à la pleine lune) : faible gravité. Selle de joueur : monte sur un joueur accroupi.
+- Tickets de juin, juillet, août et Pâques, portés par les monstres à ces dates, et ticket corrompu à fabriquer : ouvrent des cadeaux.
+- Bâton de modérateur (opérateurs) : dit ce que contient un bloc et l'état d'une créature.
+- Les disques du mod tombent des creepers tués par un squelette, comme en vanilla.
+
+- **Chaudron d'alchimie** : un cœur, quatre parois, un réservoir sur l'une d'elles et du feu dessous. Jusqu'à trois des 14 fleurs donnent un élixir en trois fioles. L'eau angélique double sa durée, l'eau sulfurique le rend jetable. Le niveau des réservoirs se voit maintenant à travers la vitre.
+- **Grinder** : il fond aussi l'améthyste et le titane, avec leurs 18 têtes d'outils. Le patron d'excavateur, qui ne servait à rien, coule enfin des têtes dans les quatre métaux.
+- **Générateur cassé** : un spawner de donjon cassé avec une pioche meilleure que le fer donne sa cage, qui remplace l'étoile du Nether dans la recette des générateurs du mod.
+- Tickets de mars, mai et septembre. Potion de quête (contrats et quêtes comptent double 10 minutes), potion de puissance, fiole de métiers premium, ballon de volley, ancien Lucky Block et anciens blocs de paladium, paladium vert et endium.
+
+### Succès
+
+69 succès, du titane aux expéditions, dans les quatre langues.
+
+### Finitions
+
+- Un message dit une fois à chaque nouveau joueur quelle touche ouvre le menu.
+- Le deltaplane déploie une vraie voile au-dessus du joueur, bras levés, que les autres voient aussi.
+- L'aimant, la pierre de capture et les cannes à pêche changent d'image quand ils sont allumés, pleins ou lancés. L'obsidienne explosive a sa propre texture.
+- Les textes français vouvoient partout.
+- Table de forgeron : l'améthyste, le titane, le paladium, le paladium vert et l'endium décorent les armures, et toutes les armures du mod se décorent.
+- Le jeu traite enfin les blocs du mod comme les siens : le bois brûle, les plantes vont au composteur et dans les pots de fleurs, les lingots paient la balise, et les distributeurs lancent les dynamites et les flèches spéciales et versent les seaux.
+- Villageois : les forgerons achètent l'améthyste, le titane et le paladium, les fermiers les récoltes du mod. Le marchand ambulant vend pousses, fleurs, lucky blocks et clés.
+
+### Corrections
+
+- **Le mod se lance de nouveau sur toutes les versions de Forge 47.** Les versions précédentes (0.19.1 comprise) plantaient au démarrage avec Forge 47.2.x : il fallait 47.3 ou plus.
+- Cobblebreaker : quand une sortie était pleine, il retirait au sort jusqu'à obtenir une autre particule, ce qui multipliait les rares. Il attend maintenant.
+- Palamachine : changer les ingrédients en cours de travail ne donne plus l'autre objet tout de suite.
+- Marché : rien ne s'y met en vente pendant un combat ou une expédition, sinon on y sauvait son armure avant de mourir.
+- Les créatures appelées par un gardien rapportent moins d'expérience de métier, comme celles d'un générateur.
+- L'écran d'une machine se ferme si la machine est remplacée.
+- Tour des Marées : elle n'apparaissait presque jamais au-dessus des grottes luxuriantes ou des abîmes.
+- Textes d'aide traduits en allemand et en espagnol, et près de 200 noms français corrigés.
+- 181 fichiers de recette aux noms illisibles portent maintenant le nom de leur résultat. Les recettes elles-mêmes ne changent pas.
+- JEI : 36 pages expliquent comment obtenir ce qui ne se fabrique pas.
+
+### Profils de monde
+
+44 interrupteurs et 23 taux, rangés par catégories dans le Config Panel. Métiers, expéditions, Terres corrompues, primes, passe de saison, portails, runes, contrats, équipement légendaire, gardiens, familiers et cœurs d'endium sont coupés dans le profil V4.
+
+## 0.19.1
+
+**Sauvegardez vos mondes avant de mettre à jour** : les identifiants ci-dessous changent sans conversion.
+Les blocs et objets renommés disparaissent des mondes existants.
+
+### Identifiants corrigés
+
+| Avant | Après |
+|---|---|
+| `big_dymanite` | `big_dynamite` |
+| `corruptedlegendarystone` | `corrupted_legendary_stone` |
+| `dead_slabs` | `dead_slab` |
+| `dead_wood` | `dead_log` |
+| `dead_woood` | `dead_wood` |
+| `discretion_alumet` | `discretion_amulet` |
+| `fuzeiiirecord` | `fuzeiii_disc` |
+| `fuzereinesdesneige` | `fuze_reine_des_neiges_disc` |
+| `goldmixed_coal` | `gold_mixed_coal` |
+| `harpagophythum` | `harpagophytum` |
+| `hood_helmet_helmet` | `hood_helmet` |
+| `judeeceris_button` | `judeecercis_button` |
+| `judeeceris_fence` | `judeecercis_fence` |
+| `judeeceris_fencegate` | `judeecercis_fencegate` |
+| `judeeceris_leaves` | `judeecercis_leaves` |
+| `judeeceris_log` | `judeecercis_log` |
+| `judeeceris_planks` | `judeecercis_planks` |
+| `judeeceris_pressure_plate` | `judeecercis_pressure_plate` |
+| `judeeceris_slab` | `judeecercis_slab` |
+| `judeeceris_stairs` | `judeecercis_stairs` |
+| `judeeceris_wood` | `judeecercis_wood` |
+| `lighting_potion` | `lightning_potion` |
+| `shiny_erable_log` | `shiny_maple_log` |
+| `shiny_erable_wood` | `shiny_maple_wood` |
+| `shiny_judeeceris` | `shiny_judeecercis_log` |
+| `shiny_judeeceris_wood` | `shiny_judeecercis_wood` |
+| `strengh_orb` | `strength_orb` |
+| `stripped_judeeceris_log` | `stripped_judeecercis_log` |
+| `stripped_judeeceris_wood` | `stripped_judeecercis_wood` |
+| `stripped_water_oak_log` | `stripped_water_birch_log` |
+| `titane_pickaxr` | `titane_pickaxe` |
+| `water_oak_log` | `water_birch_log` |
+| `water_oak_planks` | `water_birch_planks` |
+| `x_10_xp_potion` | `x10_xp_potion` |
+
+Attention : `dead_wood` désigne maintenant le bois mort (écorce sur toutes les faces). L'ancien `dead_wood` est devenu `dead_log`.
+
+### Changements visibles
+
+- Les blocs de bois s'orientent comme en vanilla (axe au lieu de direction).
+- Le bois mort s'écorce en bois mort écorcé ; sa résistance aux explosions passe de 2 à 15.
+- Les escaliers en bois mort ont la même dureté que les autres (5 devient 4).
+- La plaque de pression en bois mort n'a plus de collision.
+- Les bûches et planches de jacaranda, le bois mort et le bouton en water birch se récupèrent sans outil.
+- Feuilles, bûches écorcées et planches d'ostrya : rareté « peu commun », comme la bûche.
+- Les feuilles se comportent comme en vanilla (inflammables, cassées par les pistons, ne conduisent plus la redstone).
+- Pousse d'ostrya et Less Kawaii TNT ajoutées à l'onglet créatif ; doublons retirés.
+- Fautes corrigées dans les noms en français, anglais, espagnol et allemand.
+
+### Interfaces
+
+- Toutes les fenêtres du mod suivent les maquettes fournies : cadre sombre, titres rouges, cases, flèches et jauges. Grinder, four en paladium, sacs, cobblebreaker, Palamachine et crusher.
+- Config Panel en plein écran, avec un bouton plus grand : il glisse du haut vers le centre, l'ombre arrive par la gauche et l'emporte à droite. Le même bouton (ou Échap) referme.
+- Chaque réglage est expliqué en bas du panneau. Les textes d'aide et les descriptions d'objets sont en français et en anglais ; l'allemand et l'espagnol affichent l'anglais pour l'instant.
+- Pages JEI pour le cobblebreaker, la Palamachine et le crusher ; un clic sur la flèche d'une machine ouvre ses recettes.
+
+### Machines
+
+- **Cobblebreaker** : pavés en haut, six sorties séparées (fer, or, diamant, améthyste, titane, paladium), un emplacement d'amélioration. Le bloc change d'aspect avec l'amélioration.
+- **Palamachine** : cinq objets autour du cercle donnent un anneau, un bâton ou un unclaim finder. Elle répare aussi les anneaux et les bâtons (5 fois au plus pour un bâton) en retirant les enchantements. Ces objets ne se fabriquent plus à l'établi. Les anneaux améthyste, titane et paladium vert reprennent la forme de ceux en paladium.
+- **Crusher** : 16 fruits et 1 charbon donnent 1 résultat. Aubergine et charbon d'or : améthyste. Cerfeuil et charbon d'améthyste : titane. Kiwano et charbon de titane : paladium. Orangeblue et charbon de paladium : pépite d'endium. On choisit la sortie dans la fenêtre. Les quantités et les durées sont des choix du mod.
+- **Grinder** : crafts du wiki (bloc, casing, frame, socket, patterns, modificateurs) et 6 lingots pour une tête de marteau. Une pièce usée fond en moins de métal. Un clic avec Maj ne fond plus jamais un outil ou une armure.
+- Nouveau modificateur Dégâts, pour les broadswords : +1 par niveau, 3 au plus.
+- Cultures d'aubergine, cerfeuil, kiwano et orangeblue : les graines se trouvent dans les hautes herbes (4 %, 2 %, 1 % et 0,5 %).
+- Pics à poser au sol, du bois au paladium, et Slimepad.
+- Particules : 9 pour 1 lingot, dans les deux sens.
+- Unclaim finders : de 1 à 7 tronçons de côté ; chaque conteneur ajoute 4 %.
+
+### Gadgets
+
+Aucune source ne décrit ces objets : leurs effets et leurs crafts sont des choix du mod.
+
+- Capture Stone (emporte une créature), Capture Sword (20 % de chances d'obtenir l'œuf), lasso, radios, tambour, Infernal Knocker, Dolphin Noise Box, lanceur de potion, boule de neige bionique, seau extrapolé, Chunk Analyser.
+- Purifites : retirent 1, 2, 3 ou tous les effets négatifs ; la divine soigne en plus.
+- Chronomètre corrompu : retour cinq secondes en arrière. Pierre légendaire corrompue, pierres d'Halloween et de Noël. Moula Stone : 5 % de chances d'une émeraude par monstre tué.
+- Bibliothèque mystique : vaut trois bibliothèques. Étiquette en endium : nomme une créature.
+- Minerai corrompu, sous la couche 0 : poudre, plaque d'acier, épée et armure symbiotique. Il est coupé dans les profils V4, Classique et V9, et réglable en mode avancé.
+
+### Profils de monde
+
+- Config Panel dans l'écran de création de monde : préréglages, mode simple (21 interrupteurs) et mode avancé (15 taux : 10 minerais, arbres, fleurs, donjons, puissance des dynamites et vitesse du four). La liste défile à la molette.
+- Préréglages : V4, Classique (V8.5, par défaut), V9, V10, V11, Actuel. Leurs taux sont des choix du mod, pas des chiffres officiels.
+- Le profil est copié dans le monde (`repalamod-profile.json`) à sa création, et n'est plus modifiable en jeu.
+- Serveur dédié : `config/repalamod-server-profile.json`, lu seulement pour un nouveau monde. Le fichier est créé au premier démarrage : pour choisir un autre profil, le déposer avant de lancer le serveur.
+
+### Équilibrage
+
+- Armure en paladium : 20 de protection au lieu de 17. Paladium vert : 21 au lieu de 17.
+- Fastsword en améthyste : 6 dégâts, durabilité 400 et vitesse normale. Marteau en titane : durabilité 2999, réparé au titane.
+- Interrupteur « Stats du wiki », activé dans le profil Actuel : dégâts, protection et durabilité du wiki, pioche en endium 3x3. Le wiki ne donne que la protection d'un set complet ; sa répartition entre les pièces suit celle du mod.
+- Interrupteur « Bois en craft », activé par défaut : s'il est coupé, les crafts vanilla refusent le bois du mod.
+- Grinder : il faut un socket pour forger (il n'est pas consommé). L'assemblage coûte 1 lingot fondu et un bâton en paladium ou en bois, au lieu d'un bâton en fer.
+- Modifiers, maximum par outil : Smelt 1, Fortune 3, Speed 3, Dégâts 3, Knockback 2, Flame 1, Auto Repair 1. Les broadswords prennent Dégâts, Flame et Knockback.
+
+### Survie
+
+- Endium, findium, invoker, pépites de paladium vert, et titane et paladium vert des abîmes : ces minerais n'apparaissaient jamais, leur veine était trop petite pour Minecraft. Ils apparaissent maintenant, sauf si le profil les coupe.
+- Nouvelles recettes : bois et dérivés, escaliers et dalles des métaux, Grinder, four, patterns, modifiers, sacs, anneaux, excavateurs, seaux.
+- Érable, judeecercis, jacaranda, water birch et bois mort poussent naturellement, avec de rares troncs brillants. Les fleurs du mod aussi.
+- Les sacs ne se fabriquent pas à partir d'un sac plus petit : la fabrication effacerait son contenu.
+
+### Objets qui ont maintenant une fonction
+
+- Seedplanters : sèment les graines de l'inventaire sur 3x3 (améthyste, titane), 5x5 (paladium, paladium vert) ou 7x7 (endium).
+- Bâtons : soin, vitesse, force, dégâts, saut, hypersaut, téléportation (24 blocs) et bâton des dieux, avec 30 secondes de recharge.
+- TNT : mignonne (puissance 3, sans casser de blocs), moins mignonne (5), grande (8), endium (12), du wither (5, avec l'effet Wither), éponge (absorbe l'eau sur 6 blocs).
+- Obsidiennes à pointes : de 1 (bois) à 4 dégâts (paladium) quand on marche dessus. Empoisonnée, de lave, sulfurique et du wither : effet au contact. Glissante : comme de la glace.
+- Obsidiennes explosives : explosent quand un joueur les mine (puissance 3 ou 6) et ne se récupèrent donc pas.
+- Amulettes, dans la main secondaire : invisibilité (accroupi), vision nocturne, force, résistance au feu, vitesse.
+- Lucky blocks : un lot tiré d'une table de butin (`loot_tables/lucky/`), ou un ennui (foudre, TNT, monstres, effets) dans 15 à 60 % des cas selon le bloc.
+- Bonbons, glace, galette et baie d'XP : un effet de 10 à 30 secondes. Lait chocolaté : retire les effets.
+- Fioles d'XP : 150 points. Potions d'XP : orbes x2 pendant 10 minutes ou x10 pendant 2 minutes. Potion du mineur fou et potion magique.
+- Aimant et pierres du vide : clic droit pour activer, puis ils agissent depuis l'inventaire.
+- Tanks : de 8 seaux (or) à 128 (endium) ; le contenu est conservé quand on casse le bloc.
+- Améliorations du cobblebreaker : x1,5, x2,5 et x4. Les entonnoirs le remplissent et le vident, comme les autres machines.
+- Pierres légendaires : chaos, fortune, téléportation au lit, métiers (XP x2), puissance, invisibilité, avec 3 à 20 minutes de repos. La pierre aléatoire devient l'une des autres.
+- Dynamites améthyste (2,5), titane (3), paladium (3,5) et ninja (2).
+- Coffre de l'Ender de poche, détecteur de générateurs (3 tronçons autour du joueur), deltaplane, briquet de blaze, cadeau à ouvrir.
+- Potions à viser jusqu'à 24 blocs : éclair, corrompue (Wither) et de gel corrompue (lenteur).
+- Générateurs en améthyste, titane, paladium et endium : vides à la fabrication, un œuf d'apparition choisit la créature. L'endium est environ trois fois plus rapide qu'un générateur vanilla.
+- Pont-levis : clic droit pour y ranger 1 à 16 blocs identiques ; la redstone les déploie, puis il les reprend.
+- Gemmes de Wither : normal, drôle, passif, assoiffé, prédateur et suprême. Améliorations à poser sur un Wither : résistance, furtivité, gluante.
+- Flèches : givre, poison, lenteur, wither, et échange de position avec la cible.
+
+### Donjon : le Caveau oublié
+
+- Création originale du mod, enfouie entre les couches -45 et 25 : une salle ronde et quatre ailes gardées, chacune avec un générateur et un coffre.
+- Le coffre-fort central s'ouvre une seule fois, avec une clé en améthyste, titane, paladium ou endium. La clé décide du butin (`loot_tables/vault/`).
+- Les clés se fabriquent ou se trouvent dans les coffres des ailes.
+
+### Donjon : la Tour des Marées
+
+- Création originale du mod, posée au fond des océans d'au moins 12 blocs de profondeur. On entre par le toit, on descend d'étage gardé en étage gardé, et le coffre-fort est tout en bas.
+
+### Pour les créateurs de packs
+
+- Les recettes du Grinder sont des fichiers JSON : `repalamod:grinding` et `repalamod:grinder_assembly`. JEI affiche les deux.
+
+### Code
+
+- Environ 480 classes répétitives remplacées par des tables : `registry/ModBlocks`, `registry/ModItems`, `material/WoodSet`, `material/MetalSet`.
+- Fonctionnalités regroupées dans `content/`, génération du monde dans `worldgen/`, profils dans `profile/`.

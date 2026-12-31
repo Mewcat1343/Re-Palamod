@@ -1,0 +1,27 @@
+{
+  "parent": "repalamod:job",
+  "display": {
+    "icon": {
+      "item": "repalamod:cauldron_core"
+    },
+    "title": {
+      "translate": "advancements.repalamod.elixir.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.elixir.descr"
+    }
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

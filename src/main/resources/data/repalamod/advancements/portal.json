@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:titane",
+  "display": {
+    "icon": {
+      "item": "repalamod:portal_key"
+    },
+    "title": {
+      "translate": "advancements.repalamod.portal.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.portal.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

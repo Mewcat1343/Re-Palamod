@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:titane_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_slab",
+    "count": 6
+  }
+}

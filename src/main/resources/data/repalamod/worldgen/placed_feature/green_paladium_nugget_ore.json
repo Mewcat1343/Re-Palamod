@@ -2,6 +2,10 @@
   "feature": "repalamod:green_paladium_nugget_ore",
   "placement": [
     {
+      "type": "repalamod:profile_rate",
+      "rate": "green_paladium_ore"
+    },
+    {
       "type": "minecraft:count",
       "count": 8
     },

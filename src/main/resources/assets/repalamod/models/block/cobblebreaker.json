@@ -1,13 +1,8 @@
 {
-  "parent": "block/cube",
+  "parent": "minecraft:block/orientable",
   "textures": {
-    "down": "repalamod:block/cobblebreaker_default_top",
-    "up": "repalamod:block/cobblebreaker_default_top",
-    "north": "repalamod:block/cobblebreaker_default_front",
-    "east": "repalamod:block/cobblebreaker_default_front",
-    "south": "repalamod:block/cobblebreaker_default_front",
-    "west": "repalamod:block/cobblebreaker_default_front",
-    "particle": "repalamod:block/cobblebreaker_default_top"
-  },
-  "render_type": "solid"
+    "front": "repalamod:block/cobblebreaker_default_front",
+    "side": "repalamod:block/cobblebreaker_default_side",
+    "top": "repalamod:block/cobblebreaker_default_top"
+  }
 }

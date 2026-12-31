@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/dwarven"
+  },
+  "result": "repalamod:dwarven_carving_3",
+  "count": 1
+}

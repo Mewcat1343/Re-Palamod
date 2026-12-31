@@ -1,0 +1,25 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:damage_stick"
+    },
+    {
+      "item": "repalamod:amethyst_block"
+    },
+    {
+      "item": "repalamod:amethyst_stick"
+    },
+    {
+      "item": "repalamod:amethyst_stick"
+    },
+    {
+      "item": "repalamod:paladium_spike"
+    }
+  ],
+  "result": {
+    "item": "repalamod:damage_stick"
+  },
+  "max_repairs": 5
+}

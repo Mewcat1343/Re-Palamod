@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:frost_stone"
+  },
+  "result": "repalamod:frost_stone_wall",
+  "count": 1
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "xdx",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:amethyst_nugget"
+    },
+    "d": {
+      "item": "repalamod:dynamite"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_dynamite",
+    "count": 4
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "repalamod:blocks/dark_brown_calcite_stairs",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:dark_brown_calcite_stairs"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

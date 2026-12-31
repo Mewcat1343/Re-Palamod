@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:speed_orb"
+    },
+    {
+      "item": "repalamod:amethyst_stick"
+    },
+    {
+      "item": "repalamod:titane_stick"
+    },
+    {
+      "item": "repalamod:compressed_amethyst"
+    },
+    {
+      "item": "repalamod:compressed_titane"
+    }
+  ],
+  "result": {
+    "item": "repalamod:speed_stick"
+  }
+}

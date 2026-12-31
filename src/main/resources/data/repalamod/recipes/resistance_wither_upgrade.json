@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " d ",
+    "dxd",
+    " d "
+  ],
+  "key": {
+    "d": {
+      "item": "repalamod:wither_dust"
+    },
+    "x": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:resistance_wither_upgrade",
+    "count": 1
+  }
+}

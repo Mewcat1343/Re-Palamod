@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "repalamod:block/dead_wood",
+      "model": "repalamod:block/dead_woood",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "repalamod:block/dead_wood"
+      "model": "repalamod:block/dead_woood"
     },
     "axis=z": {
-      "model": "repalamod:block/dead_wood",
+      "model": "repalamod:block/dead_woood",
       "x": 90
     }
   }

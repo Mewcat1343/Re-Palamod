@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/decor/carved_wood_2_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/decor/carved_wood_2_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/decor/carved_wood_2"
+    }
+  }
+}

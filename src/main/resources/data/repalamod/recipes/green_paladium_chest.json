@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "ici",
+    "iii"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:green_paladium_ingot"
+    },
+    "c": {
+      "item": "repalamod:paladium_chest"
+    }
+  },
+  "result": {
+    "item": "repalamod:green_paladium_chest",
+    "count": 1
+  }
+}

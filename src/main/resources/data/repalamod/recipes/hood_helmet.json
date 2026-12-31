@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "w w"
+  ],
+  "key": {
+    "w": {
+      "item": "minecraft:black_wool"
+    }
+  },
+  "result": {
+    "item": "repalamod:hood_helmet",
+    "count": 1
+  }
+}

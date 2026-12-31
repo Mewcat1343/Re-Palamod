@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:maple_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:maple_stairs",
+    "count": 4
+  }
+}

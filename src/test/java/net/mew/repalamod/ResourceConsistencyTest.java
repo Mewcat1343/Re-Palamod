@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -36,29 +35,61 @@ class ResourceConsistencyTest {
     private static final Path DATA = RESOURCES.resolve("data");
     private static final Path MOD_DATA = DATA.resolve(MOD);
 
-    private static final Pattern REGISTER = Pattern.compile("(\\w+)\\s*=\\s*REGISTRY\\.register\\(\\s*\"([^\"]+)\"");
-    private static final Pattern BLOCK_ITEM = Pattern.compile("=\\s*block\\(\\s*RepalamodModBlocks\\.(\\w+)");
+    /** A line of the tables in ModBlocks and ModItems: "NAME = helper("id", ...". */
+    private static final Pattern TABLE_LINE = Pattern.compile("RegistryObject<\\w+> \\w+ = (?:\\w+\\.)?\\w+\\(\"([a-z0-9_]+)\"");
+    /** A line of the table of DecorBlocks: "helper("id");", with three more shapes when the name of the helper ends in "Set". */
+    private static final Pattern DECOR_LINE = Pattern.compile("(?m)^ {8}[a-z]+(Set)?\\(\"([a-z0-9_]+)\"\\);$");
+    private static final Pattern WOOD_SET = Pattern.compile("WoodSet\\.wood\\(\"(\\w+)\"\\)([^;]*);");
+    private static final Pattern METAL_SET = Pattern.compile("MetalSet\\.register\\(\"(\\w+)\"");
     private static final Pattern TAG_KEY = Pattern.compile(
-            "(ItemTags\\.create|BlockTags\\.create|TagKey\\.create)\\(([^;]*?)new ResourceLocation\\(\"" + MOD + "\",\\s*\"([^\"]+)\"\\)");
+            "(ItemTags\\.create|BlockTags\\.create|TagKey\\.create)\\(([^;]*?)RepalamodMod\\.id\\(\"([^\"]+)\"\\)");
     private static final Pattern TRANSLATABLE = Pattern.compile("translatable\\(\"([^\"]+)\"\\s*[,)]");
 
     /** Fluid blocks are never dropped, so they need no loot table. */
     private static final Set<String> FLUIDS = Set.of("angelic_water", "sulfuric_water");
+    /** Never dropped either. */
+    private static final Set<String> UNBREAKABLE = Set.of("vault", "metal_portal", "event_block", "outpost_totem");
     private static final Set<String> BLOCKS = new TreeSet<>();
     private static final Set<String> ITEMS = new TreeSet<>();
 
     @BeforeAll
     static void readRegistries() throws IOException {
-        Map<String, String> blockIds = new HashMap<>();
-        Matcher blocks = REGISTER.matcher(Files.readString(JAVA.resolve("init/RepalamodModBlocks.java")));
-        while (blocks.find()) blockIds.put(blocks.group(1), blocks.group(2));
-        BLOCKS.addAll(blockIds.values());
-
-        String itemSource = Files.readString(JAVA.resolve("init/RepalamodModItems.java"));
-        Matcher items = REGISTER.matcher(itemSource);
-        while (items.find()) ITEMS.add(items.group(2));
-        Matcher blockItems = BLOCK_ITEM.matcher(itemSource);
-        while (blockItems.find()) ITEMS.add(blockIds.get(blockItems.group(1)));
+        String blockSource = Files.readString(JAVA.resolve("registry/ModBlocks.java"));
+        TABLE_LINE.matcher(blockSource).results().forEach(line -> BLOCKS.add(line.group(1)));
+        METAL_SET.matcher(blockSource).results().forEach(set -> {
+            for (String shape : List.of("block", "stairs", "slab")) BLOCKS.add(set.group(1) + "_" + shape);
+        });
+        WOOD_SET.matcher(blockSource).results().forEach(set -> {
+            String name = set.group(1);
+            for (String shape : List.of("log", "wood", "planks", "stairs", "slab", "fence", "fencegate", "pressure_plate", "button")) {
+                BLOCKS.add(name + "_" + shape);
+            }
+            // the joinery of every wood
+            for (String shape : List.of("door", "trapdoor", "sign", "wall_sign")) BLOCKS.add(name + "_" + shape);
+            ITEMS.add(name + "_boat");
+            BLOCKS.add("stripped_" + name + "_log");
+            BLOCKS.add("stripped_" + name + "_wood");
+            if (set.group(2).contains(".leaves(")) BLOCKS.add(name + "_leaves");
+            if (set.group(2).contains(".shiny()")) {
+                BLOCKS.add("shiny_" + name + "_log");
+                BLOCKS.add("shiny_" + name + "_wood");
+            }
+        });
+        DECOR_LINE.matcher(Files.readString(JAVA.resolve("registry/DecorBlocks.java"))).results().forEach(line -> {
+            BLOCKS.add(line.group(2));
+            if (line.group(1) != null) for (String shape : List.of("slab", "stairs", "wall")) BLOCKS.add(line.group(2) + "_" + shape);
+        });
+        var drawers = Pattern.compile("DRAWERS = Stream\\.of\\(([^)]*)\\)").matcher(blockSource);
+        if (drawers.find()) Pattern.compile("\"(\\w+)\"").matcher(drawers.group(1)).results().forEach(wood -> BLOCKS.add(wood.group(1) + "_drawer"));
+        ITEMS.addAll(BLOCKS);
+        // the pots are named after the constants of their plants and have no item
+        var pots = Pattern.compile("POTTED = pots\\(([^)]*)\\)").matcher(blockSource);
+        if (pots.find()) for (String plant : pots.group(1).split(",\\s*")) BLOCKS.add("potted_" + plant.toLowerCase(java.util.Locale.ROOT));
+        ITEMS.removeAll(FLUIDS);
+        ITEMS.removeAll(Set.of("metal_portal", "event_block"));
+        ITEMS.removeIf(id -> id.endsWith("_wall_sign")); // the item of the standing one
+        ITEMS.removeIf(id -> id.endsWith("_crop")); // planted with their seeds
+        TABLE_LINE.matcher(Files.readString(JAVA.resolve("registry/ModItems.java"))).results().forEach(line -> ITEMS.add(line.group(1)));
 
         if (BLOCKS.size() < 100 || ITEMS.size() < 300) {
             fail("Registries not parsed: " + BLOCKS.size() + " blocks, " + ITEMS.size() + " items");
@@ -80,7 +111,7 @@ class ResourceConsistencyTest {
         JsonObject lang = lang();
         for (String id : BLOCKS) {
             require(errors, ASSETS.resolve("blockstates/" + id + ".json"), id + ": blockstate");
-            if (!FLUIDS.contains(id)) {
+            if (!FLUIDS.contains(id) && !UNBREAKABLE.contains(id) && !id.endsWith("_wall_sign")) {
                 require(errors, MOD_DATA.resolve("loot_tables/blocks/" + id + ".json"), id + ": loot table");
             }
             if (!lang.has("block." + MOD + "." + id)) errors.add(id + ": name in en_us");
@@ -178,7 +209,10 @@ class ResourceConsistencyTest {
             for (Path file : jsonFiles(MOD_DATA.resolve(folder))) {
                 walk(parse(file), (key, value) -> {
                     boolean item = key.equals("item") || key.equals("result") || key.equals("name");
-                    if (item && value.startsWith(MOD + ":") && !ITEMS.contains(strip(value))) {
+                    // the name of another loot table has a folder
+                    if (item && value.startsWith(MOD + ":") && value.contains("/")) {
+                        require(errors, MOD_DATA.resolve("loot_tables/" + strip(value) + ".json"), relative(file) + " -> " + value);
+                    } else if (item && value.startsWith(MOD + ":") && !ITEMS.contains(strip(value))) {
                         errors.add(relative(file) + " -> " + value);
                     }
                 });
@@ -210,6 +244,21 @@ class ResourceConsistencyTest {
         report("missing global loot modifiers", errors);
     }
 
+    /** The vanilla "ore" feature never places a vein of 1 or 2 blocks: such ores need "scattered_ore". */
+    @Test
+    void everyOreVeinCanAppear() throws IOException {
+        Set<String> tooSmall = new TreeSet<>();
+        try (Stream<Path> files = Files.list(MOD_DATA.resolve("worldgen/configured_feature"))) {
+            for (Path file : files.toList()) {
+                JsonObject feature = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+                if (feature.get("type").getAsString().equals("minecraft:ore") && feature.getAsJsonObject("config").get("size").getAsInt() < 3) {
+                    tooSmall.add(file.getFileName().toString());
+                }
+            }
+        }
+        if (!tooSmall.isEmpty()) fail("Ores that never generate: " + tooSmall);
+    }
+
     @Test
     void translationKeysUsedInCodeExist() throws IOException {
         Set<String> errors = new TreeSet<>();
@@ -217,7 +266,8 @@ class ResourceConsistencyTest {
         for (Path file : javaFiles()) {
             Matcher key = TRANSLATABLE.matcher(Files.readString(file));
             while (key.find()) {
-                if (!key.group(1).endsWith(".") && !lang.has(key.group(1))) {
+                // Minecraft translates its own keys.
+                if (!key.group(1).endsWith(".") && !key.group(1).contains(".minecraft.") && !lang.has(key.group(1))) {
                     errors.add(file.getFileName() + " -> " + key.group(1));
                 }
             }
@@ -244,7 +294,7 @@ class ResourceConsistencyTest {
             files.filter(file -> file.toString().endsWith(".json")).forEach(file -> {
                 String id = file.getFileName().toString().replace(".json", "");
                 // Extra item models such as "bow_pulling_0" are referenced by overrides, not registered.
-                if (!known.contains(id) && !id.matches(".*_(pulling_\\d|cast|charged)")) errors.add(relative(file));
+                if (!known.contains(id) && !id.matches(".*_(pulling_\\d|cast|charged|on|full)")) errors.add(relative(file));
             });
         }
     }

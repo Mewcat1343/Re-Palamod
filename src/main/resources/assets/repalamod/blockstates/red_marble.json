@@ -1,0 +1,54 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "repalamod:block/decor/red_marble_0"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_1"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_2"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_3"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_4"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_5"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_6"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_7"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_8"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_9"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_10"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_11"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_12"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_13"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_14"
+      },
+      {
+        "model": "repalamod:block/decor/red_marble_15"
+      }
+    ]
+  }
+}

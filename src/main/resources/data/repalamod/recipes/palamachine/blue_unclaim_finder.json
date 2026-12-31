@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:paladium_big_ring"
+    },
+    {
+      "item": "repalamod:findium_block"
+    },
+    {
+      "item": "repalamod:findium_block"
+    },
+    {
+      "item": "repalamod:red_unclaim_finder"
+    },
+    {
+      "item": "repalamod:red_unclaim_finder"
+    }
+  ],
+  "result": {
+    "item": "repalamod:blue_unclaim_finder"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ppp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:ostrya_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:ostrya_trapdoor",
+    "count": 2
+  }
+}

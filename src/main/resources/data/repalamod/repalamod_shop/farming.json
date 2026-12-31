@@ -1,0 +1,124 @@
+{
+  "icon": "minecraft:wheat",
+  "order": 2,
+  "entries": [
+    {
+      "item": "minecraft:wheat_seeds",
+      "buy": 4
+    },
+    {
+      "item": "minecraft:wheat",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:carrot",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:potato",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:beetroot_seeds",
+      "buy": 4
+    },
+    {
+      "item": "minecraft:beetroot",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:pumpkin",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:melon_slice",
+      "buy": 4,
+      "sell": 1
+    },
+    {
+      "item": "minecraft:sugar_cane",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:cactus",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:cocoa_beans",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:sweet_berries",
+      "buy": 4,
+      "sell": 1
+    },
+    {
+      "item": "minecraft:bamboo",
+      "buy": 4,
+      "sell": 1
+    },
+    {
+      "item": "minecraft:kelp",
+      "buy": 4,
+      "sell": 1
+    },
+    {
+      "item": "minecraft:apple",
+      "buy": 20,
+      "sell": 5
+    },
+    {
+      "item": "minecraft:brown_mushroom",
+      "buy": 12,
+      "sell": 3
+    },
+    {
+      "item": "minecraft:red_mushroom",
+      "buy": 12,
+      "sell": 3
+    },
+    {
+      "item": "minecraft:bone_meal",
+      "buy": 12
+    },
+    {
+      "item": "minecraft:honeycomb",
+      "buy": 40,
+      "sell": 10
+    },
+    {
+      "item": "minecraft:egg",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "repalamod:eggplant",
+      "sell": 10
+    },
+    {
+      "item": "repalamod:chervil",
+      "sell": 20
+    },
+    {
+      "item": "repalamod:kiwano",
+      "sell": 40
+    },
+    {
+      "item": "repalamod:orangeblue",
+      "sell": 80
+    }
+  ]
+}

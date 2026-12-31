@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:gold_masonry_bricks"
+  },
+  "result": "repalamod:gold_masonry_bricks_slab",
+  "count": 2
+}

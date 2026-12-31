@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  e",
+    " s ",
+    "b  "
+  ],
+  "key": {
+    "e": {
+      "item": "repalamod:endium_ingot"
+    },
+    "s": {
+      "item": "repalamod:iron_spear"
+    },
+    "b": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_spear",
+    "count": 1
+  }
+}

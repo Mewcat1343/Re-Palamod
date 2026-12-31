@@ -1,0 +1,20 @@
+{
+  "feature": "repalamod:tide_tower",
+  "placement": [
+    {
+      "type": "repalamod:profile_rate",
+      "rate": "dungeons"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 250
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

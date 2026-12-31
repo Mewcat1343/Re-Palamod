@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "repalamod:block/ultrasafe_front",
+    "side": "repalamod:block/ultrasafe_side",
+    "top": "repalamod:block/ultrasafe_side"
+  }
+}

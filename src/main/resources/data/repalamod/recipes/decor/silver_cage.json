@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/golden_masonry"
+  },
+  "result": "repalamod:silver_cage",
+  "count": 1
+}

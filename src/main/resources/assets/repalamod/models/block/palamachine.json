@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "repalamod:block/palamachine_side",
+    "side": "repalamod:block/palamachine_side",
+    "top": "repalamod:block/palamachine_top"
+  }
+}

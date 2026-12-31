@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=false": {
+      "model": "repalamod:block/xp_bush"
+    },
+    "ripe=true": {
+      "model": "repalamod:block/xp_bush_ripe"
+    }
+  }
+}

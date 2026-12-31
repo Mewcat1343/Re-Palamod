@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "repalamod:block/decor/medieval6",
+    "top": "repalamod:block/decor/medieval6",
+    "side": "repalamod:block/decor/medieval6"
+  }
+}

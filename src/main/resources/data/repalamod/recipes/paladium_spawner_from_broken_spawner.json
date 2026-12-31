@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ibi",
+    "bnb",
+    "ibi"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "b": {
+      "item": "minecraft:iron_bars"
+    },
+    "n": {
+      "item": "repalamod:broken_spawner"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_spawner",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:large_bricks_1"
+  },
+  "result": "repalamod:large_bricks_1_slab",
+  "count": 2
+}

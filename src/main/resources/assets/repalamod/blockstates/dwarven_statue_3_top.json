@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "repalamod:block/decor/dwarven_statue_3_top"
+    },
+    "facing=east": {
+      "model": "repalamod:block/decor/dwarven_statue_3_top",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "repalamod:block/decor/dwarven_statue_3_top",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "repalamod:block/decor/dwarven_statue_3_top",
+      "y": 270
+    }
+  }
+}

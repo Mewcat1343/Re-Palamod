@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b  ",
+    "i  ",
+    "ii "
+  ],
+  "key": {
+    "b": {
+      "item": "repalamod:compressed_titane"
+    },
+    "i": {
+      "item": "repalamod:titane_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_key",
+    "count": 1
+  }
+}

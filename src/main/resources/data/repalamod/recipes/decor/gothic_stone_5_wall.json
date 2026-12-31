@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:gothic_stone_5"
+  },
+  "result": "repalamod:gothic_stone_5_wall",
+  "count": 1
+}

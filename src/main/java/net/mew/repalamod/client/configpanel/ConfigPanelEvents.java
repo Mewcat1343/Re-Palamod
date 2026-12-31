@@ -1,6 +1,8 @@
 package net.mew.repalamod.client.configpanel;
 
-import net.mew.repalamod.config.ProfileDraft;
+import net.mew.repalamod.profile.Preset;
+import net.mew.repalamod.profile.Profile;
+import net.mew.repalamod.profile.Profiles;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraftforge.api.distmarker.Dist;
@@ -25,52 +27,47 @@ public final class ConfigPanelEvents {
         if (!(e.getScreen() instanceof CreateWorldScreen screen)) return;
         if (owner != screen) {
             owner = screen;
-            ProfileDraft.pending = new ProfileDraft();
-            panel = new ConfigPanel(ProfileDraft.pending);
+            Profile.Draft draft = Preset.CLASSIC.draft();
+            Profiles.setPending(draft);
+            panel = new ConfigPanel(draft);
         }
         panel.layout(screen.width, screen.height);
     }
 
     @SubscribeEvent
     public static void onRender(ScreenEvent.Render.Post e) {
-        if (!ours(e.getScreen())) return;
-        if (panel.needsLayout(e.getScreen().width, e.getScreen().height)) {
-            panel.layout(e.getScreen().width, e.getScreen().height);
-        }
-        panel.render(e.getGuiGraphics(), e.getMouseX(), e.getMouseY(), e.getPartialTick());
+        if (ours(e.getScreen())) panel.render(e.getGuiGraphics(), e.getMouseX(), e.getMouseY());
     }
 
     @SubscribeEvent
     public static void onPress(ScreenEvent.MouseButtonPressed.Pre e) {
-        if (ours(e.getScreen()) && panel.mouseClicked(e.getMouseX(), e.getMouseY(), e.getButton())) {
-            e.setCanceled(true);
-        }
+        if (ours(e.getScreen()) && panel.mouseClicked(e.getMouseX(), e.getMouseY(), e.getButton())) e.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onRelease(ScreenEvent.MouseButtonReleased.Pre e) {
-        if (ours(e.getScreen()) && panel.mouseReleased(e.getMouseX(), e.getMouseY(), e.getButton())) {
-            e.setCanceled(true);
-        }
+        if (ours(e.getScreen()) && panel.mouseReleased()) e.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onDrag(ScreenEvent.MouseDragged.Pre e) {
-        if (ours(e.getScreen())
-                && panel.mouseDragged(e.getMouseX(), e.getMouseY(), e.getMouseButton(), e.getDragX(), e.getDragY())) {
-            e.setCanceled(true);
-        }
+        if (ours(e.getScreen()) && panel.mouseDragged(e.getMouseX(), e.getMouseY())) e.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onScroll(ScreenEvent.MouseScrolled.Pre e) {
-        if (ours(e.getScreen()) && panel.blocks(e.getMouseX(), e.getMouseY())) e.setCanceled(true);
+        if (ours(e.getScreen()) && panel.scroll(e.getScrollDelta())) e.setCanceled(true);
+    }
+
+    /** Nothing reaches the screen under the panel: the name of the world must not change while it is hidden. */
+    @SubscribeEvent
+    public static void onKey(ScreenEvent.KeyPressed.Pre e) {
+        if (!ours(e.getScreen())) return;
+        if (e.getKeyCode() == GLFW.GLFW_KEY_ESCAPE ? panel.closeOnEscape() : panel.covers()) e.setCanceled(true);
     }
 
     @SubscribeEvent
-    public static void onKey(ScreenEvent.KeyPressed.Pre e) {
-        if (ours(e.getScreen()) && e.getKeyCode() == GLFW.GLFW_KEY_ESCAPE && panel.closeOnEscape()) {
-            e.setCanceled(true);
-        }
+    public static void onType(ScreenEvent.CharacterTyped.Pre e) {
+        if (ours(e.getScreen()) && panel.covers()) e.setCanceled(true);
     }
 }

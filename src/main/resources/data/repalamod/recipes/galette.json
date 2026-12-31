@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "ese"
+  ],
+  "key": {
+    "w": {
+      "item": "minecraft:wheat"
+    },
+    "e": {
+      "item": "minecraft:egg"
+    },
+    "s": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "result": {
+    "item": "repalamod:galette",
+    "count": 2
+  }
+}

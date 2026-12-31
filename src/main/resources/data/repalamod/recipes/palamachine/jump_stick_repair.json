@@ -1,0 +1,25 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:jump_stick"
+    },
+    {
+      "item": "repalamod:titane_stick"
+    },
+    {
+      "item": "repalamod:titane_stick"
+    },
+    {
+      "item": "repalamod:slimepad"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:jump_stick"
+  },
+  "max_repairs": 5
+}

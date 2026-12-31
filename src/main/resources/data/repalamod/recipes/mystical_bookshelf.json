@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aba",
+    "bfb",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "b": {
+      "item": "minecraft:bookshelf"
+    },
+    "f": {
+      "item": "repalamod:findium"
+    }
+  },
+  "result": {
+    "item": "repalamod:mystical_bookshelf",
+    "count": 1
+  }
+}

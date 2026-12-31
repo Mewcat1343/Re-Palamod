@@ -1,0 +1,122 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "repalamod:item/god_pickaxe_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "repalamod:level": 0.099
+      },
+      "model": "repalamod:item/states/god_pickaxe_1"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.149
+      },
+      "model": "repalamod:item/states/god_pickaxe_2"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.199
+      },
+      "model": "repalamod:item/states/god_pickaxe_3"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.249
+      },
+      "model": "repalamod:item/states/god_pickaxe_4"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.299
+      },
+      "model": "repalamod:item/states/god_pickaxe_5"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.349
+      },
+      "model": "repalamod:item/states/god_pickaxe_6"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.399
+      },
+      "model": "repalamod:item/states/god_pickaxe_7"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.449
+      },
+      "model": "repalamod:item/states/god_pickaxe_8"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.499
+      },
+      "model": "repalamod:item/states/god_pickaxe_9"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.549
+      },
+      "model": "repalamod:item/states/god_pickaxe_10"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.599
+      },
+      "model": "repalamod:item/states/god_pickaxe_11"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.649
+      },
+      "model": "repalamod:item/states/god_pickaxe_12"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.699
+      },
+      "model": "repalamod:item/states/god_pickaxe_13"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.749
+      },
+      "model": "repalamod:item/states/god_pickaxe_14"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.799
+      },
+      "model": "repalamod:item/states/god_pickaxe_15"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.849
+      },
+      "model": "repalamod:item/states/god_pickaxe_16"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.899
+      },
+      "model": "repalamod:item/states/god_pickaxe_17"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.949
+      },
+      "model": "repalamod:item/states/god_pickaxe_18"
+    },
+    {
+      "predicate": {
+        "repalamod:level": 0.999
+      },
+      "model": "repalamod:item/states/god_pickaxe_19"
+    }
+  ]
+}

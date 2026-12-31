@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "repalamod:maple_planks"
+    }
+  ],
+  "result": {
+    "item": "repalamod:maple_button",
+    "count": 1
+  }
+}

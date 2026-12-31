@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:sword_pattern"
+  },
+  "metal": "amethyst",
+  "cost": 2,
+  "result": {
+    "item": "repalamod:amethyst_sword_head"
+  }
+}

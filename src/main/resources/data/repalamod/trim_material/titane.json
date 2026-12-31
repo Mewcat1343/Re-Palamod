@@ -1,0 +1,9 @@
+{
+  "asset_name": "repalamod_titane",
+  "description": {
+    "color": "#A9AEB8",
+    "translate": "trim_material.repalamod.titane"
+  },
+  "ingredient": "repalamod:titane_ingot",
+  "item_model_index": 0.05
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "hah",
+    "sfs",
+    "hsh"
+  ],
+  "key": {
+    "h": {
+      "item": "repalamod:paladium_heart"
+    },
+    "a": {
+      "item": "repalamod:compressed_amethyst"
+    },
+    "s": {
+      "item": "repalamod:paladium_stick"
+    },
+    "f": {
+      "item": "repalamod:findium"
+    }
+  },
+  "result": {
+    "item": "repalamod:crusher",
+    "count": 1
+  }
+}

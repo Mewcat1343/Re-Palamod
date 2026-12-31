@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b  ",
+    "i  ",
+    "ii "
+  ],
+  "key": {
+    "b": {
+      "item": "repalamod:compressed_endium"
+    },
+    "i": {
+      "item": "repalamod:endium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_key",
+    "count": 1
+  }
+}

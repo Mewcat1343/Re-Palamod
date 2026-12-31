@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/medieval"
+  },
+  "result": "repalamod:medieval_plaster_1",
+  "count": 1
+}

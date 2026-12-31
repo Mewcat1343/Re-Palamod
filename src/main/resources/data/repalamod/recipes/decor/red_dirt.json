@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/ground"
+  },
+  "result": "repalamod:red_dirt",
+  "count": 1
+}

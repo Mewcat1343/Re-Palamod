@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "psp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:corrupted_powder"
+    },
+    "s": {
+      "item": "repalamod:legendary_stone_random"
+    }
+  },
+  "result": {
+    "item": "repalamod:corrupted_legendary_stone",
+    "count": 1
+  }
+}

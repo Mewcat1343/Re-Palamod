@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "repalamod:block/mining_gate"
+    },
+    "facing=east": {
+      "model": "repalamod:block/mining_gate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "repalamod:block/mining_gate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "repalamod:block/mining_gate",
+      "y": 270
+    }
+  }
+}

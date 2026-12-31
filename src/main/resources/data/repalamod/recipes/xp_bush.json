@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbb",
+    "bxb",
+    "bbb"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:sweet_berries"
+    },
+    "x": {
+      "item": "minecraft:experience_bottle"
+    }
+  },
+  "result": {
+    "item": "repalamod:xp_bush",
+    "count": 1
+  }
+}

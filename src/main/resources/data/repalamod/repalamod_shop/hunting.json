@@ -1,0 +1,125 @@
+{
+  "icon": "minecraft:bone",
+  "order": 3,
+  "entries": [
+    {
+      "item": "minecraft:rotten_flesh",
+      "sell": 1
+    },
+    {
+      "item": "minecraft:bone",
+      "buy": 40,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:string",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:spider_eye",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "buy": 40,
+      "sell": 10
+    },
+    {
+      "item": "minecraft:leather",
+      "buy": 40,
+      "sell": 10
+    },
+    {
+      "item": "minecraft:feather",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:ink_sac",
+      "buy": 12,
+      "sell": 3
+    },
+    {
+      "item": "minecraft:glow_ink_sac",
+      "buy": 40,
+      "sell": 10
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "buy": 40,
+      "sell": 10
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "buy": 100,
+      "sell": 25
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "buy": 100,
+      "sell": 25
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "buy": 80,
+      "sell": 15
+    },
+    {
+      "item": "minecraft:ghast_tear",
+      "buy": 400,
+      "sell": 100
+    },
+    {
+      "item": "minecraft:phantom_membrane",
+      "buy": 80,
+      "sell": 20
+    },
+    {
+      "item": "minecraft:rabbit_hide",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "minecraft:rabbit_foot",
+      "buy": 200,
+      "sell": 50
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "buy": 20,
+      "sell": 5
+    },
+    {
+      "item": "minecraft:shulker_shell",
+      "buy": 3000,
+      "sell": 400
+    },
+    {
+      "item": "minecraft:cod",
+      "buy": 12,
+      "sell": 3
+    },
+    {
+      "item": "minecraft:salmon",
+      "buy": 12,
+      "sell": 3
+    },
+    {
+      "item": "minecraft:tropical_fish",
+      "buy": 40,
+      "sell": 10
+    },
+    {
+      "item": "minecraft:pufferfish",
+      "buy": 40,
+      "sell": 10
+    }
+  ]
+}

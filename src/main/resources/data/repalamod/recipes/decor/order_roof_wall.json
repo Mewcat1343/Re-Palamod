@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:order_roof"
+  },
+  "result": "repalamod:order_roof_wall",
+  "count": 1
+}

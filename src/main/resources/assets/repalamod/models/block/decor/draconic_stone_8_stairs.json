@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/draconic_stone_8",
+    "top": "repalamod:block/decor/draconic_stone_8",
+    "side": "repalamod:block/decor/draconic_stone_8"
+  }
+}

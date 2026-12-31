@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:dead_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:dead_slab",
+    "count": 3
+  }
+}

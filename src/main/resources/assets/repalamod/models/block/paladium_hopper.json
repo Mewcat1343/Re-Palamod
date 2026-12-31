@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/hopper",
+  "textures": {
+    "particle": "repalamod:block/paladium_hopper_outside",
+    "top": "repalamod:block/paladium_hopper_top",
+    "side": "repalamod:block/paladium_hopper_outside",
+    "inside": "repalamod:block/paladium_hopper_inside"
+  }
+}

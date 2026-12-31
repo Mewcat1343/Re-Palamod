@@ -2,5 +2,13 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "repalamod:item/capture_stone_empty"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "repalamod:full": 1
+      },
+      "model": "repalamod:item/capture_stone_full"
+    }
+  ]
 }

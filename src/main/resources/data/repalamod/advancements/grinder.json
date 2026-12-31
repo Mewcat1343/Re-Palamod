@@ -1,0 +1,34 @@
+{
+  "parent": "repalamod:paladium",
+  "display": {
+    "icon": {
+      "item": "repalamod:grinder_block"
+    },
+    "title": {
+      "translate": "advancements.repalamod.grinder.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.grinder.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:grinder_block"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

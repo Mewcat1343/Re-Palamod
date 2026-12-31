@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lcl",
+    "f f",
+    "g g"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "c": {
+      "item": "repalamod:titane_armor_leggings"
+    },
+    "f": {
+      "item": "minecraft:sugar"
+    },
+    "g": {
+      "item": "repalamod:green_paladium_nugget"
+    }
+  },
+  "result": {
+    "item": "repalamod:travel_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:imperfect_purifite"
+    },
+    {
+      "item": "repalamod:imperfect_purifite"
+    },
+    {
+      "item": "repalamod:imperfect_purifite"
+    },
+    {
+      "item": "repalamod:amethyst_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:medium_purifite",
+    "count": 1
+  }
+}

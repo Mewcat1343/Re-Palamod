@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " p ",
+    "ptp",
+    " p "
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:pink_dye"
+    },
+    "t": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "result": {
+    "item": "repalamod:kawaii_tnt",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ppp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:water_birch_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:water_birch_trapdoor",
+    "count": 2
+  }
+}

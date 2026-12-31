@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:rare_rune_fragment"
+    }
+  },
+  "result": {
+    "item": "repalamod:rare_rune",
+    "count": 1
+  }
+}

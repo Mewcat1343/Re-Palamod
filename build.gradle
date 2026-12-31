@@ -12,7 +12,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 // In-game tests ("/test runall" in the dev client). Kept out of the published jar.
 sourceSets {
     gametest {
-        compileClasspath += sourceSets.main.output
+        compileClasspath += sourceSets.main.output + configurations.compileClasspath // JEI, for the photos of its pages
         runtimeClasspath += sourceSets.main.output
     }
 }
@@ -26,6 +26,11 @@ legacyForge {
         }
         server {
             server()
+        }
+        // every game test on a dedicated server, without a window
+        gameTestServer {
+            type = "gameTestServer"
+            gameDirectory = file('run/gametest')
         }
 
         configureEach {

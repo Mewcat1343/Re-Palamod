@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "repalamod:deepslate_random_ore",
+  "step": "underground_ores"
+}

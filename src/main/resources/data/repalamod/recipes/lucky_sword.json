@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " l ",
+    "lpl",
+    " g "
+  ],
+  "key": {
+    "l": {
+      "item": "repalamod:lucky_drawer"
+    },
+    "p": {
+      "item": "repalamod:paladium_sword"
+    },
+    "g": {
+      "item": "minecraft:gold_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:lucky_sword",
+    "count": 1
+  }
+}

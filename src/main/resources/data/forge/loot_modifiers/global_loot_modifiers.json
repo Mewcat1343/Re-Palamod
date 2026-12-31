@@ -1,4 +1,19 @@
 {
   "replace": false,
-  "entries": [ "repalamod:auto_smelt" ]
+  "entries": [
+    "repalamod:auto_smelt",
+    "repalamod:eggplant_seeds",
+    "repalamod:chervil_seeds",
+    "repalamod:kiwano_seeds",
+    "repalamod:orangeblue_seeds",
+    "repalamod:wing_from_phantom",
+    "repalamod:tusk_from_hoglin",
+    "repalamod:wither_dust_from_wither",
+    "repalamod:crab_egg_from_fishing",
+    "repalamod:moon_piece_from_phantom",
+    "repalamod:parasite_from_endermite",
+    "repalamod:parasite_from_silverfish",
+    "repalamod:skull_from_wither_skeleton",
+    "repalamod:skull_fragment_from_wither_skeleton"
+  ]
 }

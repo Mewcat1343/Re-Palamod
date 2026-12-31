@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b  ",
+    "i  ",
+    "ii "
+  ],
+  "key": {
+    "b": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "i": {
+      "item": "repalamod:paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_key",
+    "count": 1
+  }
+}

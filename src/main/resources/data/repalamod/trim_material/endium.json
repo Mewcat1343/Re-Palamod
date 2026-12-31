@@ -1,0 +1,9 @@
+{
+  "asset_name": "repalamod_endium",
+  "description": {
+    "color": "#3B3BD6",
+    "translate": "trim_material.repalamod.endium"
+  },
+  "ingredient": "repalamod:endium_ingot",
+  "item_model_index": 0.05
+}

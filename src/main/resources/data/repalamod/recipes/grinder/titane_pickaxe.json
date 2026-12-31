@@ -1,0 +1,17 @@
+{
+  "type": "repalamod:grinder_assembly",
+  "head": {
+    "item": "repalamod:titane_pickaxe_head"
+  },
+  "handle": [
+    {
+      "item": "repalamod:titane_stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "item": "repalamod:titane_pickaxe"
+  }
+}

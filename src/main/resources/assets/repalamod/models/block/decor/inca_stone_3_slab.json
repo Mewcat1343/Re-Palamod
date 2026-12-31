@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "repalamod:block/decor/inka3",
+    "top": "repalamod:block/decor/inka3",
+    "side": "repalamod:block/decor/inka3"
+  }
+}

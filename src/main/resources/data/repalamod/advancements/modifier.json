@@ -1,0 +1,41 @@
+{
+  "parent": "repalamod:grinder",
+  "display": {
+    "icon": {
+      "item": "repalamod:fortune_modifier"
+    },
+    "title": {
+      "translate": "advancements.repalamod.modifier.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.modifier.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:auto_repair_modifier",
+              "repalamod:flame_modifier",
+              "repalamod:smelt_modifier",
+              "repalamod:knockback_modifier",
+              "repalamod:speed_modifier",
+              "repalamod:fortune_modifier",
+              "repalamod:damage_modifier",
+              "repalamod:more_upgrade_modifier"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

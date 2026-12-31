@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:legacy_paladium"
+  },
+  "result": "repalamod:compressed_paladium",
+  "count": 1
+}

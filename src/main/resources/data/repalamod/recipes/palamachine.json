@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "scs",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stone"
+    },
+    "c": {
+      "item": "repalamod:compressed_paladium"
+    }
+  },
+  "result": {
+    "item": "repalamod:palamachine",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "repalamod:maple_log"
+      },
+      {
+        "item": "repalamod:maple_wood"
+      },
+      {
+        "item": "repalamod:stripped_maple_log"
+      },
+      {
+        "item": "repalamod:stripped_maple_wood"
+      },
+      {
+        "item": "repalamod:shiny_maple_log"
+      },
+      {
+        "item": "repalamod:shiny_maple_wood"
+      }
+    ]
+  ],
+  "result": {
+    "item": "repalamod:maple_planks",
+    "count": 4
+  }
+}

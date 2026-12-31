@@ -2,6 +2,10 @@
   "feature": "repalamod:xp_ore",
   "placement": [
     {
+      "type": "repalamod:profile_rate",
+      "rate": "xp_ore"
+    },
+    {
       "type": "minecraft:count",
       "count": 6
     },

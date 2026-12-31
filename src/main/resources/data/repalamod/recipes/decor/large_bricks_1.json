@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/masonry"
+  },
+  "result": "repalamod:large_bricks_1",
+  "count": 1
+}

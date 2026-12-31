@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:amethyst_ingot",
+    "repalamod:titane_ingot",
+    "repalamod:paladium_ingot",
+    "repalamod:green_paladium_ingot",
+    "repalamod:endium_ingot"
+  ]
+}

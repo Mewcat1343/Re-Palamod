@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "x x"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:mixed_endium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:mixed_endium_helmet",
+    "count": 1
+  }
+}

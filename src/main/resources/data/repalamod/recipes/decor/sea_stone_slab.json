@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:sea_stone"
+  },
+  "result": "repalamod:sea_stone_slab",
+  "count": 2
+}

@@ -1,0 +1,39 @@
+{
+  "parent": "repalamod:boss_key",
+  "display": {
+    "icon": {
+      "item": "repalamod:talikus_key"
+    },
+    "title": {
+      "translate": "advancements.repalamod.talikus.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.talikus.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "repalamod:talikus"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

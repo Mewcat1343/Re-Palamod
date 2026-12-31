@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "nbn",
+    "bsb",
+    "nbn"
+  ],
+  "key": {
+    "n": {
+      "item": "repalamod:endium_nugget"
+    },
+    "b": {
+      "item": "repalamod:endium_portal_block"
+    },
+    "s": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_portal_heart",
+    "count": 1
+  }
+}

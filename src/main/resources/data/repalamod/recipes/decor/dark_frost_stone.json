@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/frost_stone"
+  },
+  "result": "repalamod:dark_frost_stone",
+  "count": 1
+}

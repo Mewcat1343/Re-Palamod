@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#repalamod:has_snails",
+  "spawners": {
+    "type": "repalamod:snail",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

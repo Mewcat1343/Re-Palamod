@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:dark_orcish_rock"
+  },
+  "result": "repalamod:dark_orcish_rock_stairs",
+  "count": 1
+}

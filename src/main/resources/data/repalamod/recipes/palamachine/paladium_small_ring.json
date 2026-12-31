@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:paladium_small_ring"
+  }
+}

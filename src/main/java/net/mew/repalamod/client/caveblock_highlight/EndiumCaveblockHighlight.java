@@ -6,14 +6,12 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.mew.repalamod.registry.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
@@ -35,8 +33,6 @@ import java.util.List;
 
 @Mod.EventBusSubscriber(modid = "repalamod", value = Dist.CLIENT)
 public final class EndiumCaveblockHighlight {
-    private static final TagKey<Block> CAVEBLOCK =
-            TagKey.create(Registries.BLOCK, new ResourceLocation("repalamod", "endium_cave_block"));
     private static final int RANGE = 32;
     private static final int REFRESH_TICKS = 10;
     private static final int MAX_OUTLINES = 256;
@@ -96,7 +92,7 @@ public final class EndiumCaveblockHighlight {
             if (cursor.equals(target)) continue;
             BlockState state = level.getBlockState(cursor);
             if (state.isAir()) continue;
-            if (state.is(CAVEBLOCK)) {
+            if (state.is(ModTags.ENDIUM_CAVE_BLOCK)) {
                 throughCaveblock = true;
             } else if (state.canOcclude()) {
                 return false;

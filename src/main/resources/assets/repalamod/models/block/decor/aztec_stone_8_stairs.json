@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/aztec8",
+    "top": "repalamod:block/decor/aztec8",
+    "side": "repalamod:block/decor/aztec8"
+  }
+}

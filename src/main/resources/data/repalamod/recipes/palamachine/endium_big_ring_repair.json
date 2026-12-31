@@ -1,0 +1,24 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:endium_big_ring"
+    },
+    {
+      "item": "repalamod:compressed_paladium"
+    },
+    {
+      "item": "repalamod:compressed_paladium"
+    },
+    {
+      "item": "repalamod:compressed_endium"
+    },
+    {
+      "item": "repalamod:compressed_endium"
+    }
+  ],
+  "result": {
+    "item": "repalamod:endium_big_ring"
+  }
+}

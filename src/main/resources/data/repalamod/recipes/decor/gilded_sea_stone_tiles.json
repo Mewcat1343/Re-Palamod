@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/sea_stone"
+  },
+  "result": "repalamod:gilded_sea_stone_tiles",
+  "count": 1
+}

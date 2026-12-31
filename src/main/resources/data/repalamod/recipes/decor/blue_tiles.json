@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/tiles"
+  },
+  "result": "repalamod:blue_tiles",
+  "count": 1
+}

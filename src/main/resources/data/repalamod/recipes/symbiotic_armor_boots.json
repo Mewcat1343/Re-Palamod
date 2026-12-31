@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "x x",
+    "x x"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:symbiotium"
+    }
+  },
+  "result": {
+    "item": "repalamod:symbiotic_armor_boots",
+    "count": 1
+  }
+}

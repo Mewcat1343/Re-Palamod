@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:axe_pattern"
+  },
+  "metal": "paladium",
+  "cost": 3,
+  "result": {
+    "item": "repalamod:paladium_axe_head"
+  }
+}

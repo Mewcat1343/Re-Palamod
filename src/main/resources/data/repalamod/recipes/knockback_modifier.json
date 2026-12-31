@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "xcx",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "c": {
+      "item": "repalamod:knockback_orb"
+    }
+  },
+  "result": {
+    "item": "repalamod:knockback_modifier",
+    "count": 1
+  }
+}

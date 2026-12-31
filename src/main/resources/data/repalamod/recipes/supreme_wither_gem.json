@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " e ",
+    "gpg",
+    " e "
+  ],
+  "key": {
+    "e": {
+      "item": "repalamod:endium_ingot"
+    },
+    "g": {
+      "item": "repalamod:wither_gem"
+    },
+    "p": {
+      "item": "repalamod:predator_wither_gem"
+    }
+  },
+  "result": {
+    "item": "repalamod:supreme_wither_gem",
+    "count": 1
+  }
+}

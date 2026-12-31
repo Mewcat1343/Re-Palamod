@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:dwarven_tiles"
+  },
+  "result": "repalamod:dwarven_tiles_wall",
+  "count": 1
+}

@@ -2,6 +2,10 @@
   "feature": "repalamod:trixium_ore",
   "placement": [
     {
+      "type": "repalamod:profile_rate",
+      "rate": "trixium_ore"
+    },
+    {
       "type": "minecraft:count",
       "count": 7
     },

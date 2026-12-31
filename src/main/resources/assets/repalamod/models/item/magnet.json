@@ -2,5 +2,13 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "repalamod:item/magnet"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "repalamod:on": 1
+      },
+      "model": "repalamod:item/magnet_on"
+    }
+  ]
 }

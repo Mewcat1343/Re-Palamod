@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/ground"
+  },
+  "result": "repalamod:patchy_grass_block",
+  "count": 1
+}

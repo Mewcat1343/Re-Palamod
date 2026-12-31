@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/crystal_lamps"
+  },
+  "result": "repalamod:orange_crystal_lamp",
+  "count": 1
+}

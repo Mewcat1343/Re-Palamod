@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:job",
+  "display": {
+    "icon": {
+      "item": "repalamod:parchment"
+    },
+    "title": {
+      "translate": "advancements.repalamod.contract.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.contract.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

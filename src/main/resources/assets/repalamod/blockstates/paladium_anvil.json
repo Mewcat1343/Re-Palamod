@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "repalamod:block/paladium_anvil"
+    },
+    "facing=west": {
+      "model": "repalamod:block/paladium_anvil",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "repalamod:block/paladium_anvil",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "repalamod:block/paladium_anvil",
+      "y": 270
+    }
+  }
+}

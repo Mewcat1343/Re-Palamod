@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:sword_pattern"
+  },
+  "metal": "paladium",
+  "cost": 2,
+  "result": {
+    "item": "repalamod:paladium_sword_head"
+  }
+}

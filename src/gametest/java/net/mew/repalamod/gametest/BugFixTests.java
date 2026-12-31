@@ -1,14 +1,16 @@
 package net.mew.repalamod.gametest;
 
-import net.mew.repalamod.grinder.GrinderBlockEntity;
-import net.mew.repalamod.grinder.GrinderRecipes;
-import net.mew.repalamod.grinder.GrinderStructure;
-import net.mew.repalamod.init.RepalamodModBlocks;
-import net.mew.repalamod.init.RepalamodModItems;
-import net.mew.repalamod.modifier.Modifier;
-import net.mew.repalamod.modifier.Modifiers;
-import net.mew.repalamod.palafurnace.PalafurnaceBlockEntity;
-import net.mew.repalamod.procedures.ArmorEffects;
+import net.mew.repalamod.content.grinder.GrinderBlockEntity;
+import net.mew.repalamod.content.grinder.GrinderMetal;
+import net.mew.repalamod.content.grinder.GrinderRecipes;
+import net.mew.repalamod.content.grinder.GrinderStructure;
+import net.mew.repalamod.content.grinder.GrindingRecipe;
+import net.mew.repalamod.content.modifier.Modifier;
+import net.mew.repalamod.content.modifier.Modifiers;
+import net.mew.repalamod.content.furnace.PalafurnaceBlockEntity;
+import net.mew.repalamod.content.armor.ArmorEffects;
+import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -46,6 +48,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 import com.mojang.authlib.GameProfile;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -64,14 +67,14 @@ public class BugFixTests {
     public static void vanillaAxeAndButtonTagsLoad(GameTestHelper helper) {
         check(Blocks.OAK_LOG.defaultBlockState().is(BlockTags.MINEABLE_WITH_AXE), "oak logs are not mineable with an axe");
         check(Blocks.OAK_BUTTON.defaultBlockState().is(BlockTags.WOODEN_BUTTONS), "the vanilla wooden_buttons tag is empty");
-        check(state(RepalamodModBlocks.JACARANDA_BUTTON).is(BlockTags.WOODEN_BUTTONS), "jacaranda button is not a wooden button");
+        check(state(ModBlocks.JACARANDA.button()).is(BlockTags.WOODEN_BUTTONS), "jacaranda button is not a wooden button");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void moddedPlanksWorkInVanillaRecipes(GameTestHelper helper) {
         TransientCraftingContainer grid = new TransientCraftingContainer(player(helper).inventoryMenu, 2, 2);
-        for (int slot = 0; slot < 4; slot++) grid.setItem(slot, stack(RepalamodModItems.MAPLE_PLANKS));
+        for (int slot = 0; slot < 4; slot++) grid.setItem(slot, new ItemStack(ModBlocks.MAPLE.planks().get()));
         ItemStack result = helper.getLevel().getRecipeManager()
                 .getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel())
                 .map(recipe -> recipe.assemble(grid, helper.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
@@ -81,8 +84,8 @@ public class BugFixTests {
 
     @GameTest(template = EMPTY)
     public static void hardBlocksNeedTheRightTool(GameTestHelper helper) {
-        for (RegistryObject<Block> block : List.of(RepalamodModBlocks.TITANE_BLOCK, RepalamodModBlocks.DEEPSLATE_PALADIUM_ORE,
-                RepalamodModBlocks.TRIXIUM_ORE, RepalamodModBlocks.GRINDER_CASING_BLOCK)) {
+        for (RegistryObject<Block> block : List.of(ModBlocks.TITANE_SET.block(), ModBlocks.DEEPSLATE_PALADIUM_ORE,
+                ModBlocks.TRIXIUM_ORE, ModBlocks.GRINDER_CASING_BLOCK)) {
             check(!new ItemStack(Items.WOODEN_PICKAXE).isCorrectToolForDrops(state(block)), block.getId() + " drops with a wooden pickaxe");
             check(new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(state(block)), block.getId() + " never drops");
         }
@@ -93,14 +96,14 @@ public class BugFixTests {
 
     @GameTest(template = EMPTY)
     public static void hammerMinesThreeByThree(GameTestHelper helper) {
-        mine(helper, stack(RepalamodModItems.PALADIUM_HAMMER));
+        mine(helper, stack(ModItems.PALADIUM_HAMMER));
         check(countStone(helper) == 125 - 9, "blocks mined: " + (125 - countStone(helper)));
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void greenHammerMinesThreeDeep(GameTestHelper helper) {
-        mine(helper, stack(RepalamodModItems.GREEN_PALADIUM_HAMMER));
+        mine(helper, stack(ModItems.GREEN_PALADIUM_HAMMER));
         check(countStone(helper) == 125 - 27, "blocks mined: " + (125 - countStone(helper)));
         helper.succeed();
     }
@@ -113,7 +116,7 @@ public class BugFixTests {
         };
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, false, BlockEvent.BreakEvent.class, claim);
         try {
-            mine(helper, stack(RepalamodModItems.PALADIUM_HAMMER));
+            mine(helper, stack(ModItems.PALADIUM_HAMMER));
         } finally {
             MinecraftForge.EVENT_BUS.unregister(claim);
         }
@@ -124,15 +127,14 @@ public class BugFixTests {
     @GameTest(template = EMPTY)
     public static void everyModifierMatchesAnItem(GameTestHelper helper) {
         for (Modifier modifier : Modifier.values()) {
-            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("repalamod", modifier.itemPath));
-            check(item != null && Modifier.of(new ItemStack(item)) == modifier, "no item for the modifier " + modifier);
+            check(Modifier.of(new ItemStack(modifier.item())) == modifier, "no item for the modifier " + modifier);
         }
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void modifiersActAsEnchantments(GameTestHelper helper) {
-        for (RegistryObject<Item> tool : List.of(RepalamodModItems.PALADIUM_HAMMER, RepalamodModItems.TITANE_EXCAVATOR)) {
+        for (RegistryObject<Item> tool : List.of(ModItems.PALADIUM_HAMMER, ModItems.TITANE_EXCAVATOR)) {
             ItemStack stack = stack(tool);
             Modifiers.add(stack, Modifier.FORTUNE);
             Modifiers.add(stack, Modifier.SPEED);
@@ -146,7 +148,7 @@ public class BugFixTests {
 
     @GameTest(template = EMPTY)
     public static void smeltModifierSmeltsDrops(GameTestHelper helper) {
-        ItemStack hammer = stack(RepalamodModItems.PALADIUM_HAMMER);
+        ItemStack hammer = stack(ModItems.PALADIUM_HAMMER);
         List<ItemStack> raw = Block.getDrops(Blocks.IRON_ORE.defaultBlockState(), helper.getLevel(), helper.absolutePos(CENTER), null, null, hammer);
         check(raw.size() == 1 && raw.get(0).is(Items.RAW_IRON), "without the modifier: " + raw);
         Modifiers.add(hammer, Modifier.SMELT);
@@ -157,7 +159,7 @@ public class BugFixTests {
 
     @GameTest(template = EMPTY)
     public static void endiumAxeIsAnAxe(GameTestHelper helper) {
-        ItemStack axe = stack(RepalamodModItems.ENDIUM_AXE);
+        ItemStack axe = stack(ModItems.ENDIUM_AXE);
         check(axe.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState()) > 10, "slow on wood");
         check(axe.getDestroySpeed(Blocks.STONE.defaultBlockState()) == 1, "still mines stone like a pickaxe");
         helper.succeed();
@@ -168,7 +170,7 @@ public class BugFixTests {
         ServerPlayer player = player(helper);
         player.moveTo(Vec3.atCenterOf(helper.absolutePos(CENTER)));
         player.getInventory().add(new ItemStack(Items.ARROW, 2));
-        ItemStack bow = stack(RepalamodModItems.PALADIUM_BOW);
+        ItemStack bow = stack(ModItems.PALADIUM_BOW);
         bow.enchant(Enchantments.POWER_ARROWS, 5);
         bow.enchant(Enchantments.INFINITY_ARROWS, 1);
         bow.releaseUsing(helper.getLevel(), player, bow.getUseDuration() - 20);
@@ -185,18 +187,60 @@ public class BugFixTests {
 
     @GameTest(template = EMPTY)
     public static void everyGrinderRecipeGivesAnItem(GameTestHelper helper) {
-        for (Map.Entry<String, GrinderRecipes.Recipe> entry : GrinderRecipes.all().entrySet()) {
-            check(ForgeRegistries.ITEMS.containsKey(new ResourceLocation("repalamod", entry.getKey())), "unknown pattern " + entry.getKey());
-            for (boolean green : new boolean[] {false, true}) {
-                ItemStack result = GrinderRecipes.result(entry.getValue(), green);
-                // Excavator heads do not exist yet: they come with the crafting work of phase 5.
-                if (result.isEmpty() && entry.getKey().equals("excavator_pattern")) continue;
-                check(!result.isEmpty(), "no result for " + entry.getKey() + (green ? " (green)" : ""));
-                if (!GrinderRecipes.isHead(result)) continue;
-                check(!GrinderRecipes.assemble(result, stack(RepalamodModItems.IRON_STICK)).isEmpty(), result + " cannot be assembled");
+        List<GrindingRecipe> recipes = GrinderRecipes.grinding(helper.getLevel());
+        for (GrinderMetal metal : GrinderMetal.values()) {
+            check(recipes.stream().anyMatch(recipe -> recipe.metal() == metal), "no recipe for " + metal);
+        }
+        for (GrindingRecipe recipe : recipes) {
+            check(!recipe.result().isEmpty() && !recipe.pattern().isEmpty(), "incomplete recipe " + recipe.id());
+            if (!recipe.id().getPath().endsWith("_head")) continue;
+            check(!GrinderRecipes.assemble(helper.getLevel(), recipe.result(), new ItemStack(Items.STICK)).isEmpty(),
+                    recipe.result() + " cannot be assembled");
+        }
+        helper.succeed();
+    }
+
+    /** Tables and Grinder together: what a thing melts into never exceeds the ingots spent on it. */
+    @GameTest(template = EMPTY)
+    public static void meltingNeverMakesMetal(GameTestHelper helper) {
+        var level = helper.getLevel();
+        for (GrinderMetal metal : GrinderMetal.values()) {
+            Map<Item, Double> cost = new HashMap<>();
+            cost.put(metal.ingot(), 1.0D);
+            List<net.minecraft.world.item.crafting.CraftingRecipe> crafts = level.getRecipeManager().getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING);
+            var made = crafts.stream().map(recipe -> recipe.getResultItem(level.registryAccess()).getItem()).collect(java.util.stream.Collectors.toSet());
+            for (GrindingRecipe recipe : GrinderRecipes.grinding(level)) if (recipe.metal() == metal && !recipe.result().is(metal.ingot())) cost.merge(recipe.result().getItem(), (double) recipe.cost() / recipe.result().getCount(), Math::min);
+            for (boolean again = true; again; ) {
+                again = false;
+                for (var recipe : crafts) {
+                    ItemStack result = recipe.getResultItem(level.registryAccess());
+                    if (result.isEmpty() || result.is(metal.ingot())) continue;
+                    double sum = 0;
+                    for (var ingredient : recipe.getIngredients()) {
+                        double cheapest = Double.POSITIVE_INFINITY;
+                        for (ItemStack choice : ingredient.getItems()) cheapest = Math.min(cheapest, cost.getOrDefault(choice.getItem(), made.contains(choice.getItem()) ? Double.POSITIVE_INFINITY : 0.0D));
+                        if (!ingredient.isEmpty()) sum += cheapest;
+                    }
+                    if (sum / result.getCount() < cost.getOrDefault(result.getItem(), Double.POSITIVE_INFINITY) - 1.0E-6D) {
+                        cost.put(result.getItem(), sum / result.getCount());
+                        again = true;
+                    }
+                }
+            }
+            int checked = 0;
+            for (var entry : cost.entrySet()) {
+                int back = metal.meltsInto(new ItemStack(entry.getKey()));
+                // a fixed head costs one ingot more than the head alone
+                check(back <= entry.getValue() + 1.0E-6D, entry.getKey() + " costs " + entry.getValue() + " but melts into " + back);
+                if (back > 0) checked++;
+            }
+            check(checked >= 6, metal + ": only " + checked);
+            for (GrindingRecipe recipe : GrinderRecipes.grinding(level)) {
+                if (recipe.metal() != metal || !recipe.id().getPath().endsWith("_head")) continue;
+                int back = metal.meltsInto(GrinderRecipes.assemble(level, recipe.result(), new ItemStack(Items.STICK)));
+                check(back > 0 && back <= recipe.cost() + GrinderBlockEntity.ASSEMBLY_COST, recipe.id() + " gives back " + back);
             }
         }
-        check(GrinderBlockEntity.isSocket(stack(RepalamodModItems.SOCKET)), "the socket item is not accepted");
         helper.succeed();
     }
 
@@ -204,10 +248,10 @@ public class BugFixTests {
     public static void grinderStructureIsRecognised(GameTestHelper helper) {
         for (BlockPos pos : BlockPos.betweenClosed(CENTER.offset(-1, -1, -1), CENTER.offset(1, 1, 1))) {
             int distance = pos.distManhattan(CENTER);
-            helper.setBlock(pos, (distance == 1 ? RepalamodModBlocks.GRINDER_CASING_BLOCK : RepalamodModBlocks.GRINDER_FRAME_BLOCK).get());
+            helper.setBlock(pos, (distance == 1 ? ModBlocks.GRINDER_CASING_BLOCK : ModBlocks.GRINDER_FRAME_BLOCK).get());
         }
         BlockPos controller = CENTER.relative(Direction.NORTH);
-        helper.setBlock(controller, RepalamodModBlocks.GRINDER_BLOCK.get());
+        helper.setBlock(controller, ModBlocks.GRINDER_BLOCK.get());
         helper.setBlock(CENTER, Blocks.LAVA);
         check(GrinderStructure.isValid(helper.getLevel(), helper.absolutePos(controller)), "complete structure refused");
         helper.setBlock(CENTER.above(), Blocks.STONE);
@@ -216,13 +260,69 @@ public class BugFixTests {
         helper.succeed();
     }
 
+    /** Head forged with a socket, then fixed on a wooden stick for one ingot of molten metal. */
+    @GameTest(template = EMPTY, timeoutTicks = 900)
+    public static void grinderNeedsASocketThenAssemblesTheTool(GameTestHelper helper) {
+        for (BlockPos pos : BlockPos.betweenClosed(CENTER.offset(-1, -1, -1), CENTER.offset(1, 1, 1))) {
+            int distance = pos.distManhattan(CENTER);
+            helper.setBlock(pos, (distance == 1 ? ModBlocks.GRINDER_CASING_BLOCK : ModBlocks.GRINDER_FRAME_BLOCK).get());
+        }
+        BlockPos controller = CENTER.relative(Direction.NORTH);
+        helper.setBlock(controller, ModBlocks.GRINDER_BLOCK.get());
+        helper.setBlock(CENTER, Blocks.LAVA);
+        GrinderBlockEntity grinder = (GrinderBlockEntity) helper.getBlockEntity(controller);
+        GrindingRecipe recipe = GrinderRecipes.grinding(helper.getLevel(), stack(ModItems.SWORD_PATTERN), GrinderMetal.PALADIUM);
+        grinder.items.setStackInSlot(GrinderBlockEntity.INPUT, new ItemStack(ModItems.PALADIUM_INGOT.get(), recipe.cost() + 1));
+        grinder.items.setStackInSlot(GrinderBlockEntity.PATTERN, stack(ModItems.SWORD_PATTERN));
+        int melted = (recipe.cost() + 2) * GrinderBlockEntity.MELT_TICKS, forged = GrinderBlockEntity.CRAFT_TICKS + 10;
+        helper.runAfterDelay(melted + forged, () -> {
+            check(grinder.items.getStackInSlot(GrinderBlockEntity.OUTPUT).isEmpty(), "forged without a socket");
+            grinder.items.setStackInSlot(GrinderBlockEntity.SOCKET, stack(ModItems.SOCKET));
+        });
+        helper.runAfterDelay(melted + 2 * forged, () -> {
+            ItemStack head = grinder.items.getStackInSlot(GrinderBlockEntity.OUTPUT);
+            check(ItemStack.isSameItem(head, recipe.result()), "forged: " + head);
+            check(!grinder.items.getStackInSlot(GrinderBlockEntity.SOCKET).isEmpty(), "socket used up");
+            check(grinder.data.get(0) == 1, "metal left: " + grinder.data.get(0));
+            grinder.items.setStackInSlot(GrinderBlockEntity.OUTPUT, ItemStack.EMPTY);
+            grinder.items.setStackInSlot(GrinderBlockEntity.PATTERN, head.copy());
+            grinder.items.setStackInSlot(GrinderBlockEntity.SOCKET, new ItemStack(Items.STICK));
+        });
+        helper.runAfterDelay(melted + 2 * forged + GrinderBlockEntity.ASSEMBLE_TICKS + 10, () -> {
+            check(grinder.items.getStackInSlot(GrinderBlockEntity.OUTPUT).is(ModItems.PALADIUM_SWORD.get()), "assembled: " + grinder.items.getStackInSlot(GrinderBlockEntity.OUTPUT));
+            check(grinder.data.get(0) == 0, "assembly was free");
+            helper.setBlock(CENTER, Blocks.AIR);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void modifiersHaveALimit(GameTestHelper helper) {
+        ItemStack hammer = stack(ModItems.PALADIUM_HAMMER), broadsword = stack(ModItems.PALADIUM_BROADSWORD);
+        check(add(hammer, Modifier.SMELT) == 1 && add(hammer, Modifier.MORE_UPGRADE) == 2 && add(hammer, Modifier.FORTUNE) == 3, "limits");
+        check(add(hammer, Modifier.SPEED) == 1 && Modifiers.used(hammer) == Modifiers.MAX_SLOTS, "slots");
+        check(add(broadsword, Modifier.FORTUNE) == 0 && add(broadsword, Modifier.KNOCKBACK) == 2 && add(broadsword, Modifier.FLAME) == 1, "broadsword");
+        check(add(stack(ModItems.PALADIUM_SWORD), Modifier.FLAME) == 0, "sword");
+        helper.succeed();
+    }
+
+    /** Adds as many as the tool takes. */
+    private static int add(ItemStack tool, Modifier modifier) {
+        int added = 0;
+        while (Modifiers.canAdd(tool, modifier)) {
+            Modifiers.add(tool, modifier);
+            added++;
+        }
+        return added;
+    }
+
     @GameTest(template = EMPTY, timeoutTicks = 400)
     public static void furnaceSmeltsAndKeepsExperience(GameTestHelper helper) {
-        helper.setBlock(CENTER, RepalamodModBlocks.PALADIUM_FURNACE.get());
+        helper.setBlock(CENTER, ModBlocks.PALADIUM_FURNACE.get());
         PalafurnaceBlockEntity furnace = (PalafurnaceBlockEntity) helper.getBlockEntity(CENTER);
         furnace.setItem(PalafurnaceBlockEntity.SLOT_INPUT, new ItemStack(Items.RAW_GOLD, 2));
         furnace.setItem(PalafurnaceBlockEntity.SLOT_FUEL, new ItemStack(Items.COAL));
-        furnace.setItem(PalafurnaceBlockEntity.SLOT_UPGRADE, stack(RepalamodModItems.FURNACE_UPGRADE));
+        furnace.setItem(PalafurnaceBlockEntity.SLOT_UPGRADE, stack(ModItems.FURNACE_UPGRADE));
         helper.runAfterDelay(215, () -> {
             ItemStack output = furnace.getItem(PalafurnaceBlockEntity.SLOT_OUTPUT);
             check(output.is(Items.GOLD_INGOT) && output.getCount() == 2, "output after 2 boosted smelts: " + output);
@@ -241,7 +341,7 @@ public class BugFixTests {
     public static void removingArmourKeepsPotionEffects(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 3000, 0));
-        player.setItemSlot(EquipmentSlot.FEET, stack(RepalamodModItems.GREEN_PALADIUM_BOOTS));
+        player.setItemSlot(EquipmentSlot.FEET, stack(ModItems.GREEN_PALADIUM_BOOTS));
         armourTick(player);
         check(player.getEffect(MobEffects.MOVEMENT_SPEED).getAmplifier() == 1, "the boots do not give Speed II");
         player.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
@@ -250,7 +350,7 @@ public class BugFixTests {
         check(speed != null && speed.getAmplifier() == 0 && speed.getDuration() > 2000, "potion lost: " + speed);
         player.removeAllEffects();
 
-        player.setItemSlot(EquipmentSlot.FEET, stack(RepalamodModItems.GREEN_PALADIUM_BOOTS));
+        player.setItemSlot(EquipmentSlot.FEET, stack(ModItems.GREEN_PALADIUM_BOOTS));
         armourTick(player);
         player.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
         armourTick(player);

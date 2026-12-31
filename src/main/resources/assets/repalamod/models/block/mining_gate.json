@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "repalamod:block/mining_gate_front",
+    "side": "repalamod:block/mining_gate_side",
+    "top": "repalamod:block/mining_gate_side"
+  }
+}

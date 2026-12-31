@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xgx",
+    "g g",
+    "xgx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:emerald"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "repalamod:emerald_tank",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aca",
+    " a "
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:titane_ingot"
+    },
+    "c": {
+      "item": "repalamod:gold_mixed_coal"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_coal",
+    "count": 8
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aca",
+    "a a",
+    "asa"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "c": {
+      "item": "repalamod:cobblebreaker"
+    },
+    "s": {
+      "item": "repalamod:speed_orb"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_cobblebreaker_upgrade",
+    "count": 1
+  }
+}

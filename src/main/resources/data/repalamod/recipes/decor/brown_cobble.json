@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/masonry"
+  },
+  "result": "repalamod:brown_cobble",
+  "count": 1
+}

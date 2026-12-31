@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:aztec_stone_13"
+  },
+  "result": "repalamod:aztec_stone_13_wall",
+  "count": 1
+}

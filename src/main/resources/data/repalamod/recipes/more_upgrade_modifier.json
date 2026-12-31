@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " x ",
+    "xcx",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "c": {
+      "item": "repalamod:paladium_hammer"
+    }
+  },
+  "result": {
+    "item": "repalamod:more_upgrade_modifier",
+    "count": 1
+  }
+}

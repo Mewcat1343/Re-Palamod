@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "apa",
+    "aka",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "p": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "k": {
+      "item": "repalamod:paladium_key"
+    },
+    "b": {
+      "item": "minecraft:nautilus_shell"
+    }
+  },
+  "result": {
+    "item": "repalamod:manelios_key",
+    "count": 1
+  }
+}

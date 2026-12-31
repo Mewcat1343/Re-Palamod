@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:bone_wall_1",
+    "repalamod:bone_wall_2",
+    "repalamod:bone_wall_3",
+    "repalamod:stacked_bones",
+    "repalamod:mixed_bones",
+    "repalamod:skull_wall"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "repalamod:block/decor/nimbria_dark_stone",
+    "top": "repalamod:block/decor/nimbria_dark_stone",
+    "side": "repalamod:block/decor/nimbria_dark_stone"
+  }
+}

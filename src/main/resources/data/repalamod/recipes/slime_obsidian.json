@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " o ",
+    "oxo",
+    " o "
+  ],
+  "key": {
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "x": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "item": "repalamod:slime_obsidian",
+    "count": 4
+  }
+}

@@ -2,5 +2,13 @@
   "parent": "item/handheld_rod",
   "textures": {
     "layer0": "repalamod:item/endium_rod_uncast"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "cast": 1
+      },
+      "model": "repalamod:item/endium_rod_cast"
+    }
+  ]
 }

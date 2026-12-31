@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:chaos_metal",
+    "repalamod:chaos_metal_block",
+    "repalamod:chaos_metal_scrap",
+    "repalamod:dirty_chaos_metal",
+    "repalamod:chaos_grate",
+    "repalamod:chaos_scum",
+    "repalamod:chaos_tank",
+    "repalamod:chaos_tank_top",
+    "repalamod:chaos_tank_middle",
+    "repalamod:chaos_porthole"
+  ]
+}

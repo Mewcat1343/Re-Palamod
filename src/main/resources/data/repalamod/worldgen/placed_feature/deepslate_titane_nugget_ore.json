@@ -2,6 +2,10 @@
   "feature": "repalamod:deepslate_titane_nugget_ore",
   "placement": [
     {
+      "type": "repalamod:profile_rate",
+      "rate": "titane_ore"
+    },
+    {
       "type": "minecraft:count",
       "count": 10
     },

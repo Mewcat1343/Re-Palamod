@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " p ",
+    "pep",
+    " p "
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "e": {
+      "item": "minecraft:ender_chest"
+    }
+  },
+  "result": {
+    "item": "repalamod:pocket_ender_chest",
+    "count": 1
+  }
+}

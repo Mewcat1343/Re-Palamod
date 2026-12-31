@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:green_paladium_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:green_paladium_stairs",
+    "count": 4
+  }
+}

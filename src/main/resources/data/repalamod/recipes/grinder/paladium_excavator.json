@@ -1,0 +1,17 @@
+{
+  "type": "repalamod:grinder_assembly",
+  "head": {
+    "item": "repalamod:paladium_excavator_head"
+  },
+  "handle": [
+    {
+      "item": "repalamod:paladium_stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "item": "repalamod:paladium_excavator"
+  }
+}

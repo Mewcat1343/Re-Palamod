@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "fff",
+    "fef",
+    "fff"
+  ],
+  "key": {
+    "f": {
+      "item": "repalamod:guardian_box_frame"
+    },
+    "e": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "item": "repalamod:guardian_box_block",
+    "count": 1
+  }
+}

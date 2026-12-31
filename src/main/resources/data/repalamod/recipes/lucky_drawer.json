@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "pdp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:gold_ingot"
+    },
+    "d": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "result": {
+    "item": "repalamod:lucky_drawer",
+    "count": 1
+  }
+}

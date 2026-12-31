@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " r ",
+    "rnr",
+    " r "
+  ],
+  "key": {
+    "r": {
+      "item": "repalamod:epic_rune"
+    },
+    "n": {
+      "item": "repalamod:endium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:legendary_rune",
+    "count": 1
+  }
+}

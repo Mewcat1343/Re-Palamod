@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ppp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:maple_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:maple_trapdoor",
+    "count": 2
+  }
+}

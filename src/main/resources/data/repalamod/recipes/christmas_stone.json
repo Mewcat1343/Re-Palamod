@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sts",
+    "tet",
+    "sts"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:snow_block"
+    },
+    "t": {
+      "item": "minecraft:spruce_sapling"
+    },
+    "e": {
+      "item": "minecraft:emerald_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:christmas_stone",
+    "count": 1
+  }
+}

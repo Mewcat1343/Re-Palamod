@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "repalamod:item/lucky_sword_2"
+  }
+}

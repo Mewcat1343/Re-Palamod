@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:block_pattern"
+  },
+  "metal": "titane",
+  "cost": 9,
+  "result": {
+    "item": "repalamod:titane_block"
+  }
+}

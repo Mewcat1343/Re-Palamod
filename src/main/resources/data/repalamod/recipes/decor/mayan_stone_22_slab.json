@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:mayan_stone_22"
+  },
+  "result": "repalamod:mayan_stone_22_slab",
+  "count": 2
+}

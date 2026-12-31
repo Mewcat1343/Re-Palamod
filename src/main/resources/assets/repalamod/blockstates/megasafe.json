@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "repalamod:block/megasafe"
+    },
+    "facing=east": {
+      "model": "repalamod:block/megasafe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "repalamod:block/megasafe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "repalamod:block/megasafe",
+      "y": 270
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "repalamod:item/titane_portal_key"
+    "layer0": "repalamod:item/portal_key_titane"
   }
 }

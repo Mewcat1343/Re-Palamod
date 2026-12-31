@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "repalamod:ostrya_planks"
+    }
+  ],
+  "result": {
+    "item": "repalamod:ostrya_button",
+    "count": 1
+  }
+}

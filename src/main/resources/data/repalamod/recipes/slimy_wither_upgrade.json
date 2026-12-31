@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " d ",
+    "dxd",
+    " d "
+  ],
+  "key": {
+    "d": {
+      "item": "repalamod:wither_dust"
+    },
+    "x": {
+      "item": "minecraft:slime_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:slimy_wither_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " e ",
+    "apt",
+    " s "
+  ],
+  "key": {
+    "e": {
+      "item": "repalamod:endium_ingot"
+    },
+    "a": {
+      "item": "repalamod:amethyst_pickaxe"
+    },
+    "p": {
+      "item": "repalamod:paladium_pickaxe"
+    },
+    "t": {
+      "item": "repalamod:titane_pickaxe"
+    },
+    "s": {
+      "item": "repalamod:legendary_stone_random"
+    }
+  },
+  "result": {
+    "item": "repalamod:god_pickaxe",
+    "count": 1
+  }
+}

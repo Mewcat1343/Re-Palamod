@@ -1,0 +1,38 @@
+{
+  "parent": "repalamod:sp",
+  "display": {
+    "icon": {
+      "item": "repalamod:paladium_lucky_block"
+    },
+    "title": {
+      "translate": "advancements.repalamod.lucky.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.lucky.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:lucky_drawer",
+              "repalamod:paladium_lucky_block",
+              "repalamod:findium_lucky_block",
+              "repalamod:black_lucky_block",
+              "repalamod:endium_lucky_block"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

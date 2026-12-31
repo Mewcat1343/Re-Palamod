@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ss",
+    "ss"
+  ],
+  "key": {
+    "s": {
+      "item": "repalamod:shattered_halloween_stone"
+    }
+  },
+  "result": {
+    "item": "repalamod:halloween_stone",
+    "count": 1
+  }
+}

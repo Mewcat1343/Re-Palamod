@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:miner_xp_bottle"
+    },
+    {
+      "item": "repalamod:farmer_xp_bottle"
+    },
+    {
+      "item": "repalamod:hunter_xp_bottle"
+    },
+    {
+      "item": "repalamod:alchemist_xp_bottle"
+    }
+  ],
+  "result": {
+    "item": "repalamod:premium_xp_bottle",
+    "count": 1
+  }
+}

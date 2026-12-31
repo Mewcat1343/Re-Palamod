@@ -1,0 +1,39 @@
+{
+  "parent": "repalamod:corrupted_land",
+  "display": {
+    "icon": {
+      "item": "repalamod:voragos_key"
+    },
+    "title": {
+      "translate": "advancements.repalamod.voragos.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.voragos.descr"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "repalamod:voragos"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/frost_stone"
+  },
+  "result": "repalamod:cracked_frost_stone_bricks",
+  "count": 1
+}

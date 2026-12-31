@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "repalamod:block/decor/worn_paving_0"
+      },
+      {
+        "model": "repalamod:block/decor/worn_paving_1"
+      },
+      {
+        "model": "repalamod:block/decor/worn_paving_2"
+      },
+      {
+        "model": "repalamod:block/decor/worn_paving_3"
+      },
+      {
+        "model": "repalamod:block/decor/worn_paving_4"
+      },
+      {
+        "model": "repalamod:block/decor/worn_paving_5"
+      },
+      {
+        "model": "repalamod:block/decor/worn_paving_6"
+      },
+      {
+        "model": "repalamod:block/decor/worn_paving_7"
+      }
+    ]
+  }
+}

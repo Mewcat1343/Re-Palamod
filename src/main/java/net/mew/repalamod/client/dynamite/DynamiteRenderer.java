@@ -1,11 +1,10 @@
 package net.mew.repalamod.client.dynamite;
 
+import net.mew.repalamod.registry.ModItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
-import net.mew.repalamod.entity.DynamiteEntity;
-import net.mew.repalamod.init.RepalamodModItems;
-import net.mew.repalamod.item.EndiumDynamiteItem;
+import net.mew.repalamod.content.explosive.DynamiteEntity;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -30,9 +29,9 @@ public class DynamiteRenderer extends EntityRenderer<DynamiteEntity> {
     @Override
     public void render(DynamiteEntity entity, float yaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int light) {
         ItemStack stack = entity.getItem();
-        if (!(stack.getItem() instanceof EndiumDynamiteItem)) {
+        if (!stack.is(ModItems.ENDIUM_DYNAMITE.get())) {
             if (dynamiteStack == null) {
-                dynamiteStack = new ItemStack(RepalamodModItems.DYNAMITE.get());
+                dynamiteStack = new ItemStack(ModItems.DYNAMITE.get());
             }
             stack = dynamiteStack;
         }

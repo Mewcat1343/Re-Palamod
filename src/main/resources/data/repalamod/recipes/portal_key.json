@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " pe",
+    " ip",
+    "i  "
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:paladium_nugget"
+    },
+    "e": {
+      "item": "minecraft:ender_eye"
+    },
+    "i": {
+      "item": "repalamod:paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:portal_key",
+    "count": 1
+  }
+}

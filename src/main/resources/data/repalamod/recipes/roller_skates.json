@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    "lbl",
+    "w w"
+  ],
+  "key": {
+    "r": {
+      "item": "minecraft:red_wool"
+    },
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "b": {
+      "item": "minecraft:iron_boots"
+    },
+    "w": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:roller_skates",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " o ",
+    "oxo",
+    " o "
+  ],
+  "key": {
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "x": {
+      "item": "minecraft:poisonous_potato"
+    }
+  },
+  "result": {
+    "item": "repalamod:poisonous_obsidian",
+    "count": 4
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "repalamod:paladium",
+  "display": {
+    "icon": {
+      "item": "repalamod:palamachine"
+    },
+    "title": {
+      "translate": "advancements.repalamod.palamachine.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.palamachine.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:palamachine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

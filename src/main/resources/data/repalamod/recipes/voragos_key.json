@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "psp",
+    "ckc",
+    "psp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:corrupted_powder"
+    },
+    "s": {
+      "item": "repalamod:corrupted_skull"
+    },
+    "c": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "k": {
+      "item": "repalamod:paladium_key"
+    }
+  },
+  "result": {
+    "item": "repalamod:voragos_key",
+    "count": 1
+  }
+}

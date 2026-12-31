@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "repalamod:block/decor/bois_1",
+    "side": "repalamod:block/decor/library"
+  }
+}

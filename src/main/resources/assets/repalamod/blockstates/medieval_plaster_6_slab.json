@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/decor/medieval_plaster_6_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/decor/medieval_plaster_6_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/decor/medieval_plaster_6"
+    }
+  }
+}

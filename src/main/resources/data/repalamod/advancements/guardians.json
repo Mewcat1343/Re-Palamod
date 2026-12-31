@@ -1,0 +1,90 @@
+{
+  "parent": "repalamod:boss_key",
+  "display": {
+    "icon": {
+      "item": "repalamod:supreme_wither_gem"
+    },
+    "title": {
+      "translate": "advancements.repalamod.guardians.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.guardians.descr"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "manelios": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "repalamod:manelios"
+            }
+          }
+        ]
+      }
+    },
+    "nimbria": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "repalamod:nimbria"
+            }
+          }
+        ]
+      }
+    },
+    "talikus": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "repalamod:talikus"
+            }
+          }
+        ]
+      }
+    },
+    "vitalys": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "repalamod:vitalys"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "manelios"
+    ],
+    [
+      "nimbria"
+    ],
+    [
+      "talikus"
+    ],
+    [
+      "vitalys"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

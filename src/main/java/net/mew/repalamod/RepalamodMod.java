@@ -3,12 +3,26 @@ package net.mew.repalamod;
 import it.unimi.dsi.fastutil.ints.IntObjectImmutablePair;
 import it.unimi.dsi.fastutil.ints.IntObjectPair;
 
-import net.mew.repalamod.backpack.BackpackMenuTypes;
-import net.mew.repalamod.grinder.GrinderRegistry;
-import net.mew.repalamod.init.*;
-import net.mew.repalamod.modifier.ModLootModifiers;
-import net.mew.repalamod.palafurnace.PalafurnaceRegistry;
-import net.mew.repalamod.world.features.StructureFeature;
+import net.mew.repalamod.content.corruption.Corruption;
+import net.mew.repalamod.content.backpack.BackpackMenuTypes;
+import net.mew.repalamod.content.furnace.PalafurnaceRegistry;
+import net.mew.repalamod.content.grinder.GrinderRegistry;
+import net.mew.repalamod.content.armor.Jetpacks;
+import net.mew.repalamod.content.expedition.ExpeditionNetwork;
+import net.mew.repalamod.content.hub.Hub;
+import net.mew.repalamod.content.job.Jobs;
+import net.mew.repalamod.content.machine.MachineRegistry;
+import net.mew.repalamod.content.modifier.ModLootModifiers;
+import net.mew.repalamod.registry.DecorBlocks;
+import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.registry.ModEntities;
+import net.mew.repalamod.registry.ModFluids;
+import net.mew.repalamod.registry.ModItems;
+import net.mew.repalamod.registry.ModSounds;
+import net.mew.repalamod.registry.ModTabs;
+import net.mew.repalamod.profile.Profiles;
+import net.mew.repalamod.worldgen.ProfileRatePlacement;
+import net.mew.repalamod.worldgen.StructureFeature;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -25,11 +39,13 @@ import net.minecraftforge.fml.util.thread.SidedThreadGroups;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
+import net.minecraftforge.registries.DeferredRegister;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.Comparator;
+import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -37,16 +53,20 @@ import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-@Mod("repalamod")
+@Mod(RepalamodMod.MODID)
 public class RepalamodMod {
 
     public static final String MODID = "repalamod";
     public static final Logger LOGGER = LogManager.getLogger(RepalamodMod.class);
 
+    public static ResourceLocation id(String path) {
+        return new ResourceLocation(MODID, path);
+    }
+
     private static final String PROTOCOL_VERSION = "1";
 
     public static final SimpleChannel PACKET_HANDLER = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(MODID, MODID),
+            id(MODID),
             () -> PROTOCOL_VERSION,
             PROTOCOL_VERSION::equals,
             PROTOCOL_VERSION::equals
@@ -90,29 +110,34 @@ public class RepalamodMod {
         }
     }
 
-    public RepalamodMod(FMLJavaModLoadingContext context) {
+    /** Without a parameter: the versions of Forge before 47.3 give none, and would not load the mod. */
+    @SuppressWarnings("removal")
+    public RepalamodMod() {
         MinecraftForge.EVENT_BUS.register(this);
-        IEventBus bus = context.getModEventBus();
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        RepalamodModSounds.REGISTRY.register(bus);
-        RepalamodModBlocks.REGISTRY.register(bus);
-        RepalamodModItems.REGISTRY.register(bus);
-        RepalamodModTabs.REGISTRY.register(bus);
-        StructureFeature.REGISTRY.register(bus);
-        RepalamodModFluids.REGISTRY.register(bus);
-        RepalamodModFluidTypes.REGISTRY.register(bus);
-        RepalamodModEntities.REGISTRY.register(FMLJavaModLoadingContext.get().getModEventBus());
+        DecorBlocks.load();
+        for (DeferredRegister<?> register : List.of(ModSounds.SOUNDS, ModBlocks.BLOCKS, ModBlocks.BLOCK_ITEMS, ModItems.ITEMS,
+                ModTabs.TABS, ModFluids.FLUID_TYPES, ModFluids.FLUIDS, ModEntities.ENTITIES, StructureFeature.FEATURES, ProfileRatePlacement.TYPES,
+                BackpackMenuTypes.MENUS, PalafurnaceRegistry.BLOCK_ENTITIES, PalafurnaceRegistry.MENUS,
+                MachineRegistry.BLOCK_ENTITIES, MachineRegistry.MENUS, MachineRegistry.RECIPE_TYPES, MachineRegistry.RECIPE_SERIALIZERS,
+                GrinderRegistry.BLOCK_ENTITIES, GrinderRegistry.MENUS, GrinderRegistry.RECIPE_TYPES, GrinderRegistry.RECIPE_SERIALIZERS,
+                ModLootModifiers.LOOT_MODIFIERS)) {
+            register.register(bus);
+        }
 
-        BackpackMenuTypes.MENUS.register(bus);
-        PalafurnaceRegistry.BLOCK_ENTITY_TYPES.register(bus);
-        PalafurnaceRegistry.MENU_TYPES.register(bus);
-        GrinderRegistry.BLOCK_ENTITIES.register(bus);
-        GrinderRegistry.MENUS.register(bus);
-        ModLootModifiers.LOOT_MODIFIERS.register(bus);
+        Profiles.registerPacket();
+        Jobs.registerPacket();
+        Jetpacks.registerPacket();
+        ExpeditionNetwork.registerPackets();
+        addNetworkMessage(Corruption.Shown.class, Corruption.Shown::write, Corruption.Shown::new, (message, sent) -> {
+            if (sent.get().getDirection().getReceptionSide().isClient()) sent.get().enqueueWork(() -> Corruption.onLevel.accept(message.level()));
+            sent.get().setPacketHandled(true);
+        });
+        Hub.registerPackets();
 
         if (ModList.get().isLoaded("curios")) {
             MinecraftForge.EVENT_BUS.register(new net.mew.repalamod.compat.curios.CuriosRingRepair());
         }
     }
-
 }

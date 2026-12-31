@@ -1,0 +1,34 @@
+{
+  "parent": "repalamod:paladium",
+  "display": {
+    "icon": {
+      "item": "repalamod:corrupted_powder"
+    },
+    "title": {
+      "translate": "advancements.repalamod.corruption.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.corruption.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:corrupted_powder"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

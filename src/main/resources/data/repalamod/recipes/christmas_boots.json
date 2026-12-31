@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r x",
+    "x x"
+  ],
+  "key": {
+    "r": {
+      "item": "repalamod:candy"
+    },
+    "x": {
+      "item": "minecraft:red_wool"
+    }
+  },
+  "result": {
+    "item": "repalamod:christmas_boots",
+    "count": 1
+  }
+}

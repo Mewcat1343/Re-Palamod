@@ -1,0 +1,35 @@
+{
+  "parent": "repalamod:grinder",
+  "display": {
+    "icon": {
+      "item": "repalamod:paladium_hammer"
+    },
+    "title": {
+      "translate": "advancements.repalamod.hammer.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.hammer.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:paladium_hammer",
+              "repalamod:green_paladium_hammer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

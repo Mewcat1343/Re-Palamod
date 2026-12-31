@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tpt",
+    "ptp",
+    "tpt"
+  ],
+  "key": {
+    "t": {
+      "item": "repalamod:titane_ingot"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:ingot_pattern",
+    "count": 1
+  }
+}

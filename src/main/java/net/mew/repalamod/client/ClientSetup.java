@@ -1,20 +1,44 @@
 package net.mew.repalamod.client;
 
-import net.mew.repalamod.backpack.BackpackMenuTypes;
+import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.gadget.CaptureStoneItem;
+import net.mew.repalamod.content.gadget.HangGliderItem;
+import net.mew.repalamod.content.gadget.MagnetItem;
+import net.mew.repalamod.content.grapple.GrappleItem;
+import net.mew.repalamod.content.legendary.GodPickaxeItem;
+import net.mew.repalamod.content.legendary.LuckySwordItem;
+import net.mew.repalamod.content.compass.MetalCompassItem;
+import net.mew.repalamod.content.portal.MetalPortalBlock;
+import net.mew.repalamod.content.portal.PortalKeyItem;
+import net.mew.repalamod.content.treasure.FlaskItem;
+import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.registry.ModItems;
+import net.mew.repalamod.content.backpack.BackpackMenuTypes;
 import net.mew.repalamod.client.screens.BackpackScreen;
+import net.mew.repalamod.client.screens.CobblebreakerScreen;
+import net.mew.repalamod.client.screens.CrusherScreen;
 import net.mew.repalamod.client.screens.GrinderScreen;
+import net.mew.repalamod.client.screens.MetalChestScreen;
 import net.mew.repalamod.client.screens.PalafurnaceScreen;
-import net.mew.repalamod.grinder.GrinderRegistry;
-import net.mew.repalamod.init.RepalamodModItems;
-import net.mew.repalamod.palafurnace.PalafurnaceRegistry;
+import net.mew.repalamod.client.screens.PalamachineScreen;
+import net.mew.repalamod.content.machine.MachineRegistry;
+import net.mew.repalamod.content.grinder.GrinderRegistry;
+import net.mew.repalamod.content.furnace.PalafurnaceRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.inventory.AnvilScreen;
+import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+import java.util.List;
 
 @Mod.EventBusSubscriber(modid = "repalamod", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
@@ -26,8 +50,36 @@ public final class ClientSetup {
             MenuScreens.register(BackpackMenuTypes.BACKPACK.get(), BackpackScreen::new);
             MenuScreens.register(PalafurnaceRegistry.PALAFURNACE_MENU.get(), PalafurnaceScreen::new);
             MenuScreens.register(GrinderRegistry.GRINDER_MENU.get(), GrinderScreen::new);
-            registerBowAnimation(RepalamodModItems.PALADIUM_BOW.get());
+            MenuScreens.register(MachineRegistry.COBBLEBREAKER_MENU.get(), CobblebreakerScreen::new);
+            MenuScreens.register(MachineRegistry.PALAMACHINE_MENU.get(), PalamachineScreen::new);
+            MenuScreens.register(MachineRegistry.CRUSHER_MENU.get(), CrusherScreen::new);
+            MenuScreens.register(MachineRegistry.METAL_ANVIL_MENU.get(), AnvilScreen::new);
+            MenuScreens.register(MachineRegistry.METAL_CHEST_MENU.get(), MetalChestScreen::new);
+            registerBowAnimation(ModItems.PALADIUM_BOW.get());
+            ItemProperties.register(ModItems.FLASK_BOTTLE.get(), RepalamodMod.id("fill"), (stack, level, entity, seed) -> FlaskItem.fill(stack));
+            ItemProperties.register(ModItems.GOD_PICKAXE.get(), RepalamodMod.id("level"), (stack, level, entity, seed) -> GodPickaxeItem.level(stack) / (float) GodPickaxeItem.MAX_LEVEL);
+            for (var compass : List.of(ModItems.AMETHYST_COMPASS, ModItems.TITANE_COMPASS, ModItems.PALADIUM_COMPASS, ModItems.ENDIUM_COMPASS)) {
+                ItemProperties.register(compass.get(), new ResourceLocation("angle"), new CompassItemPropertyFunction((level, stack, entity) -> MetalCompassItem.target(stack)));
+            }
+            ItemProperties.register(ModItems.PORTAL_KEY.get(), RepalamodMod.id("metal"), (stack, level, entity, seed) -> PortalKeyItem.metal(stack));
+            ItemProperties.register(ModItems.LUCKY_SWORD.get(), RepalamodMod.id("luck"), (stack, level, entity, seed) -> LuckySwordItem.luck(stack) / 3.0F);
+            ItemProperties.register(ModItems.MAGNET.get(), RepalamodMod.id("on"), (stack, level, entity, seed) -> MagnetItem.isOn(stack) ? 1 : 0);
+            ItemProperties.register(ModItems.HANG_GLIDER.get(), RepalamodMod.id("on"), (stack, level, entity, seed) -> HangGliderItem.isOpen(entity, stack) ? 1 : 0);
+            ItemProperties.register(ModItems.CAPTURE_STONE.get(), RepalamodMod.id("full"), (stack, level, entity, seed) -> CaptureStoneItem.holds(stack) ? 1 : 0);
+            for (Item rod : new Item[] {ModItems.PALADIUM_FISHING_ROD.get(), ModItems.ENDIUM_FISHING_ROD.get()}) {
+                ItemProperties.register(rod, new ResourceLocation("cast"), (stack, level, entity, seed) ->
+                        entity instanceof Player player && player.fishing != null && (player.getMainHandItem() == stack || player.getOffhandItem() == stack && !(player.getMainHandItem().getItem() instanceof FishingRodItem)) ? 1 : 0);
+            }
+            for (Item rope : new Item[] {ModItems.GRAPPLE.get(), ModItems.SPIDER_GLOVE.get()}) {
+                ItemProperties.register(rope, RepalamodMod.id("pulling"), (stack, level, entity, seed) -> GrappleItem.pulling(stack, entity));
+            }
         });
+    }
+
+    /** One grey picture, in the colour of the metal. */
+    @SubscribeEvent
+    public static void onColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> state.getValue(MetalPortalBlock.METAL).color, ModBlocks.METAL_PORTAL.get());
     }
 
     /** Same item properties as the vanilla bow, so the model can show the string being pulled. */

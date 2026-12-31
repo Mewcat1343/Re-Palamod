@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:gold_masonry_bricks",
+    "repalamod:gold_roof",
+    "repalamod:gold_masonry_tiles",
+    "repalamod:polished_gold_masonry",
+    "repalamod:chiseled_gold_masonry",
+    "repalamod:silver_cage",
+    "repalamod:pure_gold_masonry"
+  ]
+}

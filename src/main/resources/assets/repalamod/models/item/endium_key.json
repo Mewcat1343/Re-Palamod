@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "repalamod:item/endium_portal_key"
+    "layer0": "repalamod:item/portal_key_endium"
   }
 }

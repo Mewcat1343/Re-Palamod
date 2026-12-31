@@ -2,6 +2,10 @@
   "feature": "repalamod:shiny_ostrya_tree_1",
   "placement": [
     {
+      "type": "repalamod:profile_rate",
+      "rate": "trees"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 10
     },

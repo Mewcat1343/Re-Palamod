@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:river"
+  ],
+  "features": "repalamod:water_birch_tree",
+  "step": "vegetal_decoration"
+}

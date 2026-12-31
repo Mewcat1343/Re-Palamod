@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " g ",
+    "pbp",
+    " g "
+  ],
+  "key": {
+    "g": {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    "p": {
+      "item": "repalamod:paladium_nugget"
+    },
+    "b": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "item": "repalamod:angelic_water_bucket",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "repalamod:speed_orb"
+    },
+    {
+      "item": "repalamod:titane_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:crazy_miner_potion",
+    "count": 1
+  }
+}

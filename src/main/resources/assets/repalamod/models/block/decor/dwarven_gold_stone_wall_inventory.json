@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "repalamod:block/decor/nain_pierre_or"
+  }
+}

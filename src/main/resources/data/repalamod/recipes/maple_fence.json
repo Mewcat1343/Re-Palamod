@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xsx",
+    "xsx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:maple_planks"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:maple_fence",
+    "count": 3
+  }
+}

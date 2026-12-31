@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:cathedral_stone_1"
+  },
+  "result": "repalamod:cathedral_stone_1_stairs",
+  "count": 1
+}

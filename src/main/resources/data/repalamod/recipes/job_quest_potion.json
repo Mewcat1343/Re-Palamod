@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "repalamod:parchment"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "repalamod:titane_nugget"
+    }
+  ],
+  "result": {
+    "item": "repalamod:job_quest_potion",
+    "count": 1
+  }
+}

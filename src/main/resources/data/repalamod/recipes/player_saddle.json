@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lll",
+    "pap"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "p": {
+      "item": "repalamod:paladium_nugget"
+    },
+    "a": {
+      "item": "minecraft:saddle"
+    }
+  },
+  "result": {
+    "item": "repalamod:player_saddle",
+    "count": 1
+  }
+}

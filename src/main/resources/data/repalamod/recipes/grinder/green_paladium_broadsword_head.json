@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:broadsword_pattern"
+  },
+  "metal": "green_paladium",
+  "cost": 4,
+  "result": {
+    "item": "repalamod:green_paladium_broadsword_head"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xfx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "f": {
+      "item": "repalamod:paladium_furnace"
+    }
+  },
+  "result": {
+    "item": "repalamod:grinder_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "repalamod:block/vault"
+    },
+    "facing=north,open=true": {
+      "model": "repalamod:block/vault_open"
+    },
+    "facing=east,open=false": {
+      "model": "repalamod:block/vault",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "repalamod:block/vault_open",
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "repalamod:block/vault",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "repalamod:block/vault_open",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "repalamod:block/vault",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "repalamod:block/vault_open",
+      "y": 270
+    }
+  }
+}

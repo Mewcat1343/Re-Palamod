@@ -1,0 +1,93 @@
+{
+  "icon": "minecraft:iron_pickaxe",
+  "order": 1,
+  "entries": [
+    {
+      "item": "minecraft:coal",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "buy": 60,
+      "sell": 15
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "buy": 100,
+      "sell": 25
+    },
+    {
+      "item": "minecraft:redstone",
+      "buy": 12,
+      "sell": 3
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "buy": 16,
+      "sell": 4
+    },
+    {
+      "item": "minecraft:quartz",
+      "buy": 20,
+      "sell": 5
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "buy": 40,
+      "sell": 10
+    },
+    {
+      "item": "minecraft:diamond",
+      "buy": 800,
+      "sell": 200
+    },
+    {
+      "item": "minecraft:emerald",
+      "buy": 200,
+      "sell": 40
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "sell": 500
+    },
+    {
+      "item": "minecraft:flint",
+      "buy": 8,
+      "sell": 2
+    },
+    {
+      "item": "repalamod:findium",
+      "sell": 40
+    },
+    {
+      "item": "repalamod:amethyst_ingot",
+      "sell": 50
+    },
+    {
+      "item": "repalamod:titane_ingot",
+      "sell": 100
+    },
+    {
+      "item": "repalamod:paladium_ingot",
+      "sell": 300
+    },
+    {
+      "item": "repalamod:green_paladium_ingot",
+      "sell": 600
+    },
+    {
+      "item": "repalamod:endium_nugget",
+      "sell": 300
+    },
+    {
+      "item": "repalamod:trixium",
+      "sell": 30
+    }
+  ]
+}

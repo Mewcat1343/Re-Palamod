@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:order_marble"
+  },
+  "result": "repalamod:order_marble_wall",
+  "count": 1
+}

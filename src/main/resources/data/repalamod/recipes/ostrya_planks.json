@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "repalamod:ostrya_log"
+      },
+      {
+        "item": "repalamod:ostrya_wood"
+      },
+      {
+        "item": "repalamod:stripped_ostrya_log"
+      },
+      {
+        "item": "repalamod:stripped_ostrya_wood"
+      },
+      {
+        "item": "repalamod:shiny_ostrya_log"
+      },
+      {
+        "item": "repalamod:shiny_ostrya_wood"
+      }
+    ]
+  ],
+  "result": {
+    "item": "repalamod:ostrya_planks",
+    "count": 4
+  }
+}

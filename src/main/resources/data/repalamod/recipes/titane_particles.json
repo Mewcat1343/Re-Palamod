@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:titane_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:titane_particles",
+    "count": 9
+  }
+}

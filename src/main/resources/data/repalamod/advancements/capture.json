@@ -1,0 +1,34 @@
+{
+  "parent": "repalamod:sp",
+  "display": {
+    "icon": {
+      "item": "repalamod:capture_stone"
+    },
+    "title": {
+      "translate": "advancements.repalamod.capture.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.capture.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:capture_stone"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

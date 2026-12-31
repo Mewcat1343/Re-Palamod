@@ -1,0 +1,34 @@
+{
+  "parent": "repalamod:sp",
+  "display": {
+    "icon": {
+      "item": "repalamod:moon_piece"
+    },
+    "title": {
+      "translate": "advancements.repalamod.moon.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.moon.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:moon_piece"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

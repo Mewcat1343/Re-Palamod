@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ddd",
+    "did",
+    "ddd"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:endium_ingot"
+    },
+    "d": {
+      "item": "repalamod:big_dynamite"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_dynamite",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tpt",
+    "pcp",
+    "tet"
+  ],
+  "key": {
+    "t": {
+      "item": "repalamod:titane_ingot"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "c": {
+      "item": "minecraft:compass"
+    },
+    "e": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "item": "repalamod:home_finder",
+    "count": 1
+  }
+}

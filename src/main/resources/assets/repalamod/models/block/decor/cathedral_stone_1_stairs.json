@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/cathedral1",
+    "top": "repalamod:block/decor/cathedral1",
+    "side": "repalamod:block/decor/cathedral1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:flint_and_steel"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "repalamod:titane_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:blaze_and_steel",
+    "count": 1
+  }
+}

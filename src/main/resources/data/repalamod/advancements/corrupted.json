@@ -1,0 +1,19 @@
+{
+  "parent": "repalamod:corrupted_land",
+  "display": {
+    "icon": {
+      "item": "repalamod:corruption_immunity_potion"
+    },
+    "title": {
+      "translate": "advancements.repalamod.corrupted.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.corrupted.descr"
+    }
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

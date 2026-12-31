@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ttt",
+    "tgt",
+    " n "
+  ],
+  "key": {
+    "t": {
+      "item": "repalamod:titane_ingot"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    },
+    "n": {
+      "item": "minecraft:nautilus_shell"
+    }
+  },
+  "result": {
+    "item": "repalamod:scuba_helmet",
+    "count": 1
+  }
+}

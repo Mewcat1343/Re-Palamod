@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "repalamod:block/decor/red_carpet_paladium_big_3"
+  }
+}

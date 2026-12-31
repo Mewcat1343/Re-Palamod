@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "repalamod:block/flower_trefle",
+    "particle": "repalamod:block/flower_trefle"
+  },
+  "render_type": "minecraft:cutout"
+}

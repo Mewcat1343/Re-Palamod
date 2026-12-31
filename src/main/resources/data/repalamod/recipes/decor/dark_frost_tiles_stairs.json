@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:dark_frost_tiles"
+  },
+  "result": "repalamod:dark_frost_tiles_stairs",
+  "count": 1
+}

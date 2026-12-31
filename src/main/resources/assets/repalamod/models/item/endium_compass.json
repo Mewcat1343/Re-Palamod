@@ -1,0 +1,206 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "repalamod:item/compass_endium16"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "angle": 0.0
+      },
+      "model": "repalamod:item/endium_compass"
+    },
+    {
+      "predicate": {
+        "angle": 0.015625
+      },
+      "model": "repalamod:item/states/compass_endium17"
+    },
+    {
+      "predicate": {
+        "angle": 0.046875
+      },
+      "model": "repalamod:item/states/compass_endium18"
+    },
+    {
+      "predicate": {
+        "angle": 0.078125
+      },
+      "model": "repalamod:item/states/compass_endium19"
+    },
+    {
+      "predicate": {
+        "angle": 0.109375
+      },
+      "model": "repalamod:item/states/compass_endium20"
+    },
+    {
+      "predicate": {
+        "angle": 0.140625
+      },
+      "model": "repalamod:item/states/compass_endium21"
+    },
+    {
+      "predicate": {
+        "angle": 0.171875
+      },
+      "model": "repalamod:item/states/compass_endium22"
+    },
+    {
+      "predicate": {
+        "angle": 0.203125
+      },
+      "model": "repalamod:item/states/compass_endium23"
+    },
+    {
+      "predicate": {
+        "angle": 0.234375
+      },
+      "model": "repalamod:item/states/compass_endium24"
+    },
+    {
+      "predicate": {
+        "angle": 0.265625
+      },
+      "model": "repalamod:item/states/compass_endium25"
+    },
+    {
+      "predicate": {
+        "angle": 0.296875
+      },
+      "model": "repalamod:item/states/compass_endium26"
+    },
+    {
+      "predicate": {
+        "angle": 0.328125
+      },
+      "model": "repalamod:item/states/compass_endium27"
+    },
+    {
+      "predicate": {
+        "angle": 0.359375
+      },
+      "model": "repalamod:item/states/compass_endium28"
+    },
+    {
+      "predicate": {
+        "angle": 0.390625
+      },
+      "model": "repalamod:item/states/compass_endium29"
+    },
+    {
+      "predicate": {
+        "angle": 0.421875
+      },
+      "model": "repalamod:item/states/compass_endium30"
+    },
+    {
+      "predicate": {
+        "angle": 0.453125
+      },
+      "model": "repalamod:item/states/compass_endium31"
+    },
+    {
+      "predicate": {
+        "angle": 0.484375
+      },
+      "model": "repalamod:item/states/compass_endium00"
+    },
+    {
+      "predicate": {
+        "angle": 0.515625
+      },
+      "model": "repalamod:item/states/compass_endium01"
+    },
+    {
+      "predicate": {
+        "angle": 0.546875
+      },
+      "model": "repalamod:item/states/compass_endium02"
+    },
+    {
+      "predicate": {
+        "angle": 0.578125
+      },
+      "model": "repalamod:item/states/compass_endium03"
+    },
+    {
+      "predicate": {
+        "angle": 0.609375
+      },
+      "model": "repalamod:item/states/compass_endium04"
+    },
+    {
+      "predicate": {
+        "angle": 0.640625
+      },
+      "model": "repalamod:item/states/compass_endium05"
+    },
+    {
+      "predicate": {
+        "angle": 0.671875
+      },
+      "model": "repalamod:item/states/compass_endium06"
+    },
+    {
+      "predicate": {
+        "angle": 0.703125
+      },
+      "model": "repalamod:item/states/compass_endium07"
+    },
+    {
+      "predicate": {
+        "angle": 0.734375
+      },
+      "model": "repalamod:item/states/compass_endium08"
+    },
+    {
+      "predicate": {
+        "angle": 0.765625
+      },
+      "model": "repalamod:item/states/compass_endium09"
+    },
+    {
+      "predicate": {
+        "angle": 0.796875
+      },
+      "model": "repalamod:item/states/compass_endium10"
+    },
+    {
+      "predicate": {
+        "angle": 0.828125
+      },
+      "model": "repalamod:item/states/compass_endium11"
+    },
+    {
+      "predicate": {
+        "angle": 0.859375
+      },
+      "model": "repalamod:item/states/compass_endium12"
+    },
+    {
+      "predicate": {
+        "angle": 0.890625
+      },
+      "model": "repalamod:item/states/compass_endium13"
+    },
+    {
+      "predicate": {
+        "angle": 0.921875
+      },
+      "model": "repalamod:item/states/compass_endium14"
+    },
+    {
+      "predicate": {
+        "angle": 0.953125
+      },
+      "model": "repalamod:item/states/compass_endium15"
+    },
+    {
+      "predicate": {
+        "angle": 0.984375
+      },
+      "model": "repalamod:item/endium_compass"
+    }
+  ]
+}

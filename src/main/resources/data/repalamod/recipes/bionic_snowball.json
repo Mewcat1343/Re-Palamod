@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "sis",
+    " s "
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:snow_block"
+    },
+    "i": {
+      "item": "repalamod:titane_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:bionic_snowball",
+    "count": 4
+  }
+}

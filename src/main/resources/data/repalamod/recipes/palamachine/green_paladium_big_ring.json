@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:green_paladium_medium_ring"
+    },
+    {
+      "item": "repalamod:compressed_green_paladium"
+    },
+    {
+      "item": "repalamod:green_paladium_ingot"
+    },
+    {
+      "item": "repalamod:green_paladium_ingot"
+    },
+    {
+      "item": "repalamod:green_paladium_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:green_paladium_big_ring"
+  }
+}

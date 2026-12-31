@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "nin",
+    "ioi",
+    "nin"
+  ],
+  "key": {
+    "n": {
+      "item": "minecraft:netherrack"
+    },
+    "i": {
+      "item": "repalamod:paladium_nugget"
+    },
+    "o": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "repalamod:guardian_box_frame",
+    "count": 4
+  }
+}

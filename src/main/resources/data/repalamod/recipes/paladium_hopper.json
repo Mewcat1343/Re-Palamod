@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "p p",
+    "php",
+    " p "
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "h": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_hopper",
+    "count": 1
+  }
+}

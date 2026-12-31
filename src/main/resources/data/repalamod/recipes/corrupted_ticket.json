@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:corrupted_parasite"
+    },
+    {
+      "item": "repalamod:corrupted_skull"
+    },
+    {
+      "item": "repalamod:corrupted_powder"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "result": {
+    "item": "repalamod:corrupted_ticket",
+    "count": 1
+  }
+}

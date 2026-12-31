@@ -1,0 +1,106 @@
+{
+  "icon": "minecraft:ender_chest",
+  "order": 5,
+  "entries": [
+    {
+      "item": "minecraft:torch",
+      "buy": 6
+    },
+    {
+      "item": "minecraft:bread",
+      "buy": 30
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "buy": 60
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "buy": 200
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "buy": 1000
+    },
+    {
+      "item": "minecraft:arrow",
+      "buy": 20
+    },
+    {
+      "item": "minecraft:bucket",
+      "buy": 200
+    },
+    {
+      "item": "minecraft:shears",
+      "buy": 140
+    },
+    {
+      "item": "minecraft:lead",
+      "buy": 100
+    },
+    {
+      "item": "minecraft:name_tag",
+      "buy": 1500
+    },
+    {
+      "item": "minecraft:saddle",
+      "buy": 1500
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "buy": 120
+    },
+    {
+      "item": "minecraft:tnt",
+      "buy": 400
+    },
+    {
+      "item": "minecraft:ender_chest",
+      "buy": 1500
+    },
+    {
+      "item": "minecraft:anvil",
+      "buy": 2200
+    },
+    {
+      "item": "minecraft:enchanting_table",
+      "buy": 2600
+    },
+    {
+      "item": "minecraft:brewing_stand",
+      "buy": 200
+    },
+    {
+      "item": "minecraft:sponge",
+      "buy": 800
+    },
+    {
+      "item": "repalamod:pet_snack",
+      "buy": 300
+    },
+    {
+      "item": "repalamod:parchment",
+      "buy": 1500
+    },
+    {
+      "item": "repalamod:capture_stone",
+      "buy": 4000
+    },
+    {
+      "item": "repalamod:green_unclaim_finder",
+      "buy": 6000
+    },
+    {
+      "item": "repalamod:amethyst_key",
+      "buy": 2500
+    },
+    {
+      "item": "repalamod:titane_key",
+      "buy": 6000
+    },
+    {
+      "item": "repalamod:paladium_key",
+      "buy": 15000
+    }
+  ]
+}

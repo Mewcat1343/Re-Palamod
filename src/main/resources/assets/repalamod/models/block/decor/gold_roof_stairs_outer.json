@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/manelios_gold_roof",
+    "top": "repalamod:block/decor/manelios_gold_roof",
+    "side": "repalamod:block/decor/manelios_gold_roof"
+  }
+}

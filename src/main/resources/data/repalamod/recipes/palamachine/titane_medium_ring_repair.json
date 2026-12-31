@@ -1,0 +1,24 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:titane_medium_ring"
+    },
+    {
+      "item": "repalamod:titane_particles"
+    },
+    {
+      "item": "repalamod:titane_particles"
+    },
+    {
+      "item": "repalamod:titane_ingot"
+    },
+    {
+      "item": "repalamod:titane_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:titane_medium_ring"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ioi",
+    "oco",
+    "ioi"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:titane_ingot"
+    },
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "c": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "item": "repalamod:safe",
+    "count": 1
+  }
+}

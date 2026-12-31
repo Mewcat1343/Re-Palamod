@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:green_paladium_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:green_paladium_slab",
+    "count": 6
+  }
+}

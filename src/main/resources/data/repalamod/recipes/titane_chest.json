@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "ici",
+    "iii"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:titane_ingot"
+    },
+    "c": {
+      "item": "repalamod:amethyst_chest"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_chest",
+    "count": 1
+  }
+}

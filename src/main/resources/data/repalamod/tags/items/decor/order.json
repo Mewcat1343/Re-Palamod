@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:order_marble",
+    "repalamod:raw_order_marble",
+    "repalamod:optical_order_marble",
+    "repalamod:gold_pattern_marble",
+    "repalamod:gilded_slate",
+    "repalamod:gilded_slate_bricks",
+    "repalamod:order_roof"
+  ]
+}

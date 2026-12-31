@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sis",
+    "ici",
+    "sis"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "c": {
+      "item": "repalamod:titane_drawer_upgrade"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_drawer_upgrade",
+    "count": 1
+  }
+}

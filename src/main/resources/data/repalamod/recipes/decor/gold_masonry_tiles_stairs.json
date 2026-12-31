@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:gold_masonry_tiles"
+  },
+  "result": "repalamod:gold_masonry_tiles_stairs",
+  "count": 1
+}

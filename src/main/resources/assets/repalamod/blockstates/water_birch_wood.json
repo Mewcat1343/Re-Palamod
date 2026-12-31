@@ -1,19 +1,16 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "repalamod:block/water_birch_wood"
-    },
-    "facing=east": {
+    "axis=x": {
       "model": "repalamod:block/water_birch_wood",
+      "x": 90,
       "y": 90
     },
-    "facing=south": {
-      "model": "repalamod:block/water_birch_wood",
-      "y": 180
+    "axis=y": {
+      "model": "repalamod:block/water_birch_wood"
     },
-    "facing=west": {
+    "axis=z": {
       "model": "repalamod:block/water_birch_wood",
-      "y": 270
+      "x": 90
     }
   }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "repalamod:block/decor/cathedral2",
+    "top": "repalamod:block/decor/cathedral2",
+    "side": "repalamod:block/decor/cathedral2"
+  }
+}

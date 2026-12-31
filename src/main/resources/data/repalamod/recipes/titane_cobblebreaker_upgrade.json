@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "t t",
+    "tut",
+    "t t"
+  ],
+  "key": {
+    "t": {
+      "item": "repalamod:titane_ingot"
+    },
+    "u": {
+      "item": "repalamod:amethyst_cobblebreaker_upgrade"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_cobblebreaker_upgrade",
+    "count": 1
+  }
+}

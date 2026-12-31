@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:ore",
+  "type": "minecraft:scattered_ore",
   "config": {
     "size": 2,
     "discard_chance_on_air_exposure": 0,
@@ -11,6 +11,15 @@
         },
         "state": {
           "Name": "repalamod:findium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:deepslate_ore_replaceables"
+        },
+        "state": {
+          "Name": "repalamod:deepslate_findium_ore"
         }
       }
     ]

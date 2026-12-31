@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "geg",
+    "ece",
+    "geg"
+  ],
+  "key": {
+    "g": {
+      "item": "repalamod:green_paladium_ingot"
+    },
+    "e": {
+      "item": "repalamod:endium_nugget"
+    },
+    "c": {
+      "item": "repalamod:megasafe"
+    }
+  },
+  "result": {
+    "item": "repalamod:ultrasafe",
+    "count": 1
+  }
+}

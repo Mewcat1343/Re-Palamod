@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:mineral_flower"
+    },
+    {
+      "item": "repalamod:amethyst_nugget"
+    }
+  ],
+  "result": {
+    "item": "repalamod:amethyst_pollen",
+    "count": 2
+  }
+}

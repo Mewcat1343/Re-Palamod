@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "apa",
+    "aka",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:moss_block"
+    },
+    "p": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "k": {
+      "item": "repalamod:paladium_key"
+    },
+    "b": {
+      "item": "minecraft:red_mushroom_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:talikus_key",
+    "count": 1
+  }
+}

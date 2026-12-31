@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "p p",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:judeecercis_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:judeecercis_boat",
+    "count": 1
+  }
+}

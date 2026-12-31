@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:bismuth_bricks"
+  },
+  "result": "repalamod:bismuth_bricks_wall",
+  "count": 1
+}

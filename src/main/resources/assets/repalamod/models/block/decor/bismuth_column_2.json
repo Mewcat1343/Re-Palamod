@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "repalamod:block/decor/bismuth_colonne_spe_3"
+  }
+}

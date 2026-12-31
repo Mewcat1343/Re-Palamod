@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:hammer_pattern"
+  },
+  "metal": "titane",
+  "cost": 6,
+  "result": {
+    "item": "repalamod:titane_hammer_head"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:excavator_pattern"
+  },
+  "metal": "titane",
+  "cost": 3,
+  "result": {
+    "item": "repalamod:titane_excavator_head"
+  }
+}

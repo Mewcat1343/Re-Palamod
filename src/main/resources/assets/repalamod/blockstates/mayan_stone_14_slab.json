@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/decor/mayan_stone_14_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/decor/mayan_stone_14_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/decor/mayan_stone_14"
+    }
+  }
+}

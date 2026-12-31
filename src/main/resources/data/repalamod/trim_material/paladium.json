@@ -1,0 +1,9 @@
+{
+  "asset_name": "repalamod_paladium",
+  "description": {
+    "color": "#F2701D",
+    "translate": "trim_material.repalamod.paladium"
+  },
+  "ingredient": "repalamod:paladium_ingot",
+  "item_model_index": 0.05
+}

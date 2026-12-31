@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:amethyst_chest",
+    "repalamod:titane_chest",
+    "repalamod:paladium_chest",
+    "repalamod:green_paladium_chest",
+    "repalamod:endium_chest"
+  ]
+}

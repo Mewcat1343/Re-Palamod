@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:frost_stone",
+    "repalamod:polished_frost_stone",
+    "repalamod:frost_stone_bricks",
+    "repalamod:cracked_frost_stone_bricks",
+    "repalamod:patterned_frost_stone_bricks",
+    "repalamod:large_frost_stone_bricks",
+    "repalamod:cracked_large_frost_stone_bricks",
+    "repalamod:chiseled_frost_stone",
+    "repalamod:dark_frost_stone",
+    "repalamod:polished_dark_frost_stone",
+    "repalamod:dark_frost_tiles",
+    "repalamod:mixed_dark_frost_tiles",
+    "repalamod:blue_dark_frost_tiles",
+    "repalamod:green_dark_frost_tiles",
+    "repalamod:orange_dark_frost_tiles",
+    "repalamod:purple_dark_frost_tiles",
+    "repalamod:runic_dark_frost_tiles"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:block_pattern"
+  },
+  "metal": "green_paladium",
+  "cost": 9,
+  "result": {
+    "item": "repalamod:green_paladium_block"
+  }
+}

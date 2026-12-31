@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:pickaxe_pattern"
+  },
+  "metal": "paladium",
+  "cost": 3,
+  "result": {
+    "item": "repalamod:paladium_pickaxe_head"
+  }
+}

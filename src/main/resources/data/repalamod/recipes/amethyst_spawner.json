@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ibi",
+    "bnb",
+    "ibi"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:compressed_amethyst"
+    },
+    "b": {
+      "item": "minecraft:iron_bars"
+    },
+    "n": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_spawner",
+    "count": 1
+  }
+}

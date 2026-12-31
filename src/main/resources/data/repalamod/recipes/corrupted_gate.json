@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "oco",
+    "pep",
+    "oco"
+  ],
+  "key": {
+    "o": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "c": {
+      "item": "repalamod:corrupted_parasite"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "e": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "item": "repalamod:corrupted_gate",
+    "count": 1
+  }
+}

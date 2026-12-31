@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:brown_cobble"
+  },
+  "result": "repalamod:brown_cobble_slab",
+  "count": 2
+}

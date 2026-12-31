@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:ingot_pattern"
+  },
+  "metal": "amethyst",
+  "cost": 1,
+  "result": {
+    "item": "repalamod:amethyst_ingot"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "apa",
+    "aka",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:redstone_block"
+    },
+    "p": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "k": {
+      "item": "repalamod:paladium_key"
+    },
+    "b": {
+      "item": "repalamod:lightning_potion"
+    }
+  },
+  "result": {
+    "item": "repalamod:nimbria_key",
+    "count": 1
+  }
+}

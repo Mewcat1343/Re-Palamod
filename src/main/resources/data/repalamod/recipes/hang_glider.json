@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "sls",
+    "l l"
+  ],
+  "key": {
+    "s": {
+      "item": "repalamod:titane_stick"
+    },
+    "l": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "result": {
+    "item": "repalamod:hang_glider",
+    "count": 1
+  }
+}

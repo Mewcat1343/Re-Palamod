@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:radius_hoe_pattern"
+  },
+  "metal": "green_paladium",
+  "cost": 2,
+  "result": {
+    "item": "repalamod:green_paladium_hoe_head"
+  }
+}

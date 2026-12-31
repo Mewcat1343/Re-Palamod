@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "repalamod:block/decor/ornate_tiles_0"
+    },
+    "part=1": {
+      "model": "repalamod:block/decor/ornate_tiles_1"
+    },
+    "part=2": {
+      "model": "repalamod:block/decor/ornate_tiles_2"
+    },
+    "part=3": {
+      "model": "repalamod:block/decor/ornate_tiles_3"
+    }
+  }
+}

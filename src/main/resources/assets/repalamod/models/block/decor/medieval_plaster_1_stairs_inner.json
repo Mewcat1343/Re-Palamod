@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/medieval1",
+    "top": "repalamod:block/decor/medieval1",
+    "side": "repalamod:block/decor/medieval1"
+  }
+}

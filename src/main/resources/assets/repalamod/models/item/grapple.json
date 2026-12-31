@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "repalamod:item/grappin_standby"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "repalamod:pulling": 0.4
+      },
+      "model": "repalamod:item/states/grappin_pulling_0"
+    },
+    {
+      "predicate": {
+        "repalamod:pulling": 0.9
+      },
+      "model": "repalamod:item/states/grappin_pulling_2"
+    }
+  ]
+}

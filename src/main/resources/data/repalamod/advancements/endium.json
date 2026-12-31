@@ -1,0 +1,37 @@
+{
+  "parent": "repalamod:green_paladium",
+  "display": {
+    "icon": {
+      "item": "repalamod:endium_ingot"
+    },
+    "title": {
+      "translate": "advancements.repalamod.endium.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.endium.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:endium_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

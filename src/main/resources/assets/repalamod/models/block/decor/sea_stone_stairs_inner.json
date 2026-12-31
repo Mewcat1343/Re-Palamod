@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/manelios_sea_stone",
+    "top": "repalamod:block/decor/manelios_sea_stone",
+    "side": "repalamod:block/decor/manelios_sea_stone"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:expedition",
+  "display": {
+    "icon": {
+      "item": "repalamod:endium_key"
+    },
+    "title": {
+      "translate": "advancements.repalamod.expedition_last.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.expedition_last.descr"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

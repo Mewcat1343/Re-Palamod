@@ -1,0 +1,9 @@
+{
+  "asset_name": "repalamod_amethyst",
+  "description": {
+    "color": "#C46BE0",
+    "translate": "trim_material.repalamod.amethyst"
+  },
+  "ingredient": "repalamod:amethyst_ingot",
+  "item_model_index": 0.05
+}

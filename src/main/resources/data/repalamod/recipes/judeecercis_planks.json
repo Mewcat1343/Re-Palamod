@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "repalamod:judeecercis_log"
+      },
+      {
+        "item": "repalamod:judeecercis_wood"
+      },
+      {
+        "item": "repalamod:stripped_judeecercis_log"
+      },
+      {
+        "item": "repalamod:stripped_judeecercis_wood"
+      },
+      {
+        "item": "repalamod:shiny_judeecercis_log"
+      },
+      {
+        "item": "repalamod:shiny_judeecercis_wood"
+      }
+    ]
+  ],
+  "result": {
+    "item": "repalamod:judeecercis_planks",
+    "count": 4
+  }
+}

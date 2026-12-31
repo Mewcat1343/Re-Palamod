@@ -1,6 +1,6 @@
 package net.mew.repalamod.compat.curios;
 
-import net.mew.repalamod.ring.RingItem;
+import net.mew.repalamod.content.ring.RingItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:dark_bismuth_stone"
+  },
+  "result": "repalamod:dark_bismuth_stone_wall",
+  "count": 1
+}

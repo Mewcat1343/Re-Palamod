@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/sea_stone"
+  },
+  "result": "repalamod:coral_sea_stone",
+  "count": 1
+}

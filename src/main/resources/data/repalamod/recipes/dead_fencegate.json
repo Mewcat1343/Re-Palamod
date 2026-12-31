@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "sxs",
+    "sxs"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:dead_planks"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:dead_fencegate",
+    "count": 1
+  }
+}

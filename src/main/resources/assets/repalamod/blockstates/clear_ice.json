@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "repalamod:block/decor/clear_ice_0"
+      },
+      {
+        "model": "repalamod:block/decor/clear_ice_1"
+      },
+      {
+        "model": "repalamod:block/decor/clear_ice_2"
+      }
+    ]
+  }
+}

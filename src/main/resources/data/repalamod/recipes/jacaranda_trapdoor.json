@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ppp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:jacaranda_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:jacaranda_trapdoor",
+    "count": 2
+  }
+}

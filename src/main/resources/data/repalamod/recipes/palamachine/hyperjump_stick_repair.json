@@ -1,0 +1,25 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:hyperjump_stick"
+    },
+    {
+      "item": "repalamod:slimepad"
+    },
+    {
+      "item": "repalamod:paladium_heart"
+    },
+    {
+      "item": "repalamod:paladium_heart"
+    },
+    {
+      "item": "repalamod:heal_stick"
+    }
+  ],
+  "result": {
+    "item": "repalamod:hyperjump_stick"
+  },
+  "max_repairs": 5
+}

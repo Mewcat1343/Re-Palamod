@@ -2,8 +2,12 @@
   "feature": "repalamod:findium_ore",
   "placement": [
     {
+      "type": "repalamod:profile_rate",
+      "rate": "findium_ore"
+    },
+    {
       "type": "minecraft:count",
-      "count": 6
+      "count": 9
     },
     {
       "type": "minecraft:in_square"
@@ -13,7 +17,7 @@
       "height": {
         "type": "minecraft:trapezoid",
         "min_inclusive": {
-          "absolute": 3
+          "absolute": -16
         },
         "max_inclusive": {
           "absolute": 39

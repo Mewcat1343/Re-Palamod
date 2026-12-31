@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "repalamod:item/lucky_sword"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "repalamod:luck": 0.32
+      },
+      "model": "repalamod:item/states/lucky_sword_1"
+    },
+    {
+      "predicate": {
+        "repalamod:luck": 0.65
+      },
+      "model": "repalamod:item/states/lucky_sword_2"
+    },
+    {
+      "predicate": {
+        "repalamod:luck": 0.99
+      },
+      "model": "repalamod:item/states/lucky_sword_3"
+    }
+  ]
+}

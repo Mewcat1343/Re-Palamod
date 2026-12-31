@@ -1,0 +1,124 @@
+{
+  "gifts": [
+    {
+      "item": "repalamod:amethyst_ingot",
+      "count": 8
+    },
+    {
+      "item": "repalamod:titane_ingot",
+      "count": 6
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 16,
+      "money": 250
+    },
+    {
+      "item": "repalamod:titane_key"
+    },
+    {
+      "item": "repalamod:paladium_ingot",
+      "count": 6
+    },
+    {
+      "item": "repalamod:common_rune_fragment",
+      "count": 6
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "count": 4,
+      "money": 500
+    },
+    {
+      "item": "repalamod:double_xp_potion"
+    },
+    {
+      "item": "repalamod:gift",
+      "count": 2
+    },
+    {
+      "item": "repalamod:paladium_key",
+      "money": 1000
+    },
+    {
+      "item": "repalamod:green_paladium_ingot",
+      "count": 3
+    },
+    {
+      "item": "repalamod:lucky_drawer",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 8,
+      "money": 750
+    },
+    {
+      "item": "repalamod:rare_rune_fragment",
+      "count": 4
+    },
+    {
+      "item": "repalamod:compressed_titane",
+      "count": 2
+    },
+    {
+      "item": "repalamod:paladium_lucky_block",
+      "count": 2
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 16,
+      "money": 1000
+    },
+    {
+      "item": "repalamod:compressed_paladium"
+    },
+    {
+      "item": "repalamod:findium",
+      "count": 6
+    },
+    {
+      "item": "repalamod:legendary_stone_random",
+      "money": 1500
+    },
+    {
+      "item": "repalamod:corruption_immunity_potion",
+      "count": 2
+    },
+    {
+      "item": "repalamod:endium_nugget",
+      "count": 4
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "money": 1500
+    },
+    {
+      "item": "repalamod:manelios_key"
+    },
+    {
+      "item": "repalamod:compressed_paladium",
+      "count": 3
+    },
+    {
+      "item": "repalamod:endium_fragment",
+      "count": 6,
+      "money": 2000
+    },
+    {
+      "item": "repalamod:gift",
+      "count": 6
+    },
+    {
+      "item": "repalamod:voragos_key"
+    },
+    {
+      "item": "repalamod:endium_ingot",
+      "money": 3000
+    },
+    {
+      "item": "repalamod:endium_heart",
+      "money": 5000
+    }
+  ]
+}

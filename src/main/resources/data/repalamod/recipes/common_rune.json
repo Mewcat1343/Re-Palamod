@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:common_rune_fragment"
+    }
+  },
+  "result": {
+    "item": "repalamod:common_rune",
+    "count": 1
+  }
+}

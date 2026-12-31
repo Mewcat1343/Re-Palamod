@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "xxx",
+    "x x"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:symbiotium"
+    }
+  },
+  "result": {
+    "item": "repalamod:symbiotic_armor_helmet",
+    "count": 1
+  }
+}

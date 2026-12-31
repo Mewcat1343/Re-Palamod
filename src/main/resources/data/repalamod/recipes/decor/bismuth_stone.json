@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/bismuth"
+  },
+  "result": "repalamod:bismuth_stone",
+  "count": 1
+}

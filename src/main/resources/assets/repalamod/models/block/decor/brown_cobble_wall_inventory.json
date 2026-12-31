@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "repalamod:block/decor/cobblestone_var_2"
+  }
+}

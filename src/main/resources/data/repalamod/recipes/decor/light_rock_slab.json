@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:light_rock"
+  },
+  "result": "repalamod:light_rock_slab",
+  "count": 2
+}

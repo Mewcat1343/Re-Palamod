@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "repalamod:ostrya_sapling"
+    "repalamod:ostrya_sapling",
+    "repalamod:maple_sapling",
+    "repalamod:jacaranda_sapling",
+    "repalamod:judeecercis_sapling",
+    "repalamod:water_birch_sapling"
   ]
 }

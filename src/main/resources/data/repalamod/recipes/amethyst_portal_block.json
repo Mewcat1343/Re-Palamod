@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "iki",
+    "kck",
+    "iki"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "k": {
+      "item": "minecraft:obsidian"
+    },
+    "c": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_portal_block",
+    "count": 4
+  }
+}

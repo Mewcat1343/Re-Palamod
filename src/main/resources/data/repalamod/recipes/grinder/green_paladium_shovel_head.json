@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:shovel_pattern"
+  },
+  "metal": "green_paladium",
+  "cost": 1,
+  "result": {
+    "item": "repalamod:green_paladium_shovel_head"
+  }
+}

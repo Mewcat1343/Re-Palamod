@@ -1,0 +1,25 @@
+{
+  "parent": "repalamod:sp",
+  "display": {
+    "icon": {
+      "item": "repalamod:paladium_broadsword"
+    },
+    "title": {
+      "translate": "advancements.repalamod.faction.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.faction.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

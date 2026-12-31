@@ -1,0 +1,54 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "repalamod:block/decor/light_rock_0"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_1"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_2"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_3"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_4"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_5"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_6"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_7"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_8"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_9"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_10"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_11"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_12"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_13"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_14"
+      },
+      {
+        "model": "repalamod:block/decor/light_rock_15"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "display": {
-    "background": "repalamod:textures/screens/cover.png",
+    "background": "minecraft:textures/block/deepslate_tiles.png",
     "icon": {
       "item": "repalamod:diamond_particles"
     },

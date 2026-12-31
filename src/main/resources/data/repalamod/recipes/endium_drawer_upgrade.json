@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sis",
+    "ici",
+    "sis"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:endium_ingot"
+    },
+    "s": {
+      "item": "repalamod:endium_stick"
+    },
+    "c": {
+      "item": "repalamod:green_paladium_drawer_upgrade"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_drawer_upgrade",
+    "count": 1
+  }
+}

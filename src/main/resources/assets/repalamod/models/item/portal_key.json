@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "repalamod:item/portal_key"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "repalamod:metal": 0.2
+      },
+      "model": "repalamod:item/states/portal_key_amethyst"
+    },
+    {
+      "predicate": {
+        "repalamod:metal": 0.45
+      },
+      "model": "repalamod:item/states/portal_key_titane"
+    },
+    {
+      "predicate": {
+        "repalamod:metal": 0.7
+      },
+      "model": "repalamod:item/portal_key"
+    },
+    {
+      "predicate": {
+        "repalamod:metal": 0.95
+      },
+      "model": "repalamod:item/states/portal_key_endium"
+    }
+  ]
+}

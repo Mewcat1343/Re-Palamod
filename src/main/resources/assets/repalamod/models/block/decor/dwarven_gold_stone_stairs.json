@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/nain_pierre_or",
+    "top": "repalamod:block/decor/nain_pierre_or",
+    "side": "repalamod:block/decor/nain_pierre_or"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "repalamod:block/metal_portal_x"
+    },
+    "axis=z": {
+      "model": "repalamod:block/metal_portal_z"
+    }
+  }
+}

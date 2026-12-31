@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:dwarven_gold_stone"
+  },
+  "result": "repalamod:dwarven_gold_stone_wall",
+  "count": 1
+}

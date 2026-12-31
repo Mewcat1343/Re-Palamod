@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pgp",
+    "gfg",
+    "pgp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:corrupted_powder"
+    },
+    "g": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "f": {
+      "item": "repalamod:endium_fragment"
+    }
+  },
+  "result": {
+    "item": "repalamod:symbiotium",
+    "count": 4
+  }
+}

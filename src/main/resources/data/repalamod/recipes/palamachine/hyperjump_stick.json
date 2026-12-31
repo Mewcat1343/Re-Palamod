@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:jump_orb"
+    },
+    {
+      "item": "repalamod:jump_stick"
+    },
+    {
+      "item": "repalamod:jump_stick"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:hyperjump_stick"
+  }
+}

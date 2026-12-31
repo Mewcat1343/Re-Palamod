@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "plp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:legacy_paladium"
+    },
+    "l": {
+      "item": "repalamod:paladium_lucky_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:legacy_paladium_lucky_block",
+    "count": 1
+  }
+}

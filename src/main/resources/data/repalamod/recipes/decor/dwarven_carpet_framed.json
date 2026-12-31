@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/dwarven_carpets"
+  },
+  "result": "repalamod:dwarven_carpet_framed",
+  "count": 1
+}

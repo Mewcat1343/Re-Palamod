@@ -1,0 +1,48 @@
+{
+  "parent": "repalamod:palamachine",
+  "display": {
+    "icon": {
+      "item": "repalamod:paladium_small_ring"
+    },
+    "title": {
+      "translate": "advancements.repalamod.ring.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.ring.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:amethyst_small_ring",
+              "repalamod:amethyst_medium_ring",
+              "repalamod:amethyst_big_ring",
+              "repalamod:titane_small_ring",
+              "repalamod:titane_medium_ring",
+              "repalamod:titane_big_ring",
+              "repalamod:paladium_small_ring",
+              "repalamod:paladium_medium_ring",
+              "repalamod:paladium_big_ring",
+              "repalamod:green_paladium_small_ring",
+              "repalamod:green_paladium_medium_ring",
+              "repalamod:green_paladium_big_ring",
+              "repalamod:endium_small_ring",
+              "repalamod:endium_medium_ring",
+              "repalamod:endium_big_ring"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

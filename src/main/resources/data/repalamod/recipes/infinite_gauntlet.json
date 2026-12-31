@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "xgx",
+    "def"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:legendary_stone_of_chaos"
+    },
+    "b": {
+      "item": "repalamod:legendary_stone_of_fortune"
+    },
+    "c": {
+      "item": "repalamod:legendary_stone_of_teleportation"
+    },
+    "d": {
+      "item": "repalamod:legendary_stone_of_jobs"
+    },
+    "e": {
+      "item": "repalamod:legendary_stone_of_power"
+    },
+    "f": {
+      "item": "repalamod:legendary_stone_of_invisibility"
+    },
+    "x": {
+      "item": "minecraft:gold_block"
+    },
+    "g": {
+      "item": "repalamod:endium_gauntlet"
+    }
+  },
+  "result": {
+    "item": "repalamod:infinite_gauntlet",
+    "count": 1
+  }
+}

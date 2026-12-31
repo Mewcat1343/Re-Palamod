@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:expedition",
+  "display": {
+    "icon": {
+      "item": "repalamod:epic_rune"
+    },
+    "title": {
+      "translate": "advancements.repalamod.expedition_perfect.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.expedition_perfect.descr"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

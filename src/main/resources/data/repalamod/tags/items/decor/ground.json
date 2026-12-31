@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:dark_sand",
+    "repalamod:gray_sand",
+    "repalamod:red_dirt",
+    "repalamod:deep_red_dirt",
+    "repalamod:dry_grass_block",
+    "repalamod:dry_clay_grass_block",
+    "repalamod:patchy_grass_block",
+    "repalamod:snowy_patchy_grass_block",
+    "repalamod:trodden_snow",
+    "repalamod:clear_ice"
+  ]
+}

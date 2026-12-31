@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/calcite_block",
+    "top": "repalamod:block/decor/calcite_block",
+    "side": "repalamod:block/decor/calcite_block"
+  }
+}

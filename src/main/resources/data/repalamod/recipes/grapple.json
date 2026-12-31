@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ii",
+    " ci",
+    "l  "
+  ],
+  "key": {
+    "i": {
+      "item": "minecraft:iron_ingot"
+    },
+    "c": {
+      "item": "minecraft:chain"
+    },
+    "l": {
+      "item": "minecraft:lead"
+    }
+  },
+  "result": {
+    "item": "repalamod:grapple",
+    "count": 1
+  }
+}

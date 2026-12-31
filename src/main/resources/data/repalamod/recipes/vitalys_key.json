@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "apa",
+    "aka",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:blaze_rod"
+    },
+    "p": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "k": {
+      "item": "repalamod:paladium_key"
+    },
+    "b": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+  "result": {
+    "item": "repalamod:vitalys_key",
+    "count": 1
+  }
+}

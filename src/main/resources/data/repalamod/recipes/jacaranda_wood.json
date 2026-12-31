@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:jacaranda_log"
+    }
+  },
+  "result": {
+    "item": "repalamod:jacaranda_wood",
+    "count": 3
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "repalamod:block/home_finder_off",
+    "side": "repalamod:block/home_finder_side",
+    "top": "repalamod:block/home_finder_side"
+  }
+}

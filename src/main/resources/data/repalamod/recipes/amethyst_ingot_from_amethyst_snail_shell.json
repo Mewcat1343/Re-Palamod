@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:amethyst_snail_shell"
+    }
+  ],
+  "result": {
+    "item": "repalamod:amethyst_ingot",
+    "count": 3
+  }
+}

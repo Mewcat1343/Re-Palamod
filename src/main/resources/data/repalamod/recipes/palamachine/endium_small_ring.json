@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:paladium_medium_ring"
+    },
+    {
+      "item": "repalamod:endium_fragment"
+    },
+    {
+      "item": "repalamod:endium_fragment"
+    },
+    {
+      "item": "repalamod:endium_fragment"
+    },
+    {
+      "item": "repalamod:endium_fragment"
+    }
+  ],
+  "result": {
+    "item": "repalamod:endium_small_ring"
+  }
+}

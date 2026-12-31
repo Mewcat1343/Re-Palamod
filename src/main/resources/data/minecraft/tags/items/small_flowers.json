@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     "repalamod:absinthe",
-    "repalamod:harpagophythum",
+    "repalamod:harpagophytum",
     "repalamod:actaeapachypoda",
     "repalamod:clathrusarcheri",
     "repalamod:hunter_flower",
@@ -12,6 +12,7 @@
     "repalamod:mineral_flower",
     "repalamod:lucky_flower",
     "repalamod:paladium_flower",
-    "repalamod:endium_flower"
+    "repalamod:endium_flower",
+    "repalamod:clover"
   ]
 }

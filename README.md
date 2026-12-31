@@ -1,0 +1,65 @@
+# Re-Palamod
+
+Un mod Minecraft **1.20.1 (Forge)** inspiré de Paladium : minerais, outils et armures, machines, factions, métiers, donjons et gardiens, en solo comme sur un serveur.
+
+Projet de fans, **non affilié** à Paladium Games, à Recube Studios ni à l'équipe de Paladium.
+
+## Installation
+
+1. Installez Forge 47 pour Minecraft 1.20.1.
+2. Placez le fichier `.jar` dans le dossier `mods`, chez les joueurs et sur le serveur.
+
+[JEI](https://www.curseforge.com/minecraft/mc-mods/jei) (recettes et pages d'aide) et [Curios](https://www.curseforge.com/minecraft/mc-mods/curios) (emplacements pour les anneaux) sont facultatifs.
+
+## Pour commencer
+
+En jeu, la touche **J** ouvre le menu : métiers, quêtes, passe de saison, faction, boutique, marché, clicker, classement et un guide en 26 sujets.
+
+## Choisir son époque
+
+À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Le mode avancé donne accès à 44 interrupteurs et 23 taux.
+
+Le choix est **définitif** pour ce monde.
+
+Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu à la création du monde seulement :
+
+```json
+{ "preset": "v11" }
+```
+
+## Commandes
+
+| Commande | Effet |
+|---|---|
+| `/f` | Aide des factions : `create`, `invite`, `join`, `claim`, `sethome`, `home`, `chest`, `deposit`, `ally`, `map`, `top`... |
+| `/money`, `/pay`, `/baltop` | Son argent, payer quelqu'un, les plus riches |
+| `/sell <prix>` | Met en vente au marché ce que l'on tient |
+| `/bounty <joueur> <somme>` | Met la tête d'un joueur à prix |
+| `/home`, `/sethome`, `/delhome`, `/homes`, `/spawn` | Voyager |
+| `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny` | Rejoindre un joueur |
+| `/event` | Où se passe l'événement en cours |
+
+Pour les opérateurs : `/event start <type>`, `/event stop`, `/money give <joueur> <somme>` et `/mining reset`.
+
+## Changer les prix et les cadeaux
+
+Un pack de données peut remplacer ces fichiers :
+
+- `data/repalamod/repalamod_shop/*.json` : les articles et les prix de la boutique ;
+- `data/repalamod/repalamod_pass/season.json` : les cadeaux du passe de saison, 30 au plus.
+
+```json
+{ "gifts": [ { "item": "minecraft:diamond", "count": 8, "money": 750 } ] }
+```
+
+## Compiler
+
+Il faut Java 17.
+
+```sh
+./gradlew build               # le .jar arrive dans build/libs
+./gradlew runClient           # lance le jeu avec le mod
+./gradlew runGameTestServer   # lance tous les tests en jeu
+```
+
+Les nouveautés de chaque version sont dans [CHANGELOG.md](CHANGELOG.md).

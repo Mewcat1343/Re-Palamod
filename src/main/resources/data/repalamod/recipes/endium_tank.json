@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xgx",
+    "g g",
+    "xgx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:endium_ingot"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_tank",
+    "count": 1
+  }
+}

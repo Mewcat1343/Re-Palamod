@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xdx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:endium_nugget"
+    },
+    "d": {
+      "item": "minecraft:dropper"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_lucky_block",
+    "count": 1
+  }
+}

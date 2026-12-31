@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/golden_masonry"
+  },
+  "result": "repalamod:chiseled_gold_masonry",
+  "count": 1
+}

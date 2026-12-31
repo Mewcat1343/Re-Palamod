@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ttt",
+    "tet",
+    "ttt"
+  ],
+  "key": {
+    "t": {
+      "item": "repalamod:big_tnt"
+    },
+    "e": {
+      "item": "repalamod:endium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:endium_tnt",
+    "count": 1
+  }
+}

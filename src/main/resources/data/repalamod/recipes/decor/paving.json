@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/paving"
+  },
+  "result": "repalamod:paving",
+  "count": 1
+}

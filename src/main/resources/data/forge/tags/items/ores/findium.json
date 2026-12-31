@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "repalamod:findium_ore"
+    "repalamod:findium_ore",
+    "repalamod:deepslate_findium_ore"
   ]
 }

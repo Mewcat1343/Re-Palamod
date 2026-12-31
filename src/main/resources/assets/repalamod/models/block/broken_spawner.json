@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "repalamod:block/empty_broken_mob_spawner"
+  },
+  "render_type": "cutout_mipped"
+}

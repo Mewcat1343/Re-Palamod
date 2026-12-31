@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:blue_candy"
+    },
+    {
+      "item": "repalamod:green_candy"
+    },
+    {
+      "item": "repalamod:purple_candy"
+    },
+    {
+      "item": "repalamod:yellow_candy"
+    }
+  ],
+  "result": {
+    "item": "repalamod:rainbow_candy",
+    "count": 1
+  }
+}

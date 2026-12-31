@@ -1,0 +1,34 @@
+{
+  "parent": "repalamod:titane",
+  "display": {
+    "icon": {
+      "item": "repalamod:flask_bottle"
+    },
+    "title": {
+      "translate": "advancements.repalamod.flask.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.flask.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:flask_bottle"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

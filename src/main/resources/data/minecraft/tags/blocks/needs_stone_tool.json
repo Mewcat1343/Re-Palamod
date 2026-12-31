@@ -3,6 +3,9 @@
   "values": [
     "repalamod:pave",
     "repalamod:drawbridge",
-    "repalamod:cobblebreaker"
+    "repalamod:cobblebreaker",
+    "repalamod:palamachine",
+    "repalamod:crusher",
+    "repalamod:paladium_hopper"
   ]
 }

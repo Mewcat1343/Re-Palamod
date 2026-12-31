@@ -1,8 +1,8 @@
 package net.mew.repalamod.client.builder_wand;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mew.repalamod.builder_wand.BuilderWandItem;
-import net.mew.repalamod.builder_wand.WandShape;
+import net.mew.repalamod.content.wand.BuilderWandItem;
+import net.mew.repalamod.content.wand.WandShape;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;

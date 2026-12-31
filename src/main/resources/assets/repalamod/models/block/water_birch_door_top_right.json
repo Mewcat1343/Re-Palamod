@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "render_type": "cutout",
+  "textures": {
+    "bottom": "repalamod:block/water_birch_door_bottom",
+    "top": "repalamod:block/water_birch_door_top"
+  }
+}

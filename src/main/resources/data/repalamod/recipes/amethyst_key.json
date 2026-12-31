@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b  ",
+    "i  ",
+    "ii "
+  ],
+  "key": {
+    "b": {
+      "item": "repalamod:compressed_amethyst"
+    },
+    "i": {
+      "item": "repalamod:amethyst_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_key",
+    "count": 1
+  }
+}

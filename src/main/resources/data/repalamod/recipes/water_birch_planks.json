@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "repalamod:water_birch_log"
+      },
+      {
+        "item": "repalamod:water_birch_wood"
+      },
+      {
+        "item": "repalamod:stripped_water_birch_log"
+      },
+      {
+        "item": "repalamod:stripped_water_birch_wood"
+      }
+    ]
+  ],
+  "result": {
+    "item": "repalamod:water_birch_planks",
+    "count": 4
+  }
+}

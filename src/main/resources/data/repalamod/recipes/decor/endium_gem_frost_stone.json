@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/frost_gems"
+  },
+  "result": "repalamod:endium_gem_frost_stone",
+  "count": 1
+}

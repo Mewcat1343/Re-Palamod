@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:green_unclaim_finder"
+    },
+    {
+      "item": "repalamod:findium"
+    },
+    {
+      "item": "repalamod:findium"
+    },
+    {
+      "item": "repalamod:findium"
+    },
+    {
+      "item": "repalamod:findium"
+    }
+  ],
+  "result": {
+    "item": "repalamod:orange_unclaim_finder"
+  }
+}

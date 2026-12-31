@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "repalamod:block/decor/claire_roche_orc_1",
+    "top": "repalamod:block/decor/claire_roche_orc_1",
+    "side": "repalamod:block/decor/claire_roche_orc_1"
+  }
+}

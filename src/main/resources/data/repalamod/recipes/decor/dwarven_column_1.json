@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/dwarven"
+  },
+  "result": "repalamod:dwarven_column_1",
+  "count": 1
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/inca"
+  },
+  "result": "repalamod:inca_stone_2",
+  "count": 1
+}

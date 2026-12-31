@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sps",
+    "pcp",
+    " p "
+  ],
+  "key": {
+    "s": {
+      "item": "repalamod:paladium_stick"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "c": {
+      "item": "repalamod:gold_mixed_coal"
+    }
+  },
+  "result": {
+    "item": "repalamod:paladium_coal",
+    "count": 1
+  }
+}

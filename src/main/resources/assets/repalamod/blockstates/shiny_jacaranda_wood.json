@@ -1,19 +1,16 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "repalamod:block/shiny_jacaranda_wood"
-    },
-    "facing=east": {
+    "axis=x": {
       "model": "repalamod:block/shiny_jacaranda_wood",
+      "x": 90,
       "y": 90
     },
-    "facing=south": {
-      "model": "repalamod:block/shiny_jacaranda_wood",
-      "y": 180
+    "axis=y": {
+      "model": "repalamod:block/shiny_jacaranda_wood"
     },
-    "facing=west": {
+    "axis=z": {
       "model": "repalamod:block/shiny_jacaranda_wood",
-      "y": 270
+      "x": 90
     }
   }
 }

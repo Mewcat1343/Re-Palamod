@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/masonry"
+  },
+  "result": "repalamod:gold_rune_stone",
+  "count": 1
+}

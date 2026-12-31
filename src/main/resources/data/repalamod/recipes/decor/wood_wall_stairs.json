@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:wood_wall"
+  },
+  "result": "repalamod:wood_wall_stairs",
+  "count": 1
+}

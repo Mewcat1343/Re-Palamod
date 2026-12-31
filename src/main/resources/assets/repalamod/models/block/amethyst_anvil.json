@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "particle": "repalamod:block/anvil_amethyst_tool_base",
+    "body": "repalamod:block/anvil_amethyst_tool_base",
+    "top": "repalamod:block/anvil_amethyst_tool_top"
+  }
+}

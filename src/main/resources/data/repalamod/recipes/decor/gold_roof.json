@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/golden_masonry"
+  },
+  "result": "repalamod:gold_roof",
+  "count": 1
+}

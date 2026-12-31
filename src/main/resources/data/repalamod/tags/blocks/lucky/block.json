@@ -4,6 +4,16 @@
     "repalamod:endium_lucky_block",
     "repalamod:findium_lucky_block",
     "repalamod:black_lucky_block",
-    "repalamod:paladium_lucky_block"
+    "repalamod:paladium_lucky_block",
+    "repalamod:march_lucky_block",
+    "repalamod:easter_lucky_block",
+    "repalamod:may_lucky_block",
+    "repalamod:june_lucky_block",
+    "repalamod:july_lucky_block",
+    "repalamod:august_lucky_block",
+    "repalamod:september_lucky_block",
+    "repalamod:halloween_lucky_block",
+    "repalamod:november_lucky_block",
+    "repalamod:christmas_lucky_block"
   ]
 }

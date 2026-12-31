@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:experience_bottle"
+    },
+    {
+      "item": "minecraft:experience_bottle"
+    },
+    {
+      "item": "repalamod:xp_berry"
+    },
+    {
+      "item": "repalamod:paladium_nugget"
+    }
+  ],
+  "result": {
+    "item": "repalamod:double_xp_potion",
+    "count": 1
+  }
+}

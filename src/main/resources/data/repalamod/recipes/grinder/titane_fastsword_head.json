@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:fastsword_pattern"
+  },
+  "metal": "titane",
+  "cost": 1,
+  "result": {
+    "item": "repalamod:titane_fastsword_head"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "parent": "repalamod:palamachine",
+  "display": {
+    "icon": {
+      "item": "repalamod:heal_stick"
+    },
+    "title": {
+      "translate": "advancements.repalamod.stick.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.stick.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:heal_stick",
+              "repalamod:speed_stick",
+              "repalamod:strength_stick",
+              "repalamod:jump_stick",
+              "repalamod:damage_stick",
+              "repalamod:hyperjump_stick"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

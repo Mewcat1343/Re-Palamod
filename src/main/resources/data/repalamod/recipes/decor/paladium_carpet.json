@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/fabric"
+  },
+  "result": "repalamod:paladium_carpet",
+  "count": 1
+}

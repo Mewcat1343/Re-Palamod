@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/nimbria_dark_stone_tiles",
+    "top": "repalamod:block/decor/nimbria_dark_stone_tiles",
+    "side": "repalamod:block/decor/nimbria_dark_stone_tiles"
+  }
+}

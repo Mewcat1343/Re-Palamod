@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "repalamod:block/redstone_obsidian"
+    },
+    "powered=true": {
+      "model": "repalamod:block/redstone_obsidian_on"
+    }
+  }
+}

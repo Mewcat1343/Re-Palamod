@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "kkk",
+    "sas",
+    " s "
+  ],
+  "key": {
+    "k": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "s": {
+      "item": "minecraft:soul_sand"
+    },
+    "a": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:wither_gem",
+    "count": 1
+  }
+}

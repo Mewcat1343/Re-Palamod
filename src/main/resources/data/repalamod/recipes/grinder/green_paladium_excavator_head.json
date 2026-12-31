@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:excavator_pattern"
+  },
+  "metal": "green_paladium",
+  "cost": 5,
+  "result": {
+    "item": "repalamod:green_paladium_excavator_head"
+  }
+}

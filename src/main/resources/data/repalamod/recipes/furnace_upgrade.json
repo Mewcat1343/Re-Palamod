@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "repalamod:paladium_stick"
+    }
+  ],
+  "result": {
+    "item": "repalamod:furnace_upgrade",
+    "count": 1
+  }
+}

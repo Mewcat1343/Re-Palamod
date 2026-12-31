@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " e ",
+    "hgh",
+    " e "
+  ],
+  "key": {
+    "e": {
+      "item": "repalamod:endium_nugget"
+    },
+    "g": {
+      "item": "minecraft:glass_bottle"
+    },
+    "h": {
+      "item": "repalamod:green_paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:god_wide_upgrade",
+    "count": 1
+  }
+}

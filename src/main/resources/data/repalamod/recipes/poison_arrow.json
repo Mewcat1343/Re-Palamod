@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aaa",
+    "axa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:arrow"
+    },
+    "x": {
+      "item": "minecraft:spider_eye"
+    }
+  },
+  "result": {
+    "item": "repalamod:poison_arrow",
+    "count": 8
+  }
+}

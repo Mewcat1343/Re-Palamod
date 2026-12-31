@@ -113,7 +113,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "repalamod:ostrya_leaves",
+              "name": "repalamod:ostrya_sapling",
               "conditions": [
                 {
                   "condition": "minecraft:table_bonus",

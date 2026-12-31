@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:paladium_flower"
+    }
+  ],
+  "result": {
+    "item": "repalamod:paladium_pollen",
+    "count": 2
+  }
+}

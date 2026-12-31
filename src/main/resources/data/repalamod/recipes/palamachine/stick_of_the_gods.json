@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:strength_stick"
+    },
+    {
+      "item": "repalamod:heal_stick"
+    },
+    {
+      "item": "repalamod:speed_stick"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:findium"
+    }
+  ],
+  "result": {
+    "item": "repalamod:stick_of_the_gods"
+  }
+}

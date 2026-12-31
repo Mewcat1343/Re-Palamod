@@ -1,0 +1,24 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:amethyst_medium_ring"
+    },
+    {
+      "item": "repalamod:amethyst_particles"
+    },
+    {
+      "item": "repalamod:amethyst_particles"
+    },
+    {
+      "item": "repalamod:amethyst_ingot"
+    },
+    {
+      "item": "repalamod:amethyst_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:amethyst_medium_ring"
+  }
+}

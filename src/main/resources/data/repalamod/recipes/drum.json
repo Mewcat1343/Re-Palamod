@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lll",
+    "gog",
+    "ggg"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "o": {
+      "item": "repalamod:strength_orb"
+    }
+  },
+  "result": {
+    "item": "repalamod:drum",
+    "count": 1
+  }
+}

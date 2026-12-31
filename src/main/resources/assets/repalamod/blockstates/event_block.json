@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "kind=supply": {
+      "model": "repalamod:block/event_supply"
+    },
+    "kind=meteor": {
+      "model": "repalamod:block/event_meteor"
+    },
+    "kind=hill": {
+      "model": "repalamod:block/event_hill"
+    },
+    "kind=totem": {
+      "model": "repalamod:block/event_totem"
+    },
+    "kind=egg,taken=false": {
+      "model": "repalamod:block/event_egg"
+    },
+    "kind=egg,taken=true": {
+      "model": "repalamod:block/event_egg_taken"
+    }
+  }
+}

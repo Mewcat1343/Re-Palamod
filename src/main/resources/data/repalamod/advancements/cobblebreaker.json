@@ -1,0 +1,34 @@
+{
+  "parent": "repalamod:titane",
+  "display": {
+    "icon": {
+      "item": "repalamod:cobblebreaker"
+    },
+    "title": {
+      "translate": "advancements.repalamod.cobblebreaker.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.cobblebreaker.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:cobblebreaker"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

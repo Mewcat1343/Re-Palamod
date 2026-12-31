@@ -1,0 +1,11 @@
+{
+  "type": "repalamod:grinding",
+  "pattern": {
+    "item": "repalamod:excavator_pattern"
+  },
+  "metal": "paladium",
+  "cost": 5,
+  "result": {
+    "item": "repalamod:paladium_excavator_head"
+  }
+}

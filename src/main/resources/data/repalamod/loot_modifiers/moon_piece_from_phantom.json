@@ -1,0 +1,22 @@
+{
+  "type": "repalamod:add_item",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/phantom"
+    },
+    {
+      "condition": "minecraft:time_check",
+      "value": {
+        "min": 0,
+        "max": 24000
+      },
+      "period": 192000
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.3
+    }
+  ],
+  "item": "repalamod:moon_piece"
+}

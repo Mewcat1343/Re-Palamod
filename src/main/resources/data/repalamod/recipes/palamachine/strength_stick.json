@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:strength_orb"
+    },
+    {
+      "item": "repalamod:paladium_stick"
+    },
+    {
+      "item": "repalamod:titane_stick"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    },
+    {
+      "item": "repalamod:paladium_block"
+    }
+  ],
+  "result": {
+    "item": "repalamod:strength_stick"
+  }
+}

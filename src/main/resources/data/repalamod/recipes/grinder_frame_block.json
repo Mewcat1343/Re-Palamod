@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xtx",
+    "   ",
+    "xtx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "t": {
+      "item": "repalamod:titane_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:grinder_frame_block",
+    "count": 1
+  }
+}

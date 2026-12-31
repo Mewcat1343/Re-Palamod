@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "render_type": "cutout",
+  "textures": {
+    "bottom": "repalamod:block/ostrya_door_bottom",
+    "top": "repalamod:block/ostrya_door_top"
+  }
+}

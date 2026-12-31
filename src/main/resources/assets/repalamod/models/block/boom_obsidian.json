@@ -1,13 +1,13 @@
 {
   "parent": "block/cube",
   "textures": {
-    "down": "repalamod:block/mega_boom_obsi_bottom",
-    "up": "repalamod:block/mega_boom_obsi_top",
+    "down": "repalamod:block/boom_obsi_bottom",
+    "up": "repalamod:block/boom_obsi_top",
     "north": "repalamod:block/boom_obsi_side",
     "east": "repalamod:block/boom_obsi_side",
     "south": "repalamod:block/boom_obsi_side",
     "west": "repalamod:block/boom_obsi_side",
-    "particle": "repalamod:block/mega_boom_obsi_bottom"
+    "particle": "repalamod:block/boom_obsi_bottom"
   },
   "render_type": "solid"
 }

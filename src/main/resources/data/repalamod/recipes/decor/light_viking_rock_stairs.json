@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:light_viking_rock"
+  },
+  "result": "repalamod:light_viking_rock_stairs",
+  "count": 1
+}

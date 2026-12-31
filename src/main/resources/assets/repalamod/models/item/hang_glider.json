@@ -2,5 +2,13 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "repalamod:item/hangglider"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "repalamod:on": 1
+      },
+      "model": "repalamod:item/hang_glider_on"
+    }
+  ]
 }

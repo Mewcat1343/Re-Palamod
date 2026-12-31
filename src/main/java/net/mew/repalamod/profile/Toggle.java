@@ -1,0 +1,81 @@
+package net.mew.repalamod.profile;
+
+import java.util.Locale;
+
+/** What a world can switch on or off. Presets start from the default state. */
+public enum Toggle {
+    HAMMER_AREA(Group.ITEMS), ARMOR_EFFECTS(Group.COMBAT), ENDIUM_INVISIBILITY(Group.COMBAT), DYNAMITE(Group.COMBAT), ENDIUM_DYNAMITE(Group.COMBAT), SPECIAL_TNT(Group.COMBAT),
+    TRAP_OBSIDIANS(Group.COMBAT), SPECIAL_ARROWS(Group.COMBAT), AMULETS(Group.COMBAT),
+    LUCKY_BLOCKS(Group.ITEMS), GADGETS(Group.ITEMS), LEGENDARY_STONES(Group.ITEMS), WITHER_GEMS(Group.ITEMS),
+    /** Single pieces of armour with a power, the jetpack, the invoker set and the truce of the tournament teams. */
+    LEGENDARY_GEAR(Group.COMBAT),
+    TOOL_MODIFIERS(Group.ITEMS), BUILDER_WANDS(Group.ITEMS), SEEDPLANTERS(Group.ITEMS), POWER_STICKS(Group.ITEMS), NATURAL_TREES(Group.WORLD),
+    /** Cobblebreaker, Palamachine and crusher. */
+    MACHINES(Group.ITEMS),
+    /** Miner, farmer, hunter and alchemist. */
+    JOBS(Group.PLAYERS),
+    /** Rooms explored in a team, through a gate. */
+    EXPEDITIONS(Group.WORLD),
+    /** Camps to conquer, alone or with a faction. */
+    OUTPOSTS(Group.WORLD),
+    /** Crates, meteorites, hills, totems and eggs, announced to everybody. */
+    WORLD_EVENTS(Group.WORLD),
+    /** The land behind the corrupted gate. */
+    CORRUPTED_LAND(Group.WORLD),
+    /** A second land made for mining, behind its gate. */
+    MINING_WORLD(Group.WORLD),
+    /** Frames that lead from one place to another. */
+    PORTALS(Group.WORLD),
+    /** Runes set on the equipment. */
+    RUNES(Group.COMBAT),
+    /** Missions written on parchments. */
+    CONTRACTS(Group.PLAYERS),
+    /** Three missions a day, in the menu. */
+    QUESTS(Group.PLAYERS),
+    /** Gifts to climb to each month. */
+    SEASON_PASS(Group.PLAYERS),
+    /** Money, the shop and the market between players. */
+    ECONOMY(Group.PLAYERS),
+    BOUNTIES(Group.PLAYERS),
+    /** The little game of the menu. */
+    CLICKER(Group.PLAYERS),
+    /** The command /f: land, power and alliances. */
+    FACTIONS(Group.PLAYERS),
+    /** /home, /spawn and /tpa. */
+    TRAVEL(Group.PLAYERS),
+    /** After a blow between players: no command, and leaving the game is dying. */
+    COMBAT_MODE(Group.PLAYERS),
+    /** Whether explosions break the blocks of claimed land. */
+    CLAIM_EXPLOSIONS(Group.PLAYERS),
+    /** The keys of the four guardians. */
+    BOSSES(Group.WORLD),
+    /** Snails, crabs and what they give to their owner. */
+    PETS(Group.ITEMS),
+    /** Endium hearts: more health, for good. */
+    HEARTS(Group.COMBAT),
+    /** Tickets carried by the monsters at some dates. */
+    SEASONS(Group.WORLD),
+    /** Modded wood accepted by the vanilla crafting recipes. */
+    MODDED_WOOD(Group.ITEMS),
+    /** Figures of the official wiki for weapons, armour and tools. */
+    RECENT_STATS(Group.COMBAT, false);
+
+    /** Only sorts the list of the config panel. */
+    public enum Group { COMBAT, ITEMS, WORLD, PLAYERS }
+
+    public final Group group;
+    public final boolean onByDefault;
+
+    Toggle(Group group) {
+        this(group, true);
+    }
+
+    Toggle(Group group, boolean onByDefault) {
+        this.group = group;
+        this.onByDefault = onByDefault;
+    }
+
+    public String id() {
+        return name().toLowerCase(Locale.ROOT);
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bmb",
+    "bkb",
+    " s "
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:blaze_powder"
+    },
+    "m": {
+      "item": "minecraft:magma_block"
+    },
+    "k": {
+      "item": "repalamod:knockback_orb"
+    },
+    "s": {
+      "item": "repalamod:paladium_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:infernal_knocker",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "repalamod:block/decor/gray_cobble_slab"
+    },
+    "type=top": {
+      "model": "repalamod:block/decor/gray_cobble_slab_top"
+    },
+    "type=double": {
+      "model": "repalamod:block/decor/gray_cobble"
+    }
+  }
+}

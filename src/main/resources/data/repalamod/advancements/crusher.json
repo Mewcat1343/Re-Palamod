@@ -1,0 +1,34 @@
+{
+  "parent": "repalamod:cobblebreaker",
+  "display": {
+    "icon": {
+      "item": "repalamod:crusher"
+    },
+    "title": {
+      "translate": "advancements.repalamod.crusher.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.crusher.descr"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:crusher"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

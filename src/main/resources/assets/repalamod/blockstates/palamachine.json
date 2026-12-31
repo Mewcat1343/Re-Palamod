@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "repalamod:block/palamachine"
+    },
+    "facing=east": {
+      "model": "repalamod:block/palamachine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "repalamod:block/palamachine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "repalamod:block/palamachine",
+      "y": 270
+    }
+  }
+}

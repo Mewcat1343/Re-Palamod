@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " p ",
+    "hfh",
+    " p "
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "h": {
+      "item": "repalamod:paladium_heart"
+    },
+    "f": {
+      "item": "repalamod:findium"
+    }
+  },
+  "result": {
+    "item": "repalamod:green_unclaim_finder",
+    "count": 1
+  }
+}

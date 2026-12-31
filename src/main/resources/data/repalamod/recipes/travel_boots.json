@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lbl",
+    "f f"
+  ],
+  "key": {
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "b": {
+      "item": "repalamod:titane_armor_boots"
+    },
+    "f": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "item": "repalamod:travel_boots",
+    "count": 1
+  }
+}

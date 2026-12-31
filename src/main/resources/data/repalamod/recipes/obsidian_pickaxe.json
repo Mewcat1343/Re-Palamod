@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ooo",
+    " s ",
+    " s "
+  ],
+  "key": {
+    "o": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "s": {
+      "item": "repalamod:amethyst_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:obsidian_pickaxe",
+    "count": 1
+  }
+}

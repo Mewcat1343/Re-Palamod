@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "repalamod:medium_pet_xp"
+    },
+    {
+      "item": "repalamod:medium_pet_xp"
+    },
+    {
+      "item": "repalamod:medium_pet_xp"
+    },
+    {
+      "item": "repalamod:medium_pet_xp"
+    }
+  ],
+  "result": {
+    "item": "repalamod:big_pet_xp",
+    "count": 1
+  }
+}

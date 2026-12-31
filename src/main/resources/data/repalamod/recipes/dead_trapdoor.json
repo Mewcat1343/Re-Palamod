@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ppp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:dead_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:dead_trapdoor",
+    "count": 2
+  }
+}

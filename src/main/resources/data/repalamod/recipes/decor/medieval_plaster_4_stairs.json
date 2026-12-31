@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:medieval_plaster_4"
+  },
+  "result": "repalamod:medieval_plaster_4_stairs",
+  "count": 1
+}
