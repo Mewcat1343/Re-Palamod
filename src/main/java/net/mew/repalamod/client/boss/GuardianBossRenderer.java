@@ -16,6 +16,8 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.List;
+
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class GuardianBossRenderer extends MobRenderer<GuardianBossEntity, GuardianBossModel> {
     private static final float SCALE = 1.45F;
@@ -44,7 +46,8 @@ public class GuardianBossRenderer extends MobRenderer<GuardianBossEntity, Guardi
 
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        ModEntities.BOSSES.forEach((kind, type) -> event.registerEntityRenderer(type.get(), context -> new GuardianBossRenderer(context, kind)));
+        // the three others have a body of Paladium Bedrock
+        for (BossKind kind : List.of(BossKind.MANELIOS, BossKind.VORAGOS)) event.registerEntityRenderer(ModEntities.BOSSES.get(kind).get(), context -> new GuardianBossRenderer(context, kind));
     }
 
     /** Comes out of the ground when it is called. */

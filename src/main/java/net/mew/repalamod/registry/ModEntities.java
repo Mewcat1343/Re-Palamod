@@ -7,6 +7,8 @@ import net.mew.repalamod.content.corruption.CorruptedZombie;
 import net.mew.repalamod.content.gadget.VolleyBallEntity;
 import net.mew.repalamod.content.arrow.ModArrowEntity;
 import net.mew.repalamod.content.boss.BossKind;
+import net.mew.repalamod.content.boss.BossPropEntity;
+import net.mew.repalamod.content.expedition.DungeonMerchantEntity;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
 import net.mew.repalamod.content.explosive.DynamiteEntity;
 import net.mew.repalamod.content.explosive.ModTntEntity;
@@ -14,6 +16,7 @@ import net.mew.repalamod.content.grapple.GrappleEntity;
 import net.mew.repalamod.content.pet.PetEntity;
 import net.mew.repalamod.content.wood.ModBoatEntity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.Monster;
@@ -83,11 +86,17 @@ public final class ModEntities {
         }
     }
 
+    public static final RegistryObject<EntityType<BossPropEntity>> BOSS_PROP = ENTITIES.register("boss_prop",
+            () -> EntityType.Builder.<BossPropEntity>of(BossPropEntity::new, MobCategory.MISC).sized(1.0F, 1.6F).noSave().noSummon().fireImmune().clientTrackingRange(8).build("boss_prop"));
+    public static final RegistryObject<EntityType<DungeonMerchantEntity>> DUNGEON_MERCHANT = ENTITIES.register("dungeon_merchant",
+            () -> EntityType.Builder.<DungeonMerchantEntity>of(DungeonMerchantEntity::new, MobCategory.MISC).sized(0.8F, 2.1F).fireImmune().clientTrackingRange(8).build("dungeon_merchant"));
+
     private ModEntities() {}
 
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {
         BOSSES.forEach((kind, type) -> event.put(type.get(), GuardianBossEntity.attributes(kind).build()));
+        event.put(DUNGEON_MERCHANT.get(), Mob.createMobAttributes().build());
         event.put(SNAIL.get(), PetEntity.attributes(false).build());
         event.put(CORRUPTED_ZOMBIE.get(), CorruptedZombie.attributes().build());
         event.put(CORRUPTED_SKELETON.get(), CorruptedSkeleton.attributes().build());

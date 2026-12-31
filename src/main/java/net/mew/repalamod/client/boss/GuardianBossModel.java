@@ -56,22 +56,6 @@ public class GuardianBossModel extends HierarchicalModel<GuardianBossEntity> {
                 head.addOrReplaceChild("fin_left", spike, PartPose.offsetAndRotation(4, -4, 1, -0.9F, 0, 0.9F));
                 head.addOrReplaceChild("crest", spike, PartPose.offsetAndRotation(0, -7, 1, -0.6F, 0, 0));
             }
-            // long horns
-            case NIMBRIA -> {
-                for (int side = -1; side <= 1; side += 2) {
-                    PartDefinition horn = head.addOrReplaceChild("horn" + side, spike, PartPose.offsetAndRotation(3 * side, -7, 0, 0, 0, 0.6F * side));
-                    horn.addOrReplaceChild("tip", spike, PartPose.offsetAndRotation(0, -4.5F, 0, 0, 0, -0.8F * side));
-                }
-            }
-            // a mushroom cap
-            case TALIKUS -> head.addOrReplaceChild("cap", CubeListBuilder.create().texOffs(0, 46).addBox(-7, -4, -7, 14, 4, 14), PartPose.offsetAndRotation(0, -7, 0, -0.08F, 0, 0.05F));
-            // flames all around
-            case VITALYS -> {
-                for (int i = 0; i < 6; i++) {
-                    float angle = Mth.TWO_PI * i / 6;
-                    head.addOrReplaceChild("flame" + i, spike, PartPose.offsetAndRotation(Mth.sin(angle) * 3, -7, Mth.cos(angle) * 3, -0.35F * Mth.cos(angle), 0, 0.35F * Mth.sin(angle)));
-                }
-            }
             // branches of a dead tree, one longer than the other
             case VORAGOS -> {
                 for (int side = -1; side <= 1; side += 2) {
@@ -82,6 +66,8 @@ public class GuardianBossModel extends HierarchicalModel<GuardianBossEntity> {
                 }
                 head.addOrReplaceChild("thorn", spike, PartPose.offsetAndRotation(0, -7, -2, 0.3F, 0, 0));
             }
+            // the others have their own bodies, in BedrockRenderers
+            default -> {}
         }
     }
 

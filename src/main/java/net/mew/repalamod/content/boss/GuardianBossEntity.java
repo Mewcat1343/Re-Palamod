@@ -39,9 +39,9 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.SmallFireball;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -53,18 +53,25 @@ import java.util.List;
 /** A guardian: it rises for three seconds, then hits hard and casts one of its two powers after a visible pause. */
 public class GuardianBossEntity extends Monster {
     public static final int RISING_TICKS = 60;
+    /** What the client hears of its gestures. The four arrows of the hunter follow {@link #SECOND_POWER}. */
+    private static final byte PUNCH = 100, FIRST_POWER = 101, SECOND_POWER = 102;
+    private static final int DEATH_TICKS = 34, ARROWS = 4;
     private static final int CAST_TICKS = 25, REST_TICKS = 110, ANGRY_REST_TICKS = 65, MAX_HELPERS = 4;
     /** One blow never takes more: explosives and enchanted blades do not end the fight at once. */
     private static final float MAX_BLOW = 40.0F;
     private static final String HELPER = "repalamod_guardian_helper";
     private static final EntityDataAccessor<Integer> RISING = SynchedEntityData.defineId(GuardianBossEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CASTING = SynchedEntityData.defineId(GuardianBossEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DARK = SynchedEntityData.defineId(GuardianBossEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final BossKind kind;
     private final ServerBossEvent bar;
     private int rest = REST_TICKS, cast;
     private boolean secondPower;
     private Vec3 aim = Vec3.ZERO;
+    private int arrows;
+    /** On the client: the gesture under way, 0 for none, and the tick when it began. */
+    private int gesture, gestureStart;
 
     public GuardianBossEntity(EntityType<? extends GuardianBossEntity> type, Level level, BossKind kind) {
         super(type, level);
@@ -101,6 +108,53 @@ public class GuardianBossEntity extends Monster {
         return entityData.get(CASTING);
     }
 
+    /** The dark guardians of the largest dungeons. */
+    public boolean isDark() {
+        return entityData.get(DARK);
+    }
+
+    public void darken() {
+        entityData.set(DARK, true);
+        setCustomName(Component.translatable("entity.repalamod.dark_guardian", getType().getDescription()));
+    }
+
+    public boolean isPunching() {
+        return gesture == PUNCH;
+    }
+
+    /** -1 when no power is shown, 0 for the first one, then the second and its colours. */
+    public int power() {
+        return gesture < FIRST_POWER ? -1 : gesture - FIRST_POWER;
+    }
+
+    public int gestureStart() {
+        return gestureStart;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id >= PUNCH && id < SECOND_POWER + ARROWS) {
+            gesture = id;
+            gestureStart = tickCount;
+        } else {
+            super.handleEntityEvent(id);
+        }
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        level().broadcastEntityEvent(this, PUNCH);
+        return super.doHurtTarget(target);
+    }
+
+    /** Longer than for the others: the body has to fall. */
+    @Override
+    protected void tickDeath() {
+        if (++deathTime < DEATH_TICKS || level().isClientSide || isRemoved()) return;
+        level().broadcastEntityEvent(this, (byte) 60);
+        remove(RemovalReason.KILLED);
+    }
+
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
@@ -116,6 +170,7 @@ public class GuardianBossEntity extends Monster {
         super.defineSynchedData();
         entityData.define(RISING, 0);
         entityData.define(CASTING, false);
+        entityData.define(DARK, false);
     }
 
     @Override
@@ -136,7 +191,7 @@ public class GuardianBossEntity extends Monster {
             case MANELIOS -> ParticleTypes.SPLASH;
             case NIMBRIA -> ParticleTypes.ELECTRIC_SPARK;
             case TALIKUS -> ParticleTypes.SPORE_BLOSSOM_AIR;
-            case VITALYS -> ParticleTypes.FLAME;
+            case VITALYS -> ParticleTypes.CRIT;
             case VORAGOS -> ParticleTypes.WITCH;
         };
     }
@@ -172,6 +227,7 @@ public class GuardianBossEntity extends Monster {
         cast = CAST_TICKS;
         aim = target.position();
         entityData.set(CASTING, true);
+        level().broadcastEntityEvent(this, secondPower ? (byte) (SECOND_POWER + (kind == BossKind.VITALYS ? arrows : 0)) : FIRST_POWER);
         playSound(castSound(), 1.5F, 0.8F);
     }
 
@@ -191,7 +247,7 @@ public class GuardianBossEntity extends Monster {
             case MANELIOS -> secondPower ? 2.5D : 7.0D;
             case NIMBRIA -> secondPower ? 1.0D : 3.0D;
             case TALIKUS -> secondPower ? 1.0D : 3.0D;
-            case VITALYS -> secondPower ? 1.0D : 6.0D;
+            case VITALYS -> secondPower ? 1.0D : 3.0D;
             case VORAGOS -> secondPower ? 1.0D : 8.0D;
         };
     }
@@ -203,16 +259,16 @@ public class GuardianBossEntity extends Monster {
                 else wave(level);
             }
             case NIMBRIA -> {
-                if (secondPower) blink();
-                else thunder(level);
+                if (secondPower) shoot(level);
+                else drill(level);
             }
             case TALIKUS -> {
                 if (secondPower) callHelpers(level);
-                else spores(level);
+                else plant(level);
             }
             case VITALYS -> {
-                if (secondPower) fireballs(level);
-                else fireRing(level);
+                if (secondPower) arrows(level);
+                else callHelpers(level);
             }
             case VORAGOS -> {
                 if (secondPower) callCorrupted(level);
@@ -247,24 +303,35 @@ public class GuardianBossEntity extends Monster {
         playSound(SoundEvents.GENERIC_SPLASH, 2.0F, 0.8F);
     }
 
-    /** The bolt is only for show: it would burn the arena. */
-    private void thunder(ServerLevel level) {
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
-        if (bolt != null) {
-            bolt.moveTo(aim);
-            bolt.setVisualOnly(true);
-            level.addFreshEntity(bolt);
+    /** The drill comes out of the ground where the target stood. */
+    private void drill(ServerLevel level) {
+        BossPropEntity.show(level, BossPropEntity.Kind.DRILL, aim, getYRot());
+        BlockPos below = BlockPos.containing(aim).below();
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(below).isAir() ? Blocks.STONE.defaultBlockState() : level.getBlockState(below)), aim.x, aim.y + 0.4D, aim.z, 120, 1.2D, 0.6D, 1.2D, 0.2D);
+        for (LivingEntity target : victims(aim, radius())) {
+            if (!target.hurt(damageSources().indirectMagic(this, this), 9.0F)) continue;
+            target.setDeltaMovement(target.getDeltaMovement().add(0.0D, 0.6D, 0.0D));
+            target.hurtMarked = true;
         }
-        for (LivingEntity target : victims(aim, radius())) target.hurt(damageSources().indirectMagic(this, this), 9.0F);
+        playSound(SoundEvents.GRINDSTONE_USE, 2.0F, 0.5F);
     }
 
-    /** Behind the target, which loses sight for a moment. */
-    private void blink() {
-        LivingEntity target = getTarget();
-        if (target == null) return;
-        Vec3 behind = target.position().subtract(Vec3.directionFromRotation(0.0F, target.getYRot()).scale(2.5D));
-        if (randomTeleport(behind.x, behind.y, behind.z, true)) playSound(SoundEvents.ENDERMAN_TELEPORT, 1.5F, 0.6F);
-        target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50), this);
+    /** A straight line that goes through everybody. */
+    private void shoot(ServerLevel level) {
+        Vec3 from = getEyePosition(), way = aim.add(0.0D, 1.0D, 0.0D).subtract(from).normalize();
+        for (double far = 1.0D; far < 24.0D; far += 0.5D) {
+            Vec3 at = from.add(way.scale(far));
+            if (level.getBlockState(BlockPos.containing(at)).isSolidRender(level, BlockPos.containing(at))) break;
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 3, 0.1D, 0.1D, 0.1D, 0.02D);
+            for (LivingEntity target : victims(at.subtract(0.0D, 1.0D, 0.0D), 1.6D)) if (target.hurt(damageSources().indirectMagic(this, this), 7.0F)) target.knockback(1.2D, -way.x, -way.z);
+        }
+        playSound(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 2.0F, 0.6F);
+    }
+
+    private void plant(ServerLevel level) {
+        BossPropEntity.show(level, BossPropEntity.Kind.PLANT, aim, getYRot());
+        for (LivingEntity target : victims(aim, 2.0D)) target.hurt(damageSources().indirectMagic(this, this), 5.0F);
+        spores(level);
     }
 
     private void spores(ServerLevel level) {
@@ -279,17 +346,17 @@ public class GuardianBossEntity extends Monster {
         playSound(SoundEvents.FUNGUS_BREAK, 2.0F, 0.6F);
     }
 
-    /** Two mossy walkers, as long as the last ones are not in the way. */
+    /** Two mossy walkers, or two archers of the hunter, as long as the last ones are not in the way. */
     private void callHelpers(ServerLevel level) {
-        long present = level.getEntitiesOfClass(Zombie.class, getBoundingBox().inflate(32.0D), zombie -> zombie.getPersistentData().getBoolean(HELPER)).size();
+        long present = level.getEntitiesOfClass(Monster.class, getBoundingBox().inflate(32.0D), GuardianBossEntity::isHelper).size();
         for (int i = 0; i < 2 && present + i < MAX_HELPERS; i++) {
-            Zombie helper = EntityType.ZOMBIE.create(level);
+            Monster helper = kind == BossKind.VITALYS ? EntityType.SKELETON.create(level) : EntityType.ZOMBIE.create(level);
             if (helper == null) return;
             BlockPos place = blockPosition().offset(random.nextInt(5) - 2, 0, random.nextInt(5) - 2);
             helper.moveTo(place, random.nextFloat() * 360.0F, 0.0F);
             if (!level.noCollision(helper)) helper.moveTo(position());
             helper.finalizeSpawn(level, level.getCurrentDifficultyAt(place), MobSpawnType.MOB_SUMMONED, null, null);
-            helper.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.MOSS_BLOCK));
+            helper.setItemSlot(EquipmentSlot.HEAD, new ItemStack(kind == BossKind.VITALYS ? Items.CARVED_PUMPKIN : Items.MOSS_BLOCK));
             helper.setDropChance(EquipmentSlot.HEAD, 0.0F);
             helper.getPersistentData().putBoolean(HELPER, true);
             helper.setTarget(getTarget());
@@ -297,25 +364,28 @@ public class GuardianBossEntity extends Monster {
         }
     }
 
-    private void fireRing(ServerLevel level) {
-        for (LivingEntity target : victims(position(), radius())) {
-            if (target.hurt(damageSources().indirectMagic(this, this), 6.0F)) target.setSecondsOnFire(5);
-        }
-        level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.5D, getZ(), 200, 3.0D, 0.4D, 3.0D, 0.05D);
-        playSound(SoundEvents.FIRECHARGE_USE, 2.0F, 0.5F);
-    }
-
-    private void fireballs(ServerLevel level) {
+    /** Red burns, orange hits harder, green poisons and black blinds. */
+    private void arrows(ServerLevel level) {
         LivingEntity target = getTarget();
         if (target == null) return;
         Vec3 from = getEyePosition(), line = target.getEyePosition().subtract(from);
         for (int i = -2; i <= 2; i++) {
-            Vec3 way = line.yRot(i * 0.16F);
-            SmallFireball ball = new SmallFireball(level, this, way.x, way.y, way.z);
-            ball.setPos(from.add(way.normalize().scale(1.4D)));
-            level.addFreshEntity(ball);
+            Vec3 way = line.yRot(i * 0.13F);
+            Arrow arrow = new Arrow(level, this);
+            arrow.setPos(from.add(way.normalize().scale(1.4D)));
+            arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+            arrow.setBaseDamage(arrows == 1 ? 4.0D : 2.5D);
+            switch (arrows) {
+                case 0 -> arrow.setSecondsOnFire(10);
+                case 2 -> arrow.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
+                case 3 -> arrow.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60));
+                default -> {}
+            }
+            arrow.shoot(way.x, way.y + way.horizontalDistance() * 0.08D, way.z, 1.9F, 1.0F);
+            level.addFreshEntity(arrow);
         }
-        playSound(SoundEvents.BLAZE_SHOOT, 2.0F, 0.7F);
+        arrows = (arrows + 1) % ARROWS;
+        playSound(SoundEvents.CROSSBOW_SHOOT, 2.0F, 0.7F);
     }
 
     /** Called by a guardian: such a creature comes back as long as its master lives. */
@@ -355,9 +425,9 @@ public class GuardianBossEntity extends Monster {
     private SoundEvent castSound() {
         return switch (kind) {
             case MANELIOS -> SoundEvents.ELDER_GUARDIAN_AMBIENT;
-            case NIMBRIA -> SoundEvents.EVOKER_PREPARE_ATTACK;
+            case NIMBRIA -> SoundEvents.PISTON_EXTEND;
             case TALIKUS -> SoundEvents.RAVAGER_ROAR;
-            case VITALYS -> SoundEvents.BLAZE_AMBIENT;
+            case VITALYS -> SoundEvents.CROSSBOW_LOADING_START;
             case VORAGOS -> SoundEvents.WARDEN_ROAR;
         };
     }
@@ -417,12 +487,14 @@ public class GuardianBossEntity extends Monster {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Rising", entityData.get(RISING));
+        tag.putBoolean("Dark", isDark());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(RISING, tag.getInt("Rising"));
+        entityData.set(DARK, tag.getBoolean("Dark"));
         if (hasCustomName()) bar.setName(getDisplayName());
     }
 

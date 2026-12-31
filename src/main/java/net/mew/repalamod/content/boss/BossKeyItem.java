@@ -17,7 +17,7 @@ import net.minecraft.world.item.context.UseOnContext;
 
 import org.jetbrains.annotations.Nullable;
 
-/** Used on the ground, calls its guardian and breaks. */
+/** Pays for the dungeon of its guardian, at a gate. The one of Voragos, who has no dungeon, calls him on the ground. */
 public class BossKeyItem extends Item {
     private final BossKind kind;
 
@@ -31,11 +31,12 @@ public class BossKeyItem extends Item {
         if (context.getClickedFace() != Direction.UP) return InteractionResult.PASS;
         Player player = context.getPlayer();
         BlockPos pos = context.getClickedPos().above();
+        if (kind != BossKind.VORAGOS) return refuse(player, "message.repalamod.boss.gate");
         if (!Profiles.of(context.getLevel()).is(Toggle.BOSSES)) return refuse(player, "message.repalamod.disabled");
         if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
         if (player != null && !player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())) return InteractionResult.FAIL;
         if (level.getDifficulty() == Difficulty.PEACEFUL) return refuse(player, "message.repalamod.boss.peaceful");
-        if (kind == BossKind.VORAGOS && !Corruption.active(level)) return refuse(player, "message.repalamod.boss.land");
+        if (!Corruption.active(level)) return refuse(player, "message.repalamod.boss.land");
         GuardianBossEntity boss = ModEntities.BOSSES.get(kind).get().create(level);
         if (boss == null) return InteractionResult.FAIL;
         boss.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, context.getRotation() + 180.0F, 0.0F);
