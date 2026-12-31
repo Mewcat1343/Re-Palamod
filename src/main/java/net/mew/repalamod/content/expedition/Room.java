@@ -1,5 +1,7 @@
 package net.mew.repalamod.content.expedition;
 
+import net.mew.repalamod.content.dungeon.JarBlock;
+import net.mew.repalamod.registry.DecorBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -40,6 +42,15 @@ record Room(ServerLevel level, BlockPos floor, RoomTheme theme, RoomKind kind) {
                     set(x, y, z, !edge ? Blocks.AIR : y == 5 && z == 0 && x % 3 == 0 ? theme.light() : y == 0 ? theme.floor() : theme.wall());
                 }
             }
+        }
+    }
+
+    /** Along the walls, out of the way. */
+    void jars(RandomSource random) {
+        for (int i = 4 + random.nextInt(5); i > 0; i--) {
+            int along = random.nextInt(2 * HALF - 5) - HALF + 3, side = (random.nextBoolean() ? 1 : -1) * (HALF - random.nextInt(2));
+            BlockPos place = random.nextBoolean() && Math.abs(along) > 3 ? floor.offset(side, 1, along) : floor.offset(along, 1, side);
+            if (level.getBlockState(place).isAir()) level.setBlock(place, DecorBlocks.get(theme.jar()).defaultBlockState().setValue(JarBlock.SHAPE, 1 + random.nextInt(6)), 18);
         }
     }
 

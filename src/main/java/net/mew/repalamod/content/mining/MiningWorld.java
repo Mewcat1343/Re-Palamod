@@ -68,7 +68,7 @@ public final class MiningWorld {
     /** What the rates of the profile are multiplied by in this land. The dungeons and the trees keep to the overworld. */
     public static double richness(ServerLevel level, Rate rate) {
         if (!is(level)) return 1.0D;
-        return rate == Rate.DUNGEONS ? 0.0D : rate.id().endsWith("_ore") ? RICHNESS * Profiles.server().get(Rate.MINING_WORLD) : 1.0D;
+        return rate == Rate.DUNGEONS || rate == Rate.NATURAL_DUNGEONS ? 0.0D : rate.id().endsWith("_ore") ? RICHNESS * Profiles.server().get(Rate.MINING_WORLD) : 1.0D;
     }
 
     // --- The land ----------------------------------------------------------------------------------------------------

@@ -16,6 +16,10 @@ public enum Toggle {
     JOBS(Group.PLAYERS),
     /** Rooms explored in a team, through a gate. */
     EXPEDITIONS(Group.WORLD),
+    /** Four sizes of dungeons, harder and richer one after the other. Without it they are all alike. */
+    GRADUAL_DUNGEONS(Group.WORLD),
+    /** Without dungeon gear or an Invoker Stone, one blow is enough in a dungeon. */
+    DUNGEON_GEAR(Group.WORLD),
     /** Camps to conquer, alone or with a faction. */
     OUTPOSTS(Group.WORLD),
     /** Crates, meteorites, hills, totems and eggs, announced to everybody. */
@@ -51,7 +55,7 @@ public enum Toggle {
     COMBAT_MODE(Group.PLAYERS),
     /** Whether explosions break the blocks of claimed land. */
     CLAIM_EXPLOSIONS(Group.PLAYERS),
-    /** The keys of the four guardians. */
+    /** Voragos, called with its key. */
     BOSSES(Group.WORLD),
     /** The sail in the back of the players who glide. Paladium shows none. */
     GLIDER_SAIL(Group.ITEMS, false),
@@ -83,7 +87,7 @@ public enum Toggle {
 
     /** These can change in a running world: nothing already built or generated depends on them. */
     public boolean isLive() {
-        return this == GLIDER_SAIL || this == CORRUPTION || this == BEDROCK_CONTENT || this == MINI_MOD_COMPAT;
+        return this == GLIDER_SAIL || this == CORRUPTION || this == BEDROCK_CONTENT || this == MINI_MOD_COMPAT || this == DUNGEON_GEAR;
     }
 
     public String id() {

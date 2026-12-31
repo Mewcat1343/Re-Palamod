@@ -27,7 +27,7 @@ import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open");
+    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -38,6 +38,7 @@ final class MorePhotos {
             pos = player.blockPosition().above(4);
             level.setBlockAndUpdate(pos, ModBlocks.PALADIUM_LUCKY_BLOCK.get().defaultBlockState());
         }
+        if (name.startsWith("dun_")) net.mew.repalamod.content.expedition.DungeonPhotos.scene(player, name.substring(4));
         if (name.startsWith("plan_")) plan(player, name.equals("plan_set"));
         if (name.equals("lucky_kinds")) {
             level.removeBlock(pos, false);
@@ -68,6 +69,9 @@ final class MorePhotos {
             case "lucky_roll" -> press(minecraft, minecraft.getWindow().getGuiScaledWidth() / 2 - 52, minecraft.getWindow().getGuiScaledHeight() / 2 + 107 - 23);
             case "lucky_kinds" -> minecraft.setScreen(new LuckyStatsScreen(null, null));
             case "lucky_events" -> minecraft.setScreen(new LuckyStatsScreen(null, LuckyPool.PALADIUM));
+            case "dun_gestures", "dun_powers", "dun_foes", "dun_jars" -> minecraft.setScreen(null);
+            case "dun_chest" -> minecraft.setScreen(new net.mew.repalamod.client.expedition.ExpeditionResultScreen(new net.mew.repalamod.content.expedition.ExpeditionNetwork.Result(true, true, 0, 0, 0,
+                    List.of(new net.mew.repalamod.content.expedition.ExpeditionNetwork.Card(net.mew.repalamod.content.expedition.Rarity.EPIC, new ItemStack(ModItems.DUNGEON_ROBUST_BACKPACK.get()))))));
             case "details" -> minecraft.setScreen(new Tips());
             case "plan_hold" -> {
                 GrinderBlueprint.clear();

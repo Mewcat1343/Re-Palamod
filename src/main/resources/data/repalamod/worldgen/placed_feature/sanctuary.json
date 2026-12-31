@@ -3,11 +3,11 @@
   "placement": [
     {
       "type": "repalamod:profile_rate",
-      "rate": "dungeons"
+      "rate": "natural_dungeons"
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 160
+      "chance": 240
     },
     {
       "type": "minecraft:heightmap",

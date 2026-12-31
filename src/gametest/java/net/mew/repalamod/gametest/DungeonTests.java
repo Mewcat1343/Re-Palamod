@@ -1,7 +1,8 @@
 package net.mew.repalamod.gametest;
 
 import net.mew.repalamod.content.boss.BossKind;
-import net.mew.repalamod.content.dungeon.SanctuaryFeature;
+import net.mew.repalamod.content.dungeon.DungeonEntranceFeature;
+import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
 import net.mew.repalamod.content.dungeon.TideTowerFeature;
 import net.mew.repalamod.content.dungeon.VaultBlock;
 import net.mew.repalamod.registry.ModBlocks;
@@ -111,28 +112,33 @@ public class DungeonTests {
         helper.succeed();
     }
 
-    /** Each sanctuary leaves enough room above its altar for its guardian, and keeps its lava and water in place. */
-    @GameTest(template = "empty")
-    public static void sanctuariesCanReceiveTheirGuardian(GameTestHelper helper) {
+    /** Each entrance has its gate, that nobody breaks, its chests, and keeps its lava and water in place. */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void entrancesLeadToTheirDungeon(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos test = helper.absolutePos(CENTER), floor = new BlockPos((test.getX() & ~15) + 8, 260, (test.getZ() & ~15) + 8);
         for (BossKind kind : BossKind.GUARDIANS) {
-            SanctuaryFeature.build(level, RandomSource.create(5), floor, kind);
-            var boss = ModEntities.BOSSES.get(kind).get().create(level);
-            boss.moveTo(Vec3.atBottomCenterOf(floor.above(2)));
-            check(level.noCollision(boss, boss.getBoundingBox().inflate(1, 0, 1)), kind + ": no room above the altar");
-            for (Direction side : List.of(Direction.EAST, Direction.WEST)) {
-                BlockPos chest = floor.above().relative(side, SanctuaryFeature.RADIUS - 3);
-                check(level.getBlockState(chest).is(Blocks.CHEST) && level.getServer().getLootData().getLootTable(SanctuaryFeature.chest(kind)) != LootTable.EMPTY, kind + ": no chest");
-            }
-            for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-13, 0, -13), floor.offset(13, 0, 13))) {
-                if (level.getFluidState(pos).isEmpty()) continue;
-                check(!level.getBlockState(pos.below()).isAir(), kind + ": leaks below");
-                for (Direction side : Direction.Plane.HORIZONTAL) check(!level.getBlockState(pos.relative(side)).isAir(), kind + ": leaks to the " + side);
-            }
-            for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-14, -9, -14), floor.offset(14, 12, 14))) {
-                if (level.getBlockState(pos).hasBlockEntity()) level.removeBlockEntity(pos);
-                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+            for (int size = 1; size <= 4; size++) {
+                String name = kind + " " + size;
+                int radius = DungeonEntranceFeature.radius(size), chests = 0;
+                DungeonEntranceFeature.build(level, RandomSource.create(5), floor, kind, size);
+                BlockPos gate = floor.above(size);
+                BlockState state = level.getBlockState(gate);
+                check(state.getBlock() == ModBlocks.EXPEDITION_GATE.get() && state.getValue(ExpeditionGateBlock.SIZE) == size && state.getValue(ExpeditionGateBlock.DUNGEON) == BossKind.GUARDIANS.indexOf(kind) + 1, name + ": no gate");
+                check(state.getDestroyProgress(helper.makeMockSurvivalPlayer(), level, gate) == 0, name + ": the gate breaks");
+                check(level.isEmptyBlock(gate.south()) && level.isEmptyBlock(gate.south().above()), name + ": nobody can reach the gate");
+                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-radius, 0, -radius), floor.offset(radius, 1, radius))) {
+                    if (level.getBlockState(pos).is(Blocks.CHEST)) chests++;
+                    if (level.getFluidState(pos).isEmpty()) continue;
+                    check(!level.getBlockState(pos.below()).isAir(), name + ": leaks below");
+                    for (Direction side : Direction.Plane.HORIZONTAL) check(!level.getBlockState(pos.relative(side)).isAir(), name + ": leaks to the " + side);
+                }
+                check(chests == (size < 3 ? 2 : 4) && level.getServer().getLootData().getLootTable(DungeonEntranceFeature.chest(kind)) != LootTable.EMPTY, name + ": " + chests + " chests");
+                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-radius - 1, -9, -radius - 1), floor.offset(radius + 1, 18, radius + 1))) {
+                    if (level.isEmptyBlock(pos)) continue;
+                    if (level.getBlockState(pos).hasBlockEntity()) level.removeBlockEntity(pos);
+                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                }
             }
         }
         helper.succeed();

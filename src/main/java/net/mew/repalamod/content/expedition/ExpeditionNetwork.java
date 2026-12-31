@@ -1,6 +1,7 @@
 package net.mew.repalamod.content.expedition;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.boss.BossKind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,21 +25,38 @@ public final class ExpeditionNetwork {
 
     private ExpeditionNetwork() {}
 
-    /** The team in front of a gate; an empty one closes the screen. {@code ranks} has the best rank of each difficulty, -1 for none. */
-    public record Lobby(BlockPos gate, List<String> members, int self, int difficulty, boolean closed, int unlocked, int[] ranks) {
+    /**
+     * The team in front of a gate; an empty one closes the screen. {@code ready} has one number for each member: 1 for the protection, 2 for the bag.
+     * {@code ranks} has the best rank of each size of each dungeon, -1 for none. {@code choice} tells what the leader may change: 1 the dungeon, 2 the size.
+     */
+    public record Lobby(BlockPos gate, List<String> members, int[] ready, int self, int dungeon, int difficulty, int choice, boolean closed, int unlocked, int[] ranks) {
+        static Lobby none(BlockPos gate) {
+            return new Lobby(gate, List.of(), new int[0], 0, 0, 1, 0, false, 0, new int[0]);
+        }
+
         Lobby(FriendlyByteBuf b) {
-            this(b.readBlockPos(), b.readList(FriendlyByteBuf::readUtf), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readVarIntArray(8));
+            this(b.readBlockPos(), b.readList(FriendlyByteBuf::readUtf), b.readVarIntArray(8), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readVarIntArray(32));
         }
 
         void write(FriendlyByteBuf b) {
             b.writeBlockPos(gate);
             b.writeCollection(members, FriendlyByteBuf::writeUtf);
-            b.writeVarInt(self).writeVarInt(difficulty).writeBoolean(closed);
+            b.writeVarIntArray(ready).writeVarInt(self).writeVarInt(dungeon).writeVarInt(difficulty).writeVarInt(choice).writeBoolean(closed);
             b.writeVarInt(unlocked).writeVarIntArray(ranks);
+        }
+
+        public BossKind kind() {
+            return BossKind.GUARDIANS.get(Math.floorMod(dungeon, BossKind.GUARDIANS.size()));
+        }
+
+        /** Of the dungeon shown, -1 when that size was never won. */
+        public int rank(int size) {
+            int place = dungeon * ExpeditionRun.DIFFICULTIES + size - 1;
+            return place < ranks.length ? ranks[place] : -1;
         }
     }
 
-    public enum Click { DIFFICULTY, CLOSED, KICK, START, LEAVE }
+    public enum Click { DUNGEON, DIFFICULTY, CLOSED, KICK, START, LEAVE }
 
     /** A click in the screen of the gate. */
     public record LobbyClick(BlockPos gate, Click click, int value) {
@@ -52,16 +70,16 @@ public final class ExpeditionNetwork {
     }
 
     /** For the top of the screen. No rooms: the expedition is over. */
-    public record State(int[] rooms, int total, int lives, int shards, int seconds, int score, boolean clock, String goal, int count) {
-        public static final State NONE = new State(new int[0], 0, 0, 0, 0, 0, false, "", 0);
+    public record State(int[] rooms, int total, int lives, int shards, int seconds, int score, boolean clock, String goal, int count, int dungeon, int size) {
+        public static final State NONE = new State(new int[0], 0, 0, 0, 0, 0, false, "", 0, 0, 1);
 
         State(FriendlyByteBuf b) {
-            this(b.readVarIntArray(16), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readUtf(32), b.readVarInt());
+            this(b.readVarIntArray(16), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readUtf(32), b.readVarInt(), b.readVarInt(), b.readVarInt());
         }
 
         void write(FriendlyByteBuf b) {
             b.writeVarIntArray(rooms).writeVarInt(total).writeVarInt(lives).writeVarInt(shards).writeVarInt(seconds).writeVarInt(score).writeBoolean(clock);
-            b.writeUtf(goal, 32).writeVarInt(count);
+            b.writeUtf(goal, 32).writeVarInt(count).writeVarInt(dungeon).writeVarInt(size);
         }
     }
 
@@ -90,13 +108,14 @@ public final class ExpeditionNetwork {
 
     public record Card(Rarity rarity, ItemStack stack) {}
 
-    public record Result(boolean won, int rank, int seconds, int score, List<Card> cards) {
+    /** The end, or a {@code chest} opened after a room. */
+    public record Result(boolean chest, boolean won, int rank, int seconds, int score, List<Card> cards) {
         Result(FriendlyByteBuf b) {
-            this(b.readBoolean(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readList(c -> new Card(c.readEnum(Rarity.class), c.readItem())));
+            this(b.readBoolean(), b.readBoolean(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readList(c -> new Card(c.readEnum(Rarity.class), c.readItem())));
         }
 
         void write(FriendlyByteBuf b) {
-            b.writeBoolean(won);
+            b.writeBoolean(chest).writeBoolean(won);
             b.writeVarInt(rank).writeVarInt(seconds).writeVarInt(score);
             b.writeCollection(cards, (c, card) -> c.writeEnum(card.rarity).writeItem(card.stack));
         }

@@ -1,10 +1,14 @@
 package net.mew.repalamod.content.expedition;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.boss.BossKind;
+import net.mew.repalamod.content.dungeon.JarBlock;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -17,7 +21,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.npc.WanderingTrader;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -45,7 +49,7 @@ import java.util.List;
 /** The expeditions under way, the rules of their dimension and what each player keeps of them. */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public final class Expeditions {
-    private static final String DATA = "repalamod_expedition", HOME = "Home", GIFTS = "Gifts", BEST = "Best";
+    private static final String DATA = "repalamod_expedition", HOME = "Home", GIFTS = "Gifts", BEST = "Ranks";
     private static final List<ExpeditionRun> RUNS = new ArrayList<>();
     /** The thorns of a player must not answer to thorns. */
     private static boolean stinging;
@@ -59,11 +63,11 @@ public final class Expeditions {
     }
 
     /** Builds the first room and sends the team there. */
-    public static ExpeditionRun start(List<ServerPlayer> team, int difficulty) {
+    public static ExpeditionRun start(List<ServerPlayer> team, BossKind dungeon, int difficulty) {
         ServerLevel level = ExpeditionWorld.of(team.get(0).server);
         int slot = 0;
         while (taken(slot)) slot++;
-        ExpeditionRun run = new ExpeditionRun(level, slot, difficulty, team, RandomSource.create().nextLong());
+        ExpeditionRun run = new ExpeditionRun(level, slot, dungeon, difficulty, team, RandomSource.create().nextLong());
         RUNS.add(run);
         for (ServerPlayer player : team) {
             player.closeContainer();
@@ -100,24 +104,32 @@ public final class Expeditions {
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
     }
 
-    /** Best rank at each difficulty, -1 when it was never won. */
+    /** Best rank for each size of each dungeon, -1 when it was never won. */
     static int[] best(Player player) {
-        int[] saved = data(player).getIntArray(BEST), best = new int[ExpeditionRun.DIFFICULTIES];
+        int[] saved = data(player).getIntArray(BEST), best = new int[BossKind.GUARDIANS.size() * ExpeditionRun.DIFFICULTIES];
         for (int i = 0; i < best.length; i++) best[i] = i < saved.length ? saved[i] - 1 : -1;
         return best;
     }
 
-    /** A difficulty opens once the one before is won. */
-    static int unlocked(Player player) {
-        int[] best = best(player);
+    private static int place(BossKind dungeon, int size) {
+        return BossKind.GUARDIANS.indexOf(dungeon) * ExpeditionRun.DIFFICULTIES + size - 1;
+    }
+
+    static int best(Player player, BossKind dungeon, int size) {
+        return best(player)[place(dungeon, size)];
+    }
+
+    /** A size opens once the one before is won, in each dungeon. */
+    static int unlocked(Player player, BossKind dungeon) {
         int unlocked = 1;
-        while (unlocked < best.length && best[unlocked - 1] >= 0) unlocked++;
+        while (unlocked < ExpeditionRun.DIFFICULTIES && best(player, dungeon, unlocked) >= 0) unlocked++;
         return unlocked;
     }
 
-    static void record(ServerPlayer player, int difficulty, Rank rank) {
+    static void record(ServerPlayer player, BossKind dungeon, int difficulty, Rank rank) {
         int[] best = best(player);
-        best[difficulty - 1] = Math.max(best[difficulty - 1], rank.ordinal());
+        int place = place(dungeon, difficulty);
+        best[place] = Math.max(best[place], rank.ordinal());
         for (int i = 0; i < best.length; i++) best[i]++;
         CompoundTag data = data(player);
         data.putIntArray(BEST, best);
@@ -131,6 +143,11 @@ public final class Expeditions {
         gifts.add(prize.save(new CompoundTag()));
         data.put(GIFTS, gifts);
         save(player, data);
+    }
+
+    /** How many prizes wait for the way home. */
+    static int kept(Player player) {
+        return data(player).getList(GIFTS, Tag.TAG_COMPOUND).size();
     }
 
     static void sendHome(ServerPlayer player) {
@@ -154,7 +171,7 @@ public final class Expeditions {
         if (!data.contains(HOME) && !data.contains(GIFTS)) return;
         for (Tag gift : data.getList(GIFTS, Tag.TAG_COMPOUND)) {
             ItemStack stack = ItemStack.of((CompoundTag) gift);
-            if (!stack.isEmpty() && !player.getInventory().add(stack)) player.drop(stack, false);
+            if (!stack.isEmpty()) DungeonGear.give(player, stack);
         }
         data.remove(HOME);
         data.remove(GIFTS);
@@ -203,7 +220,7 @@ public final class Expeditions {
             run.fall(player);
         } else if (event.getSource().getEntity() instanceof ServerPlayer killer) {
             ExpeditionRun run = of(killer);
-            if (run != null && run.isFoe(event.getEntity())) run.killed();
+            if (run != null && run.isFoe(event.getEntity())) run.killed(event.getEntity());
         }
     }
 
@@ -228,6 +245,11 @@ public final class Expeditions {
         if (hurt instanceof ServerPlayer player) {
             ExpeditionRun run = of(player);
             if (run == null) return;
+            if (source.getEntity() instanceof Mob && !DungeonGear.protects(player)) {
+                player.displayClientMessage(Component.translatable("message.repalamod.expedition.gear").withStyle(ChatFormatting.RED), true);
+                event.setAmount(Float.MAX_VALUE);
+                return;
+            }
             event.setAmount((float) (event.getAmount() * Math.pow(0.88D, run.boost(player, Boost.ARMOR))));
             int thorns = run.boost(player, Boost.THORNS);
             if (thorns > 0 && !stinging && source.getEntity() instanceof LivingEntity foe && foe != player) {
@@ -263,7 +285,10 @@ public final class Expeditions {
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
-        if (ExpeditionWorld.is(event.getPlayer().level()) && !free(event.getPlayer())) event.setCanceled(true);
+        if (!ExpeditionWorld.is(event.getPlayer().level()) || free(event.getPlayer())) return;
+        event.setCanceled(true);
+        ExpeditionRun run = of(event.getPlayer());
+        if (run != null && event.getState().getBlock() instanceof JarBlock && event.getPlayer() instanceof ServerPlayer player) run.jar(player, event.getPos());
     }
 
     @SubscribeEvent
@@ -304,7 +329,7 @@ public final class Expeditions {
         if (!ExpeditionWorld.is(event.getLevel())) return;
         ExpeditionRun run = event.getHand() == InteractionHand.MAIN_HAND ? of(event.getEntity()) : null;
         if (run != null && event.getEntity() instanceof ServerPlayer player) run.talk(player, event.getTarget());
-        if (event.getTarget() instanceof WanderingTrader) {
+        if (event.getTarget() instanceof DungeonMerchantEntity) {
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
         }

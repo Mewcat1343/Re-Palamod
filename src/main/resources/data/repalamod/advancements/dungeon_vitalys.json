@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:expedition",
+  "display": {
+    "icon": {
+      "item": "repalamod:vitalys_key"
+    },
+    "title": {
+      "translate": "advancements.repalamod.dungeon_vitalys.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.dungeon_vitalys.descr"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,6 +1,11 @@
 package net.mew.repalamod.client.expedition;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.gui.PaladiumWidgets;
+import net.mew.repalamod.content.boss.BossKind;
+import net.mew.repalamod.profile.Profiles;
+import net.mew.repalamod.profile.Toggle;
+import net.mew.repalamod.registry.ModItems;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.content.expedition.ExpeditionLobbies;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.Click;
@@ -15,9 +20,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
-/** The team on the left, the difficulty on the right. */
+/** The team on the left, the dungeon and its size on the right. */
 public class ExpeditionLobbyScreen extends Screen {
-    private static final int WIDTH = 330, HEIGHT = 206, LEFT = 20, ROW = 24, RIGHT = 160, STEP = 38;
+    private static final int WIDTH = 362, HEIGHT = 226, LEFT = 20, ROW = 24, RIGHT = 162, STEP = 46, SIZES = 126, START = 196;
     private Lobby lobby;
     /** The server already knows that this player is out. */
     private boolean out;
@@ -78,26 +83,41 @@ public class ExpeditionLobbyScreen extends Screen {
         ExpeditionClient.sprite(g, lobby.closed() ? "closed" : "open", x + LEFT + 5, y + 159, lobby.closed() ? 8 : 10, 10);
         PaladiumGui.label(g, Component.translatable(lobby.closed() ? "screen.repalamod.expedition.closed" : "screen.repalamod.expedition.open"), x + LEFT + 20, y + 163, PaladiumGui.MUTED);
 
-        PaladiumGui.label(g, Component.translatable("screen.repalamod.expedition.difficulty"), x + RIGHT, y + 42, PaladiumGui.WHITE);
-        for (int i = 1; i <= ExpeditionRun.DIFFICULTIES; i++) difficulty(g, i, x + RIGHT + (i - 1) * STEP, y + 54, mouseX, mouseY);
-        int line = y + 116;
-        for (FormattedCharSequence part : font.split(Component.translatable("screen.repalamod.expedition.info", new ItemStack(ExpeditionLobbies.key(lobby.difficulty())).getHoverName()), WIDTH - RIGHT - 20)) {
-            g.drawString(font, part, x + RIGHT, line, 0xFFC8C8D0, false);
+        PaladiumGui.label(g, Component.translatable("screen.repalamod.expedition.dungeon"), x + RIGHT, y + 42, PaladiumGui.WHITE);
+        for (int i = 0; i < BossKind.GUARDIANS.size(); i++) dungeon(g, i, x + RIGHT + i * STEP, y + 52, mouseX, mouseY);
+        BossKind kind = lobby.kind();
+        PaladiumGui.label(g, Component.translatable("dungeon.repalamod.of", Component.translatable("dungeon.repalamod." + kind.id()), Component.translatable("job.repalamod." + kind.job().id())), x + RIGHT, y + 95, ExpeditionClient.color(kind));
+        boolean sized = Profiles.current().is(Toggle.GRADUAL_DUNGEONS);
+        if (sized) {
+            PaladiumGui.label(g, Component.translatable("screen.repalamod.expedition.size"), x + RIGHT, y + 114, PaladiumGui.WHITE);
+            for (int i = 1; i <= ExpeditionRun.DIFFICULTIES; i++) size(g, i, x + RIGHT + (i - 1) * STEP, y + SIZES, mouseX, mouseY);
+        }
+        boolean safe = (lobby.ready()[lobby.self()] & 1) != 0, bag = (lobby.ready()[lobby.self()] & 2) != 0;
+        Component text = !safe ? Component.translatable("screen.repalamod.expedition.unsafe") : !bag ? Component.translatable("screen.repalamod.expedition.no_bag")
+                : Component.translatable("screen.repalamod.expedition.info", ExpeditionRun.rooms(lobby.difficulty()), new ItemStack(ExpeditionLobbies.key(kind)).getHoverName());
+        int line = y + (sized ? 163 : 116);
+        for (FormattedCharSequence part : font.split(text, WIDTH - RIGHT - 18)) {
+            g.drawString(font, part, x + RIGHT, line, safe && bag ? 0xFFC8C8D0 : 0xFFFF7A6A, false);
             line += 10;
         }
-        ExpeditionClient.button(g, Component.translatable(leader() ? "screen.repalamod.expedition.start" : "screen.repalamod.expedition.wait"), x + RIGHT, y + 168, WIDTH - RIGHT - 20, 20, overStart(mouseX, mouseY), leader());
+        ExpeditionClient.button(g, Component.translatable(leader() ? "screen.repalamod.expedition.start" : "screen.repalamod.expedition.wait"), x + RIGHT, y + START, WIDTH - RIGHT - 20, 18, overStart(mouseX, mouseY), leader());
         super.render(g, mouseX, mouseY, partialTick);
-        for (int i = 1; i <= ExpeditionRun.DIFFICULTIES; i++) {
-            if (!over(mouseX, mouseY, x + RIGHT + (i - 1) * STEP, y + 54, 32, 32)) continue;
-            int best = lobby.ranks()[i - 1];
-            Component text = i > lobby.unlocked() ? Component.translatable("screen.repalamod.expedition.locked") : best >= 0 ? Component.translatable("screen.repalamod.expedition.best", Rank.values()[best].id().replace("_plus", "+").toUpperCase())
+        for (int i = 0; i < BossKind.GUARDIANS.size(); i++) if (over(mouseX, mouseY, x + RIGHT + i * STEP, y + 52, 38, 38)) g.renderTooltip(font, Component.translatable("dungeon.repalamod." + BossKind.GUARDIANS.get(i).id()), mouseX, mouseY);
+        for (int i = 0; i < lobby.members().size(); i++) {
+            if (over(mouseX, mouseY, x + LEFT + 74, y + 55 + i * ROW, 16, 18)) g.renderTooltip(font, Component.translatable((lobby.ready()[i] & 1) != 0 ? "screen.repalamod.expedition.has_gear" : "screen.repalamod.expedition.needs_gear"), mouseX, mouseY);
+            else if (over(mouseX, mouseY, x + LEFT + 90, y + 55 + i * ROW, 14, 18)) g.renderTooltip(font, Component.translatable((lobby.ready()[i] & 2) != 0 ? "screen.repalamod.expedition.has_bag" : "screen.repalamod.expedition.needs_bag"), mouseX, mouseY);
+        }
+        for (int i = 1; sized && i <= ExpeditionRun.DIFFICULTIES; i++) {
+            if (!over(mouseX, mouseY, x + RIGHT + (i - 1) * STEP, y + SIZES, 42, 28)) continue;
+            int best = lobby.rank(i);
+            Component tip = i > lobby.unlocked() ? Component.translatable("screen.repalamod.expedition.locked") : best >= 0 ? Component.translatable("screen.repalamod.expedition.best", Rank.values()[best].id().replace("_plus", "+").toUpperCase())
                     : Component.translatable("screen.repalamod.expedition.new");
-            g.renderTooltip(font, text, mouseX, mouseY);
+            g.renderTooltip(font, tip, mouseX, mouseY);
         }
     }
 
     private boolean overStart(double mouseX, double mouseY) {
-        return over(mouseX, mouseY, left() + RIGHT, top() + 168, WIDTH - RIGHT - 20, 20);
+        return over(mouseX, mouseY, left() + RIGHT, top() + START, WIDTH - RIGHT - 20, 18);
     }
 
     private void member(GuiGraphics g, int i, int x, int y, int mouseX, int mouseY) {
@@ -109,18 +129,48 @@ public class ExpeditionLobbyScreen extends Screen {
             return;
         }
         if (i == 0) ExpeditionClient.sprite(g, "crown", x + 6, y + 5, 10, 10);
-        g.drawString(font, font.plainSubstrByWidth(lobby.members().get(i), 76), x + 24, y + 6, PaladiumGui.WHITE, false);
+        g.drawString(font, font.plainSubstrByWidth(lobby.members().get(i), 50), x + 20, y + 6, PaladiumGui.WHITE, false);
+        ready(g, new ItemStack(ModItems.INVOKER_STONE.get()), (lobby.ready()[i] & 1) != 0, x + 74, y + 4);
+        ready(g, new ItemStack(ModItems.DUNGEON_LEATHER_BACKPACK.get()), (lobby.ready()[i] & 2) != 0, x + 89, y + 4);
         if (i > 0 && leader()) ExpeditionClient.sprite(g, "kick", x + 105, y + 5, over(mouseX, mouseY, x + 103, y + 3, 14, 14) ? 11 : 10, over(mouseX, mouseY, x + 103, y + 3, 14, 14) ? 11 : 10);
     }
 
-    private void difficulty(GuiGraphics g, int i, int x, int y, int mouseX, int mouseY) {
-        boolean open = i <= lobby.unlocked(), chosen = i == lobby.difficulty();
-        ExpeditionClient.sprite(g, chosen ? "level_selected" : "level", x, y, 32, 32);
-        if (!open) ExpeditionClient.sprite(g, "lock", x + 11, y + 10, 10, 12);
-        else g.renderItem(new ItemStack(ExpeditionLobbies.key(i)), x + 8, y + 8);
-        int best = lobby.ranks()[i - 1];
-        if (best >= 0) ExpeditionClient.sprite(g, "rank_" + Rank.values()[best].id(), x + 8, y + 36, 16, 16);
-        else PaladiumGui.centeredLabel(g, Component.literal("-"), x + 16, y + 40, PaladiumGui.DIM);
+    /** Small, and struck out when it is missing. */
+    private static void ready(GuiGraphics g, ItemStack stack, boolean there, int x, int y) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(0.75F, 0.75F, 1);
+        g.renderItem(stack, 0, 0);
+        g.pose().popPose();
+        if (there) return;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        g.fill(x, y, x + 12, y + 12, 0xA0101014);
+        ExpeditionClient.sprite(g, "kick", x + 2, y + 2, 8, 8);
+        g.pose().popPose();
+    }
+
+    private void dungeon(GuiGraphics g, int i, int x, int y, int mouseX, int mouseY) {
+        boolean chosen = i == lobby.dungeon(), open = chosen || (lobby.choice() & 1) != 0;
+        ExpeditionClient.sprite(g, chosen ? "level_selected" : "level", x, y, 38, 38);
+        ExpeditionCardsScreen.item(g, new ItemStack(ExpeditionLobbies.key(BossKind.GUARDIANS.get(i))), x + 19, y + 19, over(mouseX, mouseY, x, y, 38, 38) && open ? 1.6F : 1.4F);
+        if (open) return;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        g.fill(x + 3, y + 3, x + 35, y + 35, 0xB0101014);
+        g.pose().popPose();
+    }
+
+    private void size(GuiGraphics g, int i, int x, int y, int mouseX, int mouseY) {
+        boolean open = i <= lobby.unlocked() && ((lobby.choice() & 2) != 0 || i == lobby.difficulty()), chosen = i == lobby.difficulty();
+        g.fill(x, y, x + 42, y + 28, chosen ? PaladiumGui.RED : PaladiumGui.PANEL);
+        PaladiumGui.outline(g, x, y, 42, 28, open && over(mouseX, mouseY, x, y, 42, 28) ? PaladiumGui.WHITE : chosen ? PaladiumGui.DARK_RED : PaladiumGui.EDGE);
+        Component name = Component.translatable("dungeon.repalamod.size." + i);
+        PaladiumWidgets.fitted(g, name, x + 21 - Math.min(38, PaladiumGui.labelWidth(name)) / 2.0F, y + 5, 38, open ? PaladiumGui.WHITE : PaladiumGui.DIM);
+        int best = lobby.rank(i);
+        if (!open) ExpeditionClient.sprite(g, "lock", x + 17, y + 14, 8, 10);
+        else if (best >= 0) ExpeditionClient.sprite(g, "rank_" + Rank.values()[best].id(), x + 15, y + 13, 12, 12);
+        else PaladiumGui.centeredLabel(g, Component.literal("-"), x + 21, y + 18, PaladiumGui.MUTED);
     }
 
     @Override
@@ -135,7 +185,8 @@ public class ExpeditionLobbyScreen extends Screen {
         if (!leader()) return super.mouseClicked(mouseX, mouseY, button);
         if (over(mouseX, mouseY, x + LEFT, y + 156, 120, 16)) send(Click.CLOSED, 0);
         else if (overStart(mouseX, mouseY)) send(Click.START, 0);
-        for (int i = 1; i <= Math.min(lobby.unlocked(), ExpeditionRun.DIFFICULTIES); i++) if (over(mouseX, mouseY, x + RIGHT + (i - 1) * STEP, y + 54, 32, 32)) send(Click.DIFFICULTY, i);
+        if ((lobby.choice() & 1) != 0) for (int i = 0; i < BossKind.GUARDIANS.size(); i++) if (over(mouseX, mouseY, x + RIGHT + i * STEP, y + 52, 38, 38)) send(Click.DUNGEON, i);
+        if ((lobby.choice() & 2) != 0) for (int i = 1; i <= Math.min(lobby.unlocked(), ExpeditionRun.DIFFICULTIES); i++) if (over(mouseX, mouseY, x + RIGHT + (i - 1) * STEP, y + SIZES, 42, 28)) send(Click.DIFFICULTY, i);
         for (int i = 1; i < lobby.members().size(); i++) if (over(mouseX, mouseY, x + LEFT + 103, y + 54 + i * ROW + 3, 14, 14)) send(Click.KICK, i);
         return true;
     }

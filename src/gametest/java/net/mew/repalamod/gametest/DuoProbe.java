@@ -267,7 +267,7 @@ public final class DuoProbe {
             level.setBlockAndUpdate(floor.offset(3, 0, 0), ModBlocks.EXPEDITION_GATE.get().defaultBlockState());
             host.teleportTo(level, 10.5, 160, 10.5, 180, 0);
             guest.teleportTo(level, 11.5, 160, 10.5, 180, 20);
-            host.getInventory().add(new ItemStack(ModItems.AMETHYST_KEY.get(), 2));
+            host.getInventory().add(new ItemStack(ModItems.NIMBRIA_KEY.get(), 2));
             net.mew.repalamod.content.expedition.ExpeditionLobbies.join(host, floor.offset(3, 0, 0));
         });
         step(10, "lobby", () -> say.accept("use 11 160 8"));

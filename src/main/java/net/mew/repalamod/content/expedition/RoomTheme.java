@@ -1,18 +1,16 @@
 package net.mew.repalamod.content.expedition;
 
+import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.registry.DecorBlocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-/** The blocks of a whole expedition. */
+/** The blocks of each dungeon, among those that carry its name on Paladium. */
 public enum RoomTheme {
-    FROST("frost_stone_bricks", "cracked_frost_stone_bricks", "dark_frost_tiles", "chiseled_frost_stone", "blue_dark_frost_tiles", "blue_crystal_lamp"),
-    SEA("sea_stone_bricks", "mossy_sea_stone_bricks", "sea_stone", "gilded_sea_stone", "polished_sea_stone", null),
-    BISMUTH("bismuth_bricks", "bismuth_stone", "dark_bismuth_stone", "bismuth_column_2", "bismuth_panel", "green_crystal_lamp"),
-    DWARVEN("dwarven_tiles", "dwarven_stone", "dwarven_stone", "dwarven_gold_column_1", "dwarven_gold_stone", "orange_crystal_lamp"),
-    CHAOS("chaos_metal", "dirty_chaos_metal", "chaos_metal_scrap", "chaos_metal_block", "chaos_grate", "purple_crystal_lamp"),
-    VIKING("paving", "worn_paving", "old_bricks", "red_pillar", "wood_wall", "orange_crystal_lamp"),
-    CRYPT("gray_cobble", "mossy_gray_cobble", "dark_rock", "stacked_bones", "skull_wall", "green_crystal_lamp");
+    NIMBRIA("large_frost_stone_bricks", "cracked_large_frost_stone_bricks", "frost_stone_bricks", "chiseled_frost_stone", "orange_dark_frost_tiles", "orange_crystal_lamp"),
+    TALIKUS("talikus_mossy_jungle_rock_bricks", "talikus_partially_mossy_dirt", "talikus_jungle_rock_bricks", "talikus_mossy_log", "talikus_zigzag_polished_jungle_rock", "talikus_bioluminescent_fruit"),
+    VITALYS("vitalys_red_tiles", "vitalys_soil", "vitalys_red_bricks", "vitalys_blue_bricks", "vitalys_mixed_tile_1", null),
+    MANELIOS("sea_stone_bricks", "mossy_sea_stone_bricks", "polished_sea_stone", "polished_gold_masonry", "gilded_sea_stone", null);
 
     private final String floor, worn, wall, pillar, trim, light;
 
@@ -46,6 +44,14 @@ public enum RoomTheme {
     }
 
     Block light() {
-        return light == null ? Blocks.SEA_LANTERN : DecorBlocks.get(light);
+        return light != null ? DecorBlocks.get(light) : this == MANELIOS ? Blocks.SEA_LANTERN : Blocks.SHROOMLIGHT;
+    }
+
+    String jar() {
+        return this == NIMBRIA ? "jar_dwarven" : this == MANELIOS ? "jar_special" : "dungeon_jar";
+    }
+
+    static RoomTheme of(BossKind dungeon) {
+        return valueOf(dungeon.name());
     }
 }

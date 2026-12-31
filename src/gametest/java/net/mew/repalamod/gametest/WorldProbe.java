@@ -54,6 +54,8 @@ public final class WorldProbe {
         count(level, "spawn", spawn);
         var ocean = level.findClosestBiome3d(biome -> biome.is(BiomeTags.IS_DEEP_OCEAN), spawn, 6400, 64, 64);
         if (ocean != null) count(level, "ocean", ocean.getFirst());
+        ServerLevel nether = event.getServer().getLevel(net.minecraft.world.level.Level.NETHER);
+        if (nether != null) count(nether, "nether", BlockPos.ZERO);
         ServerLevel mine = event.getServer().getLevel(net.mew.repalamod.content.mining.MiningWorld.KEY);
         if (mine != null) count(mine, "mining", spawn);
         RepalamodMod.LOGGER.info("PROBE {} places for events around the spawn: {} of 1000", Profiles.server().preset(), net.mew.repalamod.content.event.EventPhotos.places(level, spawn, RADIUS * 16 - 16));
@@ -69,7 +71,7 @@ public final class WorldProbe {
                 for (BlockEntity block : chunk.getBlockEntities().values()) {
                     String loot = block.saveWithoutMetadata().getString("LootTable");
                     if (loot.startsWith("repalamod:chests/")) found.merge(loot.substring(17), 1, Integer::sum);
-                    if (loot.startsWith("repalamod:chests/sanctuary/")) {
+                    if (loot.startsWith("repalamod:chests/sanctuary/") && level.dimensionType().hasSkyLight()) {
                         // from outside, behind the first chest
                         Vec3 at = Vec3.atCenterOf(block.getBlockPos());
                         add("sanctuary-" + loot.substring(27), at.add(16, 17, 16), at);
@@ -83,6 +85,7 @@ public final class WorldProbe {
                         BlockState state = section.getBlockState(pos.getX(), pos.getY(), pos.getZ());
                         if (!ours(state)) continue;
                         String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+                        if (state.is(ModBlocks.EXPEDITION_GATE.get())) RepalamodMod.LOGGER.info("PROBE gate {} {} {}", place, corner.offset(pos).toShortString(), state.getValues());
                         if (found.merge(id, 1, Integer::sum) == 1 || state.is(ModBlocks.VAULT.get()) || state.is(ModBlocks.OUTPOST_TOTEM.get())) view(level, state, corner.offset(pos));
                     }
                 }

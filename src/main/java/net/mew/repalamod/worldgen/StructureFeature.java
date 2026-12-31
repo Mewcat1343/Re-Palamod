@@ -29,7 +29,7 @@ import net.minecraft.core.BlockPos;
 
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.dungeon.ForgottenVaultFeature;
-import net.mew.repalamod.content.dungeon.SanctuaryFeature;
+import net.mew.repalamod.content.dungeon.DungeonEntranceFeature;
 import net.mew.repalamod.content.dungeon.TideTowerFeature;
 import net.mew.repalamod.content.outpost.OutpostFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -47,7 +47,7 @@ public class StructureFeature extends Feature<StructureFeatureConfiguration> {
 
 	public static final RegistryObject<Feature<?>> TIDE_TOWER = FEATURES.register("tide_tower", () -> new TideTowerFeature(NoneFeatureConfiguration.CODEC));
 
-	public static final RegistryObject<Feature<?>> SANCTUARY = FEATURES.register("sanctuary", () -> new SanctuaryFeature(NoneFeatureConfiguration.CODEC));
+	public static final RegistryObject<Feature<?>> SANCTUARY = FEATURES.register("sanctuary", () -> new DungeonEntranceFeature(NoneFeatureConfiguration.CODEC));
 
 	public static final RegistryObject<Feature<?>> OUTPOST = FEATURES.register("outpost", () -> new OutpostFeature(NoneFeatureConfiguration.CODEC));
 

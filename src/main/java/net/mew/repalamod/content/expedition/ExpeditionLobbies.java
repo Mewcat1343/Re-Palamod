@@ -1,20 +1,24 @@
 package net.mew.repalamod.content.expedition;
 
+import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.LobbyClick;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
+import net.mew.repalamod.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,7 +33,10 @@ public final class ExpeditionLobbies {
 
     private static final class Lobby {
         private final List<UUID> members = new ArrayList<>();
+        private BossKind dungeon = BossKind.NIMBRIA;
         private int difficulty = 1;
+        /** Decided by the gate, not by the leader. */
+        private boolean oneDungeon, oneSize;
         private boolean closed;
     }
 
@@ -41,13 +48,14 @@ public final class ExpeditionLobbies {
         LOBBIES.clear();
     }
 
-    /** The metal of the key that pays for a difficulty. */
-    public static Item key(int difficulty) {
-        return switch (difficulty) {
-            case 1 -> ModItems.AMETHYST_KEY.get();
-            case 2 -> ModItems.TITANE_KEY.get();
-            case 3 -> ModItems.PALADIUM_KEY.get();
-            default -> ModItems.ENDIUM_KEY.get();
+    /** The key that pays for a dungeon. */
+    public static Item key(BossKind dungeon) {
+        return switch (dungeon) {
+            case MANELIOS -> ModItems.MANELIOS_KEY.get();
+            case NIMBRIA -> ModItems.NIMBRIA_KEY.get();
+            case TALIKUS -> ModItems.TALIKUS_KEY.get();
+            case VITALYS -> ModItems.VITALYS_KEY.get();
+            case VORAGOS -> ModItems.VORAGOS_KEY.get();
         };
     }
 
@@ -61,7 +69,7 @@ public final class ExpeditionLobbies {
             return;
         }
         GlobalPos place = GlobalPos.of(player.level().dimension(), gate.immutable());
-        Lobby lobby = LOBBIES.computeIfAbsent(place, key -> new Lobby());
+        Lobby lobby = LOBBIES.computeIfAbsent(place, key -> open(player.level().getBlockState(gate)));
         if (!lobby.members.contains(player.getUUID())) {
             if (lobby.closed) {
                 refuse(player, "message.repalamod.expedition.closed");
@@ -74,6 +82,22 @@ public final class ExpeditionLobbies {
             lobby.members.add(player.getUUID());
         }
         show(player.server, place, lobby);
+    }
+
+    private static Lobby open(BlockState gate) {
+        Lobby lobby = new Lobby();
+        BossKind dungeon = ExpeditionGateBlock.dungeon(gate);
+        int size = ExpeditionGateBlock.size(gate);
+        lobby.oneDungeon = dungeon != null;
+        if (dungeon != null) lobby.dungeon = dungeon;
+        lobby.oneSize = size > 0 || !Profiles.server().is(Toggle.GRADUAL_DUNGEONS);
+        lobby.difficulty = Profiles.server().is(Toggle.GRADUAL_DUNGEONS) ? Math.max(1, size) : ExpeditionRun.PLAIN;
+        return lobby;
+    }
+
+    /** An entrance found in the world is open to all; elsewhere a size must be won before the next. */
+    private static int unlocked(ServerPlayer leader, Lobby lobby) {
+        return lobby.oneSize ? ExpeditionRun.DIFFICULTIES : Expeditions.unlocked(leader, lobby.dungeon);
     }
 
     private static void refuse(ServerPlayer player, String key) {
@@ -92,9 +116,11 @@ public final class ExpeditionLobbies {
     private static void show(MinecraftServer server, GlobalPos place, Lobby lobby) {
         List<ServerPlayer> players = players(server, lobby);
         List<String> names = players.stream().map(player -> player.getGameProfile().getName()).toList();
+        int[] ready = players.stream().mapToInt(player -> (DungeonGear.protects(player) ? 1 : 0) + (DungeonGear.hasBag(player) ? 2 : 0)).toArray();
         for (int i = 0; i < players.size(); i++) {
             ServerPlayer player = players.get(i);
-            ExpeditionNetwork.send(player, new ExpeditionNetwork.Lobby(place.pos(), names, i, lobby.difficulty, lobby.closed, Expeditions.unlocked(players.get(0)), Expeditions.best(player)));
+            ExpeditionNetwork.send(player, new ExpeditionNetwork.Lobby(place.pos(), names, ready, i, BossKind.GUARDIANS.indexOf(lobby.dungeon), lobby.difficulty, (lobby.oneDungeon ? 0 : 1) + (lobby.oneSize ? 0 : 2), lobby.closed,
+                    unlocked(players.get(0), lobby), Expeditions.best(player)));
         }
     }
 
@@ -117,7 +143,7 @@ public final class ExpeditionLobbies {
     }
 
     private static void shut(ServerPlayer player, BlockPos gate) {
-        ExpeditionNetwork.send(player, new ExpeditionNetwork.Lobby(gate, List.of(), 0, 0, false, 0, new int[0]));
+        ExpeditionNetwork.send(player, ExpeditionNetwork.Lobby.none(gate));
     }
 
     /** From the client: only the first of the team decides, anyone may leave. */
@@ -132,8 +158,13 @@ public final class ExpeditionLobbies {
             case CLOSED -> {
                 if (leader) lobby.closed = !lobby.closed;
             }
+            case DUNGEON -> {
+                if (!leader || lobby.oneDungeon || value < 0 || value >= BossKind.GUARDIANS.size()) return;
+                lobby.dungeon = BossKind.GUARDIANS.get(value);
+                if (!lobby.oneSize) lobby.difficulty = Math.min(lobby.difficulty, unlocked(player, lobby));
+            }
             case DIFFICULTY -> {
-                if (leader && value >= 1 && value <= Expeditions.unlocked(player)) lobby.difficulty = value;
+                if (leader && !lobby.oneSize && value >= 1 && value <= unlocked(player, lobby)) lobby.difficulty = value;
             }
             case KICK -> {
                 if (!leader || value < 1 || value >= lobby.members.size()) return;
@@ -150,16 +181,17 @@ public final class ExpeditionLobbies {
     }
 
     private static void start(ServerPlayer leader, GlobalPos place, Lobby lobby) {
-        // the difficulty may come from a former, better leader
-        int difficulty = Math.min(lobby.difficulty, Expeditions.unlocked(leader));
+        // the size may come from a former, better leader
+        int difficulty = Math.min(lobby.difficulty, unlocked(leader, lobby));
         List<ServerPlayer> team = players(leader.server, lobby);
-        if (!leader.isCreative() && team.stream().noneMatch(player -> pay(player, key(difficulty)))) {
-            refuse(leader, "message.repalamod.expedition.key");
+        if (!leader.isCreative() && !pay(leader, key(lobby.dungeon))) {
+            leader.displayClientMessage(Component.translatable("message.repalamod.expedition.key", new ItemStack(key(lobby.dungeon)).getHoverName()).withStyle(ChatFormatting.RED), true);
+            leader.playNotifySound(ModSounds.DUNGEON_ERROR.get(), SoundSource.PLAYERS, 0.7F, 1.0F);
             return;
         }
         LOBBIES.remove(place);
         for (ServerPlayer player : team) shut(player, place.pos());
-        Expeditions.start(team, difficulty);
+        Expeditions.start(team, lobby.dungeon, difficulty);
     }
 
     /** One key from the pockets or from a keyring. */

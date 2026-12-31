@@ -1,0 +1,33 @@
+{
+  "parent": "repalamod:expedition_gate",
+  "display": {
+    "icon": {
+      "item": "repalamod:dungeon_leather_backpack"
+    },
+    "title": {
+      "translate": "advancements.repalamod.dungeon_bag.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.dungeon_bag.descr"
+    }
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:dungeon_leather_backpack"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

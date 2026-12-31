@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
+import net.mew.repalamod.registry.ModSounds;
 
 /** The rank, then the prizes, turned over one by one with a click. */
 public class ExpeditionResultScreen extends Screen {
@@ -16,24 +16,34 @@ public class ExpeditionResultScreen extends Screen {
     private final Result result;
     private final boolean[] shown;
     private int age;
+    private float fit = 1.0F;
 
     public ExpeditionResultScreen(Result result) {
-        super(Component.translatable(result.won() ? "screen.repalamod.expedition.won" : "screen.repalamod.expedition.lost"));
+        super(Component.translatable(result.chest() ? "screen.repalamod.expedition.chest" : result.won() ? "screen.repalamod.expedition.won" : "screen.repalamod.expedition.lost"));
         this.result = result;
         this.shown = new boolean[result.cards().size()];
     }
 
+    /** Smaller cards when there are too many of them for the window. */
+    @Override
+    protected void init() {
+        for (fit = 1.0F; fit > 0.3F; fit -= 0.05F) {
+            int rows = (result.cards().size() + perRow() - 1) / perRow();
+            if (y(0) + rows * (CARD_H + GAP) * fit <= height) return;
+        }
+    }
+
     private int perRow() {
-        return Math.max(1, Math.min(result.cards().size(), Math.min(7, (width - 20) / (CARD_W + GAP))));
+        return Math.max(1, Math.min(result.cards().size(), Math.min(10, (int) ((width - 20) / ((CARD_W + GAP) * fit)))));
     }
 
     private int x(int i) {
         int row = Math.min(perRow(), result.cards().size() - i / perRow() * perRow());
-        return (width - row * (CARD_W + GAP) + GAP) / 2 + i % perRow() * (CARD_W + GAP);
+        return Math.round((width - (row * (CARD_W + GAP) - GAP) * fit) / 2 + i % perRow() * (CARD_W + GAP) * fit);
     }
 
     private int y(int i) {
-        return height / 2 - 4 + i / perRow() * (CARD_H + GAP);
+        return height / 2 - 4 + Math.round(i / perRow() * (CARD_H + GAP) * fit);
     }
 
     @Override
@@ -49,15 +59,23 @@ public class ExpeditionResultScreen extends Screen {
 
     private void turn(int i) {
         shown[i] = true;
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F + 0.2F * result.cards().get(i).rarity().ordinal()));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.LOOT_FLIP.get(), 1.0F));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(switch (result.cards().get(i).rarity()) {
+            case COMMON -> ModSounds.LOOT_COMMON.get();
+            case RARE -> ModSounds.LOOT_RARE.get();
+            case EPIC -> ModSounds.LOOT_EPIC.get();
+            case LEGENDARY -> ModSounds.LOOT_LEGENDARY.get();
+        }, 1.0F));
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g);
-        int top = height / 2 - 112;
+        int top = result.chest() ? height / 2 - 36 : height / 2 - 112;
         PaladiumGui.title(g, title, (width - Math.min(width - 20, PaladiumGui.titleWidth(title))) / 2.0F, top, width - 20);
-        if (result.won()) {
+        if (result.chest()) {
+            PaladiumGui.centeredLabel(g, Component.translatable("screen.repalamod.expedition.bagged"), width / 2.0F, top + 20, PaladiumGui.MUTED);
+        } else if (result.won()) {
             // the medal falls into place
             float drop = Math.max(0.0F, 1.0F - (age + partialTick) / 8.0F);
             int size = Math.round(64 * (1.0F + 1.5F * drop));
@@ -65,27 +83,34 @@ public class ExpeditionResultScreen extends Screen {
         } else {
             ExpeditionClient.sprite(g, "fail", width / 2 - 24, top + 28, 48, 48);
         }
-        PaladiumGui.centeredLabel(g, Component.translatable("screen.repalamod.expedition.score", ExpeditionClient.time(result.seconds()), result.score()), width / 2.0F, top + 90, PaladiumGui.WHITE);
+        if (!result.chest()) PaladiumGui.centeredLabel(g, Component.translatable("screen.repalamod.expedition.score", ExpeditionClient.time(result.seconds()), result.score()), width / 2.0F, top + 90, PaladiumGui.WHITE);
         if (!result.won()) PaladiumGui.centeredLabel(g, Component.translatable("screen.repalamod.expedition.again"), width / 2.0F, height / 2.0F + 6, PaladiumGui.MUTED);
         for (int i = 0; i < result.cards().size(); i++) {
             Card card = result.cards().get(i);
-            int x = x(i), y = y(i);
-            if (!shown[i]) {
-                ExpeditionClient.sprite(g, "card_back", x, y - (over(mouseX, mouseY, i) ? 3 : 0), CARD_W, CARD_H);
-                continue;
-            }
-            ExpeditionClient.sprite(g, "card_" + card.rarity().id(), x, y, CARD_W, CARD_H);
-            ExpeditionCardsScreen.item(g, card.stack(), x + CARD_W / 2, y + CARD_H * 41 / 100, 1.6F);
-            String count = "x" + card.stack().getCount();
-            g.fill(x + CARD_W / 2 - 12, y + 53, x + CARD_W / 2 + 12, y + 64, card.rarity().color);
-            g.drawString(font, count, x + (CARD_W - font.width(count)) / 2, y + 55, PaladiumGui.WHITE, false);
+            g.pose().pushPose();
+            g.pose().translate(x(i), y(i), 0);
+            g.pose().scale(fit, fit, 1.0F);
+            card(g, card, shown[i], over(mouseX, mouseY, i));
+            g.pose().popPose();
         }
         super.render(g, mouseX, mouseY, partialTick);
         for (int i = 0; i < shown.length; i++) if (shown[i] && over(mouseX, mouseY, i)) g.renderTooltip(font, result.cards().get(i).stack(), mouseX, mouseY);
     }
 
+    private void card(GuiGraphics g, Card card, boolean shown, boolean over) {
+        if (!shown) {
+            ExpeditionClient.sprite(g, "card_back", 0, over ? -3 : 0, CARD_W, CARD_H);
+            return;
+        }
+        ExpeditionClient.sprite(g, "card_" + card.rarity().id(), 0, 0, CARD_W, CARD_H);
+        ExpeditionCardsScreen.item(g, card.stack(), CARD_W / 2, CARD_H * 41 / 100, 1.6F);
+        String count = "x" + card.stack().getCount();
+        g.fill(CARD_W / 2 - 12, 53, CARD_W / 2 + 12, 64, card.rarity().color);
+        g.drawString(font, count, (CARD_W - font.width(count)) / 2, 55, PaladiumGui.WHITE, false);
+    }
+
     private boolean over(double mouseX, double mouseY, int i) {
-        return PaladiumGui.inside(mouseX, mouseY, x(i), y(i), CARD_W, CARD_H);
+        return PaladiumGui.inside(mouseX, mouseY, x(i), y(i), Math.round(CARD_W * fit), Math.round(CARD_H * fit));
     }
 
     @Override

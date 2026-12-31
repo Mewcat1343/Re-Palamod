@@ -36,20 +36,19 @@ public class BossTests {
     private static final BlockPos GROUND = new BlockPos(4, 1, 4);
 
     @GameTest(template = "empty", timeoutTicks = 200)
-    public static void keyCallsAGuardianThatLeavesLoot(GameTestHelper helper) {
+    public static void guardiansStayInTheirDungeonAndLeaveLoot(GameTestHelper helper) {
         floor(helper);
         Player player = helper.makeMockSurvivalPlayer();
         ItemStack key = new ItemStack(ModItems.TALIKUS_KEY.get(), 2);
         player.setItemInHand(InteractionHand.MAIN_HAND, key);
         BlockPos ground = helper.absolutePos(GROUND);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(ground), Direction.UP, ground, false);
-        helper.setBlock(GROUND.above(3), Blocks.STONE);
         key.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
-        check(bosses(helper).isEmpty() && key.getCount() == 2, "called under a ceiling");
-        helper.setBlock(GROUND.above(3), Blocks.AIR);
-        key.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
-        check(bosses(helper).size() == 1 && key.getCount() == 1, bosses(helper).size() + " guardians, " + key.getCount() + " keys");
-        GuardianBossEntity boss = bosses(helper).get(0);
+        check(bosses(helper).isEmpty() && key.getCount() == 2, "called outside of its dungeon");
+        GuardianBossEntity boss = ModEntities.BOSSES.get(BossKind.TALIKUS).get().create(helper.getLevel());
+        boss.moveTo(Vec3.atBottomCenterOf(ground.above()));
+        boss.rise();
+        helper.getLevel().addFreshEntity(boss);
         check(!boss.hurt(player.damageSources().playerAttack(player), 10), "hurt while it rises");
         helper.runAfterDelay(GuardianBossEntity.RISING_TICKS + 5, () -> {
             check(boss.getType().is(Tags.EntityTypes.BOSSES), "not a boss for the capture stone");
