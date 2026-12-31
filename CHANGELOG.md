@@ -2,13 +2,15 @@
 
 ## 0.21.0
 
-Les métiers, les donjons, les montures et les grottes de Paladium.
+Les métiers, les donjons, les montures, les grottes et le Gardien de Paladium.
 
 ### À savoir avant de mettre à jour
 
 - Les donjons ne sont plus une dimension : les nouveaux se trouvent dans les zones pas encore explorées. Une ancienne entrée reconstruit le sien au premier clic droit, à la place de ce qui l'entoure.
 - Les réservoirs en diamant, émeraude, paladium vert et endium, le bloc de pavé et la lance n'existent plus. Dans un monde plus ancien, ils deviennent un réservoir, de la pierre ou une épée proche.
-- Les métiers bloquent maintenant les objets de leurs tableaux tant que le niveau n'est pas atteint. Le réglage « Niveaux requis » les libère, à tout moment.
+- Les métiers bloquent maintenant les objets de leurs tableaux tant que le niveau n'est pas atteint. `/setting job_locks off` les libère, à tout moment.
+- Le **Config Panel** ne s'ouvre plus qu'à la création du monde. Les quelques réglages qui restent libres se changent avec `/setting`.
+- Le Guardian Box Frame et le Guardian Box Block ont les recettes de Paladium. Ceux déjà posés restent en place.
 
 ### Métiers
 
@@ -32,6 +34,15 @@ Les métiers, les donjons, les montures et les grottes de Paladium.
 - **Ravirok** (vole), **Tedarok** (terre) et **Dancarok** (mine, avec une corne) : à capturer avec une pierre de capture, puis à apprivoiser, nourrir et soigner dans une étable.
 - Des **éléphants** rares, qui frappent très fort et lâchent parfois une défense.
 
+### Le Gardien et sa boîte
+
+- Le **Gardien** naît d'un Guardian Block entouré de blocs de paladium, avec une **Guardian Stone**. Il défend votre base, sauf contre les joueurs de sa **Guardian Whitelist**.
+- On le nourrit de métaux pour le faire monter jusqu'au niveau 40, puis on choisit ses compétences dans un arbre : voie utilitaire, guerrière ou farmeur.
+- À sa mort, son âme va dans le **Guardian Keeper**. Elle redonne le même golem, ou un **Mini Golem** à emporter.
+- La **boîte à golem** marche enfin : 25 cadres autour d'une source d'eau angélique. Trois Mini Golems y changent des croquettes en fer, améthyste, titane ou paladium.
+- La **machine à croquettes**, avec le livre de recettes de Grand'Ma Dhubrud.
+- Quatre skins, deux chapeaux et deux sortes de particules, à trouver dans les coffres des grottes.
+
 ### Lucky Blocks
 
 - « Ouaiche t'es relou » pose un faux bloc de paladium qui se téléporte quand on le casse, sauf avec Toucher de soie. « Le monde à l'envers » retourne l'écran.
@@ -42,6 +53,9 @@ Les métiers, les donjons, les montures et les grottes de Paladium.
 - **Pierres légendaires** : 24 h réelles d'attente chacune, même hors du jeu, et les effets de Paladium.
 - **Radios** : musique de FuzeIII au hasard, paralysie de 5 minutes pour la Paralyzing Radio, choix de la musique pour l'Admin Radio.
 - **Friandises à déballer**, avec peut-être un bonbon dedans. Un bonbon donne 1 000 XP de métier.
+- **Flasques** : elles contiennent maintenant des liquides et des potions, plus de l'expérience.
+- **Extracteur** : posé sur une bûche du mod avec une flasque, il en tire la sève. La bûche se vide peu à peu et devient du bois mort.
+- **Glueballs** et nouvelles recettes de sève dans le chaudron d'alchimie.
 - **Pont-levis** : une fenêtre de distributeur, 7 blocs posés en ligne par la redstone.
 - **Pollen** : des fleurs de minerai dans un chaudron d'alchimie chaud.
 - **Chronomètre corrompu** : ramène 5 minutes plus tard là où l'on était.
@@ -54,7 +68,8 @@ Les métiers, les donjons, les montures et les grottes de Paladium.
 
 - Deux tailles de fenêtres : moyenne, ou grande comme sur Paladium.
 - Les pages JEI ont les couleurs et la police du jeu. Celle du Grinder ne se déplie plus, et son hologramme se cache avec une touche.
-- Les réservoirs disent combien de seaux ils contiennent.
+- Les réservoirs disent combien de seaux ils contiennent, juste au-dessus de la barre d'objets.
+- La taille des fenêtres se choisit dans les options du jeu.
 - Textures et modèles refaits : sacs à dos de donjon, crusher, élévateur, minerai d'XP, terre fertile, armure antique, bloc de donjon.
 - Descriptions en jaune.
 

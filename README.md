@@ -27,9 +27,13 @@ Cinq sortes de cavernes rares sous l'Overworld, pleines de minerais et de géode
 
 Le Ravirok vole, le Tedarok court, le Dancarok mine. Capturez-les avec une **pierre de capture**, puis apprivoisez-les dans une étable : son gestionnaire d'enclos explique comment la bâtir.
 
+## Le Gardien
+
+Un golem pour défendre sa base ou produire des lingots. Posez un **Guardian Block** entre deux blocs de paladium, un troisième dessous, puis clic droit avec une **Guardian Stone**. Le guide du jeu explique la suite : le nourrir, choisir ses compétences et bâtir sa **boîte à golem**.
+
 ## Choisir son époque
 
-À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Chaque réglage est expliqué : 53 interrupteurs, et 29 quantités dans les réglages avancés.
+À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Chaque réglage est expliqué : 54 interrupteurs, et 29 quantités dans les réglages avancés.
 
 Le choix est **définitif** pour ce monde, sauf l'**évènement Corruption**, la **voile du deltaplane**, le **contenu de Paladium Bedrock**, **Mini Mod Compat**, l'**équipement de donjon exigé**, les **niveaux requis des métiers** et leurs **récompenses sans fin** : le propriétaire du monde et les opérateurs les changent à tout moment avec `/setting <réglage> on` ou `off`. Le Config Panel ne s'ouvre plus une fois le monde créé.
 
@@ -50,6 +54,7 @@ Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu
 | `/bounty <joueur> <somme>` | Met la tête d'un joueur à prix |
 | `/home`, `/sethome`, `/delhome`, `/homes`, `/spawn` | Voyager |
 | `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny` | Rejoindre un joueur |
+| `/whitelistgolem add <joueur>` ou `remove` | Remplit la Guardian Whitelist que l'on tient |
 | `/event` | Où se passe l'événement en cours |
 
 Pour les opérateurs : `/event start <type>`, `/event stop`, `/money give <joueur> <somme>`, `/mining reset` et `/cavern [strate]`, qui donne la caverne la plus proche.
