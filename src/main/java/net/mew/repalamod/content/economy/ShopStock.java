@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.bedrock.BedrockContent;
+import net.mew.repalamod.content.treasure.Seasons;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
 import net.mew.repalamod.profile.Toggle;
@@ -20,6 +21,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -49,9 +51,12 @@ public final class ShopStock extends SimpleJsonResourceReloadListener {
         super(new Gson(), "repalamod_shop");
     }
 
-    /** Without what the world does not have. */
+    /** Without what the world does not have, and without the lucky blocks of the other seasons. */
     public static List<Category> categories() {
-        return Profiles.server().is(Toggle.BEDROCK_CONTENT) ? categories : javaCategories;
+        LocalDate today = LocalDate.now();
+        return (Profiles.server().is(Toggle.BEDROCK_CONTENT) ? categories : javaCategories).stream()
+                .map(category -> new Category(category.name, category.icon, category.order, category.entries.stream().filter(entry -> Seasons.sold(entry.item, today)).toList()))
+                .filter(category -> !category.entries.isEmpty()).toList();
     }
 
     @SubscribeEvent

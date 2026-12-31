@@ -3,6 +3,7 @@ package net.mew.repalamod.content.treasure;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.gadget.GadgetItem;
 import net.mew.repalamod.content.gadget.Gadgets;
+import net.mew.repalamod.content.lucky.LuckyBlock;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModBlocks;
@@ -22,6 +23,7 @@ import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.LocalDate;
+import java.time.Month;
 import java.time.temporal.ChronoUnit;
 
 /** Tickets and lucky blocks of the events: monsters carry those of the day, by the calendar of the server. */
@@ -68,6 +70,17 @@ public final class Seasons {
             case NOVEMBER -> ModBlocks.NOVEMBER_LUCKY_BLOCK.get();
             case DECEMBER -> ModBlocks.CHRISTMAS_LUCKY_BLOCK.get();
             default -> null;
+        };
+    }
+
+    /** The lucky blocks of a season are only for sale during it, and the black ones around Black Friday. */
+    public static boolean sold(Item item, LocalDate day) {
+        if (!(Block.byItem(item) instanceof LuckyBlock lucky)) return true;
+        if (!Profiles.server().is(Toggle.LUCKY_BLOCKS)) return false;
+        return switch (lucky.pool()) {
+            case PALADIUM, FINDIUM -> true;
+            case BLACK -> day.getMonth() == Month.NOVEMBER && day.getDayOfMonth() >= 20;
+            default -> Profiles.server().is(Toggle.SEASONS) && luckyBlockOf(day) == lucky;
         };
     }
 
