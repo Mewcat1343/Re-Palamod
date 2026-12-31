@@ -27,7 +27,7 @@ import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees");
+    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -48,12 +48,61 @@ final class MorePhotos {
             net.mew.repalamod.profile.Profiles.change(player.server, net.mew.repalamod.profile.Toggle.BEDROCK_CONTENT, name.endsWith("on"));
         }
         if (name.equals("trees")) trees(player);
+        if (name.startsWith("l3_")) third(player, name.substring(3));
         if (name.startsWith("dun_")) net.mew.repalamod.content.expedition.DungeonPhotos.scene(player, name.substring(4));
         if (name.startsWith("plan_")) plan(player, name.equals("plan_set"));
         if (name.equals("lucky_kinds")) {
             level.removeBlock(pos, false);
             for (int i = 0; i < 40; i++) LuckyStats.of(level.getServer()).discover(player, LuckyPool.PALADIUM.events().get(i * 2));
         }
+    }
+
+    /** The blocks of the third list. */
+    private static void third(ServerPlayer player, String name) {
+        ServerLevel level = player.serverLevel();
+        BlockPos corner = new BlockPos(player.getBlockX(), 210, player.getBlockZ());
+        player.removeAllEffects();
+        if (name.equals("blocks")) {
+            pos = corner;
+            for (BlockPos at : BlockPos.betweenClosed(corner.offset(-9, -1, -9), corner.offset(9, 6, 9))) level.setBlockAndUpdate(at, (at.getY() < corner.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState());
+            List<net.minecraft.world.level.block.Block> row = List.of(ModBlocks.CRUSHER.get(), ModBlocks.ELEVATOR.get(), ModBlocks.FERTILE_SOIL.get(), ModBlocks.GOLDEN_TANK.get(), ModBlocks.AMETHYST_TANK.get(), ModBlocks.TITANE_TANK.get(), ModBlocks.PALADIUM_TANK.get(),
+                    ModBlocks.PALADIUM_LUCKY_BLOCK.get(), ModBlocks.LEGACY_PALADIUM_LUCKY_BLOCK.get(), ModBlocks.FAKE_PALADIUM_BLOCK.get());
+            for (int i = 0; i < row.size(); i++) level.setBlockAndUpdate(corner.offset(i - 5, 0, 0), row.get(i).defaultBlockState());
+            for (int i = 0; i < 4; i++) ((net.mew.repalamod.content.machine.TankBlockEntity) level.getBlockEntity(corner.offset(i - 2, 0, 0))).tank().fill(new net.minecraftforge.fluids.FluidStack(i % 2 == 0 ? net.minecraft.world.level.material.Fluids.WATER : net.minecraft.world.level.material.Fluids.LAVA, 12000 + 9000 * i), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+            level.setBlockAndUpdate(corner.offset(-3, 0, 3), ModBlocks.CRUSHER.get().defaultBlockState());
+        }
+        if (name.equals("pads")) {
+            var states = ModBlocks.SLIMEPAD.get().getStateDefinition().getPossibleStates();
+            for (int i = -5; i < 5; i++) level.removeBlock(pos.offset(i, 0, 0), false);
+            for (int i = 0; i < 24; i++) level.setBlockAndUpdate(pos.offset(i % 12 - 6, 0, i / 12 * 2 - 1), states.get(i * states.size() / 24));
+            for (int i = 0; i < 16; i++) level.setBlockAndUpdate(pos.offset(i % 8 - 4, i / 8, 6), ModBlocks.ELEVATOR.get().defaultBlockState().setValue(net.mew.repalamod.content.block.ElevatorBlock.COLOR, net.minecraft.world.item.DyeColor.values()[i]));
+        }
+        if (name.equals("bridge")) {
+            level.setBlockAndUpdate(pos.above(4), ModBlocks.DRAWBRIDGE.get().defaultBlockState());
+            var inside = (net.mew.repalamod.content.machine.DrawbridgeBlockEntity) level.getBlockEntity(pos.above(4));
+            for (int i = 0; i < 7; i++) inside.items.setStackInSlot(i, new ItemStack(Blocks.STONE_BRICKS));
+            level.getBlockState(pos.above(4)).use(level, player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos.above(4)), Direction.NORTH, pos.above(4), false));
+        }
+        if (name.equals("antique")) {
+            player.getInventory().clearContent();
+            for (var piece : List.of(ModItems.ANTIQUE_HELMET, ModItems.ANTIQUE_CHESTPLATE, ModItems.ANTIQUE_LEGGINGS, ModItems.ANTIQUE_BOOTS, ModItems.DUNGEON_LEATHER_BACKPACK, ModItems.DUNGEON_ROBUST_BACKPACK, ModItems.DUNGEON_EXPERT_BACKPACK)) player.getInventory().add(new ItemStack(piece.get()));
+        }
+        var effect = switch (name) {
+            case "upside" -> net.mew.repalamod.registry.ModEffects.UPSIDE_DOWN;
+            case "blur" -> net.mew.repalamod.registry.ModEffects.SILENT_FILM;
+            case "patch" -> net.mew.repalamod.registry.ModEffects.EYE_PATCH;
+            case "cow" -> net.mew.repalamod.registry.ModEffects.COW;
+            default -> null;
+        };
+        if (effect != null) player.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect.get(), 1200));
+        if (name.equals("hint")) player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 5.0, 180, 10);
+        else player.teleportTo(level, pos.getX() - 0.5, pos.getY() + 2.5, pos.getZ() - 6.5, 0, 28);
+        if (name.equals("hint")) {
+            level.setBlockAndUpdate(pos.offset(0, 1, 2), ModBlocks.PALADIUM_TANK.get().defaultBlockState());
+            ((net.mew.repalamod.content.machine.TankBlockEntity) level.getBlockEntity(pos.offset(0, 1, 2))).tank().fill(new net.minecraftforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 77000), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        }
+        player.getAbilities().flying = true;
+        player.onUpdateAbilities();
     }
 
     private static void plan(ServerPlayer player, boolean started) {
@@ -85,6 +134,9 @@ final class MorePhotos {
         }
         if (step == 22 && name.equals("curios")) button(minecraft, "curios");
         if (step == 4 && name.equals("trees")) minecraft.setScreen(null);
+        if (name.startsWith("l3_") && step == 4 && !name.equals("l3_bridge")) minecraft.setScreen(null);
+        if (name.equals("l3_cow") && step == 10) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        if (name.equals("l3_cow") && step == 49) minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         if (step != 5) return;
         switch (name) {
             case "lucky_idle" -> minecraft.setScreen(new LuckyScreen(pos));
@@ -94,6 +146,8 @@ final class MorePhotos {
             case "dun_gestures", "dun_powers", "dun_foes", "dun_jars" -> minecraft.setScreen(null);
             case "dun_chest" -> minecraft.setScreen(new net.mew.repalamod.client.expedition.ExpeditionResultScreen(new net.mew.repalamod.content.expedition.ExpeditionNetwork.Result(true, true, 0, 0, 0,
                     List.of(new net.mew.repalamod.content.expedition.ExpeditionNetwork.Card(net.mew.repalamod.content.expedition.Rarity.EPIC, new ItemStack(ModItems.DUNGEON_ROBUST_BACKPACK.get()))))));
+            case "l3_radio" -> minecraft.setScreen(new net.mew.repalamod.client.gadget.AdminRadioScreen());
+            case "l3_antique" -> minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player));
             case "details" -> minecraft.setScreen(new Tips());
             case "plan_hold" -> {
                 GrinderBlueprint.clear();
