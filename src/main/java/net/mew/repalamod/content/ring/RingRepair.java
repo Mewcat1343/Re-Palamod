@@ -19,28 +19,47 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.ArrayList;
 import java.util.List;
 
+/** The rings at work: those of a backpack here, those worn with Curios in the compat package. */
 @Mod.EventBusSubscriber(modid = "repalamod")
 public final class RingRepair {
-    private static final int INTERVAL = 20;
+    public static final int INTERVAL = 20;
     private static final int POINTS_PER_RING = 4;
 
     private RingRepair() {}
 
-    private static ItemStack findBackpack(ServerPlayer player) {
-        Inventory inv = player.getInventory();
-        for (ItemStack s : inv.items) {
-            if (s.getItem() instanceof BackpackItem b && b.ringSlots() > 0) return s;
+    /** Moves some durability from the ring to the first worn or held item of its metal. True when the ring changed; it may be empty then. */
+    public static boolean mend(ServerPlayer player, ItemStack stack) {
+        if (!(stack.getItem() instanceof RingItem ring)) return false;
+        List<ItemStack> targets = new ArrayList<>(player.getInventory().armor);
+        targets.add(player.getMainHandItem());
+        targets.add(player.getOffhandItem());
+        for (ItemStack target : targets) {
+            if (target.isEmpty() || !ring.mends(target)) continue;
+            int amount = Math.min(Math.min(POINTS_PER_RING, target.getDamageValue()), stack.getMaxDamage() - stack.getDamageValue());
+            if (amount <= 0) return false;
+            target.setDamageValue(target.getDamageValue() - amount);
+            if (stack.hurt(amount, player.getRandom(), player)) {
+                stack.shrink(1);
+                player.level().playSound(null, player.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.8F, 1.0F);
+            }
+            return true;
         }
-        ItemStack off = inv.offhand.get(0);
-        return off.getItem() instanceof BackpackItem b && b.ringSlots() > 0 ? off : ItemStack.EMPTY;
+        return false;
     }
 
-    private static ItemStack firstDamaged(List<ItemStack> targets) {
-        for (ItemStack s : targets) {
-            if (!s.isEmpty() && s.isDamaged() && !(s.getItem() instanceof RingItem)
-                    && !(s.getItem() instanceof BackpackItem)) return s;
-        }
-        return ItemStack.EMPTY;
+    /** A ring with Mending fills itself with experience. Returns what is left of it. */
+    public static int feed(ItemStack stack, int budget) {
+        if (!(stack.getItem() instanceof RingItem) || !stack.isDamaged() || EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MENDING, stack) <= 0) return budget;
+        int fix = Math.min(budget, stack.getDamageValue());
+        stack.setDamageValue(stack.getDamageValue() - fix);
+        return budget - fix;
+    }
+
+    private static ItemStack findBackpack(ServerPlayer player) {
+        Inventory inventory = player.getInventory();
+        for (ItemStack stack : inventory.items) if (stack.getItem() instanceof BackpackItem item && item.ringSlots() > 0) return stack;
+        ItemStack off = inventory.offhand.get(0);
+        return off.getItem() instanceof BackpackItem item && item.ringSlots() > 0 ? off : ItemStack.EMPTY;
     }
 
     @SubscribeEvent
@@ -50,31 +69,9 @@ public final class RingRepair {
         ItemStack backpack = findBackpack(player);
         if (backpack.isEmpty() || !backpack.hasTag()) return;
         BackpackItem item = (BackpackItem) backpack.getItem();
-
-        List<ItemStack> targets = new ArrayList<>();
-        targets.add(player.getMainHandItem());
-        targets.add(player.getOffhandItem());
-        targets.addAll(player.getInventory().armor);
-
         NonNullList<ItemStack> items = BackpackContainer.read(backpack);
         boolean changed = false;
-        int start = item.storageSlots();
-        for (int i = start; i < start + item.ringSlots(); i++) {
-            ItemStack ring = items.get(i);
-            if (ring.isEmpty() || !(ring.getItem() instanceof RingItem)) continue;
-            ItemStack target = firstDamaged(targets);
-            if (target.isEmpty()) break;
-            int amount = Math.min(POINTS_PER_RING, target.getDamageValue());
-            amount = Math.min(amount, ring.getMaxDamage() - ring.getDamageValue());
-            if (amount <= 0) continue;
-            target.setDamageValue(target.getDamageValue() - amount);
-            if (ring.hurt(amount, player.getRandom(), player)) {
-                items.set(i, ItemStack.EMPTY);
-                player.level().playSound(null, player.blockPosition(), SoundEvents.ITEM_BREAK,
-                        SoundSource.PLAYERS, 0.8F, 1.0F);
-            }
-            changed = true;
-        }
+        for (int i = item.storageSlots(); i < item.storageSlots() + item.ringSlots(); i++) changed |= mend(player, items.get(i));
         if (changed) BackpackContainer.write(backpack, items);
     }
 
@@ -84,20 +81,9 @@ public final class RingRepair {
         ItemStack backpack = findBackpack(player);
         if (backpack.isEmpty() || !backpack.hasTag()) return;
         BackpackItem item = (BackpackItem) backpack.getItem();
-
         NonNullList<ItemStack> items = BackpackContainer.read(backpack);
-        int budget = event.getOrb().getValue() * 2;
-        boolean changed = false;
-        int start = item.storageSlots();
-        for (int i = start; i < start + item.ringSlots() && budget > 0; i++) {
-            ItemStack ring = items.get(i);
-            if (ring.isEmpty() || !ring.isDamaged()
-                    || EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MENDING, ring) <= 0) continue;
-            int fix = Math.min(budget, ring.getDamageValue());
-            ring.setDamageValue(ring.getDamageValue() - fix);
-            budget -= fix;
-            changed = true;
-        }
-        if (changed) BackpackContainer.write(backpack, items);
+        int all = event.getOrb().getValue() * 2, budget = all;
+        for (int i = item.storageSlots(); i < item.storageSlots() + item.ringSlots() && budget > 0; i++) budget = feed(items.get(i), budget);
+        if (budget < all) BackpackContainer.write(backpack, items);
     }
 }
