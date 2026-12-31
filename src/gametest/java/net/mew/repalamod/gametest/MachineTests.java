@@ -292,4 +292,20 @@ public class MachineTests {
         check(seen.size() >= 7 && !seen.contains(net.mew.repalamod.registry.ModBlocks.DEEPSLATE_RANDOM_ORE.get().asItem()), "finds: " + seen);
         helper.succeed();
     }
+
+    /** The plan shown to the players is what the machine accepts, whichever way it looks. */
+    @GameTest(template = "empty")
+    public static void grinderPlanIsAValidGrinder(GameTestHelper helper) {
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2)).above(40);
+        for (Direction front : Direction.Plane.HORIZONTAL) {
+            var parts = net.mew.repalamod.content.grinder.GrinderStructure.parts(front);
+            parts.forEach((offset, state) -> helper.getLevel().setBlock(pos.offset(offset), state, 2));
+            boolean whole = net.mew.repalamod.content.grinder.GrinderStructure.isValid(helper.getLevel(), pos);
+            helper.getLevel().setBlock(pos.offset(parts.keySet().iterator().next()), Blocks.STONE.defaultBlockState(), 2);
+            boolean broken = net.mew.repalamod.content.grinder.GrinderStructure.isValid(helper.getLevel(), pos);
+            parts.keySet().forEach(offset -> helper.getLevel().setBlock(pos.offset(offset), Blocks.AIR.defaultBlockState(), 2));
+            if (parts.size() != 27 || !whole || broken) throw new net.minecraft.gametest.framework.GameTestAssertException(front + " " + parts.size() + " " + whole + " " + broken);
+        }
+        helper.succeed();
+    }
 }

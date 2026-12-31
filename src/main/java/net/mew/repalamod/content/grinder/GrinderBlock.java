@@ -27,8 +27,12 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
+import java.util.function.BiConsumer;
+
 public class GrinderBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    /** Set by the client, which shows what is missing. */
+    public static BiConsumer<BlockPos, Player> onIncomplete = (pos, player) -> {};
 
     public GrinderBlock() {
         super(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F)
@@ -75,7 +79,10 @@ public class GrinderBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide) {
+            if (!GrinderStructure.isValid(level, pos)) onIncomplete.accept(pos, player);
+            return InteractionResult.SUCCESS;
+        }
         if (!GrinderStructure.isValid(level, pos)) {
             player.displayClientMessage(Component.translatable("message.repalamod.grinder.invalid_structure"), true);
             return InteractionResult.CONSUME;

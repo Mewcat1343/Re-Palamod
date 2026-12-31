@@ -1,8 +1,11 @@
 package net.mew.repalamod.gametest;
 
 import net.mew.repalamod.client.DetailsClient;
+import net.mew.repalamod.client.grinder.GrinderBlueprint;
+import net.mew.repalamod.client.grinder.GrinderModel;
 import net.mew.repalamod.client.lucky.LuckyScreen;
 import net.mew.repalamod.client.lucky.LuckyStatsScreen;
+import net.mew.repalamod.content.grinder.GrinderStructure;
 import net.mew.repalamod.content.lucky.LuckyPool;
 import net.mew.repalamod.content.lucky.LuckyStats;
 import net.mew.repalamod.registry.ModBlocks;
@@ -11,18 +14,20 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details");
+    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -33,10 +38,27 @@ final class MorePhotos {
             pos = player.blockPosition().above(4);
             level.setBlockAndUpdate(pos, ModBlocks.PALADIUM_LUCKY_BLOCK.get().defaultBlockState());
         }
+        if (name.startsWith("plan_")) plan(player, name.equals("plan_set"));
         if (name.equals("lucky_kinds")) {
             level.removeBlock(pos, false);
             for (int i = 0; i < 40; i++) LuckyStats.of(level.getServer()).discover(player, LuckyPool.PALADIUM.events().get(i * 2));
         }
+    }
+
+    private static void plan(ServerPlayer player, boolean started) {
+        ServerLevel level = player.serverLevel();
+        BlockPos corner = player.blockPosition().offset(0, 60, 0);
+        for (BlockPos at : BlockPos.betweenClosed(corner.offset(-9, -1, -9), corner.offset(9, 6, 9))) level.setBlockAndUpdate(at, (at.getY() < corner.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState());
+        pos = corner.above();
+        if (started) {
+            int i = 0;
+            for (var part : GrinderStructure.parts(Direction.SOUTH).entrySet()) {
+                if (i++ < 12) level.setBlockAndUpdate(pos.offset(part.getKey()), part.getValue());
+                else if (i == 16) level.setBlockAndUpdate(pos.offset(part.getKey()), Blocks.OAK_PLANKS.defaultBlockState());
+            }
+            player.getInventory().add(new ItemStack(ModBlocks.GRINDER_FRAME_BLOCK.get(), 9));
+        }
+        player.teleportTo(level, corner.getX() + 3.5, corner.getY() + 1, corner.getZ() + 5.5, 150, started ? 18 : 48);
     }
 
     static void client(Minecraft minecraft, String name, int step) {
@@ -47,6 +69,21 @@ final class MorePhotos {
             case "lucky_kinds" -> minecraft.setScreen(new LuckyStatsScreen(null, null));
             case "lucky_events" -> minecraft.setScreen(new LuckyStatsScreen(null, LuckyPool.PALADIUM));
             case "details" -> minecraft.setScreen(new Tips());
+            case "plan_hold" -> {
+                GrinderBlueprint.clear();
+                GrinderBlueprint.toggle();
+            }
+            case "plan_set" -> {
+                minecraft.setScreen(null);
+                GrinderBlueprint.show(pos, Direction.SOUTH);
+            }
+            case "grinder_open" -> minecraft.setScreen(new Screen(Component.empty()) {
+                @Override
+                public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+                    GrinderModel.turning(g, 100, 90, 24, 30, 25, 0.5F);
+                    GrinderModel.turning(g, 300, 90, 24, 200, 25, 1);
+                }
+            });
             default -> {}
         }
     }
