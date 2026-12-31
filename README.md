@@ -9,7 +9,7 @@ Projet de fans, **non affilié** à Paladium Games, à Recube Studios ni à l'é
 1. Installez Forge 47 pour Minecraft 1.20.1.
 2. Placez le fichier `.jar` dans le dossier `mods`, chez les joueurs et sur le serveur.
 
-[JEI](https://www.curseforge.com/minecraft/mc-mods/jei) (recettes et pages d'aide) et [Curios](https://www.curseforge.com/minecraft/mc-mods/curios) (emplacements pour les anneaux) sont facultatifs.
+[JEI](https://www.curseforge.com/minecraft/mc-mods/jei) (recettes et pages d'aide) et [Curios](https://www.curseforge.com/minecraft/mc-mods/curios) (emplacements pour les anneaux) sont facultatifs. Avec [VanillaBackport](https://modrinth.com/mod/vanillabackport), le mod ajoute la lance en endium.
 
 ## Pour commencer
 
@@ -17,9 +17,9 @@ En jeu, la touche **J** ouvre le menu : métiers, quêtes, passe de saison, fact
 
 ## Choisir son époque
 
-À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Le mode avancé donne accès à 44 interrupteurs et 23 taux.
+À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Chaque réglage est expliqué : 45 interrupteurs, et 23 quantités dans les réglages avancés.
 
-Le choix est **définitif** pour ce monde.
+Le choix est **définitif** pour ce monde, sauf l'**évènement Corruption** et la **voile du deltaplane** : le propriétaire du monde et les opérateurs les changent à tout moment dans le Config Panel du menu Échap.
 
 Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu à la création du monde seulement :
 

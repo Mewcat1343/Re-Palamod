@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.19.3 (en préparation)
+## 0.19.3
 
 Plus fidèle à Paladium, d'après le wiki et ses propres fichiers.
 
