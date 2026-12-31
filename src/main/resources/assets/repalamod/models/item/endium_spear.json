@@ -5,7 +5,7 @@
     "particle": "repalamod:item/endium_spear"
   },
   "base": {
-    "parent": "minecraft:item/handheld",
+    "parent": "minecraft:item/spear_in_hand",
     "textures": {
       "layer0": "repalamod:item/endium_spear_in_hand"
     }

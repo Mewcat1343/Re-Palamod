@@ -12,7 +12,6 @@ import net.mew.repalamod.content.explosive.DynamiteEntity;
 import net.mew.repalamod.content.explosive.ModTntEntity;
 import net.mew.repalamod.content.grapple.GrappleEntity;
 import net.mew.repalamod.content.pet.PetEntity;
-import net.mew.repalamod.content.spear.SpearEntity;
 import net.mew.repalamod.content.wood.ModBoatEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -49,8 +48,6 @@ public final class ModEntities {
             () -> EntityType.Builder.<ModArrowEntity>of(ModArrowEntity::new, MobCategory.MISC).sized(0.5F, 0.5F)
                     .clientTrackingRange(4).updateInterval(20).build("arrow"));
 
-    public static final RegistryObject<EntityType<SpearEntity>> SPEAR = ENTITIES.register("spear",
-            () -> EntityType.Builder.<SpearEntity>of(SpearEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("spear"));
 
     public static final RegistryObject<EntityType<GrappleEntity>> GRAPPLE = ENTITIES.register("grapple",
             () -> EntityType.Builder.<GrappleEntity>of(GrappleEntity::new, MobCategory.MISC).sized(0.2F, 0.2F).noSave().noSummon().clientTrackingRange(6).updateInterval(2).build("grapple"));

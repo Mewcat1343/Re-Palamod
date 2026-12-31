@@ -1,6 +1,5 @@
 package net.mew.repalamod.content.rune;
 
-import net.mew.repalamod.content.spear.SpearItem;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -36,7 +35,7 @@ public enum RuneStat {
         /** Null when no rune holds on it. An axe is a tool here, as in the hands of a miner. */
         @org.jetbrains.annotations.Nullable
         public static Gear of(ItemStack stack) {
-            if (stack.getItem() instanceof SwordItem || stack.getItem() instanceof SpearItem) return WEAPON;
+            if (stack.getItem() instanceof SwordItem) return WEAPON;
             if (stack.getItem() instanceof ArmorItem) return ARMOR;
             return stack.getItem() instanceof DiggerItem || stack.getItem() instanceof AxeItem ? TOOL : null;
         }

@@ -7,7 +7,6 @@ import net.mew.repalamod.content.contract.Contracts;
 import net.mew.repalamod.content.dungeon.VaultBlock;
 import net.mew.repalamod.content.rune.RuneStat;
 import net.mew.repalamod.content.rune.Runes;
-import net.mew.repalamod.content.spear.SpearEntity;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
@@ -20,23 +19,20 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
-/** Runes, spears, contracts and keyring. */
+/** Runes, contracts and keyring. */
 @GameTestHolder("repalamod")
 @PrefixGameTestTemplate(false)
 public class RuneTests {
@@ -61,30 +57,6 @@ public class RuneTests {
         ItemStack rune = new ItemStack(ModItems.COMMON_RUNE.get());
         check(!rune.overrideStackedOnOther(new Slot(new SimpleContainer(new ItemStack(Items.DIRT)), 0, 0, 0), ClickAction.SECONDARY, player), "a rune on dirt");
         helper.succeed();
-    }
-
-    @GameTest(template = "empty", timeoutTicks = 100)
-    public static void spearFliesWoundsAndComesBack(GameTestHelper helper) {
-        FakePlayer player = player(helper);
-        player.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 4))));
-        player.setYRot(-90);
-        player.setXRot(0);
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(6, 2, 4));
-        zombie.setNoGravity(true);
-        ItemStack spear = new ItemStack(ModItems.IRON_SPEAR.get());
-        check(spear.getAttributeModifiers(EquipmentSlot.MAINHAND).containsKey(ForgeMod.ENTITY_REACH.get()), "no reach");
-        player.setItemInHand(InteractionHand.MAIN_HAND, spear);
-        spear.releaseUsing(helper.getLevel(), player, spear.getUseDuration() - 5);
-        check(!player.getMainHandItem().isEmpty(), "thrown without aiming");
-        spear.releaseUsing(helper.getLevel(), player, spear.getUseDuration() - 20);
-        check(player.getMainHandItem().isEmpty(), "still in the hand");
-        helper.succeedWhen(() -> {
-            check(zombie.getHealth() < zombie.getMaxHealth(), "zombie not hurt");
-            var flying = helper.getLevel().getEntitiesOfClass(SpearEntity.class, new AABB(helper.absolutePos(CENTER)).inflate(12));
-            check(flying.size() == 1 && flying.get(0).spear().is(ModItems.IRON_SPEAR.get()) && flying.get(0).spear().getDamageValue() == 1, "spears " + flying.size());
-            flying.get(0).discard();
-            zombie.discard();
-        });
     }
 
     @GameTest(template = "empty")

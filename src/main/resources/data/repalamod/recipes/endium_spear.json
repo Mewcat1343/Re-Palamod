@@ -1,20 +1,23 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "vanillabackport"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "category": "equipment",
   "pattern": [
     "  e",
     " s ",
-    "b  "
+    "s  "
   ],
   "key": {
     "e": {
       "item": "repalamod:endium_ingot"
     },
     "s": {
-      "item": "repalamod:iron_spear"
-    },
-    "b": {
-      "item": "minecraft:blaze_rod"
+      "item": "repalamod:golden_stick"
     }
   },
   "result": {

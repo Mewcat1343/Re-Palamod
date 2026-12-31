@@ -291,8 +291,8 @@ public final class ScreenPhotos implements IModPlugin {
                     List.of(ModItems.TITANE_ARMOR_HELMET, ModItems.TITANE_ARMOR_CHESTPLATE, ModItems.TITANE_ARMOR_LEGGINGS, ModItems.TITANE_ARMOR_BOOTS, ModItems.TITANE_HAMMER),
                     List.of(ModItems.PALADIUM_HELMET, ModItems.PALADIUM_CHESTPLATE, ModItems.PALADIUM_LEGGINGS, ModItems.PALADIUM_BOOTS, ModItems.PALADIUM_BROADSWORD),
                     List.of(ModItems.GREEN_PALADIUM_HELMET, ModItems.GREEN_PALADIUM_CHESTPLATE, ModItems.GREEN_PALADIUM_LEGGINGS, ModItems.GREEN_PALADIUM_BOOTS, ModItems.GREEN_PALADIUM_AXE),
-                    List.of(ModItems.ENDIUM_HELMET, ModItems.ENDIUM_CHESTPLATE, ModItems.ENDIUM_LEGGINGS, ModItems.ENDIUM_BOOTS, ModItems.ENDIUM_SPEAR),
-                    List.of(ModItems.SYMBIOTIC_ARMOR_HELMET, ModItems.SYMBIOTIC_ARMOR_CHESTPLATE, ModItems.SYMBIOTIC_ARMOR_LEGGINGS, ModItems.SYMBIOTIC_ARMOR_BOOTS, ModItems.IRON_SPEAR));
+                    List.of(ModItems.ENDIUM_HELMET, ModItems.ENDIUM_CHESTPLATE, ModItems.ENDIUM_LEGGINGS, ModItems.ENDIUM_BOOTS, ModItems.ENDIUM_SWORD),
+                    List.of(ModItems.SYMBIOTIC_ARMOR_HELMET, ModItems.SYMBIOTIC_ARMOR_CHESTPLATE, ModItems.SYMBIOTIC_ARMOR_LEGGINGS, ModItems.SYMBIOTIC_ARMOR_BOOTS, ModItems.CORRUPTED_SWORD));
             if (name.equals("armor_sets")) sets = List.of(
                     List.of(ModItems.INVOKER_HELMET, ModItems.INVOKER_CHESTPLATE, ModItems.INVOKER_LEGGINGS, ModItems.INVOKER_BOOTS, ModItems.INVOKER_STONE),
                     List.of(ModItems.MIXED_ENDIUM_HELMET, ModItems.MIXED_ENDIUM_CHESTPLATE, ModItems.MIXED_ENDIUM_LEGGINGS, ModItems.MIXED_ENDIUM_BOOTS, ModItems.ENDIUM_SWORD),
@@ -324,16 +324,6 @@ public final class ScreenPhotos implements IModPlugin {
                     for (int j = 0; j < 4; j++) net.minecraft.world.item.armortrim.ArmorTrim.setTrim(access, wearer.getItemBySlot(slots.get(j)), trim);
                 }
                 level.addFreshEntity(wearer);
-            }
-            for (int i = 0; i < 2 && name.equals("armor"); i++) {
-                var spear = ModEntities.SPEAR.get().create(level);
-                var tag = new net.minecraft.nbt.CompoundTag();
-                spear.saveWithoutId(tag);
-                tag.put("Spear", of(i == 0 ? ModItems.IRON_SPEAR : ModItems.ENDIUM_SPEAR, 1).save(new net.minecraft.nbt.CompoundTag()));
-                spear.load(tag);
-                spear.setNoGravity(true);
-                spear.moveTo(corner.getX() + 2.5 - 4 * i, corner.getY() + 3.2, corner.getZ() - 1, -90, 0);
-                level.addFreshEntity(spear);
             }
             player.getInventory().clearContent();
             level.setDayTime(6000);
@@ -656,7 +646,7 @@ public final class ScreenPhotos implements IModPlugin {
         }
         if (name.equals("jobs")) return;
         if (name.equals("runes")) {
-            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ENDIUM_SPEAR.get()));
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ENDIUM_SWORD.get()));
             return;
         }
         if (name.equals("flasks")) {
@@ -801,7 +791,7 @@ public final class ScreenPhotos implements IModPlugin {
                 g.renderTooltip(font, pickaxe, 0, 70);
                 return;
             }
-            List<RegistryObject<Item>> row = List.of(ModItems.IRON_SPEAR, ModItems.ENDIUM_SPEAR, ModItems.COMMON_RUNE_FRAGMENT, ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModItems.PARCHMENT, ModItems.SCROLL, ModItems.KEYRING);
+            List<RegistryObject<Item>> row = List.of(ModItems.COMMON_RUNE_FRAGMENT, ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModItems.PARCHMENT, ModItems.SCROLL, ModItems.KEYRING);
             for (int i = 0; i < row.size(); i++) g.renderItem(of(row.get(i), 1), 20 + 24 * i, 12);
             g.renderTooltip(font, sword, 8, 60);
             g.renderTooltip(font, scroll, 210, 60);

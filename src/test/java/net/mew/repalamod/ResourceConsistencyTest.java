@@ -87,7 +87,9 @@ class ResourceConsistencyTest {
         ITEMS.removeAll(Set.of("metal_portal", "event_block"));
         ITEMS.removeIf(id -> id.endsWith("_wall_sign")); // the item of the standing one
         ITEMS.removeIf(id -> id.endsWith("_crop")); // planted with their seeds
-        TABLE_LINE.matcher(Files.readString(JAVA.resolve("registry/ModItems.java"))).results().forEach(line -> ITEMS.add(line.group(1)));
+        for (String source : List.of("registry/ModItems.java", "compat/vanillabackport/VanillaBackportCompat.java")) {
+            TABLE_LINE.matcher(Files.readString(JAVA.resolve(source))).results().forEach(line -> ITEMS.add(line.group(1)));
+        }
 
         if (BLOCKS.size() < 100 || ITEMS.size() < 300) {
             fail("Registries not parsed: " + BLOCKS.size() + " blocks, " + ITEMS.size() + " items");

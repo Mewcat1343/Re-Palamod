@@ -44,7 +44,6 @@ import net.mew.repalamod.content.modifier.ModifiableHammerItem;
 import net.mew.repalamod.content.corruption.Corruption;
 import net.mew.repalamod.content.contract.ContractItem;
 import net.mew.repalamod.content.rune.RuneItem;
-import net.mew.repalamod.content.spear.SpearItem;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.content.job.Job;
 import net.mew.repalamod.content.job.Jobs;
@@ -633,9 +632,7 @@ public final class ModItems {
     public static final RegistryObject<Item> LASSO = gadget("lasso", UNCOMMON, 16, 30, false, FieldGadgets::throwLasso);
     public static final RegistryObject<Item> PLAYER_SADDLE = register("player_saddle", () -> new PlayerSaddleItem(new Item.Properties().rarity(RARE).stacksTo(1)));
 
-    // --- Spears, runes, contracts and keyring --------------------------------------------------------------------------
-    public static final RegistryObject<Item> IRON_SPEAR = register("iron_spear", () -> new SpearItem(new Item.Properties().durability(320), 5.0D, -2.7D, 14, () -> Items.IRON_INGOT));
-    public static final RegistryObject<Item> ENDIUM_SPEAR = register("endium_spear", () -> new SpearItem(new Item.Properties().durability(2400).rarity(EPIC).fireResistant(), 8.5D, -2.6D, 12, ModItems.ENDIUM_INGOT));
+    // --- Runes, contracts and keyring --------------------------------------------------------------------------
     public static final RegistryObject<Item> COMMON_RUNE_FRAGMENT = item("common_rune_fragment", COMMON);
     public static final RegistryObject<Item> RARE_RUNE_FRAGMENT = item("rare_rune_fragment", UNCOMMON);
     public static final RegistryObject<Item> COMMON_RUNE = rune("common_rune", 0);

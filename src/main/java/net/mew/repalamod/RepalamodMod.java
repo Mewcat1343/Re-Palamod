@@ -126,6 +126,8 @@ public class RepalamodMod {
             register.register(bus);
         }
 
+        if (ModList.get().isLoaded("vanillabackport")) net.mew.repalamod.compat.vanillabackport.VanillaBackportCompat.register(bus);
+
         Profiles.registerPacket();
         Jobs.registerPacket();
         Jetpacks.registerPacket();
