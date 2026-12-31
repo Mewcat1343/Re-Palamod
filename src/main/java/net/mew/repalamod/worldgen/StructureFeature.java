@@ -1,5 +1,8 @@
 package net.mew.repalamod.worldgen;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModBlocks;
@@ -71,9 +74,19 @@ public class StructureFeature extends Feature<StructureFeatureConfiguration> {
 		StructurePlaceSettings placeSettings = (new StructurePlaceSettings()).setRotation(rotation).setMirror(mirror).setRandom(random).setIgnoreEntities(false)
 				.addProcessor(new BlockIgnoreProcessor(config.ignoredBlocks().stream().map(Holder::get).toList()))
 				.addProcessor(new TreeProcessor(treasure ? Treasure.count(random) : 0, random));
-		BlockPos placePos = context.origin().offset(StructureTemplate.calculateRelativePosition(placeSettings, new BlockPos(config.offset())));
+		BlockPos placePos = context.origin();
+		placePos = placePos.subtract(trunk(template, placeSettings));
 		template.placeInWorld(worldGenLevel, placePos, placePos, placeSettings, random, 2);
 		return true;
+	}
+
+	/** The foot of the trunk, from the corner of the structure: it goes where the sapling was. */
+	private static BlockPos trunk(StructureTemplate template, StructurePlaceSettings settings) {
+		List<BlockPos> logs = Stream.of(ModBlocks.OSTRYA.log(), ModBlocks.OSTRYA.shinyLog()).flatMap(log -> template.filterBlocks(BlockPos.ZERO, settings, log.get()).stream()).map(StructureTemplate.StructureBlockInfo::pos).toList();
+		int floor = logs.stream().mapToInt(BlockPos::getY).min().orElse(0);
+		List<BlockPos> feet = logs.stream().filter(log -> log.getY() == floor).toList();
+		double x = feet.stream().mapToInt(BlockPos::getX).average().orElse(0), z = feet.stream().mapToInt(BlockPos::getZ).average().orElse(0);
+		return feet.stream().min(Comparator.comparingDouble(foot -> foot.distToLowCornerSqr(x, floor, z))).orElse(BlockPos.ZERO);
 	}
 
 	/** The leaves were saved as if a player had placed them, and the mods that fell trees leave those alone. */
