@@ -43,6 +43,8 @@ import net.mew.repalamod.content.explosive.ModTntBlock;
 import net.mew.repalamod.content.furnace.PalafurnaceBlock;
 import net.mew.repalamod.content.grinder.GrinderBlock;
 import net.mew.repalamod.content.lucky.LuckyBlock;
+import net.mew.repalamod.content.lucky.LuckyDrawerBlock;
+import net.mew.repalamod.content.lucky.LuckyPool;
 import net.mew.repalamod.content.machine.CobblebreakerBlock;
 import net.mew.repalamod.content.machine.CrusherBlock;
 import net.mew.repalamod.content.machine.DrawbridgeBlock;
@@ -151,25 +153,25 @@ public final class ModBlocks {
     public static final RegistryObject<Block> WITHER_OBSIDIAN = obsidian("wither_obsidian", UNCOMMON, 50, 1200, TrapObsidianBlock::wither);
 
     // --- Lucky blocks --------------------------------------------------------------------------------------------------
-    public static final RegistryObject<Block> LUCKY_DRAWER = lucky("lucky_drawer", COMMON, SoundType.NETHER_WOOD, 25);
-    public static final RegistryObject<Block> PALADIUM_LUCKY_BLOCK = lucky("paladium_lucky_block", UNCOMMON, SoundType.METAL, 20);
-    public static final RegistryObject<Block> CORRUPTED_LUCKY_DRAWER = lucky("corrupted_lucky_drawer", RARE, SoundType.NETHER_WOOD, 45);
-    public static final RegistryObject<Block> FINDIUM_LUCKY_BLOCK = lucky("findium_lucky_block", RARE, SoundType.METAL, 20);
-    public static final RegistryObject<Block> BLACK_LUCKY_BLOCK = lucky("black_lucky_block", RARE, SoundType.METAL, 60);
-    public static final RegistryObject<Block> ENDIUM_LUCKY_BLOCK = lucky("endium_lucky_block", RARE, SoundType.METAL, 15);
+    public static final RegistryObject<Block> LUCKY_DRAWER = luckyDrawer("lucky_drawer", COMMON, SoundType.NETHER_WOOD, 25);
+    public static final RegistryObject<Block> PALADIUM_LUCKY_BLOCK = lucky("paladium_lucky_block", UNCOMMON, SoundType.METAL, LuckyPool.PALADIUM);
+    public static final RegistryObject<Block> CORRUPTED_LUCKY_DRAWER = luckyDrawer("corrupted_lucky_drawer", RARE, SoundType.NETHER_WOOD, 45);
+    public static final RegistryObject<Block> FINDIUM_LUCKY_BLOCK = lucky("findium_lucky_block", RARE, SoundType.METAL, LuckyPool.FINDIUM);
+    public static final RegistryObject<Block> BLACK_LUCKY_BLOCK = lucky("black_lucky_block", RARE, SoundType.METAL, LuckyPool.BLACK);
+    public static final RegistryObject<Block> ENDIUM_LUCKY_BLOCK = lucky("endium_lucky_block", RARE, SoundType.METAL, LuckyPool.PALADIUM);
     // Those of the seasons, in the order of the year
     /** The look of the first versions; it draws from the lucky blocks of every metal. */
-    public static final RegistryObject<Block> LEGACY_PALADIUM_LUCKY_BLOCK = lucky("legacy_paladium_lucky_block", RARE, SoundType.METAL, 20);
-    public static final RegistryObject<Block> MARCH_LUCKY_BLOCK = lucky("march_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> EASTER_LUCKY_BLOCK = lucky("easter_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> MAY_LUCKY_BLOCK = lucky("may_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> JUNE_LUCKY_BLOCK = lucky("june_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> JULY_LUCKY_BLOCK = lucky("july_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> AUGUST_LUCKY_BLOCK = lucky("august_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> SEPTEMBER_LUCKY_BLOCK = lucky("september_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> HALLOWEEN_LUCKY_BLOCK = lucky("halloween_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> NOVEMBER_LUCKY_BLOCK = lucky("november_lucky_block", UNCOMMON, SoundType.WOOD, 20);
-    public static final RegistryObject<Block> CHRISTMAS_LUCKY_BLOCK = lucky("christmas_lucky_block", UNCOMMON, SoundType.WOOD, 20);
+    public static final RegistryObject<Block> LEGACY_PALADIUM_LUCKY_BLOCK = lucky("legacy_paladium_lucky_block", RARE, SoundType.METAL, LuckyPool.PALADIUM);
+    public static final RegistryObject<Block> MARCH_LUCKY_BLOCK = lucky("march_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.MARCH);
+    public static final RegistryObject<Block> EASTER_LUCKY_BLOCK = lucky("easter_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.EASTER);
+    public static final RegistryObject<Block> MAY_LUCKY_BLOCK = lucky("may_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.MAY);
+    public static final RegistryObject<Block> JUNE_LUCKY_BLOCK = lucky("june_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.JUNE);
+    public static final RegistryObject<Block> JULY_LUCKY_BLOCK = lucky("july_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.JULY);
+    public static final RegistryObject<Block> AUGUST_LUCKY_BLOCK = lucky("august_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.AUGUST);
+    public static final RegistryObject<Block> SEPTEMBER_LUCKY_BLOCK = lucky("september_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.SEPTEMBER);
+    public static final RegistryObject<Block> HALLOWEEN_LUCKY_BLOCK = lucky("halloween_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.HALLOWEEN);
+    public static final RegistryObject<Block> NOVEMBER_LUCKY_BLOCK = lucky("november_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.NOVEMBER);
+    public static final RegistryObject<Block> CHRISTMAS_LUCKY_BLOCK = lucky("christmas_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.CHRISTMAS);
 
     // --- Explosives ----------------------------------------------------------------------------------------------------
     public static final RegistryObject<Block> KAWAII_TNT = tnt("kawaii_tnt", UNCOMMON, SoundType.GRASS, 0, 5, ModTntBlock.Kind.KAWAII);
@@ -373,8 +375,13 @@ public final class ModBlocks {
     }
 
     /** {@code badLuck} is the chance, in percent, that breaking it brings trouble instead of items. */
-    private static RegistryObject<Block> lucky(String id, Rarity rarity, SoundType sound, int badLuck) {
-        return register(id, rarity, () -> new LuckyBlock(solid(sound, 2, 5), id, badLuck));
+    private static RegistryObject<Block> luckyDrawer(String id, Rarity rarity, SoundType sound, int badLuck) {
+        return register(id, rarity, () -> new LuckyDrawerBlock(solid(sound, 2, 5), id, badLuck));
+    }
+
+    /** No explosion breaks them. Those of endium have only good events. */
+    private static RegistryObject<Block> lucky(String id, Rarity rarity, SoundType sound, LuckyPool pool) {
+        return register(id, rarity, () -> new LuckyBlock(solid(sound, 2, 1200), id, pool, id.startsWith("endium")));
     }
 
     private static RegistryObject<Block> tnt(String id, Rarity rarity, SoundType sound, float hardness, float resistance, ModTntBlock.Kind kind) {

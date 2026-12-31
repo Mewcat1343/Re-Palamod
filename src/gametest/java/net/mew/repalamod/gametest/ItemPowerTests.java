@@ -4,6 +4,7 @@ import net.mew.repalamod.content.explosive.ModTntEntity;
 import net.mew.repalamod.content.gadget.Gadgets;
 import net.mew.repalamod.content.gadget.SwitchableItem;
 import net.mew.repalamod.content.lucky.LuckyBlock;
+import net.mew.repalamod.content.lucky.LuckyDrawerBlock;
 import net.mew.repalamod.content.machine.CobblebreakerBlock;
 import net.mew.repalamod.content.machine.CobblebreakerBlockEntity;
 import net.mew.repalamod.content.machine.DrawbridgeBlock;
@@ -25,6 +26,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArrowItem;
@@ -166,10 +168,11 @@ public class ItemPowerTests {
         Player player = helper.makeMockSurvivalPlayer();
         int found = 0;
         for (Block block : ForgeRegistries.BLOCKS) {
-            if (!(block instanceof LuckyBlock lucky)) continue;
+            ResourceLocation rewards = block instanceof LuckyBlock lucky ? lucky.rewards() : block instanceof LuckyDrawerBlock drawer ? drawer.rewards() : null;
+            if (rewards == null) continue;
             found++;
-            lucky.reward(helper.getLevel(), player, helper.absolutePos(CENTER));
-            check(!helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(CENTER)).inflate(2)).isEmpty(), lucky.rewards() + " gives nothing");
+            LuckyDrawerBlock.reward(helper.getLevel(), player, helper.absolutePos(CENTER), rewards);
+            check(!helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(CENTER)).inflate(2)).isEmpty(), rewards + " gives nothing");
             helper.killAllEntities();
         }
         check(found == 17, found + " lucky blocks");

@@ -2,6 +2,7 @@ package net.mew.repalamod.client.hub;
 
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.PaladiumGui;
+import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.client.job.JobsClient;
 import net.mew.repalamod.client.job.JobsScreen;
 import net.mew.repalamod.content.hub.Hub;
@@ -116,15 +117,7 @@ public abstract class HubScreen extends Screen {
     }
 
     protected static void button(GuiGraphics g, Component text, int x, int y, int w, int h, int mouseX, int mouseY, boolean active) {
-        boolean over = PaladiumGui.inside(mouseX, mouseY, x, y, w, h);
-        g.fill(x, y, x + w, y + h, !active ? PaladiumGui.DIM : over ? 0xFFFF5341 : PaladiumGui.RED);
-        g.fill(x, y + h - 2, x + w, y + h, !active ? PaladiumGui.SLOT : PaladiumGui.DARK_RED);
-        float scale = Math.min(1.0F, (w - 6) / (float) Math.max(1, PaladiumGui.labelWidth(text)));
-        g.pose().pushPose();
-        g.pose().translate(x + w / 2.0F, y + h / 2.0F - 1, 0);
-        g.pose().scale(scale, scale, 1);
-        PaladiumGui.centeredLabel(g, text, 0, -0.5F, active ? PaladiumGui.WHITE : PaladiumGui.MUTED);
-        g.pose().popPose();
+        PaladiumWidgets.button(g, text, x, y, w, h, mouseX, mouseY, active);
     }
 
     /** The money of the player, on the right of the title. */

@@ -26,12 +26,12 @@ import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
 
-/** Breaking it gives a surprise: items from the loot table "repalamod:lucky/(tier)" or, with some bad luck, trouble. */
-public class LuckyBlock extends Block {
+/** The lucky drawers have no reels: breaking one gives a surprise from the table "repalamod:lucky/(tier)" or, with some bad luck, trouble. */
+public class LuckyDrawerBlock extends Block {
     private final String tier;
     private final int badLuckPercent;
 
-    public LuckyBlock(Properties properties, String tier, int badLuckPercent) {
+    public LuckyDrawerBlock(Properties properties, String tier, int badLuckPercent) {
         super(properties);
         this.tier = tier;
         this.badLuckPercent = badLuckPercent;
@@ -50,13 +50,13 @@ public class LuckyBlock extends Block {
         player.awardStat(Stats.BLOCK_MINED.get(this));
         player.causeFoodExhaustion(0.005F);
         if (server.random.nextInt(100) < badLuckPercent) trouble(server, player, pos);
-        else reward(server, player, pos);
+        else reward(server, player, pos, rewards());
     }
 
-    public void reward(ServerLevel level, Player player, BlockPos pos) {
+    public static void reward(ServerLevel level, Player player, BlockPos pos, ResourceLocation rewards) {
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .withLuck(player.getLuck()).create(LootContextParamSets.CHEST);
-        level.getServer().getLootData().getLootTable(rewards()).getRandomItems(params, stack -> popResource(level, pos, stack));
+        level.getServer().getLootData().getLootTable(rewards).getRandomItems(params, stack -> popResource(level, pos, stack));
     }
 
     private static void trouble(ServerLevel level, Player player, BlockPos pos) {

@@ -10,6 +10,7 @@ import net.mew.repalamod.content.grinder.GrinderRegistry;
 import net.mew.repalamod.content.armor.Jetpacks;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork;
 import net.mew.repalamod.content.hub.Hub;
+import net.mew.repalamod.content.lucky.LuckyOpenings;
 import net.mew.repalamod.content.job.Jobs;
 import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.content.modifier.ModLootModifiers;
@@ -138,6 +139,7 @@ public class RepalamodMod {
             sent.get().setPacketHandled(true);
         });
         Hub.registerPackets();
+        LuckyOpenings.registerPackets();
 
         if (ModList.get().isLoaded("curios")) {
             MinecraftForge.EVENT_BUS.register(new net.mew.repalamod.compat.curios.CuriosRingRepair());

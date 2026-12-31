@@ -3,11 +3,15 @@ package net.mew.repalamod.content.legendary;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.mew.repalamod.content.tool.ModSwordItem;
+import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.lucky.LuckyOpenings;
+import net.mew.repalamod.content.lucky.LuckyPool;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -44,7 +48,12 @@ public class LuckySwordItem extends ModSwordItem {
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        if (!attacker.level().isClientSide && Profiles.of(attacker.level()).is(Toggle.LEGENDARY_GEAR)) setLuck(stack, attacker.getRandom().nextInt(4));
+        if (!attacker.level().isClientSide && Profiles.of(attacker.level()).is(Toggle.LEGENDARY_GEAR)) {
+            setLuck(stack, attacker.getRandom().nextInt(4));
+            if (target instanceof ServerPlayer victim && victim.isAlive() && !victim.isCreative() && Profiles.server().is(Toggle.LUCKY_BLOCKS)) {
+                LuckyOpenings.run(victim, victim.blockPosition(), LuckyPool.PALADIUM.draw(victim.getRandom(), false), RepalamodMod.id("lucky/paladium_lucky_block"));
+            }
+        }
         return super.hurtEnemy(stack, target, attacker);
     }
 

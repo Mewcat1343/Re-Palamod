@@ -39,7 +39,7 @@ public class RePalamodJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new GrinderStructureCategory(gui), new GrinderCraftCategory(gui),
-                new GrinderAssemblyCategory(gui), new CobblebreakerCategory(gui), new PalamachineCategory(gui), new CrusherCategory(gui));
+                new GrinderAssemblyCategory(gui), new CobblebreakerCategory(gui), new PalamachineCategory(gui), new CrusherCategory(gui), new LuckyCategory(gui));
     }
 
     @Override
@@ -47,6 +47,7 @@ public class RePalamodJeiPlugin implements IModPlugin {
         registration.addRecipes(GrinderStructureCategory.TYPE, List.of(new GrinderStructureRecipe()));
         registration.addRecipes(CobblebreakerCategory.TYPE, List.of(new CobblebreakerCategory.Page()));
         registration.addRecipes(CrusherCategory.TYPE, List.of(CrusherBlockEntity.Line.values()));
+        registration.addRecipes(LuckyCategory.TYPE, LuckyCategory.events());
         JeiInfo.register(registration);
         Level level = Minecraft.getInstance().level;
         if (level == null) return;
@@ -62,6 +63,7 @@ public class RePalamodJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.COBBLEBREAKER.get()), CobblebreakerCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.PALAMACHINE.get()), PalamachineCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.CRUSHER.get()), CrusherCategory.TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PALADIUM_LUCKY_BLOCK.get()), LuckyCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.PALADIUM_FURNACE.get()), RecipeTypes.SMELTING);
     }
 
