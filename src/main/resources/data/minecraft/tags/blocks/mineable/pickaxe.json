@@ -508,6 +508,11 @@
     "repalamod:wither_receptacle",
     "repalamod:compressed_quartz",
     "repalamod:empowered_quartz",
-    "repalamod:dungeon_bars"
+    "repalamod:dungeon_bars",
+    "repalamod:common_geode",
+    "repalamod:rare_geode",
+    "repalamod:epic_geode",
+    "repalamod:legendary_geode",
+    "repalamod:geode_cracker"
   ]
 }

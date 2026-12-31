@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:fallendor_plains",
+    "repalamod:fallendor_stone",
+    "repalamod:fallendor_toxic",
+    "repalamod:fallendor_aquatic",
+    "repalamod:fallendor_volcanic"
+  ]
+}

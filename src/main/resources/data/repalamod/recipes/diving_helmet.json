@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "cgc",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "c": {
+      "item": "repalamod:compressed_titane"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "repalamod:diving_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "i",
+    "w",
+    "p"
+  ],
+  "key": {
+    "i": {
+      "item": "minecraft:ice"
+    },
+    "w": {
+      "item": "minecraft:water_bucket"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:coolant_cell",
+    "count": 2
+  }
+}

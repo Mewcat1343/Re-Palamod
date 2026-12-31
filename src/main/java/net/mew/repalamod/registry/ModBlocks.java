@@ -37,6 +37,9 @@ import net.mew.repalamod.content.block.SeeThroughBlock;
 import net.mew.repalamod.content.block.SlimepadBlock;
 import net.mew.repalamod.content.block.SpikeBlock;
 import net.mew.repalamod.content.block.TrapObsidianBlock;
+import net.mew.repalamod.content.cave.CaveChestBlock;
+import net.mew.repalamod.content.cave.GeodeBlock;
+import net.mew.repalamod.content.cave.GeodeCrackerBlock;
 import net.mew.repalamod.content.chest.MetalChestBlock;
 import net.mew.repalamod.content.chest.MetalChestItem;
 import net.mew.repalamod.content.dungeon.VaultBlock;
@@ -304,6 +307,13 @@ public final class ModBlocks {
     public static final RegistryObject<Block> BARN_FENCE = register("barn_fence", UNCOMMON, () -> new FenceBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8)));
     public static final RegistryObject<Block> BARN_FOUNDATION = register("barn_foundation", UNCOMMON, () -> new Block(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8)));
     public static final RegistryObject<Block> BARN_INCUBATOR = register("barn_incubator", RARE, () -> new Block(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8).lightLevel(state -> 7)));
+    /** The caves of Fallendor: what a geode drops is an item of the same name, which cannot be placed again. */
+    public static final RegistryObject<Block> COMMON_GEODE = BLOCKS.register("common_geode", () -> new GeodeBlock(solid(SoundType.TUFF, 3, 5).noOcclusion()));
+    public static final RegistryObject<Block> RARE_GEODE = BLOCKS.register("rare_geode", () -> new GeodeBlock(solid(SoundType.TUFF, 3, 5).noOcclusion()));
+    public static final RegistryObject<Block> EPIC_GEODE = BLOCKS.register("epic_geode", () -> new GeodeBlock(solid(SoundType.TUFF, 3, 5).noOcclusion()));
+    public static final RegistryObject<Block> LEGENDARY_GEODE = BLOCKS.register("legendary_geode", () -> new GeodeBlock(solid(SoundType.TUFF, 3, 5).noOcclusion()));
+    public static final RegistryObject<Block> GEODE_CRACKER = shown("geode_cracker", UNCOMMON, () -> new GeodeCrackerBlock(solid(SoundType.METAL, 3.5F, 6).noOcclusion()), "cave/geode_cracker", "cave/geode_cracker", 0.45F);
+    public static final RegistryObject<Block> CAVE_CHEST = shown("cave_chest", RARE, () -> new CaveChestBlock(solid(SoundType.WOOD, 2.5F, 6).noOcclusion()), "cave/chest", "cave/chest", 0.9F);
     public static final RegistryObject<Block> HOME_FINDER = register("home_finder", RARE, () -> new HomeFinderBlock(solid(SoundType.STONE, 4, 10).lightLevel(state -> state.getValue(HomeFinderBlock.MODE) == HomeFinderBlock.Mode.OFF ? 0 : 7)));
     public static final RegistryObject<Block> AMETHYST_ANVIL = anvil("amethyst_anvil", COMMON, 75);
     public static final RegistryObject<Block> TITANE_ANVIL = anvil("titane_anvil", UNCOMMON, 50);

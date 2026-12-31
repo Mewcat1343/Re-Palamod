@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "o o",
+    "c c"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "o": {
+      "item": "repalamod:oxygen_bottle"
+    },
+    "c": {
+      "item": "repalamod:compressed_titane"
+    }
+  },
+  "result": {
+    "item": "repalamod:diving_leggings",
+    "count": 1
+  }
+}

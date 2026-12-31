@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gtg",
+    "gbg",
+    "gpg"
+  ],
+  "key": {
+    "g": {
+      "item": "minecraft:glass"
+    },
+    "t": {
+      "item": "repalamod:titane_ingot"
+    },
+    "b": {
+      "item": "minecraft:glass_bottle"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:oxygen_bottle",
+    "count": 4
+  }
+}

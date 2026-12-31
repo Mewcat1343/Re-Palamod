@@ -26,6 +26,8 @@ import net.mew.repalamod.content.armor.AntiqueArmorItem;
 import net.mew.repalamod.content.armor.JetpackItem;
 import net.mew.repalamod.content.armor.LegendaryArmorItem;
 import net.mew.repalamod.content.armor.PrototypeArmorItem;
+import net.mew.repalamod.content.cave.CaveArmorItem;
+import net.mew.repalamod.content.cave.GeodeItem;
 import net.mew.repalamod.content.compass.MetalCompassItem;
 import net.mew.repalamod.content.consumable.CandyItem;
 import net.mew.repalamod.content.gadget.HangGliderItem;
@@ -634,6 +636,27 @@ public final class ModItems {
     // --- Wither, pets and mobs -----------------------------------------------------------------------------------------
     public static final RegistryObject<Item> ENDIUM_NAMETAG = register("endium_nametag", () -> new NameTagItem(new Item.Properties().rarity(RARE)));
     public static final RegistryObject<Item> TUSK = item("tusk", RARE);
+    // The caves of Fallendor
+    public static final RegistryObject<Item> GAS_MASK = register("gas_mask", () -> new CaveArmorItem("gas_mask", ArmorItem.Type.HELMET, new Item.Properties().rarity(UNCOMMON)));
+    public static final RegistryObject<Item> DIVING_HELMET = register("diving_helmet", () -> new CaveArmorItem("diving", ArmorItem.Type.HELMET, new Item.Properties().rarity(UNCOMMON)));
+    public static final RegistryObject<Item> DIVING_CHESTPLATE = register("diving_chestplate", () -> new CaveArmorItem("diving", ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(UNCOMMON)));
+    public static final RegistryObject<Item> DIVING_LEGGINGS = register("diving_leggings", () -> new CaveArmorItem("diving", ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(UNCOMMON)));
+    public static final RegistryObject<Item> DIVING_BOOTS = register("diving_boots", () -> new CaveArmorItem("diving", ArmorItem.Type.BOOTS, new Item.Properties().rarity(UNCOMMON)));
+    public static final RegistryObject<Item> THERMAL_HELMET = register("thermal_helmet", () -> new CaveArmorItem("thermal", ArmorItem.Type.HELMET, new Item.Properties().rarity(RARE)));
+    public static final RegistryObject<Item> THERMAL_CHESTPLATE = register("thermal_chestplate", () -> new CaveArmorItem("thermal", ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(RARE)));
+    public static final RegistryObject<Item> THERMAL_LEGGINGS = register("thermal_leggings", () -> new CaveArmorItem("thermal", ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(RARE)));
+    public static final RegistryObject<Item> THERMAL_BOOTS = register("thermal_boots", () -> new CaveArmorItem("thermal", ArmorItem.Type.BOOTS, new Item.Properties().rarity(RARE)));
+    public static final RegistryObject<Item> FILTER = item("filter");
+    public static final RegistryObject<Item> OXYGEN_BOTTLE = item("oxygen_bottle", UNCOMMON);
+    public static final RegistryObject<Item> COOLANT_CELL = item("coolant_cell", UNCOMMON);
+    public static final RegistryObject<Item> COMMON_GEODE = register("common_geode", () -> new GeodeItem(GeodeItem.Rarity.COMMON, false));
+    public static final RegistryObject<Item> RARE_GEODE = register("rare_geode", () -> new GeodeItem(GeodeItem.Rarity.RARE, false));
+    public static final RegistryObject<Item> EPIC_GEODE = register("epic_geode", () -> new GeodeItem(GeodeItem.Rarity.EPIC, false));
+    public static final RegistryObject<Item> LEGENDARY_GEODE = register("legendary_geode", () -> new GeodeItem(GeodeItem.Rarity.LEGENDARY, false));
+    public static final RegistryObject<Item> OPENED_COMMON_GEODE = register("opened_common_geode", () -> new GeodeItem(GeodeItem.Rarity.COMMON, true));
+    public static final RegistryObject<Item> OPENED_RARE_GEODE = register("opened_rare_geode", () -> new GeodeItem(GeodeItem.Rarity.RARE, true));
+    public static final RegistryObject<Item> OPENED_EPIC_GEODE = register("opened_epic_geode", () -> new GeodeItem(GeodeItem.Rarity.EPIC, true));
+    public static final RegistryObject<Item> OPENED_LEGENDARY_GEODE = register("opened_legendary_geode", () -> new GeodeItem(GeodeItem.Rarity.LEGENDARY, true));
     // figures of the horns: side of the hole and wear of Paladium, speed of the pickaxes
     public static final RegistryObject<Item> AMETHYST_HORN = register("amethyst_horn", () -> new HornItem(new Item.Properties().durability(3999).rarity(UNCOMMON), "amethyst", 3, 8.5F, 1));
     public static final RegistryObject<Item> TITANE_HORN = register("titane_horn", () -> new HornItem(new Item.Properties().durability(5999).rarity(UNCOMMON), "titane", 4, 9.5F, 1));

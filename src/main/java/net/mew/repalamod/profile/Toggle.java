@@ -65,6 +65,8 @@ public enum Toggle {
     GLIDER_SAIL(Group.ITEMS, false),
     /** Snails, crabs and what they give to their owner. */
     PETS(Group.ITEMS),
+    /** The bad air, the deep water and the heat of the caves of Fallendor. */
+    CAVE_HAZARDS(Group.WORLD),
     /** Ravirok, Tedarok, Dancarok, their stable, and the elephants. */
     MOUNTS(Group.ITEMS),
     /** Endium hearts: more health, for good. */

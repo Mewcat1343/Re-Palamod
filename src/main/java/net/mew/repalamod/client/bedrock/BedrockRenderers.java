@@ -49,6 +49,8 @@ public final class BedrockRenderers {
         event.registerBlockEntityRenderer(MachineRegistry.WITHER_RECEPTACLE.get(), ShownBlockRenderer::new);
         event.registerBlockEntityRenderer(MachineRegistry.EXPEDITION_GATE.get(), ShownBlockRenderer::new);
         event.registerBlockEntityRenderer(MachineRegistry.DUNGEON_CHEST.get(), ShownBlockRenderer::new);
+        event.registerBlockEntityRenderer(MachineRegistry.CAVE_CHEST.get(), ShownBlockRenderer::new);
+        event.registerBlockEntityRenderer(MachineRegistry.GEODE_CRACKER.get(), ShownBlockRenderer::new);
         event.registerBlockEntityRenderer(MachineRegistry.BARN.get(), BarnRenderer::new);
         ModEntities.MOUNTS.values().forEach(type -> event.registerEntityRenderer(type.get(), MountRenderer::new));
         event.registerEntityRenderer(ModEntities.ELEPHANT.get(), ElephantRenderer::new);

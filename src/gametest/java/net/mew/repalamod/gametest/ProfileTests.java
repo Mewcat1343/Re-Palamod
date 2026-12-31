@@ -71,7 +71,8 @@ public class ProfileTests {
     @GameTest(template = "empty")
     public static void everyOreFollowsTheProfile(GameTestHelper helper) {
         helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE).entrySet().stream()
-                .filter(entry -> entry.getKey().location().getNamespace().equals("repalamod"))
+                // a cavern spans many chunks: it reads its rate itself
+                .filter(entry -> entry.getKey().location().getNamespace().equals("repalamod") && !entry.getKey().location().getPath().equals("cavern"))
                 .forEach(entry -> check(entry.getValue().placement().stream().anyMatch(net.mew.repalamod.worldgen.ProfileRatePlacement.class::isInstance),
                         entry.getKey().location() + " ignores the profile"));
         helper.succeed();

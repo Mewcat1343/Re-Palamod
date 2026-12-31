@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b b",
+    "oao",
+    "bob"
+  ],
+  "key": {
+    "b": {
+      "item": "repalamod:green_paladium_block"
+    },
+    "o": {
+      "item": "repalamod:lava_obsidian"
+    },
+    "a": {
+      "item": "repalamod:magma_amulet"
+    }
+  },
+  "result": {
+    "item": "repalamod:thermal_chestplate",
+    "count": 1
+  }
+}

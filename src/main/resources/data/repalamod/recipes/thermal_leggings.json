@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bib",
+    "c c",
+    "o o"
+  ],
+  "key": {
+    "b": {
+      "item": "repalamod:green_paladium_block"
+    },
+    "i": {
+      "item": "repalamod:green_paladium_ingot"
+    },
+    "c": {
+      "item": "repalamod:coolant_cell"
+    },
+    "o": {
+      "item": "repalamod:lava_obsidian"
+    }
+  },
+  "result": {
+    "item": "repalamod:thermal_leggings",
+    "count": 1
+  }
+}

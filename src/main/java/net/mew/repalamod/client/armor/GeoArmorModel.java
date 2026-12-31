@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /**
  * Paladium's own models of armour, which the boxes of the game cannot hold: each face has its own piece of the
@@ -39,16 +40,21 @@ import java.util.function.Predicate;
 public final class GeoArmorModel extends HumanoidModel<LivingEntity> {
     private static final int FRAME_TICKS = 3, NUMBERS = 25;
     /** The one of the antique armour moves, and wakes up with the whole set. */
-    public static final IClientItemExtensions ANTIQUE = extensions("antique_armor", 5, AntiqueArmorItem::isWhole);
-    public static final IClientItemExtensions PROTOTYPE = extensions("prototype_armor", 1, wearer -> false);
+    public static final IClientItemExtensions ANTIQUE = extensions(() -> "antique_armor", 5, AntiqueArmorItem::isWhole);
+    public static final IClientItemExtensions PROTOTYPE = extensions(() -> "prototype_armor", 1, wearer -> false);
+
+    /** The suits of the caves. The game asks for this before the item knows its own name: hence a supplier. */
+    public static IClientItemExtensions cave(Supplier<String> set) {
+        return extensions(set, 1, wearer -> false);
+    }
 
     /** {@code frames}: the pictures of the texture, one under the other. */
-    private static IClientItemExtensions extensions(String file, int frames, Predicate<LivingEntity> isWhole) {
+    private static IClientItemExtensions extensions(Supplier<String> file, int frames, Predicate<LivingEntity> isWhole) {
         Map<EquipmentSlot, GeoArmorModel> models = new EnumMap<>(EquipmentSlot.class);
         return new IClientItemExtensions() {
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
-                GeoArmorModel model = models.computeIfAbsent(slot, each -> new GeoArmorModel(RepalamodMod.id("geo/" + file + ".json"), each, frames));
+                GeoArmorModel model = models.computeIfAbsent(slot, each -> new GeoArmorModel(RepalamodMod.id("geo/" + file.get() + ".json"), each, frames));
                 model.whole = isWhole.test(entity);
                 model.frame = entity.tickCount / FRAME_TICKS % frames;
                 return model;

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:common_geode",
+    "repalamod:rare_geode",
+    "repalamod:epic_geode",
+    "repalamod:legendary_geode"
+  ]
+}

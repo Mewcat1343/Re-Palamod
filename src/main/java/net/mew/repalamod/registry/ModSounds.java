@@ -55,6 +55,16 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> DANCAROK_JUMP = sound("dancarok_jump");
     public static final RegistryObject<SoundEvent> DANCAROK_DESTROY = sound("dancarok_destroy");
 
+    // those of the caves of Paladium
+    public static final RegistryObject<SoundEvent> GEODE_CRACKER = sound("geode_cracker");
+    public static final RegistryObject<SoundEvent> GEODE_COMMON = sound("geode_common");
+    public static final RegistryObject<SoundEvent> GEODE_RARE = sound("geode_rare");
+    public static final RegistryObject<SoundEvent> GEODE_EPIC = sound("geode_epic");
+    public static final RegistryObject<SoundEvent> GEODE_LEGENDARY = sound("geode_legendary");
+    public static final RegistryObject<SoundEvent> CAVE_STONE = sound("cave_stone");
+    public static final RegistryObject<SoundEvent> CAVE_TOXIC = sound("cave_toxic");
+    public static final RegistryObject<SoundEvent> CAVE_VOLCANIC = sound("cave_volcanic");
+
     private ModSounds() {}
 
     private static RegistryObject<SoundEvent> sound(String id) {

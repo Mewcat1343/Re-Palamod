@@ -34,6 +34,8 @@ public enum ModArmorMaterial implements ArmorMaterial {
     /** Two teams with the same figures: those of a team do not wound each other. */
     TOURNAMENT_BLUE("tournament_blue", 20, new int[] {3, 6, 8, 3}, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F, () -> ModItems.AMETHYST_INGOT.get()),
     TOURNAMENT_RED("tournament_red", 20, new int[] {3, 6, 8, 3}, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F, () -> ModItems.AMETHYST_INGOT.get()),
+    /** The suits of the caves of Fallendor: the figures of the paladium armour, as on Paladium. See CaveArmorItem. */
+    CAVES("caves", 41, new int[] {3, 6, 8, 3}, 12, SoundEvents.ARMOR_EQUIP_IRON, 2.6F, 0.1F, () -> ModItems.PALADIUM_INGOT.get()),
     /** Single pieces with a power: see LegendaryArmorItem, which has its own textures. */
     LEGENDARY("legendary", 25, new int[] {2, 5, 6, 2}, 12, SoundEvents.ARMOR_EQUIP_IRON, 0.5F, 0.0F, () -> ModItems.TITANE_INGOT.get());
 

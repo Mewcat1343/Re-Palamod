@@ -31,6 +31,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.cave.CavernFeature;
 import net.mew.repalamod.content.dungeon.ForgottenVaultFeature;
 import net.mew.repalamod.content.dungeon.DungeonFeature;
 import net.mew.repalamod.content.dungeon.TideTowerFeature;
@@ -54,6 +55,8 @@ public class StructureFeature extends Feature<StructureFeatureConfiguration> {
 
 	public static final RegistryObject<Feature<?>> OUTPOST = FEATURES.register("outpost", () -> new OutpostFeature(NoneFeatureConfiguration.CODEC));
 
+
+	public static final RegistryObject<Feature<?>> CAVERN = FEATURES.register("cavern", () -> new CavernFeature(NoneFeatureConfiguration.CODEC));
 
 	private final boolean treasure;
 

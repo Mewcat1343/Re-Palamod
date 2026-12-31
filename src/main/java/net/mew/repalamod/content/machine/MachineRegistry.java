@@ -8,6 +8,8 @@ import net.mew.repalamod.content.chest.MetalChestBlockEntity;
 import net.mew.repalamod.content.chest.MetalChestMenu;
 import net.mew.repalamod.content.safe.SafeBlockEntity;
 import net.mew.repalamod.content.anvil.MetalAnvilBlock;
+import net.mew.repalamod.content.cave.CaveChestBlock;
+import net.mew.repalamod.content.cave.GeodeCrackerBlock;
 import net.mew.repalamod.content.expedition.DungeonChestBlock;
 import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
 import net.mew.repalamod.content.mount.BarnBlock;
@@ -73,6 +75,10 @@ public final class MachineRegistry {
             () -> BlockEntityType.Builder.of(ExpeditionGateBlock.Entity::new, ModBlocks.EXPEDITION_GATE.get()).build(null));
     public static final RegistryObject<BlockEntityType<DungeonChestBlock.Entity>> DUNGEON_CHEST = BLOCK_ENTITIES.register("dungeon_chest",
             () -> BlockEntityType.Builder.of(DungeonChestBlock.Entity::new, ModBlocks.DUNGEON_CHEST.get()).build(null));
+    public static final RegistryObject<BlockEntityType<CaveChestBlock.Entity>> CAVE_CHEST = BLOCK_ENTITIES.register("cave_chest",
+            () -> BlockEntityType.Builder.of(CaveChestBlock.Entity::new, ModBlocks.CAVE_CHEST.get()).build(null));
+    public static final RegistryObject<BlockEntityType<GeodeCrackerBlock.Entity>> GEODE_CRACKER = BLOCK_ENTITIES.register("geode_cracker",
+            () -> BlockEntityType.Builder.of(GeodeCrackerBlock.Entity::new, ModBlocks.GEODE_CRACKER.get()).build(null));
     public static final RegistryObject<BlockEntityType<BarnBlock.Entity>> BARN = BLOCK_ENTITIES.register("barn_manager",
             () -> BlockEntityType.Builder.of(BarnBlock.Entity::new, ModBlocks.BARN_MANAGER.get()).build(null));
     public static final RegistryObject<BlockEntityType<WitherReceptacleBlock.Entity>> WITHER_RECEPTACLE = BLOCK_ENTITIES.register("wither_receptacle",

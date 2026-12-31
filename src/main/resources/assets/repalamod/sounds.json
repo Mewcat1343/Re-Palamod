@@ -279,5 +279,230 @@
     "sounds": [
       "repalamod:mount/dancarok_destroy"
     ]
+  },
+  "geode_cracker": {
+    "sounds": [
+      "repalamod:cave/geode_cracker"
+    ]
+  },
+  "geode_common": {
+    "sounds": [
+      "repalamod:cave/geode_common"
+    ]
+  },
+  "geode_rare": {
+    "sounds": [
+      "repalamod:cave/geode_rare"
+    ]
+  },
+  "geode_epic": {
+    "sounds": [
+      "repalamod:cave/geode_epic"
+    ]
+  },
+  "geode_legendary": {
+    "sounds": [
+      "repalamod:cave/geode_legendary"
+    ]
+  },
+  "cave_stone": {
+    "sounds": [
+      {
+        "name": "repalamod:cave/stone/pebble_07",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/stone/pebble_08",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/stone/pebble_09",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/stone/pebble_10",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/stone/pebble_11",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/stone/pebble_12",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/stone/rock_06",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/stone/rock_07",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/stone/rock_08",
+        "volume": 0.6
+      }
+    ]
+  },
+  "cave_toxic": {
+    "sounds": [
+      {
+        "name": "repalamod:cave/toxic/acid_05",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/ethereal_06",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/ethereal_07",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/ethereal_08",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/ethereal_09",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/ethereal_10",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/ethereal_11",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/organic_01",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/organic_02",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/organic_03",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/organic_04",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/vegetation_04",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/vegetation_05",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/toxic/vegetation_06",
+        "volume": 0.6
+      }
+    ]
+  },
+  "cave_volcanic": {
+    "sounds": [
+      {
+        "name": "repalamod:cave/volcanic/bubble_01",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/bubble_02",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/bubble_03",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/bubble_04",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/bubble_05",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/bubble_06",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/bubble_07",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/fire_distant_01",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/fire_distant_02",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/fire_distant_03",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/fire_distant_04",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/fire_distant_05",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/fire_distant_06",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/magma_distant_02",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/magma_distant_03",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/magma_distant_04",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/magma_distant_05",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/sizzle_distant_01",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/sizzle_distant_02",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/sizzle_distant_03",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/whoosh_fire_01",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/whoosh_fire_02",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/whoosh_fire_03",
+        "volume": 0.6
+      },
+      {
+        "name": "repalamod:cave/volcanic/whoosh_fire_04",
+        "volume": 0.6
+      }
+    ]
   }
 }

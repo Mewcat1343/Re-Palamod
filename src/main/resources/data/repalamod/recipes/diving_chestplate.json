@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    "ptp",
+    "cpc"
+  ],
+  "key": {
+    "c": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "t": {
+      "item": "repalamod:paladium_tank"
+    }
+  },
+  "result": {
+    "item": "repalamod:diving_chestplate",
+    "count": 1
+  }
+}

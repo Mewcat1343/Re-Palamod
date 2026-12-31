@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "p p",
+    "a a"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "a": {
+      "item": "repalamod:compressed_amethyst"
+    }
+  },
+  "result": {
+    "item": "repalamod:diving_boots",
+    "count": 1
+  }
+}

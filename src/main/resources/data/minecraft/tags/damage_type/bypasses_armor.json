@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "repalamod:corruption"
+    "repalamod:corruption",
+    "repalamod:cave_toxic",
+    "repalamod:cave_aquatic",
+    "repalamod:cave_volcanic"
   ]
 }

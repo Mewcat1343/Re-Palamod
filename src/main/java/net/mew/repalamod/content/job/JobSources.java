@@ -61,6 +61,7 @@ public final class JobSources {
         ore("copper", "minecraft:copper_ore", 9, 1, 8);
         ore("quartz", "minecraft:nether_quartz_ore", 9, 1, 8);
         ore("iron", "minecraft:iron_ore", 16, 1, 10);
+        add(Job.MINER, Way.BREAK, "#repalamod:geodes", "repalamod:common_geode", 28, 1, END);
         add(Job.MINER, Way.HARVEST, "repalamod:xp_bush", "", 17, 1, 12);
         ore("xp", "repalamod:xp_ore", 17, 1, 12);
         ore("redstone", "minecraft:redstone_ore", 18, 1, 12);
