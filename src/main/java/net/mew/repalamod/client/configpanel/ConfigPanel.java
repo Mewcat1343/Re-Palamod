@@ -23,12 +23,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.function.Consumer;
 
 /**
  * The settings over the whole screen, in one column at the left: the version of Paladium, then every switch, and the
- * multipliers when they are asked for. Each one says what it changes. In a running world, only the few settings that can
- * still change are there.
+ * multipliers when they are asked for. Each one says what it changes.
  */
 public final class ConfigPanel {
     private static final ResourceLocation BUTTON = PaladiumGui.texture("config_panel_button");
@@ -41,9 +39,6 @@ public final class ConfigPanel {
     private record Entry(Kind kind, @Nullable Toggle toggle, @Nullable Rate rate, @Nullable Choice choice, Component name, List<FormattedCharSequence> info, int y, int height) {}
 
     private final Profile.Draft draft;
-    /** Null before the world exists. In a running world, told of each change. */
-    @Nullable
-    private final Consumer<Toggle> live;
     private final PanelTransition transition = new PanelTransition();
     private final Font font = Minecraft.getInstance().font;
     private final List<Entry> entries = new ArrayList<>();
@@ -54,9 +49,8 @@ public final class ConfigPanel {
     private Rate dragged;
     private boolean draggingBar;
 
-    public ConfigPanel(Profile.Draft draft, @Nullable Consumer<Toggle> live) {
+    public ConfigPanel(Profile.Draft draft) {
         this.draft = draft;
-        this.live = live;
     }
 
     // --- Places ------------------------------------------------------------------------------------------------------
@@ -66,24 +60,20 @@ public final class ConfigPanel {
         screenH = h;
         entries.clear();
         length = 0;
-        if (live == null) {
-            add(Kind.VERSION, null, null, version(), Component.translatable("preset.repalamod." + draft.preset() + ".info"));
-        }
+        add(Kind.VERSION, null, null, version(), Component.translatable("preset.repalamod." + draft.preset() + ".info"));
         length += entries.isEmpty() ? 0 : 8;
         add(Kind.SECTION, null, null, Component.translatable("group.repalamod.interface"), null);
         choice(null);
         for (Toggle.Group group : Toggle.Group.values()) {
-            List<Toggle> toggles = java.util.Arrays.stream(Toggle.values()).filter(toggle -> toggle.group == group && (live == null || toggle.isLive())).toList();
+            List<Toggle> toggles = java.util.Arrays.stream(Toggle.values()).filter(toggle -> toggle.group == group).toList();
             if (toggles.isEmpty()) continue;
             section(group);
-            if (group == Toggle.Group.PLAYERS && live == null) for (Choice choice : Choice.values()) choice(choice);
+            if (group == Toggle.Group.PLAYERS) for (Choice choice : Choice.values()) choice(choice);
             for (Toggle toggle : toggles) add(Kind.SWITCH, toggle, null, Component.translatable("toggle.repalamod." + toggle.id()), Component.translatable("toggle.repalamod." + toggle.id() + ".info"));
         }
-        if (live == null) {
-            section(null);
-            add(Kind.ADVANCED, null, null, Component.translatable("screen.repalamod.mode.advanced"), Component.translatable("screen.repalamod.mode.advanced.info"));
-            if (advanced) for (Rate rate : Rate.values()) add(Kind.SLIDER, null, rate, Component.translatable("rate.repalamod." + rate.id()), Component.translatable("rate.repalamod." + rate.id() + ".info"));
-        }
+        section(null);
+        add(Kind.ADVANCED, null, null, Component.translatable("screen.repalamod.mode.advanced"), Component.translatable("screen.repalamod.mode.advanced.info"));
+        if (advanced) for (Rate rate : Rate.values()) add(Kind.SLIDER, null, rate, Component.translatable("rate.repalamod." + rate.id()), Component.translatable("rate.repalamod." + rate.id() + ".info"));
         scrollTo(scroll);
     }
 
@@ -207,7 +197,7 @@ public final class ConfigPanel {
         g.fill(0, 0, screenW, screenH, PaladiumGui.BACKGROUND);
         PaladiumGui.frame(g, 0, 0, screenW, screenH);
         PaladiumGui.title(g, Component.translatable("screen.repalamod.config_panel"), LEFT, TOP, width());
-        g.drawString(font, Component.translatable(live == null ? "screen.repalamod.hint" : "screen.repalamod.hint.live"), LEFT, TOP + 20, PaladiumGui.MUTED, false);
+        g.drawString(font, Component.translatable("screen.repalamod.hint"), LEFT, TOP + 20, PaladiumGui.MUTED, false);
         g.enableScissor(shift, listTop(), screenW, listTop() + listHeight());
         Entry hovered = transition.isOpen() && !draggingBar ? at(mouseX, mouseY) : null;
         for (Entry entry : entries) {
@@ -332,7 +322,6 @@ public final class ConfigPanel {
             }
             case SWITCH -> {
                 draft.edit(entry.toggle, !draft.is(entry.toggle));
-                if (live != null) live.accept(entry.toggle);
             }
             case ADVANCED -> advanced = !advanced;
             case SLIDER -> {

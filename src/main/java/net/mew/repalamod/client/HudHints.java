@@ -15,6 +15,7 @@ import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Small panels on the screen of the game: what is in the tank in sight, and what the keys do with the plan of a grinder. */
@@ -33,9 +34,9 @@ public final class HudHints {
     private static void render(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.options.hideGui) return;
+        List<Component> lines = new ArrayList<>(GrinderBlueprint.hints());
         if (minecraft.hitResult instanceof BlockHitResult hit && minecraft.level.getBlockEntity(hit.getBlockPos()) instanceof TankBlockEntity tank
-                && tank.getBlockState().getBlock() instanceof TankBlock block) panel(g, List.of(block.content(tank.tank().getFluid())), width / 2, height / 2 + 14);
-        List<Component> lines = GrinderBlueprint.hints();
+                && tank.getBlockState().getBlock() instanceof TankBlock block) lines.add(block.content(tank.tank().getFluid()));
         if (!lines.isEmpty()) panel(g, lines, width / 2, height - BOTTOM - lines.size() * LINE);
     }
 

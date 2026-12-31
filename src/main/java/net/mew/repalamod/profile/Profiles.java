@@ -3,12 +3,17 @@ package net.mew.repalamod.profile;
 import com.google.gson.JsonParseException;
 
 import net.mew.repalamod.RepalamodMod;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -107,30 +112,28 @@ public final class Profiles {
         if (toggle == Toggle.BEDROCK_CONTENT) minecraft.reloadResources(minecraft.getPackRepository().getSelectedIds());
     }
 
-    /** From the panel of a player; the server checks who asks. */
-    public static void ask(Toggle toggle, boolean on) {
-        RepalamodMod.PACKET_HANDLER.sendToServer(new Change(toggle, on));
+    /** "/setting corruption on": the only way to change a world that exists, for its owner and the operators. */
+    @SubscribeEvent
+    public static void onCommands(RegisterCommandsEvent event) {
+        var root = Commands.literal("setting").requires(source -> source.hasPermission(2) || source.getEntity() instanceof ServerPlayer player && player.server.isSingleplayerOwner(player.getGameProfile()));
+        for (Toggle toggle : Toggle.values()) {
+            if (!toggle.isLive()) continue;
+            var name = Commands.literal(toggle.id()).executes(context -> tell(context.getSource(), toggle));
+            for (boolean on : new boolean[] {true, false}) name.then(Commands.literal(on ? "on" : "off").executes(context -> {
+                change(context.getSource().getServer(), toggle, on);
+                return tell(context.getSource(), toggle);
+            }));
+            root.then(name);
+        }
+        event.getDispatcher().register(root);
     }
 
-    private record Change(Toggle toggle, boolean on) {
-        Change(FriendlyByteBuf buffer) {
-            this(buffer.readEnum(Toggle.class), buffer.readBoolean());
-        }
-
-        void write(FriendlyByteBuf buffer) {
-            buffer.writeEnum(toggle);
-            buffer.writeBoolean(on);
-        }
+    private static int tell(CommandSourceStack source, Toggle toggle) {
+        source.sendSuccess(() -> CommonComponents.optionStatus(Component.translatable("toggle.repalamod." + toggle.id()), server.is(toggle)), true);
+        return server.is(toggle) ? 1 : 0;
     }
 
     public static void registerPacket() {
-        RepalamodMod.addNetworkMessage(Change.class, Change::write, Change::new, (message, context) -> {
-            context.get().enqueueWork(() -> {
-                ServerPlayer player = context.get().getSender();
-                if (player != null && (player.hasPermissions(2) || player.server.isSingleplayerOwner(player.getGameProfile()))) change(player.server, message.toggle, message.on);
-            });
-            context.get().setPacketHandled(true);
-        });
         RepalamodMod.addNetworkMessage(Sync.class, Sync::write, Sync::new, (message, context) -> {
             if (context.get().getDirection().getReceptionSide().isClient()) context.get().enqueueWork(() -> setClient(Profile.fromJson(message.json)));
             context.get().setPacketHandled(true);

@@ -1,18 +1,22 @@
 package net.mew.repalamod.client.configpanel;
 
+import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.profile.Preset;
 import net.mew.repalamod.profile.Profile;
 import net.mew.repalamod.profile.Profiles;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.OptionsScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
+/** The Config Panel belongs to the creation of a world: once it exists, its settings no longer open. */
 @Mod.EventBusSubscriber(modid = "repalamod", value = Dist.CLIENT)
 public final class ConfigPanelEvents {
     private static ConfigPanel panel;
@@ -31,24 +35,16 @@ public final class ConfigPanelEvents {
             if (owner != screen) {
                 Profile.Draft draft = Preset.CLASSIC.draft();
                 Profiles.setPending(draft);
-                panel = new ConfigPanel(draft, null);
-            }
-        } else if (inGame(screen)) {
-            if (owner != screen) {
-                Profile.Draft draft = Profiles.of(Minecraft.getInstance().level).draft();
-                panel = new ConfigPanel(draft, toggle -> Profiles.ask(toggle, draft.is(toggle)));
+                panel = new ConfigPanel(draft);
             }
         } else {
+            // the size of the windows belongs to the player, not to the world
+            if (screen instanceof OptionsScreen) e.addListener(CycleButton.builder((InterfaceSize size) -> Component.translatable("choice.repalamod.interface." + size.id())).withValues(InterfaceSize.values()).withInitialValue(InterfaceSize.current())
+                    .withTooltip(size -> Tooltip.create(Component.translatable("choice.repalamod.interface." + size.id() + ".info"))).create(6, 6, Math.min(170, screen.width / 2 - 45), 20, Component.translatable("choice.repalamod.interface"), (button, size) -> InterfaceSize.set(size)));
             return;
         }
         owner = screen;
         panel.layout(screen.width, screen.height);
-    }
-
-    /** The pause menu of those who may change the world: its owner and the operators. */
-    private static boolean inGame(Screen screen) {
-        Minecraft minecraft = Minecraft.getInstance();
-        return screen instanceof PauseScreen && minecraft.player != null && minecraft.level != null && (minecraft.hasSingleplayerServer() || minecraft.player.hasPermissions(2));
     }
 
     @SubscribeEvent

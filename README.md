@@ -31,7 +31,7 @@ Le Ravirok vole, le Tedarok court, le Dancarok mine. Capturez-les avec une **pie
 
 À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Chaque réglage est expliqué : 53 interrupteurs, et 29 quantités dans les réglages avancés.
 
-Le choix est **définitif** pour ce monde, sauf l'**évènement Corruption**, la **voile du deltaplane**, le **contenu de Paladium Bedrock**, **Mini Mod Compat**, l'**équipement de donjon exigé**, les **niveaux requis des métiers** et leurs **récompenses sans fin** : le propriétaire du monde et les opérateurs les changent à tout moment dans le Config Panel du menu Échap.
+Le choix est **définitif** pour ce monde, sauf l'**évènement Corruption**, la **voile du deltaplane**, le **contenu de Paladium Bedrock**, **Mini Mod Compat**, l'**équipement de donjon exigé**, les **niveaux requis des métiers** et leurs **récompenses sans fin** : le propriétaire du monde et les opérateurs les changent à tout moment avec `/setting <réglage> on` ou `off`. Le Config Panel ne s'ouvre plus une fois le monde créé.
 
 Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu à la création du monde seulement :
 
