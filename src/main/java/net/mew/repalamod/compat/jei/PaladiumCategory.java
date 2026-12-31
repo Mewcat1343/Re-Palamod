@@ -1,5 +1,8 @@
 package net.mew.repalamod.compat.jei;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import com.mojang.math.Axis;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -8,7 +11,6 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.mew.repalamod.client.gui.PaladiumGui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ItemLike;
@@ -16,24 +18,49 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Supplier;
 
-/** A JEI page with the look of the machines: dark window, pale cases. */
+/** A JEI page with the look of those of the game. */
 abstract class PaladiumCategory<T> implements IRecipeCategory<T> {
     private final RecipeType<T> type;
     private final Component title;
-    private final IDrawable background, icon;
+    static final int GREY = 0xFF404040, RED = 0xFFA02010, GREEN = 0xFF1E7A2E;
+    private static IDrawable slot;
+    private final IDrawable background, arrow, icon;
 
     PaladiumCategory(IGuiHelper gui, RecipeType<T> type, Component title, Supplier<? extends ItemLike> machine, int width, int height) {
         this.type = type;
         this.title = title;
-        this.background = new Painted(width, height, (g, x, y) -> g.fill(x, y, x + width, y + height, PaladiumGui.BACKGROUND));
+        this.background = gui.createBlankDrawable(width, height);
+        this.arrow = gui.getRecipeArrow();
+        slot = gui.getSlotDrawable();
         this.icon = gui.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(machine.get()));
     }
 
     /** {@code x} and {@code y} are where the item is drawn; its case goes around. */
     static IRecipeSlotBuilder slot(IRecipeLayoutBuilder builder, RecipeIngredientRole role, int x, int y) {
-        boolean output = role == RecipeIngredientRole.OUTPUT;
-        return builder.addSlot(role, x, y).setBackground(new Painted(18, 18, (g, left, top) ->
-                PaladiumGui.slot(g, left, top, output ? PaladiumGui.RED : PaladiumGui.SLOT_EDGE, PaladiumGui.SLOT)), -1, -1);
+        return builder.addSlot(role, x, y).setBackground(slot, -1, -1);
+    }
+
+    void arrowRight(GuiGraphics g, int x, int y) {
+        arrow.draw(g, x, y);
+    }
+
+    void arrowDown(GuiGraphics g, int x, int y) {
+        g.pose().pushPose();
+        g.pose().translate(x + arrow.getHeight(), y, 0);
+        g.pose().mulPose(Axis.ZP.rotationDegrees(90));
+        arrow.draw(g, 0, 0);
+        g.pose().popPose();
+    }
+
+    /** With the font and the grey of the game, narrower when there is no room. */
+    static void text(GuiGraphics g, Component text, int x, int y, int most, int color) {
+        Font font = Minecraft.getInstance().font;
+        float scale = Math.min(1.0F, most / (float) Math.max(1, font.width(text)));
+        g.pose().pushPose();
+        g.pose().translate(x, y + 4 * (1 - scale), 0);
+        g.pose().scale(scale, scale, 1);
+        g.drawString(font, text, 0, 0, color, false);
+        g.pose().popPose();
     }
 
     @Override
@@ -55,26 +82,5 @@ abstract class PaladiumCategory<T> implements IRecipeCategory<T> {
     @Override
     public IDrawable getIcon() {
         return icon;
-    }
-
-    private interface Painter {
-        void paint(GuiGraphics g, int x, int y);
-    }
-
-    private record Painted(int width, int height, Painter painter) implements IDrawable {
-        @Override
-        public int getWidth() {
-            return width;
-        }
-
-        @Override
-        public int getHeight() {
-            return height;
-        }
-
-        @Override
-        public void draw(GuiGraphics g, int x, int y) {
-            painter.paint(g, x, y);
-        }
     }
 }

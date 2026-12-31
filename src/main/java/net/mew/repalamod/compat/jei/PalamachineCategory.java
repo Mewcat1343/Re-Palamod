@@ -6,7 +6,6 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
-import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.content.machine.PalamachineMenu;
 import net.mew.repalamod.content.machine.PalamachineRecipe;
 import net.mew.repalamod.registry.ModBlocks;
@@ -42,8 +41,6 @@ final class PalamachineCategory extends PaladiumCategory<PalamachineRecipe> {
 
     @Override
     public void draw(PalamachineRecipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
-        int corner = PalamachineMenu.CIRCLE / 2;
-        PaladiumGui.sprite(g, "circle_empty", CENTER_X - corner, CENTER_Y - corner, PalamachineMenu.CIRCLE, PalamachineMenu.CIRCLE);
-        if (recipe.repair()) PaladiumGui.label(g, Component.translatable("jei.repalamod.palamachine.repair"), 4, 4, PaladiumGui.RED);
+        if (recipe.repair()) text(g, Component.translatable("jei.repalamod.palamachine.repair"), 0, 0, WIDTH, RED);
     }
 }

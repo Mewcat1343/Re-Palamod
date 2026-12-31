@@ -6,8 +6,6 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
-import net.mew.repalamod.client.gui.PaladiumGui;
-import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.client.lucky.LuckyClient;
 import net.mew.repalamod.content.lucky.LuckyBlock;
 import net.mew.repalamod.content.lucky.LuckyEvent;
@@ -55,8 +53,8 @@ final class LuckyCategory extends PaladiumCategory<LuckyEvent> {
     @Override
     public void draw(LuckyEvent event, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
         LuckyClient.icon(g, event, 5, 4, 16);
-        PaladiumWidgets.fitted(g, event.name(), 26, 5, 128, LuckyClient.color(event));
-        PaladiumGui.label(g, Component.literal(String.format(Locale.ROOT, "%.2f%%", 100.0D * event.chance())), 26, 15, PaladiumGui.MUTED);
-        PaladiumGui.sprite(g, "arrow_right", 28, 34, 28, 18);
+        text(g, event.name(), 26, 4, 128, event.tone() == LuckyEvent.Tone.GOOD ? GREEN : event.tone() == LuckyEvent.Tone.BAD ? RED : GREY);
+        text(g, Component.literal(String.format(Locale.ROOT, "%.2f%%", 100.0D * event.chance())), 26, 15, 128, GREY);
+        arrowRight(g, 31, 34);
     }
 }

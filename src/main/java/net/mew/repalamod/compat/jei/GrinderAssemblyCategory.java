@@ -6,7 +6,6 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
-import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.content.grinder.GrinderAssemblyRecipe;
 import net.mew.repalamod.content.grinder.GrinderBlockEntity;
 import net.mew.repalamod.content.grinder.GrinderMetal;
@@ -35,6 +34,6 @@ final class GrinderAssemblyCategory extends PaladiumCategory<GrinderAssemblyReci
 
     @Override
     public void draw(GrinderAssemblyRecipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
-        PaladiumGui.sprite(g, "arrow_right", 59, 16, 28, 18);
+        arrowRight(g, 61, 17);
     }
 }

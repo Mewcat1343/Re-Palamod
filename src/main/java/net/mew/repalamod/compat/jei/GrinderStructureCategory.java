@@ -14,11 +14,11 @@ import mezz.jei.api.recipe.RecipeType;
 import net.mew.repalamod.client.grinder.GrinderBlueprint;
 import net.mew.repalamod.client.grinder.GrinderModel;
 import net.mew.repalamod.client.gui.PaladiumGui;
-import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.registry.ModBlocks;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -49,15 +49,16 @@ final class GrinderStructureCategory extends PaladiumCategory<GrinderStructureRe
 
     @Override
     public void draw(GrinderStructureRecipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
-        g.fill(VIEW_X, VIEW_Y, VIEW_X + VIEW_W, VIEW_Y + VIEW_H, PaladiumGui.SLOT);
-        PaladiumGui.outline(g, VIEW_X, VIEW_Y, VIEW_W, VIEW_H, PaladiumGui.EDGE);
-        for (int i = 0; i < PARTS.length; i++) PaladiumWidgets.fitted(g, Component.translatable("jei.repalamod.legend." + PARTS[i]), 143, 11 + 20 * i, 36, i == 3 ? PaladiumGui.RED : PaladiumGui.WHITE);
+        // sunk like a slot
+        g.fill(VIEW_X, VIEW_Y, VIEW_X + VIEW_W, VIEW_Y + VIEW_H, 0xFF373737);
+        g.fill(VIEW_X + 1, VIEW_Y + 1, VIEW_X + VIEW_W, VIEW_Y + VIEW_H, 0xFFFFFFFF);
+        g.fill(VIEW_X + 1, VIEW_Y + 1, VIEW_X + VIEW_W - 1, VIEW_Y + VIEW_H - 1, 0xFF8B8B8B);
+        for (int i = 0; i < PARTS.length; i++) text(g, Component.translatable("jei.repalamod.legend." + PARTS[i]), 142, 11 + 20 * i, 39, i == 3 ? RED : GREY);
         boolean over = PaladiumGui.inside(mouseX, mouseY, EYE_X, EYE_Y, EYE_W, EYE_H);
-        PaladiumWidgets.plate(g, EYE_X, EYE_Y, EYE_W, EYE_H, PaladiumWidgets.Look.RED, over, false);
+        g.blitNineSliced(AbstractWidget.WIDGETS_LOCATION, EYE_X, EYE_Y, EYE_W, EYE_H, 20, 4, 200, 20, 0, over ? 86 : 66);
         g.blit(PaladiumGui.texture("eye"), EYE_X + EYE_W / 2 - 10, EYE_Y - 1, 0, 0, 21, 21, 21, 21);
         long now = Util.getMillis();
-        float open = GrinderModel.opening(now);
-        GrinderModel.turning(g, VIEW_X + VIEW_W / 2.0F, VIEW_Y + VIEW_H / 2.0F, Mth.lerp(open, 21, 16), (float) (now % 14_400 / 40.0D + yaw), (float) pitch, open);
+        GrinderModel.turning(g, VIEW_X + VIEW_W / 2.0F, VIEW_Y + VIEW_H / 2.0F, 21, (float) (now % 14_400 / 40.0D + yaw), (float) pitch, 0);
     }
 
     @Override

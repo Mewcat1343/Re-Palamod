@@ -6,7 +6,6 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
-import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.content.grinder.GrindingRecipe;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
@@ -31,7 +30,7 @@ final class GrinderCraftCategory extends PaladiumCategory<GrindingRecipe> {
 
     @Override
     public void draw(GrindingRecipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
-        PaladiumGui.sprite(g, "arrow_right", 59, 16, 28, 18);
-        PaladiumGui.label(g, Component.translatable("jei.repalamod.grinder.cost", recipe.cost()), 8, 53, PaladiumGui.MUTED);
+        arrowRight(g, 61, 17);
+        text(g, Component.translatable("jei.repalamod.grinder.cost", recipe.cost()), 8, 53, 112, GREY);
     }
 }

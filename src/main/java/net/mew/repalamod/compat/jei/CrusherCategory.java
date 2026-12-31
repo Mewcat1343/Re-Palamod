@@ -6,7 +6,6 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
-import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.content.machine.CrusherBlockEntity;
 import net.mew.repalamod.registry.ModBlocks;
 import net.minecraft.client.gui.GuiGraphics;
@@ -29,6 +28,6 @@ final class CrusherCategory extends PaladiumCategory<CrusherBlockEntity.Line> {
 
     @Override
     public void draw(CrusherBlockEntity.Line line, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
-        PaladiumGui.sprite(g, "arrow_right", 47, 16, 28, 18);
+        arrowRight(g, 49, 17);
     }
 }
