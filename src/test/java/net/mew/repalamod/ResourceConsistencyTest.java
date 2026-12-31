@@ -88,7 +88,7 @@ class ResourceConsistencyTest {
         ITEMS.removeAll(Set.of("metal_portal", "event_block"));
         ITEMS.removeIf(id -> id.endsWith("_wall_sign")); // the item of the standing one
         ITEMS.removeIf(id -> id.endsWith("_crop")); // planted with their seeds
-        for (String source : List.of("registry/ModItems.java", "compat/vanillabackport/VanillaBackportCompat.java")) {
+        for (String source : List.of("registry/ModItems.java")) {
             TABLE_LINE.matcher(Files.readString(JAVA.resolve(source))).results().forEach(line -> ITEMS.add(line.group(1)));
         }
 
@@ -268,7 +268,7 @@ class ResourceConsistencyTest {
             Matcher key = TRANSLATABLE.matcher(Files.readString(file));
             while (key.find()) {
                 // Minecraft translates its own keys.
-                if (!key.group(1).endsWith(".") && !key.group(1).contains(".minecraft.") && !lang.has(key.group(1))) {
+                if (!key.group(1).endsWith(".") && !key.group(1).contains(".minecraft.") && !key.group(1).equals("record.nowPlaying") && !lang.has(key.group(1))) {
                     errors.add(file.getFileName() + " -> " + key.group(1));
                 }
             }

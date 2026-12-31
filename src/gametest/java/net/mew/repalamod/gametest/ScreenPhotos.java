@@ -474,7 +474,7 @@ public final class ScreenPhotos implements IModPlugin {
                 level.setBlock(core.below(), Blocks.MAGMA_BLOCK.defaultBlockState(), 2);
                 level.setBlock(core, ModBlocks.CAULDRON_CORE.get().defaultBlockState(), 2);
                 for (Direction side : Direction.Plane.HORIZONTAL) level.setBlock(core.relative(side), ModBlocks.CAULDRON_CASING.get().defaultBlockState(), 2);
-                level.setBlock(core.south().above(), (i == 0 ? ModBlocks.AMETHYST_TANK : ModBlocks.ENDIUM_TANK).get().defaultBlockState(), 2);
+                level.setBlock(core.south().above(), (i == 0 ? ModBlocks.AMETHYST_TANK : ModBlocks.GOLDEN_TANK).get().defaultBlockState(), 2);
                 ((net.mew.repalamod.content.machine.TankBlockEntity) level.getBlockEntity(core.south().above())).tank().fill(new net.minecraftforge.fluids.FluidStack(i == 0 ? net.minecraft.world.level.material.Fluids.WATER : net.mew.repalamod.registry.ModFluids.ANGELIC_WATER.get(), i == 0 ? 6000 : 1000000), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
                 var hit = new BlockHitResult(core.getCenter(), Direction.UP, core, false);
                 for (Block flower : List.of(i == 0 ? ModBlocks.SAUGE.get() : ModBlocks.MINT_FLOWER.get(), ModBlocks.LUCKY_FLOWER.get(), ModBlocks.PALADIUM_FLOWER.get())) {
@@ -482,7 +482,7 @@ public final class ScreenPhotos implements IModPlugin {
                     level.getBlockState(core).use(level, player, InteractionHand.MAIN_HAND, hit);
                 }
             }
-            List<RegistryObject<Block>> tanks = List.of(ModBlocks.TITANE_TANK, ModBlocks.PALADIUM_TANK, ModBlocks.GREEN_PALADIUM_TANK);
+            List<RegistryObject<Block>> tanks = List.of(ModBlocks.TITANE_TANK, ModBlocks.PALADIUM_TANK, ModBlocks.AMETHYST_TANK);
             for (int i = 0; i < 3; i++) {
                 level.setBlock(at.offset(-5, i, 3), tanks.get(i).get().defaultBlockState(), 2);
                 ((net.mew.repalamod.content.machine.TankBlockEntity) level.getBlockEntity(at.offset(-5, i, 3))).tank().fill(new net.minecraftforge.fluids.FluidStack(i == 1 ? net.minecraft.world.level.material.Fluids.LAVA : net.mew.repalamod.registry.ModFluids.SULFURIC_WATER.get(), 5000 * (i + 1)), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);

@@ -202,12 +202,12 @@ public class ItemPowerTests {
         BlockPos pos = helper.absolutePos(CENTER);
         TankBlockEntity tank = (TankBlockEntity) helper.getBlockEntity(CENTER);
         int filled = tank.tank().fill(new FluidStack(Fluids.WATER, 99000), IFluidHandler.FluidAction.EXECUTE);
-        check(filled == 8000, "capacity " + filled);
+        check(filled == 35000, "capacity " + filled);
         List<ItemStack> drops = Block.getDrops(helper.getBlockState(CENTER), helper.getLevel(), pos, tank);
         check(drops.size() == 1 && drops.get(0).getTagElement("BlockEntityTag") != null, "drops " + drops);
         TankBlockEntity copy = new TankBlockEntity(pos, helper.getBlockState(CENTER));
         copy.load(drops.get(0).getTagElement("BlockEntityTag"));
-        check(copy.tank().getFluidAmount() == 8000, "content lost");
+        check(copy.tank().getFluidAmount() == 35000, "content lost");
         helper.succeed();
     }
 
@@ -254,20 +254,22 @@ public class ItemPowerTests {
         DrawbridgeBlockEntity entity = (DrawbridgeBlockEntity) helper.getBlockEntity(bridge);
         check(!DrawbridgeBlockEntity.accepts(helper.getLevel(), helper.absolutePos(bridge), new ItemStack(Items.SAND))
                 && !DrawbridgeBlockEntity.accepts(helper.getLevel(), helper.absolutePos(bridge), new ItemStack(Items.CHEST)), "sand or chest accepted");
-        check(entity.insert(new ItemStack(Items.STONE, 20)).getCount() == 4, "more than 16 blocks accepted");
-        check(entity.take().getCount() == 16 && entity.insert(new ItemStack(Items.STONE, 3)).isEmpty(), "stock not refilled");
+        check(entity.items.getSlots() == 7 && entity.items.insertItem(0, new ItemStack(Items.STONE, 20), false).getCount() == 19, "more than one block in a slot");
+        for (int i = 1; i < 3; i++) entity.items.insertItem(i, new ItemStack(Items.STONE), false);
+        entity.items.insertItem(4, new ItemStack(Items.OAK_PLANKS), false);
         helper.setBlock(bridge.above(), Blocks.REDSTONE_BLOCK);
         helper.runAfterDelay(30, () -> {
             for (int i = 1; i <= 3; i++) helper.assertBlockPresent(Blocks.STONE, bridge.east(i));
             helper.assertBlockPresent(Blocks.AIR, bridge.east(4));
+            helper.assertBlockPresent(Blocks.OAK_PLANKS, bridge.east(5));
             // One block is mined meanwhile: it must not come back.
             helper.setBlock(bridge.east(2), Blocks.AIR);
             helper.setBlock(bridge.above(), Blocks.AIR);
         });
         helper.runAfterDelay(60, () -> {
-            for (int i = 1; i <= 3; i++) helper.assertBlockPresent(Blocks.AIR, bridge.east(i));
-            ItemStack back = entity.take();
-            check(back.is(Items.STONE) && back.getCount() == 2, "came back: " + back);
+            for (int i = 1; i <= 5; i++) helper.assertBlockPresent(Blocks.AIR, bridge.east(i));
+            check(entity.items.getStackInSlot(0).is(Items.STONE) && entity.items.getStackInSlot(1).isEmpty() && entity.items.getStackInSlot(2).is(Items.STONE)
+                    && entity.items.getStackInSlot(4).is(Items.OAK_PLANKS), "not what was left came back");
             helper.succeed();
         });
     }

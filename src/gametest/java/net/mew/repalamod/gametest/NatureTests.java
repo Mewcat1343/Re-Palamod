@@ -104,40 +104,6 @@ public class NatureTests {
         helper.succeed();
     }
 
-    /** As the mods that take a whole vein do: the ore the player hit, then those around, in the same tick. */
-    @GameTest(template = EMPTY)
-    public static void oresAreNotMinedByVeins(GameTestHelper helper) {
-        ServerPlayer player = player(helper, "vein");
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(ModItems.PALADIUM_PICKAXE.get()));
-        for (int x = 0; x < 3; x++) helper.setBlock(CENTER.east(x), ModBlocks.PALADIUM_ORE.get());
-        MinecraftForge.EVENT_BUS.post(new PlayerInteractEvent.LeftClickBlock(player, helper.absolutePos(CENTER), Direction.UP, PlayerInteractEvent.LeftClickBlock.Action.START));
-        check(!player.gameMode.destroyBlock(helper.absolutePos(CENTER.east(1))), "an ore next to the one that was hit was taken");
-        check(player.gameMode.destroyBlock(helper.absolutePos(CENTER)), "the ore that was hit stayed");
-        check(!player.gameMode.destroyBlock(helper.absolutePos(CENTER.east(2))), "a second ore was taken in the same tick");
-        helper.succeed();
-    }
-
-    /** Only says something in a game started with Vein Mining. */
-    @GameTest(template = EMPTY)
-    public static void veinMiningLeavesTheOres(GameTestHelper helper) throws ReflectiveOperationException {
-        if (ModList.get().isLoaded("veinmining")) {
-            ServerPlayer player = player(helper, "veinmining");
-            for (Block block : new Block[] {Blocks.IRON_ORE, ModBlocks.PALADIUM_ORE.get()}) {
-                ItemStack pickaxe = new ItemStack(ModItems.PALADIUM_PICKAXE.get());
-                pickaxe.enchant(ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("veinmining", "vein_mining")), 1);
-                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, pickaxe);
-                for (int x = 0; x < 4; x++) helper.setBlock(CENTER.east(x), block);
-                MinecraftForge.EVENT_BUS.post(new PlayerInteractEvent.LeftClickBlock(player, helper.absolutePos(CENTER), Direction.UP, PlayerInteractEvent.LeftClickBlock.Action.START));
-                player.gameMode.destroyBlock(helper.absolutePos(CENTER));
-                Class.forName("com.illusivesoulworks.veinmining.common.veinmining.logic.VeinMiningLogic").getMethod("veinMine", ServerPlayer.class, BlockPos.class, BlockState.class).invoke(null, player, helper.absolutePos(CENTER), block.defaultBlockState());
-                int left = 0;
-                for (int x = 0; x < 4; x++) if (helper.getBlockState(CENTER.east(x)).is(block)) left++;
-                com.mojang.logging.LogUtils.getLogger().info("VEIN {}: {} left", block, left);
-            }
-        }
-        helper.succeed();
-    }
-
     /** With the leaves as they grow, and not as a player places them: that is what the falling tree mods look at. */
     @GameTest(template = EMPTY)
     public static void treesCanFall(GameTestHelper helper) {

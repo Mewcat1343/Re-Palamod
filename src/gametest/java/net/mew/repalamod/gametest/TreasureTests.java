@@ -100,16 +100,16 @@ public class TreasureTests {
     }
 
     @GameTest(template = "empty")
-    public static void ticketsFollowTheCalendarAndGiveGifts(GameTestHelper helper) {
+    public static void ticketsFollowTheCalendarAndGiveNothing(GameTestHelper helper) {
         check(Seasons.easter(2024).equals(LocalDate.of(2024, 3, 31)) && Seasons.easter(2025).equals(LocalDate.of(2025, 4, 20)) && Seasons.easter(2027).equals(LocalDate.of(2027, 3, 28)), "Easter 2027 " + Seasons.easter(2027));
         check(Seasons.ticketOf(LocalDate.of(2025, 4, 27)) == ModItems.EASTER_TICKET.get() && Seasons.ticketOf(LocalDate.of(2025, 4, 28)) == null
                 && Seasons.ticketOf(LocalDate.of(2025, 7, 14)) == ModItems.JULY_TICKET.get() && Seasons.ticketOf(LocalDate.of(2025, 12, 25)) == null, "wrong ticket");
         check(Seasons.luckyBlockOf(LocalDate.of(2025, 4, 27)) == ModBlocks.EASTER_LUCKY_BLOCK.get() && Seasons.luckyBlockOf(LocalDate.of(2025, 10, 31)) == ModBlocks.HALLOWEEN_LUCKY_BLOCK.get()
                 && Seasons.luckyBlockOf(LocalDate.of(2025, 2, 1)) == null, "wrong lucky block");
-        for (String ticket : new String[] {"june", "july", "august", "easter", "corrupted"}) {
-            FakePlayer player = player(helper);
-            check(Gadgets.open(player, "gameplay/ticket/" + ticket) && !player.getInventory().isEmpty(), ticket + " gave nothing");
-        }
+        FakePlayer player = player(helper);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.JULY_TICKET.get()));
+        player.getMainHandItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        check(player.getMainHandItem().is(ModItems.JULY_TICKET.get()) && player.getInventory().items.stream().filter(stack -> !stack.isEmpty()).count() == 1, "a ticket gave something");
         helper.succeed();
     }
 

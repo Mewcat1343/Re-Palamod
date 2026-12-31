@@ -113,10 +113,10 @@ public class LegendaryToolTests {
         for (int i = 0; i < 4; i++) infinite.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         player.setShiftKeyDown(false);
         infinite.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        check(player.hasEffect(MobEffects.DAMAGE_BOOST), "no power");
+        check(player.hasEffect(net.mew.repalamod.registry.ModEffects.SULFURIC_PROTECTION.get()), "no power");
         player.removeAllEffects();
         infinite.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        check(!player.hasEffect(MobEffects.DAMAGE_BOOST), "the stone does not rest");
+        check(!player.hasEffect(net.mew.repalamod.registry.ModEffects.SULFURIC_PROTECTION.get()), "the stone does not rest");
         helper.succeed();
     }
 

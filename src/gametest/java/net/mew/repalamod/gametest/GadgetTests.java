@@ -2,6 +2,7 @@ package net.mew.repalamod.gametest;
 
 import net.mew.repalamod.content.gadget.HangGliderItem;
 import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.registry.ModEffects;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,6 +12,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
@@ -80,7 +82,8 @@ public class GadgetTests {
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, CENTER.offset(3, 0, 0));
         use(player, ModItems.RADIO);
         use(player, ModItems.PARALYZING_RADIO);
-        check(zombie.hasEffect(MobEffects.GLOWING) && zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && !player.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "effects");
+        MobEffect paralysis = ModEffects.PARALYSIS.get();
+        check(zombie.hasEffect(paralysis) && zombie.getEffect(paralysis).getDuration() > 5900 && !player.hasEffect(paralysis), "effects");
         use(player, ModItems.INFERNAL_KNOCKER);
         check(zombie.isOnFire() && zombie.getDeltaMovement().horizontalDistance() > 0.3, "not thrown back: " + zombie.getDeltaMovement());
         done(helper);
