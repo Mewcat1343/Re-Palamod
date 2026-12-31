@@ -75,7 +75,7 @@ import java.util.stream.Stream;
 public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
-    private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
+    private static final List<String> SCREENS = wanted("world", "panel_live", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
             "hub_shop", "hub_market", "hub_alone", "hub_faction", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_theme1", "exp_theme2", "exp_theme3");
     private static final List<String> PAGES = wanted("grinder_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
@@ -115,6 +115,7 @@ public final class ScreenPhotos implements IModPlugin {
             if (step == 1 && List.of("glider", "web").contains(name)) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
             if (step == WAIT - 1 && List.of("glider", "web").contains(name)) minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
             if (step == 20 && List.of("blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "grapple", "web", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys").contains(name)) minecraft.setScreen(null);
+            if (name.equals("panel_live")) livePanel(minecraft, step);
             if (step == 20 && name.equals("legend")) minecraft.setScreen(new Tooltips(true));
             if (step == WAIT - 12 && List.of("grapple", "web").contains(name)) minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
             if (step == 20 && name.equals("runes")) minecraft.setScreen(new Tooltips(false));
@@ -764,6 +765,20 @@ public final class ScreenPhotos implements IModPlugin {
     }
 
     /** Three objects with their description, side by side. */
+    /** Switches the corruption on by real clicks in the pause menu, where the game stands still. */
+    private static void livePanel(Minecraft minecraft, int step) {
+        if (step == 2) minecraft.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
+        var screen = minecraft.screen;
+        if (step == 5 || step == 35) {
+            double x = step == 5 ? screen.width - 11 : 41, y = step == 5 ? 50 : 88;
+            boolean taken = net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.ScreenEvent.MouseButtonPressed.Pre(screen, x, y, 0));
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.ScreenEvent.MouseButtonReleased.Pre(screen, x, y, 0));
+            RepalamodMod.LOGGER.info("LIVE click taken {}", taken);
+        }
+        if (step == 34 || step == 47) for (var toggle : net.mew.repalamod.profile.Toggle.values()) if (toggle.isLive())
+            RepalamodMod.LOGGER.info("LIVE {} client {} server {}", toggle.id(), net.mew.repalamod.profile.Profiles.of(minecraft.level).is(toggle), net.mew.repalamod.profile.Profiles.server().is(toggle));
+    }
+
     private static final class Tooltips extends net.minecraft.client.gui.screens.Screen {
         private final ItemStack sword = of(ModItems.ANTIQUE_CHESTPLATE, 1), scroll = net.mew.repalamod.content.contract.ContractItem.of(net.mew.repalamod.content.contract.Contract.TITANE), ring = of(ModItems.KEYRING, 1);
 
