@@ -65,6 +65,11 @@ public final class Jobs {
         return Job.levelOf(experience(player, job));
     }
 
+    /** Nothing more to learn. */
+    public static boolean finished(Player player, Job job) {
+        return experience(player, job) >= Job.total(Job.MAX_LEVEL);
+    }
+
     /** Bonus of a player in percent, 0 when the world has no jobs. */
     public static int bonus(Player player, Job job) {
         return Profiles.server().is(Toggle.JOBS) ? job.bonus(level(player, job)) : 0;

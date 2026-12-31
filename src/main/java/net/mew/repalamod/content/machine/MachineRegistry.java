@@ -31,8 +31,7 @@ public final class MachineRegistry {
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, RepalamodMod.MODID);
 
     public static final RegistryObject<BlockEntityType<TankBlockEntity>> TANK = BLOCK_ENTITIES.register("tank",
-            () -> BlockEntityType.Builder.of(TankBlockEntity::new, Stream.of(ModBlocks.GOLDEN_TANK, ModBlocks.DIAMOND_TANK, ModBlocks.EMERALD_TANK,
-                    ModBlocks.AMETHYST_TANK, ModBlocks.TITANE_TANK, ModBlocks.PALADIUM_TANK, ModBlocks.GREEN_PALADIUM_TANK, ModBlocks.ENDIUM_TANK)
+            () -> BlockEntityType.Builder.of(TankBlockEntity::new, Stream.of(ModBlocks.GOLDEN_TANK, ModBlocks.AMETHYST_TANK, ModBlocks.TITANE_TANK, ModBlocks.PALADIUM_TANK)
                     .map(RegistryObject::get).toArray(Block[]::new)).build(null));
     public static final RegistryObject<BlockEntityType<CobblebreakerBlockEntity>> COBBLEBREAKER = BLOCK_ENTITIES.register("cobblebreaker",
             () -> BlockEntityType.Builder.of(CobblebreakerBlockEntity::new, ModBlocks.COBBLEBREAKER.get()).build(null));
@@ -73,6 +72,7 @@ public final class MachineRegistry {
     public static final RegistryObject<MenuType<CobblebreakerMenu>> COBBLEBREAKER_MENU = MENUS.register("cobblebreaker", () -> IForgeMenuType.create(CobblebreakerMenu::fromNetwork));
     public static final RegistryObject<MenuType<PalamachineMenu>> PALAMACHINE_MENU = MENUS.register("palamachine", () -> IForgeMenuType.create(PalamachineMenu::fromNetwork));
     public static final RegistryObject<MenuType<CrusherMenu>> CRUSHER_MENU = MENUS.register("crusher", () -> IForgeMenuType.create(CrusherMenu::fromNetwork));
+    public static final RegistryObject<MenuType<DrawbridgeMenu>> DRAWBRIDGE_MENU = MENUS.register("drawbridge", () -> IForgeMenuType.create(DrawbridgeMenu::fromNetwork));
 
     public static final RegistryObject<RecipeType<PalamachineRecipe>> PALAMACHINE_RECIPE = RECIPE_TYPES.register("palamachine", () -> RecipeType.simple(RepalamodMod.id("palamachine")));
     public static final RegistryObject<RecipeSerializer<PalamachineRecipe>> PALAMACHINE_SERIALIZER = RECIPE_SERIALIZERS.register("palamachine", PalamachineRecipe.Serializer::new);

@@ -1,8 +1,6 @@
 package net.mew.repalamod.content.treasure;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.gadget.GadgetItem;
-import net.mew.repalamod.content.gadget.Gadgets;
 import net.mew.repalamod.content.lucky.LuckyBlock;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
@@ -33,10 +31,6 @@ public final class Seasons {
     private static final int EASTER_DAYS = 7;
 
     private Seasons() {}
-
-    public static GadgetItem.Action open(String ticket) {
-        return (player, stack) -> Gadgets.open(player, "gameplay/ticket/" + ticket);
-    }
 
     private static boolean easterTime(LocalDate day) {
         return Math.abs(ChronoUnit.DAYS.between(easter(day.getYear()), day)) <= EASTER_DAYS;

@@ -55,17 +55,11 @@ legacyForge {
     maven { name = "Jared's maven"; url = "https://maven.blamejared.com/" }
     maven { name = "ModMaven"; url = "https://modmaven.dev" }
     maven { name = "Illusive Soulworks maven"; url = "https://maven.theillusivec4.top/" }
-    exclusiveContent {
-        forRepository { maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" } }
-        filter { includeGroup "maven.modrinth" }
-    }
 }
 
     dependencies {
     modImplementation "mezz.jei:jei-1.20.1-forge:15.20.0.106"
     modImplementation "top.theillusivec4.curios:curios-forge:5.10.0+1.20.1"
-
-    modCompileOnly "maven.modrinth:6xwxDTgf:oWVWW4Xg" // VanillaBackport 1.2.2, for its spears
 
     testImplementation platform("org.junit:junit-bom:5.10.2")
     testImplementation "org.junit.jupiter:junit-jupiter"

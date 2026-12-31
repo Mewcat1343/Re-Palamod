@@ -122,7 +122,7 @@ public final class Runes {
         List<Component> lines = event.getToolTip();
         int at = Math.min(1, lines.size());
         if (rune == null) {
-            lines.add(at, Component.translatable("rune.repalamod.empty").withStyle(ChatFormatting.DARK_GRAY));
+            lines.add(at, Component.translatable("rune.repalamod.empty").withStyle(ChatFormatting.YELLOW));
             return;
         }
         lines.addAll(at, lines(rune));

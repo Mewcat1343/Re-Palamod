@@ -53,7 +53,7 @@ public final class ModTabs {
             ModBlocks.PALADIUM_SET.slab(), ModBlocks.GREEN_PALADIUM_SET.block(), ModBlocks.GREEN_PALADIUM_SET.stairs(), ModBlocks.GREEN_PALADIUM_SET.slab(),
             ModBlocks.ENDIUM_SET.block(), ModBlocks.ENDIUM_SET.stairs(), ModBlocks.ENDIUM_SET.slab(), ModBlocks.FINDIUM_SET.block(),
             ModBlocks.FINDIUM_SET.stairs(), ModBlocks.FINDIUM_SET.slab(), ModBlocks.TRIXIUM_BLOCK, ModBlocks.CORRUPTED_BLOCK, ModBlocks.CAVEBLOCK,
-            ModBlocks.ENDIUM_CAVE_BLOCK, ModBlocks.PAVE,
+            ModBlocks.ENDIUM_CAVE_BLOCK,
             // Parts
             ModItems.COPPER_STICK, ModItems.IRON_STICK, ModItems.GOLDEN_STICK, ModItems.AMETHYST_STICK, ModItems.TITANE_STICK, ModItems.PALADIUM_STICK,
             ModItems.GREEN_PALADIUM_STICK, ModItems.ENDIUM_STICK, ModItems.DIAMOND_STRING, ModItems.SOCKET, ModItems.GOLD_MIXED_COAL, ModItems.AMETHYST_COAL,
@@ -75,8 +75,8 @@ public final class ModTabs {
             ModBlocks.PALAMACHINE, ModBlocks.COBBLEBREAKER, ModItems.AMETHYST_COBBLEBREAKER_UPGRADE, ModItems.TITANE_COBBLEBREAKER_UPGRADE,
             ModItems.PALADIUM_COBBLEBREAKER_UPGRADE, ModBlocks.CRUSHER, ModBlocks.AMETHYST_ANVIL, ModBlocks.TITANE_ANVIL, ModBlocks.PALADIUM_ANVIL,
             ModBlocks.PALADIUM_HOPPER, ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST,
-            ModBlocks.ENDIUM_CHEST, ModBlocks.GOLDEN_TANK, ModBlocks.DIAMOND_TANK, ModBlocks.EMERALD_TANK, ModBlocks.AMETHYST_TANK, ModBlocks.TITANE_TANK,
-            ModBlocks.PALADIUM_TANK, ModBlocks.GREEN_PALADIUM_TANK, ModBlocks.ENDIUM_TANK, ModBlocks.MYSTICAL_BOOKSHELF, ModBlocks.ELEVATOR,
+            ModBlocks.ENDIUM_CHEST, ModBlocks.GOLDEN_TANK, ModBlocks.AMETHYST_TANK, ModBlocks.TITANE_TANK,
+            ModBlocks.PALADIUM_TANK, ModBlocks.MYSTICAL_BOOKSHELF, ModBlocks.ELEVATOR,
             ModBlocks.BROKEN_SPAWNER, ModBlocks.AMETHYST_SPAWNER, ModBlocks.TITANE_SPAWNER, ModBlocks.PALADIUM_SPAWNER, ModBlocks.ENDIUM_SPAWNER,
             // Tools and weapons, one metal after the other
             ModItems.AMETHYST_SWORD, ModItems.AMETHYST_BROADSWORD, ModItems.AMETHYST_FASTSWORD, ModItems.AMETHYST_PICKAXE, ModItems.AMETHYST_AXE,

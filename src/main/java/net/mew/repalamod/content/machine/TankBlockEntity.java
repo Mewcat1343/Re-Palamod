@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class TankBlockEntity extends BlockEntity {
     /** Also named in the loot tables of the tanks, which copy it to the item. */
-    private static final String FLUID = "Fluid";
+    static final String FLUID = "Fluid";
 
     private final FluidTank tank;
     private LazyOptional<IFluidHandler> handler;

@@ -35,12 +35,3 @@ description="Recreation of Paladium, built to let players play as they want."
     versionRange="[15,)"
     ordering="NONE"
     side="CLIENT"
-
-
-# the endium spear only exists with it
-[[dependencies.repalamod]]
-    modId="vanillabackport"
-    mandatory=false
-    versionRange="[1.2,)"
-    ordering="AFTER"
-    side="BOTH"

@@ -55,7 +55,7 @@ public final class DetailsClient {
         if (details.isEmpty()) return;
         at = Math.min(at, lines.size());
         if (!held) {
-            lines.add(at, Component.translatable("tooltip.repalamod.details", Component.literal("[").append(keyName()).append("]").withStyle(ChatFormatting.RED)).withStyle(ChatFormatting.DARK_GRAY));
+            lines.add(at, Component.translatable("tooltip.repalamod.details", Component.literal("[").append(keyName()).append("]").withStyle(ChatFormatting.RED)).withStyle(ChatFormatting.YELLOW));
             return;
         }
         List<Component> shown = new ArrayList<>();

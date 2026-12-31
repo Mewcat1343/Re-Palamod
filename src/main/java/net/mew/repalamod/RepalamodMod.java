@@ -9,6 +9,7 @@ import net.mew.repalamod.content.furnace.PalafurnaceRegistry;
 import net.mew.repalamod.content.grinder.GrinderRegistry;
 import net.mew.repalamod.content.armor.Jetpacks;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork;
+import net.mew.repalamod.content.gadget.Radios;
 import net.mew.repalamod.content.hub.Hub;
 import net.mew.repalamod.content.lucky.LuckyOpenings;
 import net.mew.repalamod.content.job.Jobs;
@@ -22,6 +23,7 @@ import net.mew.repalamod.registry.ModItems;
 import net.mew.repalamod.registry.ModSounds;
 import net.mew.repalamod.registry.ModTabs;
 import net.mew.repalamod.profile.Profiles;
+import net.mew.repalamod.registry.ModEffects;
 import net.mew.repalamod.worldgen.ProfileRatePlacement;
 import net.mew.repalamod.worldgen.StructureFeature;
 import net.mew.repalamod.worldgen.Treasure;
@@ -119,7 +121,7 @@ public class RepalamodMod {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
         DecorBlocks.load();
-        for (DeferredRegister<?> register : List.of(ModSounds.SOUNDS, ModBlocks.BLOCKS, ModBlocks.BLOCK_ITEMS, ModItems.ITEMS,
+        for (DeferredRegister<?> register : List.of(ModSounds.SOUNDS, ModEffects.EFFECTS, ModBlocks.BLOCKS, ModBlocks.BLOCK_ITEMS, ModItems.ITEMS,
                 ModTabs.TABS, ModFluids.FLUID_TYPES, ModFluids.FLUIDS, ModEntities.ENTITIES, StructureFeature.FEATURES, ProfileRatePlacement.TYPES, Treasure.TYPES,
                 BackpackMenuTypes.MENUS, PalafurnaceRegistry.BLOCK_ENTITIES, PalafurnaceRegistry.MENUS,
                 MachineRegistry.BLOCK_ENTITIES, MachineRegistry.MENUS, MachineRegistry.RECIPE_TYPES, MachineRegistry.RECIPE_SERIALIZERS,
@@ -127,8 +129,6 @@ public class RepalamodMod {
                 ModLootModifiers.LOOT_MODIFIERS)) {
             register.register(bus);
         }
-
-        if (ModList.get().isLoaded("vanillabackport")) net.mew.repalamod.compat.vanillabackport.VanillaBackportCompat.register(bus);
 
         Profiles.registerPacket();
         Jobs.registerPacket();
@@ -138,6 +138,7 @@ public class RepalamodMod {
             if (sent.get().getDirection().getReceptionSide().isClient()) sent.get().enqueueWork(() -> Corruption.onLevel.accept(message.level()));
             sent.get().setPacketHandled(true);
         });
+        Radios.registerPackets();
         Hub.registerPackets();
         LuckyOpenings.registerPackets();
 

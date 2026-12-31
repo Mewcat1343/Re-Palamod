@@ -1,10 +1,14 @@
 package net.mew.repalamod.client.grinder;
 
+import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.content.grinder.GrinderBlock;
 import net.mew.repalamod.content.grinder.GrinderStructure;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -28,14 +32,17 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
+import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -52,7 +59,20 @@ public final class GrinderBlueprint {
     private static Direction front = Direction.NORTH;
     private static ResourceKey<Level> world;
 
+    /** Puts the ghost away, in hand or set down. */
+    public static final KeyMapping KEY = new KeyMapping("key.repalamod.blueprint", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.repalamod");
+
     private GrinderBlueprint() {}
+
+    /** What can be done now, for the panel above the hotbar. */
+    public static List<Component> hints() {
+        if (!active()) return List.of();
+        Minecraft minecraft = Minecraft.getInstance();
+        Component key = Component.literal("[").append(KEY.getTranslatedKeyMessage()).append("]").withStyle(ChatFormatting.RED);
+        Component off = Component.translatable("hud.repalamod.blueprint.off", key);
+        if (!held) return minecraft.level != null && minecraft.level.dimension() == world ? List.of(off) : List.of();
+        return List.of(Component.translatable("hud.repalamod.blueprint.set", Component.literal("[").append(minecraft.options.keyUse.getTranslatedKeyMessage()).append("]").withStyle(ChatFormatting.GREEN)), off);
+    }
 
     public static boolean active() {
         return held || grinder != null;
@@ -65,7 +85,7 @@ public final class GrinderBlueprint {
         held = show;
         Minecraft minecraft = Minecraft.getInstance();
         minecraft.setScreen(null);
-        if (minecraft.player != null) minecraft.player.displayClientMessage(Component.translatable(show ? "message.repalamod.blueprint.hold" : "message.repalamod.blueprint.off"), true);
+        if (minecraft.player != null && !show) minecraft.player.displayClientMessage(Component.translatable("message.repalamod.blueprint.off"), true);
     }
 
     /** Around a grinder which is already there. */
@@ -115,6 +135,11 @@ public final class GrinderBlueprint {
     public static void onTick(TickEvent.ClientTickEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (event.phase != TickEvent.Phase.END || !active()) return;
+        while (KEY.consumeClick()) {
+            clear();
+            if (minecraft.player != null) minecraft.player.displayClientMessage(Component.translatable("message.repalamod.blueprint.off"), true);
+            return;
+        }
         if (minecraft.level == null || minecraft.player == null) {
             clear();
         } else if (grinder != null && minecraft.level.dimension() == world && minecraft.level.getBlockState(grinder).getBlock() instanceof GrinderBlock && GrinderStructure.isValid(minecraft.level, grinder)) {
@@ -183,6 +208,11 @@ public final class GrinderBlueprint {
     @Mod.EventBusSubscriber(modid = RepalamodMod.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
     static final class Setup {
         private Setup() {}
+
+        @SubscribeEvent
+        public static void onKeys(RegisterKeyMappingsEvent event) {
+            event.register(KEY);
+        }
 
         @SubscribeEvent
         public static void onOverlays(RegisterGuiOverlaysEvent event) {

@@ -1,8 +1,15 @@
 package net.mew.repalamod.content.stone;
 
-import net.mew.repalamod.content.consumable.XpBoost;
+import org.jetbrains.annotations.Nullable;
+import java.util.Arrays;
+import java.util.Collections;
+import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.RealRest;
+import net.mew.repalamod.content.job.Job;
+import net.mew.repalamod.content.job.Jobs;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
+import net.mew.repalamod.registry.ModEffects;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -16,99 +23,123 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
-import java.util.Optional;
 
-/** Never wears out, but needs a long rest between two uses. */
+/** Never wears out, but rests a day between two uses, by the clock of the real world. */
 public class LegendaryStoneItem extends Item {
     public enum Power {
-        /** Weakens and slows the monsters around. */
-        CHAOS(180) {
+        /** Mixes the inventories of the players around. */
+        CHAOS {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
-                List<LivingEntity> targets = player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(12.0D), Enemy.class::isInstance);
-                for (LivingEntity target : targets) {
-                    target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300, 1), player);
-                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 2), player);
+                List<Player> targets = player.level().getEntitiesOfClass(Player.class, player.getBoundingBox().inflate(10.0D),
+                        other -> other != player && !other.isSpectator() && !other.isCreative() && player.canHarmPlayer(other));
+                for (Player target : targets) {
+                    Collections.shuffle(target.getInventory().items, new java.util.Random(player.getRandom().nextLong()));
+                    target.getInventory().setChanged();
+                    target.containerMenu.broadcastChanges();
+                    target.displayClientMessage(Component.translatable("message.repalamod.stone.chaos.victim", player.getDisplayName()).withStyle(ChatFormatting.RED), false);
                 }
-                return !targets.isEmpty();
+                return !targets.isEmpty() || refuse(player, "chaos");
             }
         },
-        FORTUNE(600) {
+        /** From 2 to 25 blocks of one ore, from coal to paladium. */
+        FORTUNE {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
-                return effect(player, MobEffects.LUCK, 300, 2);
-            }
-        },
-        /** Back to the bed or respawn anchor, in the dimension where it is. */
-        TELEPORTATION(600) {
-            @Override
-            boolean use(ServerPlayer player, ItemStack stack) {
-                BlockPos bed = player.getRespawnPosition();
-                ServerLevel level = player.server.getLevel(player.getRespawnDimension());
-                if (bed == null || level == null) return refuse(player);
-                Optional<Vec3> place = Player.findRespawnPositionAndUseSpawnBlock(level, bed, player.getRespawnAngle(), player.isRespawnForced(), true);
-                if (place.isEmpty()) return refuse(player);
-                player.stopRiding();
-                player.teleportTo(level, place.get().x, place.get().y, place.get().z, player.getYRot(), player.getXRot());
-                player.resetFallDistance();
+                List<Item> blocks = List.of(Items.COAL_BLOCK, Items.IRON_BLOCK, Items.GOLD_BLOCK, Items.DIAMOND_BLOCK, item("amethyst_block"), item("titane_block"), item("paladium_block"));
+                ItemStack found = new ItemStack(blocks.get(Math.min(player.getRandom().nextInt(100) / 15, blocks.size() - 1)), 2 + player.getRandom().nextInt(24));
+                player.sendSystemMessage(Component.translatable("message.repalamod.stone.fortune", found.getCount(), found.getHoverName()).withStyle(ChatFormatting.GOLD));
+                if (!player.getInventory().add(found)) player.drop(found, false);
                 return true;
             }
 
-            private boolean refuse(ServerPlayer player) {
-                player.displayClientMessage(Component.translatable("block.minecraft.spawn.not_valid"), true);
-                return false;
+            private static Item item(String id) {
+                return ForgeRegistries.ITEMS.getValue(RepalamodMod.id(id));
             }
         },
-        JOBS(1200) {
+        /** Somewhere in the world, on dry land. From a world with a roof, somewhere in the first one. */
+        TELEPORTATION {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
-                if (XpBoost.factor(player) > 1) return false;
-                XpBoost.give(player, 2, 5);
+                ServerLevel level = player.serverLevel().dimensionType().hasCeiling() ? player.server.overworld() : player.serverLevel();
+                ChunkGenerator generator = level.getChunkSource().getGenerator();
+                for (int attempt = 0; attempt < 40; attempt++) {
+                    int x = player.getRandom().nextInt(2 * FAR) - FAR, z = player.getRandom().nextInt(2 * FAR) - FAR;
+                    if (!level.getWorldBorder().isWithinBounds(x, z)) continue;
+                    // the shape of the land is known before the chunk is made
+                    int ground = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState());
+                    if (ground <= Math.max(level.getMinBuildHeight() + 1, level == player.server.overworld() ? level.getSeaLevel() : 0)) continue;
+                    level.getChunk(x >> 4, z >> 4);
+                    BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z);
+                    if (top.getY() <= level.getMinBuildHeight() || !level.getFluidState(top.below()).isEmpty()) continue;
+                    player.stopRiding();
+                    player.teleportTo(level, x + 0.5D, top.getY(), z + 0.5D, player.getYRot(), player.getXRot());
+                    player.resetFallDistance();
+                    return true;
+                }
+                return refuse(player, "teleportation");
+            }
+        },
+        /** Much experience in one job. */
+        JOBS {
+            @Override
+            boolean use(ServerPlayer player, ItemStack stack) {
+                if (!Profiles.server().is(Toggle.JOBS)) {
+                    player.giveExperiencePoints(1000);
+                    return true;
+                }
+                List<Job> open = Arrays.stream(Job.values()).filter(job -> !Jobs.finished(player, job)).toList();
+                if (open.isEmpty()) return refuse(player, "jobs");
+                Jobs.give(player, open.get(player.getRandom().nextInt(open.size())), JOB_XP);
                 return true;
             }
         },
-        POWER(300) {
+        /** Sulfuric water does nothing. */
+        POWER {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
-                return effect(player, MobEffects.DAMAGE_BOOST, 30, 1);
+                return effect(player, ModEffects.SULFURIC_PROTECTION.get(), 300, 0);
             }
         },
-        INVISIBILITY(300) {
+        /** With the armour and what is held. */
+        INVISIBILITY {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
-                return effect(player, MobEffects.INVISIBILITY, 60, 0);
+                return effect(player, MobEffects.INVISIBILITY, 600, 0) | effect(player, ModEffects.TRUE_INVISIBILITY.get(), 600, 0);
             }
         },
         /** Night belongs to the player. */
-        HALLOWEEN(300) {
+        HALLOWEEN {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
                 return effect(player, MobEffects.NIGHT_VISION, 60, 0) | effect(player, MobEffects.INVISIBILITY, 30, 0);
             }
         },
-        SHATTERED(300) {
+        SHATTERED {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
                 return effect(player, MobEffects.NIGHT_VISION, 30, 0) | effect(player, MobEffects.INVISIBILITY, 10, 0);
             }
         },
-        CHRISTMAS(300) {
+        CHRISTMAS {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
                 return effect(player, MobEffects.REGENERATION, 10, 1) | effect(player, MobEffects.ABSORPTION, 60, 1);
             }
         },
         /** The strongest, for three hearts of the player. Refuses to kill. */
-        CORRUPTED(240) {
+        CORRUPTED {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
                 if (player.getHealth() <= 6.0F) return false;
@@ -117,7 +148,7 @@ public class LegendaryStoneItem extends Item {
             }
         },
         /** Becomes one of the others. */
-        RANDOM(0) {
+        RANDOM {
             @Override
             boolean use(ServerPlayer player, ItemStack stack) {
                 List<Item> stones = List.of(ModItems.LEGENDARY_STONE_OF_CHAOS.get(), ModItems.LEGENDARY_STONE_OF_FORTUNE.get(), ModItems.LEGENDARY_STONE_OF_TELEPORTATION.get(),
@@ -129,16 +160,41 @@ public class LegendaryStoneItem extends Item {
             }
         };
 
-        final int cooldownSeconds;
-
-        Power(int cooldownSeconds) {
-            this.cooldownSeconds = cooldownSeconds;
-        }
+        private static final int FAR = 25_000, JOB_XP = 5000;
 
         abstract boolean use(ServerPlayer player, ItemStack stack);
 
         static boolean effect(ServerPlayer player, MobEffect effect, int seconds, int amplifier) {
             return player.addEffect(new MobEffectInstance(effect, seconds * 20, amplifier));
+        }
+
+        static boolean refuse(ServerPlayer player, String why) {
+            player.displayClientMessage(Component.translatable("message.repalamod.stone." + why + ".none").withStyle(ChatFormatting.RED), true);
+            return false;
+        }
+
+        /** Milliseconds left, on the item or on the player: another stone of the same kind does not help. */
+        long rest(Player player, ItemStack stack) {
+            return this == RANDOM ? 0 : RealRest.left(player, stack, "stone_" + name(), RealRest.DAY);
+        }
+
+        /** Uses the power, unless it rests. */
+        boolean start(ServerPlayer player, ItemStack stack) {
+            long rest = rest(player, stack);
+            if (rest > 0) {
+                player.displayClientMessage(Component.translatable("message.repalamod.stone.rest", RealRest.text(rest)).withStyle(ChatFormatting.RED), true);
+                return false;
+            }
+            if (!use(player, stack)) return false;
+            if (this != RANDOM) RealRest.start(player, stack, "stone_" + name(), RealRest.DAY);
+            player.level().playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.4F);
+            return true;
+        }
+
+        /** Of the stack only: the tooltip has no player. */
+        Component state(ItemStack stack) {
+            long rest = RealRest.left(stack, "stone_" + name(), RealRest.DAY);
+            return rest > 0 ? Component.translatable("tooltip.repalamod.stone.rest", RealRest.text(rest)).withStyle(ChatFormatting.RED) : Component.translatable("tooltip.repalamod.stone.ready").withStyle(ChatFormatting.GREEN);
         }
     }
 
@@ -157,9 +213,12 @@ public class LegendaryStoneItem extends Item {
             return InteractionResultHolder.fail(stack);
         }
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResultHolder.success(stack);
-        if (!power.use(serverPlayer, stack)) return InteractionResultHolder.fail(stack);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.4F);
-        if (power.cooldownSeconds > 0) player.getCooldowns().addCooldown(this, power.cooldownSeconds * 20);
+        if (!power.start(serverPlayer, stack)) return InteractionResultHolder.fail(stack);
         return InteractionResultHolder.consume(player.getItemInHand(hand));
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+        if (power != Power.RANDOM) lines.add(power.state(stack));
     }
 }

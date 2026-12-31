@@ -27,6 +27,7 @@ import net.mew.repalamod.content.armor.JetpackItem;
 import net.mew.repalamod.content.armor.LegendaryArmorItem;
 import net.mew.repalamod.content.armor.PrototypeArmorItem;
 import net.mew.repalamod.content.compass.MetalCompassItem;
+import net.mew.repalamod.content.consumable.CandyItem;
 import net.mew.repalamod.content.gadget.HangGliderItem;
 import net.mew.repalamod.content.portal.PortalKeyItem;
 import net.mew.repalamod.content.stone.InfiniteGauntletItem;
@@ -45,6 +46,7 @@ import net.mew.repalamod.content.modifier.ModifiableExcavatorItem;
 import net.mew.repalamod.content.modifier.ModifiableHammerItem;
 import net.mew.repalamod.content.corruption.Corruption;
 import net.mew.repalamod.content.contract.ContractItem;
+import net.mew.repalamod.content.gadget.Radios;
 import net.mew.repalamod.content.rune.RuneItem;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.content.job.Job;
@@ -64,7 +66,6 @@ import net.mew.repalamod.content.treasure.MagicalToolItem;
 import net.mew.repalamod.content.treasure.ModeratorStickItem;
 import net.mew.repalamod.content.treasure.PlayerSaddleItem;
 import net.mew.repalamod.content.treasure.PollenItem;
-import net.mew.repalamod.content.treasure.Seasons;
 import net.mew.repalamod.content.wand.BuilderWandItem;
 import net.mew.repalamod.content.wither.WitherGemItem;
 import net.mew.repalamod.content.wither.WitherKind;
@@ -445,7 +446,7 @@ public final class ModItems {
     // --- Explosives ----------------------------------------------------------------------------------------------------
     public static final RegistryObject<Item> DYNAMITE = dynamite("dynamite", COMMON, 2, 0);
     public static final RegistryObject<Item> BIG_DYNAMITE = dynamite("big_dynamite", UNCOMMON, 4, 1.5);
-    public static final RegistryObject<Item> ENDIUM_DYNAMITE = dynamite("endium_dynamite", RARE, 40, 0);
+    public static final RegistryObject<Item> ENDIUM_DYNAMITE = dynamite("endium_dynamite", RARE, 15, 0);
     public static final RegistryObject<Item> NINJA_DYNAMITE = dynamite("ninja_dynamite", UNCOMMON, 2, 0);
     public static final RegistryObject<Item> AMETHYST_DYNAMITE = dynamite("amethyst_dynamite", COMMON, 2.5F, 0);
     public static final RegistryObject<Item> TITANE_DYNAMITE = dynamite("titane_dynamite", COMMON, 3, 0);
@@ -502,17 +503,17 @@ public final class ModItems {
                 player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 3600));
             });
     public static final RegistryObject<Item> X10_XP_POTION = drink("x10_xp_potion", EPIC, 1, player -> XpBoost.give(player, 10, 2));
-    public static final RegistryObject<Item> BLUE_CANDY = snack("blue_candy", RARE, 2, () -> new MobEffectInstance(MobEffects.WATER_BREATHING, 600));
-    public static final RegistryObject<Item> GREEN_CANDY = snack("green_candy", RARE, 2, () -> new MobEffectInstance(MobEffects.JUMP, 600));
-    public static final RegistryObject<Item> PURPLE_CANDY = snack("purple_candy", RARE, 2, () -> new MobEffectInstance(MobEffects.NIGHT_VISION, 600));
-    public static final RegistryObject<Item> YELLOW_CANDY = snack("yellow_candy", RARE, 2, () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600));
-    public static final RegistryObject<Item> RAINBOW_CANDY = snack("rainbow_candy", RARE, 2, () -> new MobEffectInstance(MobEffects.REGENERATION, 200));
+    public static final RegistryObject<Item> BLUE_CANDY = candy("blue_candy", () -> List.of(Job.HUNTER));
+    public static final RegistryObject<Item> GREEN_CANDY = candy("green_candy", () -> List.of(Job.ALCHEMIST));
+    public static final RegistryObject<Item> PURPLE_CANDY = candy("purple_candy", () -> List.of(Job.MINER));
+    public static final RegistryObject<Item> YELLOW_CANDY = candy("yellow_candy", () -> List.of(Job.FARMER));
+    public static final RegistryObject<Item> RAINBOW_CANDY = candy("rainbow_candy", () -> List.of(Job.values()));
     public static final RegistryObject<Item> MINER_XP_BOTTLE = jobBottle("miner_xp_bottle", () -> Job.MINER);
     public static final RegistryObject<Item> FARMER_XP_BOTTLE = jobBottle("farmer_xp_bottle", () -> Job.FARMER);
     public static final RegistryObject<Item> HUNTER_XP_BOTTLE = jobBottle("hunter_xp_bottle", () -> Job.HUNTER);
     public static final RegistryObject<Item> ALCHEMIST_XP_BOTTLE = jobBottle("alchemist_xp_bottle", () -> Job.ALCHEMIST);
     public static final RegistryObject<Item> SPEED_APPLE = food("speed_apple", UNCOMMON, 8, 3.3F);
-    public static final RegistryObject<Item> CANDY = snack("candy", EPIC, 2, () -> new MobEffectInstance(MobEffects.ABSORPTION, 600));
+    public static final RegistryObject<Item> CANDY = register("candy", () -> new CandyItem.Wrapped(new Item.Properties().rarity(EPIC)));
     public static final RegistryObject<Item> PREMIUM_XP_BOTTLE = drink("premium_xp_bottle", RARE, 16, player -> {
         if (Profiles.server().is(Toggle.JOBS)) for (Job job : Job.values()) Jobs.give(player, job, 200);
         else player.giveExperiencePoints(800);
@@ -553,20 +554,20 @@ public final class ModItems {
     public static final RegistryObject<Item> TITANE_KEY = item("titane_key");
     public static final RegistryObject<Item> PALADIUM_KEY = item("paladium_key", UNCOMMON);
     public static final RegistryObject<Item> ENDIUM_KEY = item("endium_key", RARE);
-    public static final RegistryObject<Item> CORRUPTED_TICKET = gadget("corrupted_ticket", RARE, 16, 10, true, Seasons.open("corrupted"));
+    public static final RegistryObject<Item> CORRUPTED_TICKET = item("corrupted_ticket", RARE);
     public static final RegistryObject<Item> GIFT = gadget("gift", RARE, 16, 10, true, Gadgets::openGift);
     public static final RegistryObject<Item> MANELIOS_KEY = register("manelios_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16), BossKind.MANELIOS));
     public static final RegistryObject<Item> NIMBRIA_KEY = register("nimbria_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16), BossKind.NIMBRIA));
     public static final RegistryObject<Item> TALIKUS_KEY = register("talikus_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16), BossKind.TALIKUS));
     public static final RegistryObject<Item> VITALYS_KEY = register("vitalys_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16), BossKind.VITALYS));
     public static final RegistryObject<Item> VORAGOS_KEY = register("voragos_key", () -> new BossKeyItem(new Item.Properties().rarity(EPIC).stacksTo(16), BossKind.VORAGOS));
-    public static final RegistryObject<Item> MARCH_TICKET = gadget("march_ticket", RARE, 16, 10, true, Seasons.open("march"));
-    public static final RegistryObject<Item> MAY_TICKET = gadget("may_ticket", RARE, 16, 10, true, Seasons.open("may"));
-    public static final RegistryObject<Item> SEPTEMBER_TICKET = gadget("september_ticket", RARE, 16, 10, true, Seasons.open("september"));
-    public static final RegistryObject<Item> AUGUST_TICKET = gadget("august_ticket", RARE, 16, 10, true, Seasons.open("august"));
-    public static final RegistryObject<Item> JULY_TICKET = gadget("july_ticket", RARE, 16, 10, true, Seasons.open("july"));
-    public static final RegistryObject<Item> EASTER_TICKET = gadget("easter_ticket", RARE, 16, 10, true, Seasons.open("easter"));
-    public static final RegistryObject<Item> JUNE_TICKET = gadget("june_ticket", RARE, 16, 10, true, Seasons.open("june"));
+    public static final RegistryObject<Item> MARCH_TICKET = item("march_ticket", RARE);
+    public static final RegistryObject<Item> MAY_TICKET = item("may_ticket", RARE);
+    public static final RegistryObject<Item> SEPTEMBER_TICKET = item("september_ticket", RARE);
+    public static final RegistryObject<Item> AUGUST_TICKET = item("august_ticket", RARE);
+    public static final RegistryObject<Item> JULY_TICKET = item("july_ticket", RARE);
+    public static final RegistryObject<Item> EASTER_TICKET = item("easter_ticket", RARE);
+    public static final RegistryObject<Item> JUNE_TICKET = item("june_ticket", RARE);
     public static final RegistryObject<Item> MOON_PIECE = gadget("moon_piece", RARE, 16, 100, true, Gadgets::feelTheMoon);
 
     // --- Legendary stones and voidstones -------------------------------------------------------------------------------
@@ -611,9 +612,9 @@ public final class ModItems {
     public static final RegistryObject<Item> AMETHYST_COBBLEBREAKER_UPGRADE = item("amethyst_cobblebreaker_upgrade", UNCOMMON, 1);
     public static final RegistryObject<Item> TITANE_COBBLEBREAKER_UPGRADE = item("titane_cobblebreaker_upgrade", UNCOMMON, 1);
     public static final RegistryObject<Item> PALADIUM_COBBLEBREAKER_UPGRADE = item("paladium_cobblebreaker_upgrade", RARE, 1);
-    public static final RegistryObject<Item> RADIO = gadget("radio", UNCOMMON, 1, 400, false, FieldGadgets::listen);
-    public static final RegistryObject<Item> PARALYZING_RADIO = gadget("paralyzing_radio", RARE, 1, 900, false, FieldGadgets::paralyse);
-    public static final RegistryObject<Item> ADMIN_RADIO = gadget("admin_radio", EPIC, 1, 20, false, FieldGadgets::paralyseWidely);
+    public static final RegistryObject<Item> RADIO = gadget("radio", UNCOMMON, 1, 200, false, Radios::listen);
+    public static final RegistryObject<Item> PARALYZING_RADIO = gadget("paralyzing_radio", RARE, 1, 12000, false, Radios::paralyse);
+    public static final RegistryObject<Item> ADMIN_RADIO = gadget("admin_radio", EPIC, 1, 0, false, Radios::choose);
     public static final RegistryObject<Item> VOLLEY_BALL = gadget("volley_ball", COMMON, 16, 10, true, (player, stack) -> {
         VolleyBallEntity ball = new VolleyBallEntity(player.level(), player);
         ball.shootFromRotation(player, player.getXRot(), player.getYRot(), -10.0F, 0.8F, 0.5F);
@@ -772,6 +773,10 @@ public final class ModItems {
     private static RegistryObject<Item> snack(String id, Rarity rarity, int nutrition, Supplier<MobEffectInstance> effect) {
         return register(id, () -> new Item(new Item.Properties().rarity(rarity).food(new FoodProperties.Builder()
                 .nutrition(nutrition).saturationMod(0.3F).alwaysEat().fast().effect(effect, 1.0F).build())));
+    }
+
+    private static RegistryObject<Item> candy(String id, Supplier<List<Job>> jobs) {
+        return register(id, () -> new CandyItem(new Item.Properties().rarity(RARE), jobs));
     }
 
     private static RegistryObject<Item> drink(String id, Rarity rarity, int stackSize, Consumer<ServerPlayer> onDrunk) {

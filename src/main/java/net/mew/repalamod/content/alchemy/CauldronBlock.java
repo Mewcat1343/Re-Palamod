@@ -5,6 +5,7 @@ import net.mew.repalamod.content.contract.Contract;
 import net.mew.repalamod.content.contract.Contracts;
 import net.mew.repalamod.content.job.Job;
 import net.mew.repalamod.content.job.Jobs;
+import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.content.milestone.Milestones;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
@@ -13,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -29,6 +31,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.items.ItemHandlerHelper;
@@ -125,6 +129,15 @@ public class CauldronBlock extends Block implements EntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CauldronEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide || type != MachineRegistry.CAULDRON.get()) return null;
+        return (world, pos, blockState, entity) -> {
+            if (world.getGameTime() % 10 == 0) Pollens.collect((ServerLevel) world, pos, (CauldronEntity) entity);
+        };
     }
 
     @Override

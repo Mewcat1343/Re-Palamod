@@ -207,17 +207,13 @@ public final class ModBlocks {
     public static final RegistryObject<Block> AMETHYST_SPIKE = spike("amethyst_spike", COMMON, 3.5F);
     public static final RegistryObject<Block> TITANE_SPIKE = spike("titane_spike", UNCOMMON, 4);
     public static final RegistryObject<Block> PALADIUM_SPIKE = spike("paladium_spike", UNCOMMON, 5);
-    public static final RegistryObject<Block> SLIMEPAD = register("slimepad", COMMON, () -> new SlimepadBlock(Properties.of().mapColor(MapColor.GRASS).sound(SoundType.SLIME_BLOCK).strength(0.5F).noOcclusion()));
+    public static final RegistryObject<Block> SLIMEPAD = register("slimepad", COMMON, () -> new SlimepadBlock(Properties.of().mapColor(MapColor.GRASS).sound(SoundType.SLIME_BLOCK).strength(0.5F).noOcclusion().noCollission()));
 
     // --- Tanks and spawners --------------------------------------------------------------------------------------------
-    public static final RegistryObject<Block> GOLDEN_TANK = tank("golden_tank", COMMON, 8);
-    public static final RegistryObject<Block> DIAMOND_TANK = tank("diamond_tank", COMMON, 24);
-    public static final RegistryObject<Block> AMETHYST_TANK = tank("amethyst_tank", COMMON, 32);
-    public static final RegistryObject<Block> TITANE_TANK = tank("titane_tank", UNCOMMON, 48);
-    public static final RegistryObject<Block> PALADIUM_TANK = tank("paladium_tank", UNCOMMON, 64);
-    public static final RegistryObject<Block> EMERALD_TANK = tank("emerald_tank", COMMON, 16);
-    public static final RegistryObject<Block> GREEN_PALADIUM_TANK = tank("green_paladium_tank", RARE, 96);
-    public static final RegistryObject<Block> ENDIUM_TANK = tank("endium_tank", RARE, 128);
+    public static final RegistryObject<Block> GOLDEN_TANK = tank("golden_tank", COMMON, 35);
+    public static final RegistryObject<Block> AMETHYST_TANK = tank("amethyst_tank", COMMON, 60);
+    public static final RegistryObject<Block> TITANE_TANK = tank("titane_tank", UNCOMMON, 95);
+    public static final RegistryObject<Block> PALADIUM_TANK = tank("paladium_tank", UNCOMMON, 135);
     public static final RegistryObject<Block> BROKEN_SPAWNER = register("broken_spawner", UNCOMMON, () -> new Block(solid(SoundType.METAL, 5, 10).noOcclusion()));
     public static final RegistryObject<Block> AMETHYST_SPAWNER = spawner("amethyst_spawner", UNCOMMON, 200, 800);
     public static final RegistryObject<Block> TITANE_SPAWNER = spawner("titane_spawner", UNCOMMON, 160, 600);
@@ -258,7 +254,6 @@ public final class ModBlocks {
     public static final RegistryObject<Block> CORRUPTED_BLOCK = handBlock("corrupted_block", UNCOMMON, SoundType.SHROOMLIGHT, 1, 1);
     public static final RegistryObject<Block> ENDIUM_CAVE_BLOCK = block("endium_cave_block", RARE, SoundType.METAL, 5, 15);
     public static final RegistryObject<Block> GUARDIAN_BOX_FRAME = block("guardian_box_frame", COMMON, SoundType.NETHERRACK, 2, 6);
-    public static final RegistryObject<Block> PAVE = block("pave", COMMON, SoundType.STONE, 1, 10);
     public static final RegistryObject<Block> GUARDIAN_BOX_BLOCK = register("guardian_box_block", COMMON, () -> new FacingBlock(solid(SoundType.NETHER_ORE, 2.25F, 6.5F)));
 
     // --- Dungeons ------------------------------------------------------------------------------------------------------

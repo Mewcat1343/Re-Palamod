@@ -2,9 +2,11 @@ package net.mew.repalamod.content.gadget;
 
 import net.mew.repalamod.content.faction.FactionEvents;
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.material.ModArmorMaterial;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModItems;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -22,12 +24,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
@@ -83,30 +87,8 @@ public final class FieldGadgets {
         return true;
     }
 
-    /** Shows the monsters through the walls. */
-    public static boolean listen(ServerPlayer player, ItemStack stack) {
-        return afflict(player, 32.0D, Enemy.class::isInstance, SoundEvents.NOTE_BLOCK_BIT.value(), new MobEffectInstance(MobEffects.GLOWING, 300));
-    }
-
-    public static boolean paralyse(ServerPlayer player, ItemStack stack) {
-        return afflict(player, 8.0D, target -> true, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 6), new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
-    }
-
-    public static boolean paralyseWidely(ServerPlayer player, ItemStack stack) {
-        return afflict(player, 24.0D, target -> true, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 6), new MobEffectInstance(MobEffects.WEAKNESS, 200, 4));
-    }
-
-    private static boolean afflict(ServerPlayer player, double range, Predicate<LivingEntity> wanted, SoundEvent sound, MobEffectInstance... effects) {
-        List<LivingEntity> targets = targets(player, range, wanted);
-        for (LivingEntity target : targets) {
-            for (MobEffectInstance effect : effects) target.addEffect(new MobEffectInstance(effect), player);
-        }
-        play(player, sound, 0.8F);
-        return !targets.isEmpty();
-    }
-
     /** Everything the player is allowed to hurt, except the animals of the players. */
-    private static List<LivingEntity> targets(ServerPlayer player, double range, Predicate<LivingEntity> wanted) {
+    static List<LivingEntity> targets(ServerPlayer player, double range, Predicate<LivingEntity> wanted) {
         return player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(range), target -> target != player
                 && target.isAlive() && wanted.test(target) && !target.isAlliedTo(player) && (!(target instanceof Player other) || player.canHarmPlayer(other)));
     }
@@ -188,9 +170,25 @@ public final class FieldGadgets {
     public static void onImpact(ProjectileImpactEvent event) {
         if (event.getProjectile().level().isClientSide || !event.getProjectile().getPersistentData().getBoolean(BIONIC)) return;
         if (!(event.getRayTraceResult() instanceof EntityHitResult hit) || !(hit.getEntity() instanceof LivingEntity target)) return;
-        if (!target.hurt(target.damageSources().thrown(event.getProjectile(), event.getProjectile().getOwner()), 4.0F)) return;
-        target.setTicksFrozen(target.getTicksRequiredToFreeze() + 100);
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+        Entity thrower = event.getProjectile().getOwner();
+        if (resists(target)) {
+            // given back: it would have been wasted
+            if (thrower instanceof ServerPlayer player) {
+                player.displayClientMessage(Component.translatable("message.repalamod.bionic_snowball").withStyle(ChatFormatting.RED), true);
+                ItemStack back = new ItemStack(ModItems.BIONIC_SNOWBALL.get());
+                if (!player.isCreative() && !player.getInventory().add(back)) player.drop(back, false);
+            }
+            return;
+        }
+        target.invulnerableTime = 0;
+        if (target.hurt(target.damageSources().thrown(event.getProjectile(), thrower), 0.01F) && target.isAlive()) target.setHealth(1.0F);
+    }
+
+    /** Bosses, and whoever wears endium or ancient armour. */
+    private static boolean resists(LivingEntity target) {
+        if (target.getType().is(Tags.EntityTypes.BOSSES) || target instanceof WitherBoss) return true;
+        for (ItemStack worn : target.getArmorSlots()) if (worn.getItem() instanceof ArmorItem armor && (armor.getMaterial() == ModArmorMaterial.ENDIUM || armor.getMaterial() == ModArmorMaterial.ANTIQUE)) return true;
+        return false;
     }
 
     /** Drinks the water and the lava close to the player, where the player may break blocks. */

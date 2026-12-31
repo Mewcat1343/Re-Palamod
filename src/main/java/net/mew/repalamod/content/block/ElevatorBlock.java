@@ -7,9 +7,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -24,10 +31,28 @@ import java.util.UUID;
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public class ElevatorBlock extends Block {
     public static final int RANGE = 48;
+    public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
+    private static final int[] TINTS = {1973019, 11743532, 3887386, 5320730, 2437522, 8073150, 2651799, 11250603, 4408131, 14188952, 4312372, 14602026, 6719955, 12801229, 15435844, 15790320};
     private static final Set<UUID> SNEAKING = new HashSet<>();
 
     public ElevatorBlock(Properties properties) {
         super(properties);
+        registerDefaultState(stateDefinition.any().setValue(COLOR, DyeColor.WHITE));
+    }
+
+    /** As on Paladium. */
+    public static int tint(DyeColor color) {
+        return TINTS[15 - color.getId()];
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(COLOR);
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return Dyes.paint(state, COLOR, level, pos, player, hand);
     }
 
     @SubscribeEvent

@@ -9,7 +9,7 @@ Projet de fans, **non affilié** à Paladium Games, à Recube Studios ni à l'é
 1. Installez Forge 47 pour Minecraft 1.20.1.
 2. Placez le fichier `.jar` dans le dossier `mods`, chez les joueurs et sur le serveur.
 
-[JEI](https://www.curseforge.com/minecraft/mc-mods/jei) (recettes et pages d'aide) et [Curios](https://www.curseforge.com/minecraft/mc-mods/curios) (emplacements pour les anneaux) sont facultatifs. Avec [VanillaBackport](https://modrinth.com/mod/vanillabackport), le mod ajoute la lance en endium.
+[JEI](https://www.curseforge.com/minecraft/mc-mods/jei) (recettes et pages d'aide) et [Curios](https://www.curseforge.com/minecraft/mc-mods/curios) (emplacements pour les anneaux) sont facultatifs.
 
 ## Pour commencer
 

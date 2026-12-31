@@ -107,6 +107,8 @@ public class PowerStickItem extends Item {
                 player.heal(6.0F);
                 effect(player, MobEffects.MOVEMENT_SPEED, 20, 1);
                 effect(player, MobEffects.DAMAGE_BOOST, 20, 0);
+                effect(player, MobEffects.ABSORPTION, 20, 1);
+                effect(player, MobEffects.REGENERATION, 20, 1);
                 return effect(player, MobEffects.JUMP, 20, 1);
             }
         };

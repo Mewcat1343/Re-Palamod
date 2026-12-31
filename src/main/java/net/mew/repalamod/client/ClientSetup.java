@@ -20,10 +20,12 @@ import net.mew.repalamod.content.backpack.BackpackMenuTypes;
 import net.mew.repalamod.client.screens.BackpackScreen;
 import net.mew.repalamod.client.screens.CobblebreakerScreen;
 import net.mew.repalamod.client.screens.CrusherScreen;
+import net.mew.repalamod.client.screens.DrawbridgeScreen;
 import net.mew.repalamod.client.screens.GrinderScreen;
 import net.mew.repalamod.client.screens.MetalChestScreen;
 import net.mew.repalamod.client.screens.PalafurnaceScreen;
 import net.mew.repalamod.client.screens.PalamachineScreen;
+import net.mew.repalamod.content.block.ElevatorBlock;
 import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.content.grinder.GrinderRegistry;
 import net.mew.repalamod.content.furnace.PalafurnaceRegistry;
@@ -60,6 +62,7 @@ public final class ClientSetup {
             MenuScreens.register(MachineRegistry.COBBLEBREAKER_MENU.get(), CobblebreakerScreen::new);
             MenuScreens.register(MachineRegistry.PALAMACHINE_MENU.get(), PalamachineScreen::new);
             MenuScreens.register(MachineRegistry.CRUSHER_MENU.get(), CrusherScreen::new);
+            MenuScreens.register(MachineRegistry.DRAWBRIDGE_MENU.get(), DrawbridgeScreen::new);
             MenuScreens.register(MachineRegistry.METAL_ANVIL_MENU.get(), AnvilScreen::new);
             MenuScreens.register(MachineRegistry.METAL_CHEST_MENU.get(), MetalChestScreen::new);
             registerBowAnimation(ModItems.PALADIUM_BOW.get());
@@ -87,6 +90,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> state.getValue(MetalPortalBlock.METAL).color, ModBlocks.METAL_PORTAL.get());
+        event.register((state, level, pos, tint) -> ElevatorBlock.tint(state.getValue(ElevatorBlock.COLOR)), ModBlocks.ELEVATOR.get());
     }
 
     /** Same item properties as the vanilla bow, so the model can show the string being pulled. */

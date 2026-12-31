@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.fluid;
 
+import net.mew.repalamod.registry.ModEffects;
 import net.mew.repalamod.registry.ModFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +23,7 @@ public final class SulfuricWaterDamage {
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
-        if (player.tickCount % INTERVAL != 0) return;
+        if (player.tickCount % INTERVAL != 0 || player.hasEffect(ModEffects.SULFURIC_PROTECTION.get())) return;
         Level level = player.level();
         if (inSulfuric(level, player.blockPosition()) || inSulfuric(level, BlockPos.containing(player.getEyePosition()))) {
             player.hurt(level.damageSources().magic(), DAMAGE);
