@@ -1,5 +1,6 @@
 package net.mew.repalamod.gametest;
 
+import net.mew.repalamod.content.gadget.HangGliderItem;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -109,6 +110,25 @@ public class GadgetTests {
     public static void mysticalBookshelfIsWorthThree(GameTestHelper helper) {
         helper.setBlock(CENTER, ModBlocks.MYSTICAL_BOOKSHELF.get());
         check(helper.getBlockState(CENTER).getEnchantPowerBonus(helper.getLevel(), helper.absolutePos(CENTER)) == 3.0F, "power");
+        done(helper);
+    }
+
+    /** Closed, it falls like a stone; opened by a click, it glides and forgets the fall. */
+    @GameTest(template = "empty")
+    public static void hangGliderIsSwitchedByAClick(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        ItemStack glider = new ItemStack(ModItems.HANG_GLIDER.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, glider);
+        player.setOnGround(false);
+        for (boolean open : new boolean[] {false, true, false}) {
+            if (HangGliderItem.isOpen(glider) != open) glider.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+            check(HangGliderItem.isOpen(glider) == open, "open: " + !open);
+            player.setDeltaMovement(0, -1, 0);
+            player.fallDistance = 20;
+            glider.inventoryTick(helper.getLevel(), player, 0, true);
+            check(player.getDeltaMovement().y == (open ? -0.12 : -1) && player.fallDistance == (open ? 0 : 20), open + ": " + player.getDeltaMovement() + ", " + player.fallDistance);
+        }
+        check(!HangGliderItem.showsSail(player, glider), "a sail nobody asked for");
         done(helper);
     }
 

@@ -20,8 +20,8 @@ public enum Toggle {
     OUTPOSTS(Group.WORLD),
     /** Crates, meteorites, hills, totems and eggs, announced to everybody. */
     WORLD_EVENTS(Group.WORLD),
-    /** The land behind the corrupted gate. */
-    CORRUPTED_LAND(Group.WORLD),
+    /** The corruption falls on the overworld: bad air at night, corrupted monsters, and Voragos. */
+    CORRUPTION(Group.WORLD, false),
     /** A second land made for mining, behind its gate. */
     MINING_WORLD(Group.WORLD),
     /** Frames that lead from one place to another. */
@@ -79,7 +79,7 @@ public enum Toggle {
 
     /** These can change in a running world: nothing already built or generated depends on them. */
     public boolean isLive() {
-        return this == GLIDER_SAIL;
+        return this == GLIDER_SAIL || this == CORRUPTION;
     }
 
     public String id() {

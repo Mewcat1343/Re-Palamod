@@ -13,7 +13,6 @@ import net.mew.repalamod.content.anvil.MetalAnvilBlock;
 import net.mew.repalamod.content.block.ElevatorBlock;
 import net.mew.repalamod.content.block.FertileSoilBlock;
 import net.mew.repalamod.content.finder.HomeFinderBlock;
-import net.mew.repalamod.content.corruption.CorruptedLand;
 import net.mew.repalamod.content.mining.MiningWorld;
 import net.mew.repalamod.content.travel.GateBlock;
 import net.mew.repalamod.content.outpost.OutpostTotemBlock;
@@ -286,10 +285,6 @@ public final class ModBlocks {
     public static final RegistryObject<Block> CAULDRON_CORE = register("cauldron_core", RARE, () -> new CauldronBlock(solid(SoundType.METAL, 4, 8).lightLevel(state -> 6)));
     public static final RegistryObject<Block> CAULDRON_CASING = register("cauldron_casing", UNCOMMON, () -> new Block(solid(SoundType.METAL, 4, 8)));
     public static final RegistryObject<Block> MINING_GATE = register("mining_gate", RARE, () -> new GateBlock(solid(SoundType.DEEPSLATE_TILES, 5, 1200).lightLevel(state -> 9), () -> MiningWorld.GATE, ParticleTypes.PORTAL));
-    /** Leads to the corrupted land, or back. */
-    public static final RegistryObject<Block> CORRUPTED_GATE = register("corrupted_gate", EPIC, () -> new GateBlock(solid(SoundType.DEEPSLATE_TILES, 5, 1200).lightLevel(state -> 9), CorruptedLand::gate, ParticleTypes.WITCH));
-    public static final RegistryObject<Block> CORRUPTED_SOIL = register("corrupted_soil", COMMON, () -> new Block(Properties.of().strength(0.6F).sound(SoundType.GRAVEL)));
-    public static final RegistryObject<Block> CORRUPTED_STONE = register("corrupted_stone", COMMON, () -> new Block(solid(SoundType.STONE, 1.5F, 6)));
     public static final RegistryObject<Block> ELEVATOR = register("elevator", UNCOMMON, () -> new ElevatorBlock(solid(SoundType.METAL, 3, 8)));
     public static final RegistryObject<Block> FERTILE_SOIL = register("fertile_soil", COMMON, () -> new FertileSoilBlock(Properties.of().mapColor(MapColor.DIRT).sound(SoundType.GRAVEL).strength(0.6F).randomTicks().isViewBlocking((state, level, pos) -> true).isSuffocating((state, level, pos) -> true)));
     public static final RegistryObject<Block> HOME_FINDER = register("home_finder", RARE, () -> new HomeFinderBlock(solid(SoundType.STONE, 4, 10).lightLevel(state -> state.getValue(HomeFinderBlock.MODE) == HomeFinderBlock.Mode.OFF ? 0 : 7)));

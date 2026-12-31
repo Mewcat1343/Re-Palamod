@@ -1,4 +1,4 @@
 package net.mew.repalamod.content.corruption;
 
-/** The three creatures of the corrupted land. */
+/** The three creatures brought by the corruption. */
 public interface CorruptedMonster {}

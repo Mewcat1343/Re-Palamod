@@ -56,8 +56,6 @@ public final class WorldProbe {
         if (ocean != null) count(level, "ocean", ocean.getFirst());
         ServerLevel mine = event.getServer().getLevel(net.mew.repalamod.content.mining.MiningWorld.KEY);
         if (mine != null) count(mine, "mining", spawn);
-        ServerLevel corrupted = event.getServer().getLevel(net.mew.repalamod.content.corruption.CorruptedLand.KEY);
-        if (corrupted != null) count(corrupted, "corrupted", spawn);
         RepalamodMod.LOGGER.info("PROBE {} places for events around the spawn: {} of 1000", Profiles.server().preset(), net.mew.repalamod.content.event.EventPhotos.places(level, spawn, RADIUS * 16 - 16));
         level.setDayTime(6000);
         counted = true;

@@ -477,8 +477,6 @@
     "repalamod:legacy_paladium_lucky_block",
     "repalamod:broken_spawner",
     "repalamod:cauldron_core",
-    "repalamod:cauldron_casing",
-    "repalamod:corrupted_stone",
-    "repalamod:corrupted_gate"
+    "repalamod:cauldron_casing"
   ]
 }

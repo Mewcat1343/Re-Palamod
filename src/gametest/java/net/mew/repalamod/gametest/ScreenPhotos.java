@@ -75,12 +75,13 @@ import java.util.stream.Stream;
 public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
-    private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_go", "corrupt_wait", "corrupt_land", "corrupt_view", "corrupt_mobs", "corrupt_ruin", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
+    private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
             "hub_shop", "hub_market", "hub_alone", "hub_faction", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_theme1", "exp_theme2", "exp_theme3");
     private static final List<String> PAGES = wanted("grinder_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
     private static final List<RegistryObject<Block>> LUCKY = List.of(ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK, ModBlocks.JUNE_LUCKY_BLOCK, ModBlocks.JULY_LUCKY_BLOCK,
-            ModBlocks.AUGUST_LUCKY_BLOCK, ModBlocks.SEPTEMBER_LUCKY_BLOCK, ModBlocks.HALLOWEEN_LUCKY_BLOCK, ModBlocks.NOVEMBER_LUCKY_BLOCK, ModBlocks.CHRISTMAS_LUCKY_BLOCK);
+            ModBlocks.AUGUST_LUCKY_BLOCK, ModBlocks.SEPTEMBER_LUCKY_BLOCK, ModBlocks.HALLOWEEN_LUCKY_BLOCK, ModBlocks.NOVEMBER_LUCKY_BLOCK, ModBlocks.CHRISTMAS_LUCKY_BLOCK,
+            ModBlocks.PALADIUM_LUCKY_BLOCK, ModBlocks.FINDIUM_LUCKY_BLOCK, ModBlocks.BLACK_LUCKY_BLOCK, ModBlocks.ENDIUM_LUCKY_BLOCK, ModBlocks.LEGACY_PALADIUM_LUCKY_BLOCK);
     private static final int WAIT = 50;
     private static final RegistryObject<Item> PALADIUM_BLOCK = RegistryObject.create(new ResourceLocation("repalamod", "paladium_block"), ForgeRegistries.ITEMS);
 
@@ -113,7 +114,7 @@ public final class ScreenPhotos implements IModPlugin {
             if (step == 0) onServer(minecraft, player -> open(player, name));
             if (step == 1 && List.of("glider", "web").contains(name)) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
             if (step == WAIT - 1 && List.of("glider", "web").contains(name)) minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
-            if (step == 20 && List.of("blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_go", "corrupt_wait", "corrupt_land", "corrupt_view", "corrupt_mobs", "corrupt_ruin", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "armor", "armor_trims", "armor_sets", "armor_single", "glider", "grapple", "web", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys").contains(name)) minecraft.setScreen(null);
+            if (step == 20 && List.of("blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "armor", "armor_trims", "armor_sets", "armor_single", "glider", "grapple", "web", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys").contains(name)) minecraft.setScreen(null);
             if (step == 20 && name.equals("legend")) minecraft.setScreen(new Tooltips(true));
             if (step == WAIT - 12 && List.of("grapple", "web").contains(name)) minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
             if (step == 20 && name.equals("runes")) minecraft.setScreen(new Tooltips(false));
@@ -378,7 +379,7 @@ public final class ScreenPhotos implements IModPlugin {
             return;
         }
         if (name.startsWith("corrupt_")) {
-            net.mew.repalamod.content.corruption.CorruptionPhotos.show(player, name.substring(8));
+            net.mew.repalamod.content.corruption.CorruptionPhotos.show(player, ground, name.substring(8));
             return;
         }
         if (name.equals("mining_there")) return;
@@ -562,7 +563,9 @@ public final class ScreenPhotos implements IModPlugin {
             net.mew.repalamod.profile.Profiles.change(player.server, net.mew.repalamod.profile.Toggle.GLIDER_SAIL, true);
             player.setItemInHand(InteractionHand.MAIN_HAND, of(ModItems.HANG_GLIDER, 1));
             player.getMainHandItem().getOrCreateTag().putBoolean("Open", true);
-            player.teleportTo(level, ground.getX() - 80.5, ground.getY() + 5, ground.getZ() - 20, 30, 10);
+            player.getAbilities().flying = false;
+            player.onUpdateAbilities();
+            player.teleportTo(level, ground.getX() - 80.5, ground.getY() + 12, ground.getZ() - 20, 30, 10);
             return;
         }
         if (name.equals("chests")) {

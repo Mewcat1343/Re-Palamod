@@ -12,6 +12,8 @@ Plus fidèle à Paladium, d'après le wiki et ses propres fichiers.
 - **Config Panel en jeu** : le propriétaire du monde et les opérateurs le retrouvent dans le menu Échap, pour les quelques réglages qui peuvent changer en cours de partie.
 - **Deltaplane** comme sur Paladium : clic droit pour l'activer, clic droit pour le désactiver. Il plane aussi dans l'eau, et accroupi il va plus vite en descendant plus vite. Les crafts de l'aile et du deltaplane sont ceux du wiki ; les phantoms ne lâchent plus d'aile.
 - **Voile du deltaplane** : personne n'en voit, sauf si le réglage « Voile du deltaplane » est activé (coupé par défaut). C'est alors la vraie voile de Paladium, dans le dos.
+- **Corruption** : ce n'est plus une dimension mais un **évènement**, que l'on active ou désactive dans le Config Panel, même en cours de partie (coupé par défaut). Il s'ouvre par l'alerte rouge de Paladium. Tant qu'il dure, l'air de la nuit corrompt ceux qui restent dehors, une partie des zombies, squelettes et slimes arrivent corrompus, et Voragos peut être invoqué.
+- Les Terres corrompues, leur portail, leur terre et leur pierre n'existent plus. Dans un ancien monde, ce qui y a été construit est perdu ; un joueur qui s'y était déconnecté se réveille dans le monde normal.
 
 ## 0.19.2
 

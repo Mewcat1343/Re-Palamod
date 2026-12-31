@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "s": "repalamod:block/corrupted_stone",
+    "s": "minecraft:block/polished_deepslate",
     "c": "repalamod:block/endium_block",
     "particle": "repalamod:block/event_egg"
   },

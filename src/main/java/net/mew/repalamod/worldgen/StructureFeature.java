@@ -22,7 +22,6 @@ import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.dungeon.ForgottenVaultFeature;
 import net.mew.repalamod.content.dungeon.SanctuaryFeature;
 import net.mew.repalamod.content.dungeon.TideTowerFeature;
-import net.mew.repalamod.content.corruption.CorruptedFeature;
 import net.mew.repalamod.content.outpost.OutpostFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
@@ -41,8 +40,6 @@ public class StructureFeature extends Feature<StructureFeatureConfiguration> {
 
 	public static final RegistryObject<Feature<?>> OUTPOST = FEATURES.register("outpost", () -> new OutpostFeature(NoneFeatureConfiguration.CODEC));
 
-	public static final RegistryObject<Feature<?>> CORRUPTED_RUIN = FEATURES.register("corrupted_ruin", () -> new CorruptedFeature(NoneFeatureConfiguration.CODEC, true));
-	public static final RegistryObject<Feature<?>> CORRUPTED_GROWTH = FEATURES.register("corrupted_growth", () -> new CorruptedFeature(NoneFeatureConfiguration.CODEC, false));
 
 	public StructureFeature(Codec<StructureFeatureConfiguration> codec) {
 		super(codec);

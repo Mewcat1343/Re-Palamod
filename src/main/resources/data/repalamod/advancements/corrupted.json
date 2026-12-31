@@ -1,5 +1,5 @@
 {
-  "parent": "repalamod:corrupted_land",
+  "parent": "repalamod:corruption",
   "display": {
     "icon": {
       "item": "repalamod:corruption_immunity_potion"

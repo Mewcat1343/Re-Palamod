@@ -3,7 +3,6 @@ package net.mew.repalamod.worldgen;
 import com.mojang.serialization.Codec;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.corruption.CorruptedLand;
 import net.mew.repalamod.content.mining.MiningWorld;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
@@ -37,8 +36,6 @@ public class ProfileRatePlacement extends PlacementModifier {
     public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
         if (rate == Rate.TREES && !Profiles.server().is(Toggle.NATURAL_TREES)) return Stream.empty();
         double value = Profiles.server().get(rate) * MiningWorld.richness(context.getLevel().getLevel(), rate);
-        // the versions without corrupted ore in the overworld still have it in its own land
-        if (rate == Rate.CORRUPTED_ORE && CorruptedLand.is(context.getLevel().getLevel())) value = Math.max(1, value);
         int count = (int) value;
         if (value > count && random.nextDouble() < value - count) count++;
         return IntStream.range(0, count).mapToObj(i -> pos);

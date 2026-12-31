@@ -1,6 +1,6 @@
 package net.mew.repalamod.content.boss;
 
-import net.mew.repalamod.content.corruption.CorruptedLand;
+import net.mew.repalamod.content.corruption.Corruption;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModEntities;
@@ -40,7 +40,7 @@ public class BossKeyItem extends Item {
         if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
         if (player != null && !player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())) return InteractionResult.FAIL;
         if (level.getDifficulty() == Difficulty.PEACEFUL) return refuse(player, "message.repalamod.boss.peaceful");
-        if (kind == BossKind.VORAGOS && !CorruptedLand.is(level)) return refuse(player, "message.repalamod.boss.land");
+        if (kind == BossKind.VORAGOS && !Corruption.active(level)) return refuse(player, "message.repalamod.boss.land");
         GuardianBossEntity boss = ModEntities.BOSSES.get(kind).get().create(level);
         if (boss == null) return InteractionResult.FAIL;
         boss.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, context.getRotation() + 180.0F, 0.0F);

@@ -1,7 +1,6 @@
 package net.mew.repalamod.gametest;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.corruption.CorruptedLand;
 import net.mew.repalamod.content.corruption.Corruption;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.event.EventPhotos;
@@ -12,6 +11,7 @@ import net.mew.repalamod.content.faction.Factions;
 import net.mew.repalamod.content.hub.Hub;
 import net.mew.repalamod.content.travel.Combat;
 import net.mew.repalamod.profile.Profiles;
+import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.client.Minecraft;
@@ -265,7 +265,6 @@ public final class DuoProbe {
         step(40, "gate", () -> {
             host.setGameMode(GameType.CREATIVE);
             level.setBlockAndUpdate(floor.offset(3, 0, 0), ModBlocks.EXPEDITION_GATE.get().defaultBlockState());
-            level.setBlockAndUpdate(floor.offset(-3, 0, 0), ModBlocks.CORRUPTED_GATE.get().defaultBlockState());
             host.teleportTo(level, 10.5, 160, 10.5, 180, 0);
             guest.teleportTo(level, 11.5, 160, 10.5, 180, 20);
             host.getInventory().add(new ItemStack(ModItems.AMETHYST_KEY.get(), 2));
@@ -286,14 +285,15 @@ public final class DuoProbe {
             guest.teleportTo(level, 5.5, 160, 10.5, 180, 20);
             guest.setGameMode(GameType.SURVIVAL);
         });
-        step(20, "gate", () -> say.accept("use 5 160 8"));
-        check(100, "guest in", () -> guest.level().dimension().location() + ", gate " + CorruptedLand.gate().station(server.getLevel(CorruptedLand.KEY), floor.offset(-3, 0, 0)));
-        step(1, "corruption", () -> Corruption.add(guest, 60));
+        step(1, "corruption", () -> {
+            Profiles.change(server, Toggle.CORRUPTION, true);
+            Corruption.add(guest, 60);
+        });
         step(50, "photo", () -> say.accept("photo corrupted"));
-        step(5, "leave", () -> say.accept("command spawn"));
-        check(130, "still there", () -> guest.level().dimension().location() + ", corruption " + Corruption.of(guest));
+        check(20, "corruption", () -> "corruption " + Corruption.of(guest));
         step(1, "home", () -> {
             Corruption.add(guest, -100);
+            Profiles.change(server, Toggle.CORRUPTION, false);
             guest.teleportTo(level, 8.5, 160, 11.5, 180, 0);
             host.teleportTo(level, 8.5, 160, 9.5, 0, 0);
             host.setGameMode(GameType.SURVIVAL);

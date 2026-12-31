@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "repalamod:block/corrupted_gate_front",
-    "side": "repalamod:block/corrupted_gate_side",
-    "top": "repalamod:block/corrupted_gate_side"
-  }
-}

@@ -7,7 +7,6 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.expedition.ExpeditionWorld;
-import net.mew.repalamod.content.corruption.CorruptedLand;
 import net.mew.repalamod.content.mining.MiningWorld;
 import net.mew.repalamod.content.travel.Travel.Place;
 import net.mew.repalamod.profile.Profiles;
@@ -110,7 +109,7 @@ public final class TravelCommands {
 
     static boolean setHome(ServerPlayer player, String name) {
         // the mining world may be made anew, the rooms of an expedition vanish
-        if (ExpeditionWorld.is(player.level()) || MiningWorld.is(player.level()) || CorruptedLand.is(player.level())) {
+        if (ExpeditionWorld.is(player.level()) || MiningWorld.is(player.level())) {
             Travel.say(player, false, "travel.repalamod.not_here");
             return false;
         }

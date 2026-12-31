@@ -1,7 +1,6 @@
 package net.mew.repalamod.content.travel;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.corruption.CorruptedLand;
 import net.mew.repalamod.content.expedition.ExpeditionWorld;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.GlobalPos;
@@ -71,10 +70,6 @@ public final class Travel {
     /** False, and says why, for those who may not leave. */
     public static boolean mayLeave(ServerPlayer player) {
         if (Combat.holds(player)) return false;
-        if (CorruptedLand.is(player.level())) {
-            say(player, false, "corruption.repalamod.no_travel");
-            return false;
-        }
         if (!ExpeditionWorld.is(player.level())) return true;
         say(player, false, "travel.repalamod.expedition");
         return false;

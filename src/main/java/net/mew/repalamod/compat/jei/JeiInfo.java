@@ -42,7 +42,7 @@ final class JeiInfo {
         add(registration, "outpost", ModBlocks.OUTPOST_TOTEM);
         add(registration, "elevator", ModBlocks.ELEVATOR);
         add(registration, "cauldron", ModBlocks.CAULDRON_CORE, ModBlocks.CAULDRON_CASING);
-        add(registration, "corrupted_land", ModBlocks.CORRUPTED_GATE, ModItems.VORAGOS_KEY, ModItems.CORRUPTION_IMMUNITY_POTION, ModBlocks.CORRUPTED_SOIL, ModBlocks.CORRUPTED_STONE);
+        add(registration, "corruption", ModItems.VORAGOS_KEY, ModItems.CORRUPTION_IMMUNITY_POTION);
         add(registration, "mining_world", ModBlocks.MINING_GATE);
         add(registration, "portals", ModItems.PORTAL_KEY, ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_ANGLE, ModBlocks.ENDIUM_PORTAL_HEART);
         add(registration, "safes", ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE);
