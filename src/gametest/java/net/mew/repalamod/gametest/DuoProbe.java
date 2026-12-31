@@ -205,6 +205,7 @@ public final class DuoProbe {
         step(20, "glider", () -> {
             host.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
             host.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.HANG_GLIDER.get()));
+            host.getMainHandItem().getOrCreateTag().putBoolean("Open", true);
             host.teleportTo(level, 8.5, 190, 2.5, 0, 0);
         });
         step(20, "photo", () -> {

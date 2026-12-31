@@ -2,16 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " s ",
-    "sls",
-    "l l"
+    " l ",
+    "wlw"
   ],
   "key": {
-    "s": {
-      "item": "repalamod:titane_stick"
+    "w": {
+      "item": "repalamod:wing"
     },
     "l": {
-      "item": "minecraft:phantom_membrane"
+      "item": "minecraft:leather"
     }
   },
   "result": {

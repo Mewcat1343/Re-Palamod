@@ -20,7 +20,6 @@ final class JeiInfo {
         add(registration, "seeds", ModItems.EGGPLANT_SEEDS, ModItems.CHERVIL_SEEDS, ModItems.KIWANO_SEEDS, ModItems.ORANGEBLUE_SEEDS);
         add(registration, "fruits", ModItems.EGGPLANT, ModItems.CHERVIL, ModItems.KIWANO, ModItems.ORANGEBLUE);
         add(registration, "moon_piece", ModItems.MOON_PIECE);
-        add(registration, "wing", ModItems.WING);
         add(registration, "tusk", ModItems.TUSK);
         add(registration, "wither_dust", ModItems.WITHER_DUST);
         add(registration, "corrupted_parasite", ModItems.CORRUPTED_PARASITE);

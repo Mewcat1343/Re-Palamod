@@ -64,7 +64,7 @@ public final class ClientSetup {
             ItemProperties.register(ModItems.PORTAL_KEY.get(), RepalamodMod.id("metal"), (stack, level, entity, seed) -> PortalKeyItem.metal(stack));
             ItemProperties.register(ModItems.LUCKY_SWORD.get(), RepalamodMod.id("luck"), (stack, level, entity, seed) -> LuckySwordItem.luck(stack) / 3.0F);
             ItemProperties.register(ModItems.MAGNET.get(), RepalamodMod.id("on"), (stack, level, entity, seed) -> MagnetItem.isOn(stack) ? 1 : 0);
-            ItemProperties.register(ModItems.HANG_GLIDER.get(), RepalamodMod.id("on"), (stack, level, entity, seed) -> HangGliderItem.isOpen(entity, stack) ? 1 : 0);
+            ItemProperties.register(ModItems.HANG_GLIDER.get(), RepalamodMod.id("on"), (stack, level, entity, seed) -> HangGliderItem.showsSail(entity, stack) ? 1 : 0);
             ItemProperties.register(ModItems.CAPTURE_STONE.get(), RepalamodMod.id("full"), (stack, level, entity, seed) -> CaptureStoneItem.holds(stack) ? 1 : 0);
             for (Item rod : new Item[] {ModItems.PALADIUM_FISHING_ROD.get(), ModItems.ENDIUM_FISHING_ROD.get()}) {
                 ItemProperties.register(rod, new ResourceLocation("cast"), (stack, level, entity, seed) ->

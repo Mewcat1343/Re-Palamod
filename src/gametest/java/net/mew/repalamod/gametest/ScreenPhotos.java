@@ -559,7 +559,9 @@ public final class ScreenPhotos implements IModPlugin {
             return;
         }
         if (name.equals("glider")) {
+            net.mew.repalamod.profile.Profiles.change(player.server, net.mew.repalamod.profile.Toggle.GLIDER_SAIL, true);
             player.setItemInHand(InteractionHand.MAIN_HAND, of(ModItems.HANG_GLIDER, 1));
+            player.getMainHandItem().getOrCreateTag().putBoolean("Open", true);
             player.teleportTo(level, ground.getX() - 80.5, ground.getY() + 5, ground.getZ() - 20, 30, 10);
             return;
         }

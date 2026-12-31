@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  s",
+    " sl",
+    "sll"
+  ],
+  "key": {
+    "s": {
+      "item": "repalamod:paladium_stick"
+    },
+    "l": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "item": "repalamod:wing",
+    "count": 2
+  }
+}

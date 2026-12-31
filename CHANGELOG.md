@@ -8,6 +8,10 @@ Plus fidèle à Paladium, d'après le wiki et ses propres fichiers.
 - **Tiroirs retirés** : les 17 tiroirs et leurs améliorations quittent le mod, StorageDrawers s'en charge. **Videz vos tiroirs avant de mettre à jour : leur contenu disparaît avec eux.** Les Lucky Drawers restent : ce sont des boîtes à lots, pas du rangement.
 - **Lances** : elles quittent le mod. La lance en endium n'existe plus qu'avec **VanillaBackport** (1.2 ou plus) : elle se charge et frappe comme les siennes, un cran au-dessus de la netherite. La lance en fer est celle de VanillaBackport.
 - **Ornements** : les cinq couleurs sont un peu plus sombres.
+- **Config Panel** refait : une seule colonne alignée à gauche, une explication sous chaque réglage, une barre de défilement, et presque plus de boutons. La version de Paladium se choisit avec deux flèches, les quantités s'affichent avec « Réglages avancés ».
+- **Config Panel en jeu** : le propriétaire du monde et les opérateurs le retrouvent dans le menu Échap, pour les quelques réglages qui peuvent changer en cours de partie.
+- **Deltaplane** comme sur Paladium : clic droit pour l'activer, clic droit pour le désactiver. Il plane aussi dans l'eau, et accroupi il va plus vite en descendant plus vite. Les crafts de l'aile et du deltaplane sont ceux du wiki ; les phantoms ne lâchent plus d'aile.
+- **Voile du deltaplane** : personne n'en voit, sauf si le réglage « Voile du deltaplane » est activé (coupé par défaut). C'est alors la vraie voile de Paladium, dans le dos.
 
 ## 0.19.2
 
