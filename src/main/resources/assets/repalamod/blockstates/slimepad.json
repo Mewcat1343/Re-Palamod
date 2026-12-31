@@ -1,7 +1,40 @@
 {
   "variants": {
-    "": {
+    "color=lime": {
       "model": "repalamod:block/slimepad"
+    },
+    "color=black": {
+      "model": "repalamod:block/black_slimepad"
+    },
+    "color=blue": {
+      "model": "repalamod:block/blue_slimepad"
+    },
+    "color=brown": {
+      "model": "repalamod:block/brown_slimepad"
+    },
+    "color=cyan": {
+      "model": "repalamod:block/cyan_slimepad"
+    },
+    "color=magenta": {
+      "model": "repalamod:block/magenta_slimepad"
+    },
+    "color=orange": {
+      "model": "repalamod:block/orange_slimepad"
+    },
+    "color=pink": {
+      "model": "repalamod:block/pink_slimepad"
+    },
+    "color=purple": {
+      "model": "repalamod:block/purple_slimepad"
+    },
+    "color=red": {
+      "model": "repalamod:block/red_slimepad"
+    },
+    "color=white": {
+      "model": "repalamod:block/white_slimepad"
+    },
+    "color=yellow": {
+      "model": "repalamod:block/yellow_slimepad"
     }
   }
 }

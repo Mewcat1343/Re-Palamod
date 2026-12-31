@@ -1,0 +1,7 @@
+{
+  "parent": "repalamod:block/slimepad",
+  "textures": {
+    "all": "repalamod:block/brown_slimepad",
+    "particle": "repalamod:block/brown_slimepad"
+  }
+}
