@@ -42,6 +42,7 @@ import net.mew.repalamod.content.dungeon.VaultBlock;
 import net.mew.repalamod.content.explosive.ModTntBlock;
 import net.mew.repalamod.content.furnace.PalafurnaceBlock;
 import net.mew.repalamod.content.grinder.GrinderBlock;
+import net.mew.repalamod.content.lucky.FakePaladiumBlock;
 import net.mew.repalamod.content.lucky.LuckyBlock;
 import net.mew.repalamod.content.lucky.LuckyDrawerBlock;
 import net.mew.repalamod.content.lucky.LuckyPool;
@@ -162,6 +163,9 @@ public final class ModBlocks {
     // Those of the seasons, in the order of the year
     /** The look of the first versions; it draws from the lucky blocks of every metal. */
     public static final RegistryObject<Block> LEGACY_PALADIUM_LUCKY_BLOCK = lucky("legacy_paladium_lucky_block", RARE, SoundType.METAL, LuckyPool.PALADIUM);
+    /** Put by the lucky blocks. */
+    public static final RegistryObject<Block> FAKE_PALADIUM_BLOCK = fake("fake_paladium_block");
+    public static final RegistryObject<Block> FAKE_GREEN_PALADIUM_BLOCK = fake("fake_green_paladium_block");
     public static final RegistryObject<Block> MARCH_LUCKY_BLOCK = lucky("march_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.MARCH);
     public static final RegistryObject<Block> EASTER_LUCKY_BLOCK = lucky("easter_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.EASTER);
     public static final RegistryObject<Block> MAY_LUCKY_BLOCK = lucky("may_lucky_block", UNCOMMON, SoundType.WOOD, LuckyPool.MAY);
@@ -375,6 +379,10 @@ public final class ModBlocks {
     }
 
     /** No explosion breaks them. Those of endium have only good events. */
+    private static RegistryObject<Block> fake(String id) {
+        return register(id, COMMON, () -> new FakePaladiumBlock(solid(SoundType.METAL, 6, 10)));
+    }
+
     private static RegistryObject<Block> lucky(String id, Rarity rarity, SoundType sound, LuckyPool pool) {
         return register(id, rarity, () -> new LuckyBlock(solid(sound, 2, 1200), id, pool, id.startsWith("endium")));
     }

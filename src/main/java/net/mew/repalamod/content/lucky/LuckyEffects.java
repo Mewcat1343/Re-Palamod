@@ -67,12 +67,12 @@ import java.util.function.Consumer;
 public interface LuckyEffects {
     /** {@code rewards} is the loot table of the block that was opened. */
     record Scene(ServerLevel level, ServerPlayer player, BlockPos pos, ResourceLocation rewards) {
-        RandomSource random() {
+        public RandomSource random() {
             return level.random;
         }
 
         /** Never in the place of something: what players have built stays. */
-        void put(BlockPos at, BlockState state) {
+        public void put(BlockPos at, BlockState state) {
             if (level.isInWorldBounds(at) && level.getBlockState(at).canBeReplaced() && level.mayInteract(player, at)) level.setBlockAndUpdate(at, state);
         }
 

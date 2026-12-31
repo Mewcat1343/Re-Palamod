@@ -53,6 +53,8 @@
     "repalamod:titane_block",
     "repalamod:deepslate_paladium_ore",
     "repalamod:grinder_casing_block",
-    "repalamod:redstone_obsidian"
+    "repalamod:redstone_obsidian",
+    "repalamod:fake_paladium_block",
+    "repalamod:fake_green_paladium_block"
   ]
 }

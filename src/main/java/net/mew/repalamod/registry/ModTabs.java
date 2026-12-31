@@ -200,7 +200,7 @@ public final class ModTabs {
     private static final List<RegistryObject<? extends ItemLike>> LUCKY = List.of(
             // Blocks
             ModBlocks.PALADIUM_LUCKY_BLOCK, ModBlocks.FINDIUM_LUCKY_BLOCK, ModBlocks.ENDIUM_LUCKY_BLOCK, ModBlocks.BLACK_LUCKY_BLOCK,
-            ModBlocks.LEGACY_PALADIUM_LUCKY_BLOCK, ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK,
+            ModBlocks.LEGACY_PALADIUM_LUCKY_BLOCK, ModBlocks.FAKE_PALADIUM_BLOCK, ModBlocks.FAKE_GREEN_PALADIUM_BLOCK, ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK,
             ModBlocks.JUNE_LUCKY_BLOCK, ModBlocks.JULY_LUCKY_BLOCK, ModBlocks.AUGUST_LUCKY_BLOCK, ModBlocks.SEPTEMBER_LUCKY_BLOCK,
             ModBlocks.HALLOWEEN_LUCKY_BLOCK, ModBlocks.NOVEMBER_LUCKY_BLOCK, ModBlocks.CHRISTMAS_LUCKY_BLOCK, ModBlocks.LUCKY_DRAWER,
             ModBlocks.CORRUPTED_LUCKY_DRAWER, ModItems.MARCH_TICKET, ModItems.EASTER_TICKET, ModItems.MAY_TICKET, ModItems.JUNE_TICKET, ModItems.JULY_TICKET,

@@ -502,6 +502,8 @@
     "repalamod:vitalys_scarlet_marble",
     "repalamod:dungeon_jar",
     "repalamod:jar_dwarven",
-    "repalamod:jar_special"
+    "repalamod:jar_special",
+    "repalamod:fake_paladium_block",
+    "repalamod:fake_green_paladium_block"
   ]
 }

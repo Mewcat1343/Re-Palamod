@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "repalamod:blocks/fake_paladium_block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:paladium_block",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 5.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -80,13 +80,6 @@ public final class GrinderModel {
         }
     }
 
-    /** Opens the layers for a while, once every ten seconds. */
-    public static float opening(long millis) {
-        float time = millis % 10_000L / 1000.0F;
-        float part = time < 5 ? 0 : time < 6 ? time - 5 : time < 9 ? 1 : 10 - time;
-        return part * part * (3 - 2 * part);
-    }
-
     private record Faded(VertexConsumer inner, float alpha) implements VertexConsumer {
         @Override
         public VertexConsumer vertex(double x, double y, double z) {

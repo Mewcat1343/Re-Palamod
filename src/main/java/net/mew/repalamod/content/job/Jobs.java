@@ -94,6 +94,20 @@ public final class Jobs {
         sync(player, job.ordinal(), after - before);
     }
 
+    /** Up with the rewards, or down: what was won stays won. */
+    public static void addLevels(ServerPlayer player, Job job, int levels) {
+        int level = level(player, job), goal = Math.max(1, Math.min(Job.MAX_LEVEL, level + levels));
+        if (goal > level) give(player, job, Job.total(goal) - experience(player, job));
+        else if (goal < level) {
+            CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG), data = kept.getCompound(DATA);
+            int before = data.getInt(job.id());
+            data.putInt(job.id(), Job.total(goal));
+            kept.put(DATA, data);
+            player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+            sync(player, job.ordinal(), Job.total(goal) - before);
+        }
+    }
+
     private static void reward(ServerPlayer player, Job job, int level) {
         player.sendSystemMessage(Component.translatable("message.repalamod.job.level", Component.translatable("job.repalamod." + job.id()).withStyle(style -> style.withColor(job.color & 0xFFFFFF)), level));
         player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 0.8F);
