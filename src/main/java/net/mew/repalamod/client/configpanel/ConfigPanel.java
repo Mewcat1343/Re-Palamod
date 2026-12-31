@@ -30,7 +30,7 @@ import java.util.function.Consumer;
  */
 public final class ConfigPanel {
     private static final ResourceLocation BUTTON = PaladiumGui.texture("config_panel_button");
-    private static final int LEFT = 30, TOP = 26, BOTTOM = 18, COLUMN = 380, INDENT = 32, LINE = 10, SWITCH_W = 22, SLIDER_W = 150, STEP = 24;
+    private static final int LEFT = 30, TOP = 26, BOTTOM = 18, COLUMN = 380, INDENT = 32, LINE = 10, SWITCH_W = 22, SLIDER_W = 150, STEP = 24, SHADOW = 40;
     private static final int LIT = 0xFF25242B, SWITCH_OFF = 0xFF55555F;
 
     private enum Kind { VERSION, SECTION, SWITCH, SLIDER, ADVANCED }
@@ -144,7 +144,7 @@ public final class ConfigPanel {
     }
 
     private boolean onButton(double mouseX, double mouseY) {
-        return PaladiumGui.inside(mouseX, mouseY, transition.buttonX(screenW), transition.buttonY(screenH), PanelTransition.BUTTON_W, PanelTransition.BUTTON_H);
+        return PaladiumGui.inside(mouseX, mouseY, transition.buttonX(screenW), Math.round(transition.buttonY(screenH)), PanelTransition.BUTTON_W, PanelTransition.BUTTON_H);
     }
 
     // --- Drawing -----------------------------------------------------------------------------------------------------
@@ -153,43 +153,40 @@ public final class ConfigPanel {
         transition.advance(Util.getMillis());
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);
-        int edge = transition.edge(screenW);
-        if (edge > 0) {
-            g.enableScissor(0, 0, Math.min(edge, screenW), screenH);
-            renderContent(g, mouseX, mouseY);
-            g.disableScissor();
-            for (int i = 0; i < PanelTransition.SHADOW && !transition.isOpen(); i += 2) {
-                int alpha = 0xC0 * (PanelTransition.SHADOW - i) / PanelTransition.SHADOW;
-                g.fill(edge + i, 0, edge + i + 2, screenH, alpha << 24);
-            }
+        float x = transition.panelX(screenW);
+        if (x < screenW) {
+            g.pose().pushPose();
+            g.pose().translate(x, 0, 0);
+            for (int i = 2; i <= SHADOW && x > 0; i += 2) g.fill(-i, 0, 2 - i, screenH, 0xA0 * (SHADOW - i) / SHADOW << 24);
+            renderContent(g, mouseX, mouseY, Mth.ceil(x));
+            g.pose().popPose();
         }
         renderButton(g, onButton(mouseX, mouseY));
         g.pose().popPose();
     }
 
     private void renderButton(GuiGraphics g, boolean hovered) {
-        int x = transition.buttonX(screenW), y = transition.buttonY(screenH), w = PanelTransition.BUTTON_W, h = PanelTransition.BUTTON_H;
-        boolean docked = transition.isClosed() || transition.isOpen();
-        int right = docked ? w : w - 2; // glued to the edge of the screen, whole while it travels
-        g.fill(x + 2, y, x + right, y + h, PaladiumGui.BACKGROUND);
+        int x = transition.buttonX(screenW), y = 0, w = PanelTransition.BUTTON_W, h = PanelTransition.BUTTON_H;
+        g.pose().pushPose();
+        g.pose().translate(0, transition.buttonY(screenH), 0);
+        g.fill(x + 2, y, x + w, y + h, PaladiumGui.BACKGROUND);
         g.fill(x, y + 2, x + w, y + h - 2, PaladiumGui.BACKGROUND);
         int line = hovered ? PaladiumGui.SLOT_EDGE : PaladiumGui.EDGE;
-        g.fill(x + 3, y + 2, x + right, y + 4, line);
-        g.fill(x + 3, y + h - 4, x + right, y + h - 2, line);
+        g.fill(x + 3, y + 2, x + w, y + 4, line);
+        g.fill(x + 3, y + h - 4, x + w, y + h - 2, line);
         g.fill(x + 2, y + 4, x + 4, y + h - 4, line);
-        if (!docked) g.fill(x + w - 4, y + 4, x + w - 2, y + h - 4, line);
         g.blit(BUTTON, x + 7, y + 9, 12, 12, 5, 7, 6, 6, 13, 31);
         boolean opened = transition.wantsOpen();
-        g.blit(BUTTON, x + (opened && docked ? 4 : 5), y + 28, 16, 14, opened ? 12 : 4, 16, opened ? -8 : 8, 7, 13, 31);
+        g.blit(BUTTON, x + (opened ? 4 : 5), y + 28, 16, 14, opened ? 12 : 4, 16, opened ? -8 : 8, 7, 13, 31);
+        g.pose().popPose();
     }
 
-    private void renderContent(GuiGraphics g, int mouseX, int mouseY) {
+    private void renderContent(GuiGraphics g, int mouseX, int mouseY, int shift) {
         g.fill(0, 0, screenW, screenH, PaladiumGui.BACKGROUND);
         PaladiumGui.frame(g, 0, 0, screenW, screenH);
         PaladiumGui.title(g, Component.translatable("screen.repalamod.config_panel"), LEFT, TOP, width());
         g.drawString(font, Component.translatable(live == null ? "screen.repalamod.hint" : "screen.repalamod.hint.live"), LEFT, TOP + 20, PaladiumGui.MUTED, false);
-        // cut where the panel is while it slides in: the two frames meet
-        g.enableScissor(0, listTop(), Math.max(0, Math.min(screenW, transition.edge(screenW))), listTop() + listHeight());
+        g.enableScissor(shift, listTop(), screenW, listTop() + listHeight());
         Entry hovered = transition.isOpen() && !draggingBar ? at(mouseX, mouseY) : null;
         for (Entry entry : entries) {
             int y = y(entry);

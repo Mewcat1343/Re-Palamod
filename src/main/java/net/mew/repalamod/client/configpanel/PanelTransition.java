@@ -3,13 +3,13 @@ package net.mew.repalamod.client.configpanel;
 import net.minecraft.util.Mth;
 
 /**
- * Opening of the config panel. The button first travels from the top right corner to the middle of the screen, then the
- * shadow comes in from the left; once over the button, it carries it to the right edge. Closing plays the same backwards.
+ * Opening of the config panel. The button first glides down along the right edge of the screen, to its middle, then the
+ * whole panel slides in from there. Closing plays the same backwards.
  */
 final class PanelTransition {
-    static final int BUTTON_W = 22, BUTTON_H = 50, BUTTON_TOP = 32, SHADOW = 48;
-    private static final long DURATION = 950L;
-    private static final float TRAVEL = 0.42F;
+    static final int BUTTON_W = 22, BUTTON_H = 50, BUTTON_TOP = 32;
+    private static final long DURATION = 900L;
+    private static final float TRAVEL = 0.45F;
 
     private boolean open;
     private float progress;
@@ -37,23 +37,26 @@ final class PanelTransition {
         progress = Mth.clamp(progress + (open ? elapsed : -elapsed) / (float) DURATION, 0.0F, 1.0F);
     }
 
-    private static float ease(float t) {
+    /** Quick at first, then softer and softer. */
+    private static float slow(float t) {
+        float left = 1.0F - t;
+        return 1.0F - left * left * left;
+    }
+
+    private static float smooth(float t) {
         return t * t * (3.0F - 2.0F * t);
     }
 
-    /** How far the shadow has come, in pixels from the left of the screen. */
-    int edge(int screenW) {
-        float t = Mth.clamp((progress - TRAVEL) / (1.0F - TRAVEL), 0.0F, 1.0F);
-        return t <= 0.0F ? 0 : Math.round(ease(t) * (screenW + SHADOW)) - (t < 1.0F ? 0 : SHADOW);
+    /** The left edge of the panel: the width of the screen while it is hidden, 0 once in place. */
+    float panelX(int screenW) {
+        return screenW * (1.0F - slow(Mth.clamp((progress - TRAVEL) / (1.0F - TRAVEL), 0.0F, 1.0F)));
     }
 
     int buttonX(int screenW) {
-        int corner = screenW - BUTTON_W, middle = corner / 2;
-        int travelled = Math.round(Mth.lerp(ease(Math.min(1.0F, progress / TRAVEL)), corner, middle));
-        return Mth.clamp(edge(screenW) - BUTTON_W, travelled, corner);
+        return screenW - BUTTON_W;
     }
 
-    int buttonY(int screenH) {
-        return Math.round(Mth.lerp(ease(Math.min(1.0F, progress / TRAVEL)), BUTTON_TOP, (screenH - BUTTON_H) / 2.0F));
+    float buttonY(int screenH) {
+        return Mth.lerp(smooth(Math.min(1.0F, progress / TRAVEL)), BUTTON_TOP, (screenH - BUTTON_H) / 2.0F);
     }
 }
