@@ -223,7 +223,7 @@ public final class ModTabs {
     public static final RegistryObject<CreativeModeTab> PILLAGE_TAB = tab("pillage", "re_palamod", () -> new ItemStack(ModItems.PALADIUM_DYNAMITE.get()), output -> PILLAGE.forEach(entry -> output.accept(entry.get())));
     public static final RegistryObject<CreativeModeTab> PLANTS_TAB = tab("plants", "pillage", () -> new ItemStack(ModBlocks.JACARANDA_SAPLING.get()), output -> {
         PLANTS.forEach(entry -> output.accept(entry.get()));
-        ModBlocks.JOINERY.forEach(wood -> Stream.of(wood.door(), wood.trapdoor(), wood.sign(), wood.boat()).forEach(entry -> output.accept(entry.get())));
+        ModBlocks.JOINERY.forEach(wood -> Stream.of(wood.door(), wood.trapdoor(), wood.sign(), wood.boat(), wood.chestBoat()).forEach(entry -> output.accept(entry.get())));
     });
     public static final RegistryObject<CreativeModeTab> LUCKY_TAB = tab("lucky_block", "plants", () -> new ItemStack(ModBlocks.PALADIUM_LUCKY_BLOCK.get()), output -> LUCKY.forEach(entry -> output.accept(entry.get())));
     public static final RegistryObject<CreativeModeTab> PROPSY = tab("decoration", "lucky_block", () -> new ItemStack(DecorBlocks.get("chiseled_gold_masonry")), output -> DecorBlocks.all().values().forEach(block -> output.accept(block.get())));

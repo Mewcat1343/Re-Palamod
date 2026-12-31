@@ -1,6 +1,7 @@
 package net.mew.repalamod.gametest;
 
 import net.mew.repalamod.content.wood.ModBoatEntity;
+import net.mew.repalamod.content.wood.ModChestBoatEntity;
 import net.mew.repalamod.material.Joinery;
 import net.mew.repalamod.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -119,6 +120,52 @@ public class JoineryTests {
             full.merge(tag);
             boat.load(full);
             check(boat.getDropItem() == wood.boat().get(), wood.name() + " gives " + boat.getDropItem());
+        }
+        helper.succeed();
+    }
+
+    /** Crafted from the boat, placed by hand, saved with its wood and its things, and broken without losing any. */
+    @GameTest(template = "empty")
+    public static void chestBoatsKeepTheirThings(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var area = new net.minecraft.world.phys.AABB(helper.absolutePos(CENTER)).inflate(4);
+        helper.setBlock(CENTER, Blocks.STONE);
+        BlockPos floor = helper.absolutePos(CENTER);
+        for (Joinery wood : ModBlocks.JOINERY) {
+            var table = new net.minecraft.world.inventory.TransientCraftingContainer(new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+                @Override
+                public ItemStack quickMoveStack(Player player, int slot) {
+                    return ItemStack.EMPTY;
+                }
+
+                @Override
+                public boolean stillValid(Player player) {
+                    return true;
+                }
+            }, 2, 1, net.minecraft.core.NonNullList.of(ItemStack.EMPTY, new ItemStack(net.minecraft.world.item.Items.CHEST), new ItemStack(wood.boat().get())));
+            ItemStack made = level.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, table, level).map(recipe -> recipe.assemble(table, level.registryAccess())).orElse(ItemStack.EMPTY);
+            check(made.is(wood.chestBoat().get()) && made.is(net.minecraft.tags.ItemTags.CHEST_BOATS), wood.name() + " and a chest make " + made);
+
+            Player player = helper.makeMockSurvivalPlayer();
+            player.moveTo(floor.getX() + 0.5, floor.getY() + 3.5, floor.getZ() + 0.5, 0, 90);
+            player.setItemInHand(InteractionHand.MAIN_HAND, made);
+            made.use(level, player, InteractionHand.MAIN_HAND);
+            var placed = level.getEntitiesOfClass(ModChestBoatEntity.class, area);
+            check(placed.size() == 1 && player.getMainHandItem().isEmpty(), wood.name() + ": " + placed.size() + " boats placed");
+            placed.get(0).setItem(26, new ItemStack(net.minecraft.world.item.Items.DIAMOND, 5));
+            CompoundTag saved = placed.get(0).saveWithoutId(new CompoundTag());
+            placed.get(0).clearContent();
+            placed.get(0).discard();
+
+            ModChestBoatEntity boat = net.mew.repalamod.registry.ModEntities.CHEST_BOAT.get().create(level);
+            boat.load(saved);
+            check(boat.getItem(26).getCount() == 5, wood.name() + ": chest emptied by a save");
+            level.addFreshEntity(boat);
+            boat.hurt(level.damageSources().playerAttack(player), 100);
+            var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area);
+            check(drops.stream().anyMatch(drop -> drop.getItem().is(wood.chestBoat().get())), wood.name() + ": no boat back, " + drops);
+            check(drops.stream().filter(drop -> drop.getItem().is(net.minecraft.world.item.Items.DIAMOND)).mapToInt(drop -> drop.getItem().getCount()).sum() == 5, wood.name() + ": things lost, " + drops);
+            drops.forEach(net.minecraft.world.entity.Entity::discard);
         }
         helper.succeed();
     }

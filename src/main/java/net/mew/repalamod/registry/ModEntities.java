@@ -15,6 +15,7 @@ import net.mew.repalamod.content.explosive.ModTntEntity;
 import net.mew.repalamod.content.grapple.GrappleEntity;
 import net.mew.repalamod.content.pet.PetEntity;
 import net.mew.repalamod.content.wood.ModBoatEntity;
+import net.mew.repalamod.content.wood.ModChestBoatEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
@@ -60,6 +61,9 @@ public final class ModEntities {
 
     public static final RegistryObject<EntityType<ModBoatEntity>> BOAT = ENTITIES.register("boat",
             () -> EntityType.Builder.<ModBoatEntity>of(ModBoatEntity::new, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10).build("boat"));
+
+    public static final RegistryObject<EntityType<ModChestBoatEntity>> CHEST_BOAT = ENTITIES.register("chest_boat",
+            () -> EntityType.Builder.<ModChestBoatEntity>of(ModChestBoatEntity::new, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10).build("chest_boat"));
 
     public static final RegistryObject<EntityType<PetEntity>> SNAIL = ENTITIES.register("snail",
             () -> EntityType.Builder.<PetEntity>of(PetEntity::new, MobCategory.CREATURE).sized(0.7F, 0.7F).clientTrackingRange(8).build("snail"));

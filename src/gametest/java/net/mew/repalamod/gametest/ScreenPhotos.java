@@ -520,11 +520,12 @@ public final class ScreenPhotos implements IModPlugin {
                 level.setBlock(at.offset(0, 2, -1), wood.wallSign().get().defaultBlockState().setValue(net.minecraft.world.level.block.WallSignBlock.FACING, Direction.NORTH), 2);
                 level.setBlock(at.offset(1, 0, -1), wood.sign().get().defaultBlockState().setValue(net.minecraft.world.level.block.StandingSignBlock.ROTATION, 8), 2);
                 for (BlockPos pos : List.of(at.offset(0, 2, -1), at.offset(1, 0, -1))) if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) sign.setText(sign.getFrontText().setMessage(1, net.minecraft.network.chat.Component.literal("Paladium")), true);
-                var boat = ModEntities.BOAT.get().create(level);
+                net.minecraft.world.entity.vehicle.Boat boat = i % 2 == 0 ? ModEntities.CHEST_BOAT.get().create(level) : ModEntities.BOAT.get().create(level);
                 var tag = boat.saveWithoutId(new net.minecraft.nbt.CompoundTag());
                 tag.putString("Wood", wood.name());
                 boat.load(tag);
                 boat.moveTo(at.getX() + 0.5, corner.getY(), corner.getZ() - 3.5, 150, 0);
+                player.getInventory().setItem(i, new ItemStack(i < 3 ? wood.boat().get() : wood.chestBoat().get()));
                 level.addFreshEntity(boat);
             }
             player.teleportTo(level, corner.getX() + 0.5, corner.getY() + 2.5, corner.getZ() - 10, 0, 14);

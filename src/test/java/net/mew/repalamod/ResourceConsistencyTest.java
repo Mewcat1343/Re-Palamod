@@ -67,6 +67,7 @@ class ResourceConsistencyTest {
             // the joinery of every wood
             for (String shape : List.of("door", "trapdoor", "sign", "wall_sign")) BLOCKS.add(name + "_" + shape);
             ITEMS.add(name + "_boat");
+            ITEMS.add(name + "_chest_boat");
             BLOCKS.add("stripped_" + name + "_log");
             BLOCKS.add("stripped_" + name + "_wood");
             if (set.group(2).contains(".leaves(")) BLOCKS.add(name + "_leaves");

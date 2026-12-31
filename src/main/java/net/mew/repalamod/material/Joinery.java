@@ -20,8 +20,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.registries.RegistryObject;
 
-/** What the carpenter adds to a {@link WoodSet}: door, trapdoor, sign and boat. */
-public record Joinery(String name, WoodType type, RegistryObject<Block> door, RegistryObject<Block> trapdoor, RegistryObject<Block> sign, RegistryObject<Block> wallSign, RegistryObject<Item> boat) {
+/** What the carpenter adds to a {@link WoodSet}: door, trapdoor, sign and boats. */
+public record Joinery(String name, WoodType type, RegistryObject<Block> door, RegistryObject<Block> trapdoor, RegistryObject<Block> sign, RegistryObject<Block> wallSign, RegistryObject<Item> boat, RegistryObject<Item> chestBoat) {
     /** Trapdoors, signs and doors have the strength of the vanilla ones. */
     public static Joinery register(WoodSet set) {
         String name = set.name();
@@ -33,8 +33,9 @@ public record Joinery(String name, WoodType type, RegistryObject<Block> door, Re
         RegistryObject<Block> sign = ModBlocks.BLOCKS.register(name + "_sign", () -> new ModSigns.Standing(wood(1).noCollission().forceSolidOn(), type));
         RegistryObject<Block> wallSign = ModBlocks.BLOCKS.register(name + "_wall_sign", () -> new ModSigns.Wall(wood(1).noCollission().forceSolidOn().lootFrom(sign), type));
         ModBlocks.BLOCK_ITEMS.register(name + "_sign", () -> new SignItem(new Item.Properties().stacksTo(16), sign.get(), wallSign.get()));
-        RegistryObject<Item> boat = ModBlocks.BLOCK_ITEMS.register(name + "_boat", () -> new ModBoatItem(new Item.Properties().stacksTo(1), name));
-        return new Joinery(name, type, door, trapdoor, sign, wallSign, boat);
+        RegistryObject<Item> boat = ModBlocks.BLOCK_ITEMS.register(name + "_boat", () -> new ModBoatItem(new Item.Properties().stacksTo(1), name, false));
+        RegistryObject<Item> chestBoat = ModBlocks.BLOCK_ITEMS.register(name + "_chest_boat", () -> new ModBoatItem(new Item.Properties().stacksTo(1), name, true));
+        return new Joinery(name, type, door, trapdoor, sign, wallSign, boat, chestBoat);
     }
 
     private static Properties wood(float strength) {
