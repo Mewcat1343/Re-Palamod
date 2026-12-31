@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="Massachusetts Institute of Technology (MIT)"
+license="MIT (source code only, see LICENSE)"
 
 [[mods]]
 modId="repalamod"

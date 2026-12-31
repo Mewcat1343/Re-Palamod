@@ -63,3 +63,11 @@ Il faut Java 17.
 ```
 
 Les nouveautés de chaque version sont dans [CHANGELOG.md](CHANGELOG.md).
+
+## Licence et droits
+
+- Le **code source** est sous licence MIT, voir [LICENSE](LICENSE).
+- Les **musiques, sons, textures et polices** n'en font pas partie. Certains appartiennent à leurs propriétaires respectifs, notamment Paladium Games et FuzeIII, et ne peuvent pas être réutilisés sans leur accord.
+- Le projet appartient à **Mewcat**. FX y contribue, n'en revendique aucune propriété et n'en est pas responsable.
+
+Pour toute plainte, demande de retrait ou question de droits, adressez-vous à Mewcat, en ouvrant une [issue](https://github.com/Mewcat1343/Re-Palamod/issues).
