@@ -1,7 +1,11 @@
 package net.mew.repalamod.content.block;
 
+import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.job.JobEvents;
+import net.mew.repalamod.content.job.JobSources;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -45,6 +49,7 @@ public class XpBushBlock extends Block {
             ExperienceOrb.award(server, Vec3.atCenterOf(pos.relative(hit.getDirection())), MIN_XP + level.random.nextInt(MAX_XP - MIN_XP + 1));
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
             level.setBlock(pos, state.setValue(RIPE, false), 2);
+            if (player instanceof ServerPlayer worker) JobEvents.pay(worker, JobSources.find(JobSources.Way.HARVEST, RepalamodMod.id("xp_bush")), 1);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

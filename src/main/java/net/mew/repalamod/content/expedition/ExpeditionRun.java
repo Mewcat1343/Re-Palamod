@@ -378,7 +378,7 @@ public final class ExpeditionRun {
             level.setBlock(chest, chest().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), 18);
             level.sendParticles(ParticleTypes.END_ROD, chest.getX() + 0.5D, chest.getY() + 1.0D, chest.getZ() + 0.5D, 25, 0.4D, 0.4D, 0.4D, 0.03D);
             level.playSound(null, chest, ModSounds.LOOT_SPAWN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-            for (ServerPlayer player : team) Jobs.work(player, dungeon.job(), 15.0D * difficulty);
+            for (ServerPlayer player : team) Jobs.work(player, dungeon.job(), 50.0D * difficulty);
         }
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, room.middle().x, room.middle().y + 1, room.middle().z, 30, 0.6D, 0.6D, 0.6D, 0.0D);
         sound(ModSounds.DUNGEON_SUCCESS.get(), 1.0F);
@@ -723,7 +723,7 @@ public final class ExpeditionRun {
             if (victory) {
                 if (cards.isEmpty()) player.displayClientMessage(Component.translatable("message.repalamod.expedition.bag").withStyle(ChatFormatting.RED), false);
                 Expeditions.record(player, dungeon, difficulty, rank);
-                Jobs.work(player, dungeon.job(), 120.0D * difficulty);
+                Jobs.work(player, dungeon.job(), 400.0D * difficulty);
                 Milestones.reach(player, "dungeon_" + dungeon.id());
                 if (difficulty >= 3) Milestones.reach(player, "dungeon_dark");
                 if (BossKind.GUARDIANS.stream().allMatch(kind -> Expeditions.best(player, kind, DIFFICULTIES) >= 0)) Milestones.reach(player, "dungeon_all");

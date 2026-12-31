@@ -5,7 +5,10 @@ import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.client.hub.MenuScreen;
 import net.mew.repalamod.content.job.Job;
+import net.mew.repalamod.content.job.JobLocks;
+import net.mew.repalamod.content.job.JobTable;
 import net.mew.repalamod.content.job.Jobs;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -17,6 +20,8 @@ import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
@@ -51,6 +56,15 @@ public final class JobsClient {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.screen != null || !KEY.consumeClick()) return;
         minecraft.setScreen(new MenuScreen());
+    }
+
+    /** The level an item asks for, green once it is reached. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onTooltip(ItemTooltipEvent event) {
+        JobTable.Lock lock = JobTable.lock(event.getItemStack().getItem());
+        if (lock == null || lock.step() == 1 || !JobLocks.on() || event.getToolTip().isEmpty()) return;
+        boolean open = event.getEntity() == null || JobLocks.missing(event.getEntity(), event.getItemStack()) == null;
+        event.getToolTip().add(1, JobLocks.text(lock).withStyle(open ? ChatFormatting.GREEN : ChatFormatting.RED));
     }
 
     private static void renderGain(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {

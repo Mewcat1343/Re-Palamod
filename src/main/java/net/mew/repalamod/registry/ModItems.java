@@ -515,7 +515,7 @@ public final class ModItems {
     public static final RegistryObject<Item> SPEED_APPLE = food("speed_apple", UNCOMMON, 8, 3.3F);
     public static final RegistryObject<Item> CANDY = register("candy", () -> new CandyItem.Wrapped(new Item.Properties().rarity(EPIC)));
     public static final RegistryObject<Item> PREMIUM_XP_BOTTLE = drink("premium_xp_bottle", RARE, 16, player -> {
-        if (Profiles.server().is(Toggle.JOBS)) for (Job job : Job.values()) Jobs.give(player, job, 200);
+        if (Profiles.server().is(Toggle.JOBS)) for (Job job : Job.values()) Jobs.give(player, job, 500);
         else player.giveExperiencePoints(800);
     });
     /** Contracts and quests count double. */
@@ -786,7 +786,7 @@ public final class ModItems {
     /** Experience for a job, or plain experience in a world without jobs. */
     private static RegistryObject<Item> jobBottle(String id, Supplier<Job> job) {
         return register(id, () -> new DrinkItem(new Item.Properties().rarity(UNCOMMON).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), player -> {
-            if (Profiles.server().is(Toggle.JOBS)) Jobs.give(player, job.get(), 150);
+            if (Profiles.server().is(Toggle.JOBS)) Jobs.give(player, job.get(), 500);
             else player.giveExperiencePoints(150);
         }));
     }

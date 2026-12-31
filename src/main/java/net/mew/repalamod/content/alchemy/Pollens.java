@@ -1,8 +1,8 @@
 package net.mew.repalamod.content.alchemy;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.job.Job;
-import net.mew.repalamod.content.job.Jobs;
+import net.mew.repalamod.content.job.JobEvents;
+import net.mew.repalamod.content.job.JobSources;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModBlocks;
@@ -22,8 +22,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** What is thrown into a hot cauldron: the flower of an ore becomes its pollen, and the pollen becomes the metal. */
 final class Pollens {
-    private static final int XP = 25;
-
     private Pollens() {}
 
     static void collect(ServerLevel level, BlockPos pos, CauldronEntity cauldron) {
@@ -34,7 +32,7 @@ final class Pollens {
             if (!cauldron.formed() || !cauldron.heated() || !Profiles.of(level).is(Toggle.MACHINES)) return;
             boolean flower = !isPollen(stack.getItem());
             for (int i = 0; i < stack.getCount(); i++) out(level, pos, of(stack.getItem(), level.random));
-            if (flower && thrown.getOwner() instanceof ServerPlayer player) Jobs.work(player, Job.ALCHEMIST, XP * stack.getCount());
+            if (flower && thrown.getOwner() instanceof ServerPlayer player) JobEvents.pay(player, JobSources.find(JobSources.Way.POLLEN, null), stack.getCount());
             thrown.discard();
             level.sendParticles(ParticleTypes.WITCH, pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D, 25, 0.3D, 0.2D, 0.3D, 0.1D);
             level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8F, flower ? 1.4F : 0.8F);

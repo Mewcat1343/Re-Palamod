@@ -18,11 +18,13 @@ public final class Profile {
     private final String preset;
     private final Set<Toggle> disabled;
     private final Map<Rate, Double> rates;
+    private final Map<Choice, Integer> choices;
 
     private Profile(Draft draft) {
         preset = draft.preset;
         disabled = EnumSet.copyOf(draft.disabled);
         rates = new EnumMap<>(draft.rates);
+        choices = new EnumMap<>(draft.choices);
     }
 
     public String preset() {
@@ -37,10 +39,16 @@ public final class Profile {
         return rates.getOrDefault(rate, 1.0D);
     }
 
+    /** The place of the answer in {@link Choice#values}. */
+    public int get(Choice choice) {
+        return choices.getOrDefault(choice, 0);
+    }
+
     public Draft draft() {
         Draft draft = new Draft(preset);
         for (Toggle toggle : Toggle.values()) draft.put(toggle, is(toggle));
         draft.rates.putAll(rates);
+        draft.choices.putAll(choices);
         return draft;
     }
 
@@ -53,6 +61,9 @@ public final class Profile {
         JsonObject numbers = new JsonObject();
         for (Rate rate : Rate.values()) numbers.addProperty(rate.id(), get(rate));
         json.add("rates", numbers);
+        JsonObject answers = new JsonObject();
+        for (Choice choice : Choice.values()) answers.addProperty(choice.id(), choice.values.get(get(choice)));
+        json.add("choices", answers);
         return GSON.toJson(json);
     }
 
@@ -72,6 +83,10 @@ public final class Profile {
             for (Rate rate : Rate.values()) {
                 if (numbers.has(rate.id())) draft.put(rate, numbers.get(rate.id()).getAsDouble());
             }
+            JsonObject answers = json.has("choices") ? json.getAsJsonObject("choices") : new JsonObject();
+            for (Choice choice : Choice.values()) {
+                if (answers.has(choice.id())) draft.put(choice, Math.max(0, choice.values.indexOf(answers.get(choice.id()).getAsString())));
+            }
             return draft.build();
         } catch (ClassCastException | IllegalStateException | NumberFormatException | UnsupportedOperationException e) {
             throw new JsonParseException("Invalid profile", e);
@@ -85,6 +100,7 @@ public final class Profile {
         private String preset;
         private final Set<Toggle> disabled = EnumSet.noneOf(Toggle.class);
         private final Map<Rate, Double> rates = new EnumMap<>(Rate.class);
+        private final Map<Choice, Integer> choices = new EnumMap<>(Choice.class);
 
         Draft(String preset) {
             this.preset = preset;
@@ -101,6 +117,20 @@ public final class Profile {
 
         public double get(Rate rate) {
             return rates.getOrDefault(rate, 1.0D);
+        }
+
+        public int get(Choice choice) {
+            return choices.getOrDefault(choice, 0);
+        }
+
+        Draft put(Choice choice, int value) {
+            choices.put(choice, Math.floorMod(value, choice.values.size()));
+            return this;
+        }
+
+        /** The version stays: how far the jobs go is not part of what makes it. */
+        public void edit(Choice choice, int value) {
+            put(choice, value);
         }
 
         Draft put(Toggle toggle, boolean on) {

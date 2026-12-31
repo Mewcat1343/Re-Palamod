@@ -8,7 +8,6 @@ import net.mew.repalamod.content.consumable.XpBoost;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
 import net.mew.repalamod.profile.Toggle;
-import net.mew.repalamod.registry.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -29,7 +28,9 @@ import java.util.stream.Stream;
 /** Experience of each player in each job. Kept after death, told to the player only. */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public final class Jobs {
-    private static final String DATA = "repalamod_jobs";
+    private static final String DATA = "repalamod_jobs", CURVE = "curve";
+    /** The experience of the player of this client, from the last message. */
+    private static int[] known = new int[Job.values().length];
     /** Set by the client: a dedicated server never loads its screens. */
     public static Consumer<Sync> onSync = message -> {};
 
@@ -48,7 +49,10 @@ public final class Jobs {
 
     public static void registerPacket() {
         RepalamodMod.addNetworkMessage(Sync.class, Sync::write, Sync::new, (message, context) -> {
-            context.get().enqueueWork(() -> onSync.accept(message));
+            context.get().enqueueWork(() -> {
+                known = message.experience;
+                onSync.accept(message);
+            });
             context.get().setPacketHandled(true);
         });
     }
@@ -58,7 +62,7 @@ public final class Jobs {
     }
 
     public static int experience(Player player, Job job) {
-        return data(player).getInt(job.id());
+        return player.level().isClientSide ? known[job.ordinal()] : data(player).getInt(job.id());
     }
 
     public static int level(Player player, Job job) {
@@ -67,7 +71,7 @@ public final class Jobs {
 
     /** Nothing more to learn. */
     public static boolean finished(Player player, Job job) {
-        return experience(player, job) >= Job.total(Job.MAX_LEVEL);
+        return experience(player, job) >= Job.total(Job.maxLevel());
     }
 
     /** Bonus of a player in percent, 0 when the world has no jobs. */
@@ -83,12 +87,10 @@ public final class Jobs {
 
     public static void give(ServerPlayer player, Job job, int amount) {
         if (amount <= 0 || !Profiles.server().is(Toggle.JOBS)) return;
-        int before = experience(player, job), after = Math.min(Job.total(Job.MAX_LEVEL), before + amount);
+        int before = experience(player, job), after = (int) Math.min(Job.total(Job.maxLevel()), (long) before + amount);
         if (after == before) return;
-        CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG), data = kept.getCompound(DATA);
-        data.putInt(job.id(), after);
-        kept.put(DATA, data);
-        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+        write(player, job, after);
+        if (before == 0) reward(player, job, 1);
         for (int level = Job.levelOf(before) + 1; level <= Job.levelOf(after); level++) reward(player, job, level);
         if (Job.levelOf(after) > Job.levelOf(before)) Ranking.of(player.server).levels(player);
         sync(player, job.ordinal(), after - before);
@@ -96,28 +98,48 @@ public final class Jobs {
 
     /** Up with the rewards, or down: what was won stays won. */
     public static void addLevels(ServerPlayer player, Job job, int levels) {
-        int level = level(player, job), goal = Math.max(1, Math.min(Job.MAX_LEVEL, level + levels));
+        int level = level(player, job), goal = Math.max(1, Math.min(Job.maxLevel(), level + levels));
         if (goal > level) give(player, job, Job.total(goal) - experience(player, job));
         else if (goal < level) {
-            CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG), data = kept.getCompound(DATA);
-            int before = data.getInt(job.id());
-            data.putInt(job.id(), Job.total(goal));
-            kept.put(DATA, data);
-            player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+            int before = experience(player, job);
+            // one point at least: the gifts of the first level come only once
+            write(player, job, Math.max(1, Job.total(goal)));
             sync(player, job.ordinal(), Job.total(goal) - before);
         }
+    }
+
+    private static void write(Player player, Job job, int experience) {
+        CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG), data = kept.getCompound(DATA);
+        data.putInt(job.id(), experience);
+        data.putInt(CURVE, 2);
+        kept.put(DATA, data);
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+    }
+
+    /** The first curve asked for sixteen times less: a player who comes back keeps the levels won with it. */
+    private static void convert(ServerPlayer player) {
+        CompoundTag data = data(player);
+        if (data.isEmpty() || data.getInt(CURVE) == 2) return;
+        for (Job job : Job.values()) {
+            int old = data.getInt(job.id()), level = 1, total = 0;
+            while (level < Job.STEPS && old >= total + firstCurve(level)) total += firstCurve(level++);
+            if (old > 0) write(player, job, Math.max(1, Job.total(Job.levelOfStep(level))));
+        }
+    }
+
+    private static int firstCurve(int level) {
+        return (int) Math.round(60 * Math.pow(level, 1.5) / 10) * 10;
     }
 
     private static void reward(ServerPlayer player, Job job, int level) {
         player.sendSystemMessage(Component.translatable("message.repalamod.job.level", Component.translatable("job.repalamod." + job.id()).withStyle(style -> style.withColor(job.color & 0xFFFFFF)), level));
         player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 0.8F);
-        player.giveExperiencePoints(20 * level);
-        Economy.reward(player, 100L * level);
-        if (level == 10) Milestones.reach(player, "job");
-        if (level == Job.MAX_LEVEL) Milestones.reach(player, "job_master");
-        if (Stream.of(Job.values()).allMatch(each -> level(player, each) == Job.MAX_LEVEL)) Milestones.reach(player, "job_all");
-        ItemStack gift = level == Job.MAX_LEVEL ? new ItemStack(ModItems.LEGENDARY_STONE_RANDOM.get()) : level % 5 == 0 ? new ItemStack(ModItems.GIFT.get(), level / 5) : ItemStack.EMPTY;
-        if (!gift.isEmpty() && !player.getInventory().add(gift)) player.drop(gift, false);
+        player.giveExperiencePoints(20 * Job.step(level));
+        Economy.reward(player, JobTable.money(level));
+        if (Job.step(level) >= 10) Milestones.reach(player, "job");
+        if (Job.step(level) == Job.STEPS) Milestones.reach(player, "job_master");
+        if (Stream.of(Job.values()).allMatch(each -> Job.step(level(player, each)) == Job.STEPS)) Milestones.reach(player, "job_all");
+        for (ItemStack gift : JobTable.gifts(job, level)) if (!player.getInventory().add(gift)) player.drop(gift, false);
     }
 
     private static void sync(ServerPlayer player, int job, int gained) {
@@ -129,6 +151,8 @@ public final class Jobs {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) sync(player, -1, 0);
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        convert(player);
+        sync(player, -1, 0);
     }
 }

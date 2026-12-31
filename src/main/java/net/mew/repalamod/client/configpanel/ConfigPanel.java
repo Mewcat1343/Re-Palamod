@@ -1,6 +1,7 @@
 package net.mew.repalamod.client.configpanel;
 
 import net.mew.repalamod.client.gui.PaladiumGui;
+import net.mew.repalamod.profile.Choice;
 import net.mew.repalamod.profile.Preset;
 import net.mew.repalamod.profile.Profile;
 import net.mew.repalamod.profile.Rate;
@@ -33,10 +34,10 @@ public final class ConfigPanel {
     private static final int LEFT = 30, TOP = 26, BOTTOM = 18, COLUMN = 380, INDENT = 32, LINE = 10, SWITCH_W = 22, SLIDER_W = 150, STEP = 24, SHADOW = 40;
     private static final int LIT = 0xFF25242B, SWITCH_OFF = 0xFF55555F;
 
-    private enum Kind { VERSION, SECTION, SWITCH, SLIDER, ADVANCED }
+    private enum Kind { VERSION, SECTION, SWITCH, SLIDER, ADVANCED, CHOICE }
 
     /** One line of the list, {@code y} pixels under its top, with its explanation cut to the width of the column. */
-    private record Entry(Kind kind, @Nullable Toggle toggle, @Nullable Rate rate, Component name, List<FormattedCharSequence> info, int y, int height) {}
+    private record Entry(Kind kind, @Nullable Toggle toggle, @Nullable Rate rate, @Nullable Choice choice, Component name, List<FormattedCharSequence> info, int y, int height) {}
 
     private final Profile.Draft draft;
     /** Null before the world exists. In a running world, told of each change. */
@@ -71,6 +72,7 @@ public final class ConfigPanel {
             List<Toggle> toggles = java.util.Arrays.stream(Toggle.values()).filter(toggle -> toggle.group == group && (live == null || toggle.isLive())).toList();
             if (toggles.isEmpty()) continue;
             section(group);
+            if (group == Toggle.Group.PLAYERS && live == null) for (Choice choice : Choice.values()) choice(choice);
             for (Toggle toggle : toggles) add(Kind.SWITCH, toggle, null, Component.translatable("toggle.repalamod." + toggle.id()), Component.translatable("toggle.repalamod." + toggle.id() + ".info"));
         }
         if (live == null) {
@@ -90,6 +92,13 @@ public final class ConfigPanel {
         add(Kind.SECTION, null, null, Component.translatable("group.repalamod." + (group == null ? "rates" : group.name().toLowerCase(Locale.ROOT))), null);
     }
 
+    private void choice(Choice choice) {
+        String key = "choice.repalamod." + choice.id();
+        List<FormattedCharSequence> lines = font.split(Component.translatable(key + "." + choice.values.get(draft.get(choice)) + ".info"), width() - INDENT);
+        entries.add(new Entry(Kind.CHOICE, null, null, choice, Component.translatable(key), lines, length, 34 + lines.size() * LINE));
+        length += 34 + lines.size() * LINE;
+    }
+
     private void add(Kind kind, @Nullable Toggle toggle, @Nullable Rate rate, Component name, @Nullable Component info) {
         List<FormattedCharSequence> lines = info == null ? List.of() : font.split(info, width() - (kind == Kind.VERSION ? 0 : INDENT));
         int height = switch (kind) {
@@ -98,7 +107,7 @@ public final class ConfigPanel {
             case SLIDER -> 25 + lines.size() * LINE;
             default -> 16 + lines.size() * LINE;
         };
-        entries.add(new Entry(kind, toggle, rate, name, lines, length, height));
+        entries.add(new Entry(kind, toggle, rate, null, name, lines, length, height));
         length += height;
     }
 
@@ -131,9 +140,13 @@ public final class ConfigPanel {
         return LEFT + width() + 10;
     }
 
-    /** The two arrows round the name of the version. */
+    private static int arrowX(Entry entry, boolean next) {
+        return LEFT + (entry.kind == Kind.CHOICE ? INDENT : 0) + (next ? 154 : 0);
+    }
+
+    /** The two arrows round the name of the version, or round an answer. */
     private boolean onArrow(Entry entry, boolean next, double mouseX, double mouseY) {
-        return PaladiumGui.inside(mouseX, mouseY, next ? LEFT + 154 : LEFT, y(entry) + 17, 16, 15);
+        return PaladiumGui.inside(mouseX, mouseY, arrowX(entry, next), y(entry) + 17 - (entry.kind == Kind.CHOICE ? 2 : 0), 16, 15);
     }
 
     @Nullable
@@ -195,6 +208,12 @@ public final class ConfigPanel {
             switch (entry.kind) {
                 case SECTION -> PaladiumGui.label(g, entry.name, LEFT, y + 4, PaladiumGui.RED);
                 case VERSION -> renderVersion(g, entry, y, mouseX, mouseY);
+                case CHOICE -> {
+                    if (lit) lit(g, entry, y);
+                    g.drawString(font, entry.name, LEFT + INDENT, y + 4, PaladiumGui.WHITE, false);
+                    arrows(g, entry, y + 15, Component.translatable("choice.repalamod." + entry.choice.id() + "." + entry.choice.values.get(draft.get(entry.choice))), PaladiumGui.WHITE, mouseX, mouseY);
+                    info(g, entry, LEFT + INDENT, y + 33);
+                }
                 case SLIDER -> renderSlider(g, entry, y, lit);
                 default -> renderSwitch(g, entry, y, lit, entry.kind == Kind.ADVANCED ? advanced : draft.is(entry.toggle));
             }
@@ -214,15 +233,19 @@ public final class ConfigPanel {
 
     private void renderVersion(GuiGraphics g, Entry entry, int y, int mouseX, int mouseY) {
         PaladiumGui.label(g, Component.translatable("screen.repalamod.version"), LEFT, y + 4, PaladiumGui.RED);
-        for (boolean next : new boolean[] {false, true}) {
-            int x = next ? LEFT + 154 : LEFT;
-            boolean over = onArrow(entry, next, mouseX, mouseY);
-            g.fill(x, y + 17, x + 16, y + 32, over ? LIT : PaladiumGui.SLOT);
-            PaladiumGui.outline(g, x, y + 17, 16, 15, over ? PaladiumGui.SLOT_EDGE : PaladiumGui.EDGE);
-            g.drawString(font, next ? ">" : "<", x + 6, y + 21, over ? PaladiumGui.WHITE : PaladiumGui.SLOT_EDGE, false);
-        }
-        g.drawString(font, entry.name, LEFT + 85 - font.width(entry.name) / 2, y + 21, draft.preset().equals(Profile.Draft.CUSTOM) ? PaladiumGui.ORANGE : PaladiumGui.WHITE, false);
+        arrows(g, entry, y + 17, entry.name, draft.preset().equals(Profile.Draft.CUSTOM) ? PaladiumGui.ORANGE : PaladiumGui.WHITE, mouseX, mouseY);
         info(g, entry, LEFT, y + 37);
+    }
+
+    private void arrows(GuiGraphics g, Entry entry, int y, Component between, int color, int mouseX, int mouseY) {
+        for (boolean next : new boolean[] {false, true}) {
+            int x = arrowX(entry, next);
+            boolean over = onArrow(entry, next, mouseX, mouseY);
+            g.fill(x, y, x + 16, y + 15, over ? LIT : PaladiumGui.SLOT);
+            PaladiumGui.outline(g, x, y, 16, 15, over ? PaladiumGui.SLOT_EDGE : PaladiumGui.EDGE);
+            g.drawString(font, next ? ">" : "<", x + 6, y + 4, over ? PaladiumGui.WHITE : PaladiumGui.SLOT_EDGE, false);
+        }
+        g.drawString(font, between, arrowX(entry, false) + 85 - font.width(between) / 2, y + 4, color, false);
     }
 
     private void renderSwitch(GuiGraphics g, Entry entry, int y, boolean lit, boolean on) {
@@ -287,6 +310,11 @@ public final class ConfigPanel {
         Entry entry = at(mouseX, mouseY);
         if (entry == null) return;
         switch (entry.kind) {
+            case CHOICE -> {
+                boolean next = onArrow(entry, true, mouseX, mouseY);
+                if (!next && !onArrow(entry, false, mouseX, mouseY)) return;
+                draft.edit(entry.choice, draft.get(entry.choice) + (next ? 1 : -1));
+            }
             case VERSION -> {
                 boolean next = onArrow(entry, true, mouseX, mouseY);
                 if (!next && !onArrow(entry, false, mouseX, mouseY)) return;

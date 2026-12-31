@@ -3,8 +3,8 @@ package net.mew.repalamod.content.alchemy;
 import net.mew.repalamod.content.Details;
 import net.mew.repalamod.content.contract.Contract;
 import net.mew.repalamod.content.contract.Contracts;
-import net.mew.repalamod.content.job.Job;
-import net.mew.repalamod.content.job.Jobs;
+import net.mew.repalamod.content.job.JobEvents;
+import net.mew.repalamod.content.job.JobSources;
 import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.content.milestone.Milestones;
 import net.mew.repalamod.profile.Profiles;
@@ -88,7 +88,7 @@ public class CauldronBlock extends Block implements EntityBlock {
         ItemHandlerHelper.giveItemToPlayer(player, elixir);
         sound(level, pos, SoundEvents.BOTTLE_FILL, 1.0F);
         Contracts.count(player, Contract.POTIONS);
-        Jobs.work(player, Job.ALCHEMIST, 4 + 4 * kinds);
+        JobEvents.pay(player, JobSources.find(JobSources.Way.CAULDRON, null), kinds);
         if (kinds == Alchemy.FLOWERS) Milestones.reach(player, "elixir");
     }
 

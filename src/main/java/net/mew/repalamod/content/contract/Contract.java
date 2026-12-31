@@ -22,7 +22,7 @@ public enum Contract {
     DROWNED(Job.HUNTER, 10, () -> EntityType.DROWNED), WITHER_SKELETONS(Job.HUNTER, 8, () -> EntityType.WITHER_SKELETON),
     POTIONS(Job.ALCHEMIST, 9);
 
-    public static final int JOB_EXPERIENCE = 200;
+    public static final int JOB_EXPERIENCE = 800;
     public final Job job;
     public final int goal;
     private final String ore;

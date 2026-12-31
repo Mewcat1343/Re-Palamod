@@ -14,6 +14,10 @@ public enum Toggle {
     MACHINES(Group.ITEMS),
     /** Miner, farmer, hunter and alchemist. */
     JOBS(Group.PLAYERS),
+    /** The items of the job tables can only be crafted, used, worn and placed from their level on. */
+    JOB_LOCKS(Group.PLAYERS),
+    /** Past the last step of the table, each level still gives money and metals. */
+    JOB_ENDLESS_GIFTS(Group.PLAYERS),
     /** Rooms explored in a team, through a gate. */
     EXPEDITIONS(Group.WORLD),
     /** Four sizes of dungeons, harder and richer one after the other. Without it they are all alike. */
@@ -87,7 +91,7 @@ public enum Toggle {
 
     /** These can change in a running world: nothing already built or generated depends on them. */
     public boolean isLive() {
-        return this == GLIDER_SAIL || this == CORRUPTION || this == BEDROCK_CONTENT || this == MINI_MOD_COMPAT || this == DUNGEON_GEAR;
+        return this == GLIDER_SAIL || this == CORRUPTION || this == BEDROCK_CONTENT || this == MINI_MOD_COMPAT || this == DUNGEON_GEAR || this == JOB_LOCKS || this == JOB_ENDLESS_GIFTS;
     }
 
     public String id() {

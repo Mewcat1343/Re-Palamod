@@ -59,6 +59,10 @@ public class NatureTests {
         ServerPlayer player = player(helper, "xp_ore");
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(ModItems.PALADIUM_PICKAXE.get()));
         helper.setBlock(CENTER, ModBlocks.XP_ORE.get());
+        // the first gift of the miner has experience in it
+        net.mew.repalamod.content.job.Jobs.give(player, net.mew.repalamod.content.job.Job.MINER, 1);
+        player.setExperienceLevels(0);
+        player.setExperiencePoints(0);
         for (int stage = 0; stage < 3; stage++) {
             check(helper.getBlockState(CENTER).is(ModBlocks.XP_ORE.get()) && helper.getBlockState(CENTER).getValue(XpOreBlock.STAGE) == stage, "stage " + stage + " expected, not " + helper.getBlockState(CENTER));
             check(player.experienceLevel == stage, "level " + player.experienceLevel + " at stage " + stage);

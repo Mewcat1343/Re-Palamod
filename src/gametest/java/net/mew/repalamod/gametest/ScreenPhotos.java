@@ -75,7 +75,7 @@ import java.util.stream.Stream;
 public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
-    private static final List<String> SCREENS = wanted("world", "panel_live", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
+    private static final List<String> SCREENS = wanted("world", "panel_live", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "jobs_job", "jobs_levels", "jobs_sources", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
             "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_faction", "hub_relations", "hub_bank", "hub_members", "hub_land", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_theme1", "exp_theme2", "exp_theme3", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint");
     private static final List<String> PAGES = wanted("grinder_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "lucky", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
@@ -126,7 +126,9 @@ public final class ScreenPhotos implements IModPlugin {
             if (step == 20 && name.equals("job_gain")) minecraft.setScreen(null);
             if (name.startsWith("hub_")) window(minecraft, name, step);
             if (step == 20 && name.startsWith("exp_")) expedition(minecraft, name);
-            if (step == 20 && name.equals("jobs")) minecraft.setScreen(new JobsScreen());
+            if (step == 20 && name.startsWith("jobs")) minecraft.setScreen(new JobsScreen());
+            if (step == 22 && name.startsWith("jobs_")) press(minecraft, 40 + 73 * (name.equals("jobs_sources") ? 2 : 0), 80);
+            if (step == 24 && name.startsWith("jobs_") && !name.equals("jobs_job")) press(minecraft, name.equals("jobs_levels") ? 200 : 270, 190);
             if (step == 20 && name.equals("advancements")) {
                 AdvancementsScreen screen = new AdvancementsScreen(minecraft.player.connection.getAdvancements());
                 minecraft.setScreen(screen);
@@ -689,7 +691,7 @@ public final class ScreenPhotos implements IModPlugin {
             Jobs.give(player, Job.MINER, 25);
             return;
         }
-        if (name.equals("jobs")) return;
+        if (name.startsWith("jobs")) return;
         if (name.equals("runes")) {
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ENDIUM_SWORD.get()));
             return;
@@ -712,6 +714,11 @@ public final class ScreenPhotos implements IModPlugin {
         BlockPos pos = ground.offset(at(name), name.equals("grinder") ? 1 : 0, 0);
         fill(level, pos, name);
         level.getBlockState(pos).use(level, player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false));
+    }
+
+    /** A click in the window of the menus, from its corner. */
+    private static void press(Minecraft minecraft, int x, int y) {
+        minecraft.screen.mouseClicked((minecraft.screen.width - 330) / 2.0D + x, (minecraft.screen.height - 214) / 2.0D + y, 0);
     }
 
     private static int at(String name) {

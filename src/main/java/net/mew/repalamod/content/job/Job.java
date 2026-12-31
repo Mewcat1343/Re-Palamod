@@ -1,12 +1,18 @@
 package net.mew.repalamod.content.job;
 
+import net.mew.repalamod.profile.Choice;
+import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.registry.ModItems;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 
 import java.util.Locale;
 import java.util.function.Supplier;
 
-/** The four jobs. What gives experience, the curve and the bonuses are choices of this mod. */
+/**
+ * The four jobs. Their {@link JobTable table} has the twenty steps of the Bedrock server. A world with a hundred levels
+ * has one step every five levels. The curve and the bonuses are choices of this mod.
+ */
 public enum Job {
     /** One more roll of the drops of an ore, now and then. */
     MINER(ModItems.MINER_XP_BOTTLE, 0xFFEF3926, 1),
@@ -17,44 +23,80 @@ public enum Job {
     /** Potions that last longer. */
     ALCHEMIST(ModItems.ALCHEMIST_XP_BOTTLE, 0xFFE04BD0, 3);
 
-    public static final int MAX_LEVEL = 20;
-    private static final int[] TOTALS = new int[MAX_LEVEL + 1];
+    public static final int STEPS = 20;
+    private static final int HUNDRED = 100, ENDLESS = 9999;
+    /** Totals of experience by level, the first one needs none. */
+    private static final int[] SHORT = curve(STEPS), LONG = curve(HUNDRED);
     public final Supplier<Item> icon;
-    public final int color, percentPerLevel;
+    public final int color, percentPerStep;
 
-    static {
-        // TOTALS[n]: experience to reach level n. The first level needs none.
-        for (int level = 2; level <= MAX_LEVEL; level++) TOTALS[level] = TOTALS[level - 1] + (int) Math.round(60 * Math.pow(level - 1, 1.5) / 10) * 10;
-    }
-
-    Job(Supplier<Item> icon, int color, int percentPerLevel) {
+    Job(Supplier<Item> icon, int color, int percentPerStep) {
         this.icon = icon;
         this.color = color;
-        this.percentPerLevel = percentPerLevel;
+        this.percentPerStep = percentPerStep;
+    }
+
+    /** A hundred levels ask twice as much as twenty. */
+    private static int[] curve(int levels) {
+        int[] totals = new int[levels + 1];
+        for (int level = 2; level <= levels; level++) {
+            double step = 1 + (level - 1) * (STEPS - 1.0D) / (levels - 1);
+            totals[level] = (int) Math.round(38.5D * (levels == STEPS ? 1 : 2) * (Math.pow(step - 0.5D, 2.6D) - Math.pow(0.5D, 2.6D)) / 10) * 10;
+        }
+        return totals;
     }
 
     public String id() {
         return name().toLowerCase(Locale.ROOT);
     }
 
-    /** In percent. A beginner has none. */
-    public int bonus(int level) {
-        return (level - 1) * percentPerLevel;
+    private static boolean isShort() {
+        return Profiles.current().get(Choice.JOB_LEVELS) == 0;
     }
 
+    public static boolean isEndless() {
+        return Profiles.current().get(Choice.JOB_LEVELS) == 2;
+    }
+
+    public static int maxLevel() {
+        return isShort() ? STEPS : isEndless() ? ENDLESS : HUNDRED;
+    }
+
+    /** The step of the table a level has reached. */
+    public static int step(int level) {
+        return isShort() ? Math.min(STEPS, level) : Mth.clamp(level / (HUNDRED / STEPS), 1, STEPS);
+    }
+
+    /** The first level of a step. */
+    public static int levelOfStep(int step) {
+        return isShort() || step <= 1 ? step : step * (HUNDRED / STEPS);
+    }
+
+    /** In percent. A beginner has none. */
+    public int bonus(int level) {
+        return (step(level) - 1) * percentPerStep;
+    }
+
+    /** Experience to reach a level. Past a hundred, each one asks as much as the last one. */
     public static int total(int level) {
-        return TOTALS[Math.max(1, Math.min(MAX_LEVEL, level))];
+        int[] totals = isShort() ? SHORT : LONG;
+        level = Mth.clamp(level, 1, maxLevel());
+        int last = totals.length - 1;
+        return level <= last ? totals[level] : totals[last] + (level - last) * (totals[last] - totals[last - 1]);
     }
 
     public static int levelOf(int experience) {
+        int[] totals = isShort() ? SHORT : LONG;
+        int last = totals.length - 1;
+        if (experience >= totals[last]) return Math.min(maxLevel(), last + (experience - totals[last]) / (totals[last] - totals[last - 1]));
         int level = 1;
-        while (level < MAX_LEVEL && experience >= TOTALS[level + 1]) level++;
+        while (experience >= totals[level + 1]) level++;
         return level;
     }
 
     /** Part of the current level already done, from 0 to 1. */
     public static float progress(int experience) {
         int level = levelOf(experience);
-        return level == MAX_LEVEL ? 1.0F : (experience - TOTALS[level]) / (float) (TOTALS[level + 1] - TOTALS[level]);
+        return level == maxLevel() ? 1.0F : (experience - total(level)) / (float) (total(level + 1) - total(level));
     }
 }
