@@ -1,6 +1,6 @@
 # Re-Palamod
 
-Un mod Minecraft **1.20.1 (Forge)** inspiré de Paladium : minerais, outils et armures, machines, factions, métiers, donjons et gardiens, en solo comme sur un serveur.
+Un mod Minecraft **1.20.1 (Forge)** inspiré de Paladium : minerais, outils et armures, machines, factions, métiers, donjons, montures et grottes, en solo comme sur un serveur.
 
 Projet de fans, **non affilié** à Paladium Games, à Recube Studios ni à l'équipe de Paladium.
 
@@ -17,13 +17,21 @@ En jeu, la touche **J** ouvre le choix des fenêtres : métiers, quêtes, passe 
 
 ## Les donjons
 
-Nimbria, Talikus, Vitalys et Manelios : un donjon par métier, en quatre tailles, de un à quatre joueurs. Trouvez une entrée dans l'Overworld ou le Nether, ou fabriquez une porte de donjon. Prenez la **clé** du donjon, une **Invoker Stone** (ou un équipement de donjon) pour survivre aux coups, et un **sac à dos de donjon** pour rapporter le butin.
+Nimbria, Talikus, Vitalys et Manelios : un donjon par métier, en quatre tailles, de un à quatre joueurs. Ce sont de grandes salles rares, dans l'Overworld et le Nether. Prenez la **clé** du donjon pour lancer l'épreuve sur l'autel, une **Invoker Stone** (ou un équipement de donjon) pour survivre aux coups, et un **sac à dos de donjon** pour rapporter le butin.
+
+## Les grottes de Fallendor
+
+Cinq sortes de cavernes rares sous l'Overworld, pleines de minerais et de géodes. Dans les strates Toxique, Aquatique et Volcanique, il faut un **masque à gaz**, une **tenue de plongée** ou une **tenue thermique**, avec leurs recharges.
+
+## Les montures
+
+Le Ravirok vole, le Tedarok court, le Dancarok mine. Capturez-les avec une **pierre de capture**, puis apprivoisez-les dans une étable : son gestionnaire d'enclos explique comment la bâtir.
 
 ## Choisir son époque
 
-À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Chaque réglage est expliqué : 49 interrupteurs, et 28 quantités dans les réglages avancés.
+À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Chaque réglage est expliqué : 53 interrupteurs, et 29 quantités dans les réglages avancés.
 
-Le choix est **définitif** pour ce monde, sauf l'**évènement Corruption**, la **voile du deltaplane**, le **contenu de Paladium Bedrock**, **Mini Mod Compat** et l'**équipement de donjon exigé** : le propriétaire du monde et les opérateurs les changent à tout moment dans le Config Panel du menu Échap.
+Le choix est **définitif** pour ce monde, sauf l'**évènement Corruption**, la **voile du deltaplane**, le **contenu de Paladium Bedrock**, **Mini Mod Compat**, l'**équipement de donjon exigé**, les **niveaux requis des métiers** et leurs **récompenses sans fin** : le propriétaire du monde et les opérateurs les changent à tout moment dans le Config Panel du menu Échap.
 
 Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu à la création du monde seulement :
 
@@ -44,7 +52,7 @@ Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu
 | `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny` | Rejoindre un joueur |
 | `/event` | Où se passe l'événement en cours |
 
-Pour les opérateurs : `/event start <type>`, `/event stop`, `/money give <joueur> <somme>` et `/mining reset`.
+Pour les opérateurs : `/event start <type>`, `/event stop`, `/money give <joueur> <somme>`, `/mining reset` et `/cavern [strate]`, qui donne la caverne la plus proche.
 
 ## Changer les prix et les cadeaux
 

@@ -1,5 +1,68 @@
 # Changelog
 
+## 0.21.0
+
+Les métiers, les donjons, les montures et les grottes de Paladium.
+
+### À savoir avant de mettre à jour
+
+- Les donjons ne sont plus une dimension : les nouveaux se trouvent dans les zones pas encore explorées. Une ancienne entrée reconstruit le sien au premier clic droit, à la place de ce qui l'entoure.
+- Les réservoirs en diamant, émeraude, paladium vert et endium, le bloc de pavé et la lance n'existent plus. Dans un monde plus ancien, ils deviennent un réservoir, de la pierre ou une épée proche.
+- Les métiers bloquent maintenant les objets de leurs tableaux tant que le niveau n'est pas atteint. Le réglage « Niveaux requis » les libère, à tout moment.
+
+### Métiers
+
+- Les tableaux de Paladium Bedrock : chaque palier donne des cadeaux et débloque des objets à fabriquer, utiliser et poser (seed planters, cobblebreakers, améliorations, bagues, outils…).
+- Nouvelle fenêtre : les paliers, ce qu'on y gagne, ce qu'on y débloque, et l'expérience que rapporte chaque bloc avec le niveau où elle s'arrête.
+- **Config Panel** : 20 niveaux, 100 niveaux ou sans fin, avec ou sans récompenses au-delà.
+
+### Donjons
+
+- De grandes salles rares dans l'Overworld et le Nether, une par métier, avec un autel au centre et 2 ou 3 coffres enchaînés.
+- Le chef paie la clé, la musique commence, les grilles tombent et enferment l'équipe pour 3 à 6 épreuves. Les coffres s'ouvrent après la victoire.
+
+### Grottes de Fallendor
+
+- Cinq sortes de cavernes rares, riches en minerais : Plaine, Pierre, Toxique, Aquatique et Volcanique.
+- Les trois dernières tuent sans **masque à gaz**, **tenue de plongée** ou **tenue thermique**, et sans filtres, bouteilles d'oxygène ou cellules de refroidissement.
+- Des géodes à ouvrir au **broyeur de géode**, et un coffre dans chacune des deux salles scellées, derrière un mur fissuré.
+
+### Montures et éléphants
+
+- **Ravirok** (vole), **Tedarok** (terre) et **Dancarok** (mine, avec une corne) : à capturer avec une pierre de capture, puis à apprivoiser, nourrir et soigner dans une étable.
+- Des **éléphants** rares, qui frappent très fort et lâchent parfois une défense.
+
+### Lucky Blocks
+
+- « Ouaiche t'es relou » pose un faux bloc de paladium qui se téléporte quand on le casse, sauf avec Toucher de soie. « Le monde à l'envers » retourne l'écran.
+- Les autres évènements ont été revus d'après Paladium. Les textures normales et anciennes ne sont plus inversées.
+
+### Objets
+
+- **Pierres légendaires** : 24 h réelles d'attente chacune, même hors du jeu, et les effets de Paladium.
+- **Radios** : musique de FuzeIII au hasard, paralysie de 5 minutes pour la Paralyzing Radio, choix de la musique pour l'Admin Radio.
+- **Friandises à déballer**, avec peut-être un bonbon dedans. Un bonbon donne 1 000 XP de métier.
+- **Pont-levis** : une fenêtre de distributeur, 7 blocs posés en ligne par la redstone.
+- **Pollen** : des fleurs de minerai dans un chaudron d'alchimie chaud.
+- **Chronomètre corrompu** : ramène 5 minutes plus tard là où l'on était.
+- **Gemmes de Wither** : à poser dans un réceptacle à Wither, et à laisser agir.
+- **Bionic Snowball** : laisse un demi-cœur, et se gagne à 75 % des Lucky Stats du Lucky Block en paladium.
+- Le Stick of the Gods donne absorption et régénération. La dynamite en endium est moins forte. Les tickets ne donnent plus rien.
+- La boutique rachète bien plus cher les objets rares.
+
+### Fenêtres et textures
+
+- Deux tailles de fenêtres : moyenne, ou grande comme sur Paladium.
+- Les pages JEI ont les couleurs et la police du jeu. Celle du Grinder ne se déplie plus, et son hologramme se cache avec une touche.
+- Les réservoirs disent combien de seaux ils contiennent.
+- Textures et modèles refaits : sacs à dos de donjon, crusher, élévateur, minerai d'XP, terre fertile, armure antique, bloc de donjon.
+- Descriptions en jaune.
+
+### Monde
+
+- Arbres, plantes et bâtiments plus rares. L'ostrya pousse à la place de sa pousse.
+- On entre dans deux slimepads côte à côte sans rester coincé.
+
 ## 0.20.1
 
 - Les six bateaux ont de nouvelles icônes, dans le style des bateaux du jeu.
