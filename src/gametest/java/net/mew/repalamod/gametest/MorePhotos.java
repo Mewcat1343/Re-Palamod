@@ -27,7 +27,7 @@ import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest");
+    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -38,6 +38,16 @@ final class MorePhotos {
             pos = player.blockPosition().above(4);
             level.setBlockAndUpdate(pos, ModBlocks.PALADIUM_LUCKY_BLOCK.get().defaultBlockState());
         }
+        if (name.startsWith("tabs_") || name.equals("curios")) player.setGameMode(name.equals("curios") ? net.minecraft.world.level.GameType.SURVIVAL : net.minecraft.world.level.GameType.CREATIVE);
+        if (name.equals("curios")) {
+            player.getInventory().add(new ItemStack(ModItems.PALADIUM_BIG_RING.get()));
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(ModItems.PALADIUM_CHESTPLATE.get()));
+        }
+        if (name.startsWith("bedrock_")) {
+            player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            net.mew.repalamod.profile.Profiles.change(player.server, net.mew.repalamod.profile.Toggle.BEDROCK_CONTENT, name.endsWith("on"));
+        }
+        if (name.equals("trees")) trees(player);
         if (name.startsWith("dun_")) net.mew.repalamod.content.expedition.DungeonPhotos.scene(player, name.substring(4));
         if (name.startsWith("plan_")) plan(player, name.equals("plan_set"));
         if (name.equals("lucky_kinds")) {
@@ -63,6 +73,18 @@ final class MorePhotos {
     }
 
     static void client(Minecraft minecraft, String name, int step) {
+        if (step == 12 && (name.startsWith("tabs_") || name.startsWith("bedrock_"))) minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(minecraft.player, minecraft.player.connection.enabledFeatures(), true));
+        if (step == 12 && name.equals("curios")) minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player));
+        if (step == 20 && !name.equals("tabs_1") && (name.startsWith("tabs_") || name.startsWith("bedrock_"))) button(minecraft, ">");
+        if (step == 24 && (name.equals("tabs_2") || name.startsWith("bedrock_"))) {
+            // the last tab of the mod, or the first one
+            double x = (minecraft.getWindow().getGuiScaledWidth() - 195) / 2.0 + 13 + (name.equals("tabs_2") ? 4 * 27 : 0), y = (minecraft.getWindow().getGuiScaledHeight() - 136) / 2.0 - 14;
+            minecraft.screen.mouseClicked(x, y, 0);
+            minecraft.screen.mouseReleased(x, y, 0);
+            if (name.startsWith("bedrock_")) minecraft.screen.mouseScrolled(x, y + 60, -3);
+        }
+        if (step == 22 && name.equals("curios")) button(minecraft, "curios");
+        if (step == 4 && name.equals("trees")) minecraft.setScreen(null);
         if (step != 5) return;
         switch (name) {
             case "lucky_idle" -> minecraft.setScreen(new LuckyScreen(pos));
@@ -113,6 +135,36 @@ final class MorePhotos {
             g.renderComponentTooltip(font, held, 200, y);
             return Math.max(plain.size(), held.size()) * 10 + 10;
         }
+    }
+
+    /** By its words or by the name of its class. */
+    private static void button(Minecraft minecraft, String wanted) {
+        for (var child : List.copyOf(minecraft.screen.children())) {
+            if (child instanceof net.minecraft.client.gui.components.AbstractButton button && (button.getMessage().getString().equals(wanted) || button.getClass().getName().toLowerCase(java.util.Locale.ROOT).contains(wanted))) {
+                button.onPress();
+                return;
+            }
+        }
+        net.mew.repalamod.RepalamodMod.LOGGER.error("no button {} among {}", wanted, minecraft.screen.children());
+    }
+
+    /** The wild trees of the mod, then the golden ones. */
+    private static void trees(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        BlockPos corner = new BlockPos(player.getBlockX() & ~15, 200, (player.getBlockZ() & ~15) + 64);
+        for (BlockPos at : BlockPos.betweenClosed(corner.offset(-26, -1, -6), corner.offset(26, 14, 22))) level.setBlock(at, (at.getY() < 200 ? Blocks.GRASS_BLOCK : Blocks.AIR).defaultBlockState(), 2);
+        var features = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE);
+        int shown = 0;
+        for (var entry : features.entrySet()) {
+            String id = entry.getKey().location().getPath();
+            if (!entry.getKey().location().getNamespace().equals("repalamod") || !(id.contains("tree") || id.contains("shiny"))) continue;
+            BlockPos at = corner.offset(-22 + shown % 5 * 11, 0, shown / 5 * 12);
+            net.mew.repalamod.RepalamodMod.LOGGER.info("PROBE tree {} {}", id, entry.getValue().place(level, level.getChunkSource().getGenerator(), net.minecraft.util.RandomSource.create(4), at));
+            shown++;
+        }
+        player.teleportTo(level, corner.getX() + 0.5, 210, corner.getZ() - 20, 0, 12);
+        player.getAbilities().flying = true;
+        player.onUpdateAbilities();
     }
 
     static void press(Minecraft minecraft, double x, double y) {
