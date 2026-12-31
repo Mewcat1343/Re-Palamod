@@ -1,5 +1,8 @@
 package net.mew.repalamod.client;
 
+import net.minecraft.client.Minecraft;
+import net.mew.repalamod.registry.ModTabs;
+import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.gadget.CaptureStoneItem;
 import net.mew.repalamod.content.gadget.HangGliderItem;
@@ -46,6 +49,10 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void onSetup(FMLClientSetupEvent event) {
+        Profiles.onClientChange = () -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            if (minecraft.level != null && minecraft.player != null) ModTabs.rebuild(minecraft.level.enabledFeatures(), minecraft.options.operatorItemsTab().get() && minecraft.player.canUseGameMasterBlocks(), minecraft.level.registryAccess());
+        };
         event.enqueueWork(() -> {
             MenuScreens.register(BackpackMenuTypes.BACKPACK.get(), BackpackScreen::new);
             MenuScreens.register(PalafurnaceRegistry.PALAFURNACE_MENU.get(), PalafurnaceScreen::new);
