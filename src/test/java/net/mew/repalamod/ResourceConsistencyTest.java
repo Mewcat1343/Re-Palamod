@@ -47,8 +47,8 @@ class ResourceConsistencyTest {
 
     /** Fluid blocks are never dropped, so they need no loot table. */
     private static final Set<String> FLUIDS = Set.of("angelic_water", "sulfuric_water");
-    /** Never dropped either. */
-    private static final Set<String> UNBREAKABLE = Set.of("vault", "metal_portal", "event_block", "outpost_totem");
+    /** Never dropped either, or with more than a table can say. */
+    private static final Set<String> UNBREAKABLE = Set.of("vault", "metal_portal", "event_block", "outpost_totem", "glue", "extractor");
     private static final Set<String> BLOCKS = new TreeSet<>();
     private static final Set<String> ITEMS = new TreeSet<>();
 
@@ -85,7 +85,7 @@ class ResourceConsistencyTest {
         var pots = Pattern.compile("POTTED = pots\\(([^)]*)\\)").matcher(blockSource);
         if (pots.find()) for (String plant : pots.group(1).split(",\\s*")) BLOCKS.add("potted_" + plant.toLowerCase(java.util.Locale.ROOT));
         ITEMS.removeAll(FLUIDS);
-        ITEMS.removeAll(Set.of("metal_portal", "event_block"));
+        ITEMS.removeAll(Set.of("metal_portal", "event_block", "tapped_log", "glue"));
         ITEMS.removeIf(id -> id.endsWith("_wall_sign")); // the item of the standing one
         ITEMS.removeIf(id -> id.endsWith("_crop")); // planted with their seeds
         for (String source : List.of("registry/ModItems.java")) {

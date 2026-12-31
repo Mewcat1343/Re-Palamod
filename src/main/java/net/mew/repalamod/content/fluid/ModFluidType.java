@@ -25,17 +25,28 @@ public class ModFluidType extends FluidType {
     private final ResourceLocation flowing;
     @Nullable
     private final Vector3f fog;
+    private final int tint;
 
     public ModFluidType(String still, String flowing, @Nullable Vector3f fog) {
+        this(RepalamodMod.id("block/" + still), RepalamodMod.id("block/" + flowing), fog, 0xFFFFFFFF);
+    }
+
+    /** The water of the game in another colour. */
+    public ModFluidType(int color) {
+        this(new ResourceLocation("block/water_still"), new ResourceLocation("block/water_flow"), null, 0xFF000000 | color);
+    }
+
+    private ModFluidType(ResourceLocation still, ResourceLocation flowing, @Nullable Vector3f fog, int tint) {
         super(FluidType.Properties.create()
                 .fallDistanceModifier(0.0F).canExtinguish(true).supportsBoating(true).canHydrate(true)
                 .motionScale(0.007D).rarity(Rarity.UNCOMMON)
                 .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
                 .sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH));
-        this.still = RepalamodMod.id("block/" + still);
-        this.flowing = RepalamodMod.id("block/" + flowing);
+        this.still = still;
+        this.flowing = flowing;
         this.fog = fog;
+        this.tint = tint;
     }
 
     /** Called from the FluidType constructor: the fields are only read later, when the fluid is drawn. */
@@ -50,6 +61,11 @@ public class ModFluidType extends FluidType {
             @Override
             public ResourceLocation getFlowingTexture() {
                 return flowing;
+            }
+
+            @Override
+            public int getTintColor() {
+                return tint;
             }
 
             @Override

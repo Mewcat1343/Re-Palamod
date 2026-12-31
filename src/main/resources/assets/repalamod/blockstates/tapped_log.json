@@ -1,0 +1,1204 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "wood": "ostrya",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/ostrya_log",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "ostrya",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/ostrya_log"
+      }
+    },
+    {
+      "when": {
+        "wood": "ostrya",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/ostrya_log",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "maple",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/maple_log",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "maple",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/maple_log"
+      }
+    },
+    {
+      "when": {
+        "wood": "maple",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/maple_log",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "jacaranda",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/jacaranda_log",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "jacaranda",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/jacaranda_log"
+      }
+    },
+    {
+      "when": {
+        "wood": "jacaranda",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/jacaranda_log",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "judeecercis",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/judeeceris_log",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "judeecercis",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/judeeceris_log"
+      }
+    },
+    {
+      "when": {
+        "wood": "judeecercis",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/judeeceris_log",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "water_birch",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/water_oak_log",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "wood": "water_birch",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/water_oak_log"
+      }
+    },
+    {
+      "when": {
+        "wood": "water_birch",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/water_oak_log",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "35",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/1",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "35",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/1"
+      }
+    },
+    {
+      "when": {
+        "sap": "35",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "34",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/2",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "34",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/2"
+      }
+    },
+    {
+      "when": {
+        "sap": "34",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "33",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/3",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "33",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/3"
+      }
+    },
+    {
+      "when": {
+        "sap": "33",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "32",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/4",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "32",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/4"
+      }
+    },
+    {
+      "when": {
+        "sap": "32",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/4",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "31",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/5",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "31",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/5"
+      }
+    },
+    {
+      "when": {
+        "sap": "31",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/5",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "30",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/6",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "30",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/6"
+      }
+    },
+    {
+      "when": {
+        "sap": "30",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/6",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "29",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/7",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "29",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/7"
+      }
+    },
+    {
+      "when": {
+        "sap": "29",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/7",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "28",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/8",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "28",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/8"
+      }
+    },
+    {
+      "when": {
+        "sap": "28",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/8",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "27",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/9",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "27",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/9"
+      }
+    },
+    {
+      "when": {
+        "sap": "27",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/9",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "26",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/10",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "26",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/10"
+      }
+    },
+    {
+      "when": {
+        "sap": "26",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/10",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "25",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/11",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "25",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/11"
+      }
+    },
+    {
+      "when": {
+        "sap": "25",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/11",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "24",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/12",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "24",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/12"
+      }
+    },
+    {
+      "when": {
+        "sap": "24",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/12",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "23",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/13",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "23",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/13"
+      }
+    },
+    {
+      "when": {
+        "sap": "23",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/13",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "22",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/14",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "22",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/14"
+      }
+    },
+    {
+      "when": {
+        "sap": "22",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/14",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "21",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/15",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "21",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/15"
+      }
+    },
+    {
+      "when": {
+        "sap": "21",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/15",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "20",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/16",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "20",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/16"
+      }
+    },
+    {
+      "when": {
+        "sap": "20",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/16",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "19",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/17",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "19",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/17"
+      }
+    },
+    {
+      "when": {
+        "sap": "19",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/17",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "18",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/18",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "18",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/18"
+      }
+    },
+    {
+      "when": {
+        "sap": "18",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/18",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "17",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/19",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "17",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/19"
+      }
+    },
+    {
+      "when": {
+        "sap": "17",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/19",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "16",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/20",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "16",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/20"
+      }
+    },
+    {
+      "when": {
+        "sap": "16",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/20",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "15",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/21",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "15",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/21"
+      }
+    },
+    {
+      "when": {
+        "sap": "15",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/21",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "14",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/22",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "14",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/22"
+      }
+    },
+    {
+      "when": {
+        "sap": "14",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/22",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "13",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/23",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "13",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/23"
+      }
+    },
+    {
+      "when": {
+        "sap": "13",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/23",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "12",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/24",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "12",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/24"
+      }
+    },
+    {
+      "when": {
+        "sap": "12",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/24",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "11",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/25",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "11",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/25"
+      }
+    },
+    {
+      "when": {
+        "sap": "11",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/25",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "10",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/26",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "10",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/26"
+      }
+    },
+    {
+      "when": {
+        "sap": "10",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/26",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "9",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/27",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "9",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/27"
+      }
+    },
+    {
+      "when": {
+        "sap": "9",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/27",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "8",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/28",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "8",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/28"
+      }
+    },
+    {
+      "when": {
+        "sap": "8",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/28",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "7",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/29",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "7",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/29"
+      }
+    },
+    {
+      "when": {
+        "sap": "7",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/29",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "6",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/30",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "6",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/30"
+      }
+    },
+    {
+      "when": {
+        "sap": "6",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/30",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "5",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/31",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "5",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/31"
+      }
+    },
+    {
+      "when": {
+        "sap": "5",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/31",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "4",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/32",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "4",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/32"
+      }
+    },
+    {
+      "when": {
+        "sap": "4",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/32",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "3",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/33",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "3",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/33"
+      }
+    },
+    {
+      "when": {
+        "sap": "3",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/33",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "2",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/34",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "2",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/34"
+      }
+    },
+    {
+      "when": {
+        "sap": "2",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/34",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "1",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/35",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sap": "1",
+        "axis": "y"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/35"
+      }
+    },
+    {
+      "when": {
+        "sap": "1",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "repalamod:block/dying/35",
+        "x": 90
+      }
+    }
+  ]
+}

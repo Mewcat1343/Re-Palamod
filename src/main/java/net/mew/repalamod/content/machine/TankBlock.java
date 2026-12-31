@@ -3,6 +3,7 @@ package net.mew.repalamod.content.machine;
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import net.mew.repalamod.content.block.SeeThroughBlock;
+import net.mew.repalamod.content.treasure.FlaskItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.fluids.FluidActionResult;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 
@@ -60,7 +62,11 @@ public class TankBlock extends SeeThroughBlock implements EntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof TankBlockEntity tank)) return InteractionResult.PASS;
         if (FluidUtil.getFluidHandler(player.getItemInHand(hand)).isPresent()) {
-            if (!level.isClientSide) FluidUtil.interactWithFluidHandler(player, hand, tank.tank());
+            // a flask that holds a little gives it, instead of taking more
+            boolean gives = player.getItemInHand(hand).getItem() instanceof FlaskItem && !FlaskItem.fluid(player.getItemInHand(hand)).isEmpty();
+            FluidActionResult given = gives && !level.isClientSide ? FluidUtil.tryEmptyContainer(player.getItemInHand(hand), tank.tank(), FlaskItem.CAPACITY, player, true) : FluidActionResult.FAILURE;
+            if (given.isSuccess()) player.setItemInHand(hand, given.getResult());
+            else if (!level.isClientSide) FluidUtil.interactWithFluidHandler(player, hand, tank.tank());
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (hand != InteractionHand.MAIN_HAND || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;

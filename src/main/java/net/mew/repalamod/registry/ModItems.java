@@ -5,7 +5,11 @@ import static net.minecraft.world.item.Rarity.EPIC;
 import static net.minecraft.world.item.Rarity.RARE;
 import static net.minecraft.world.item.Rarity.UNCOMMON;
 
+import java.util.EnumMap;
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.alchemy.ExtractorBlock;
+import net.mew.repalamod.content.alchemy.Glueball;
+import net.mew.repalamod.content.alchemy.GlueballItem;
 import net.mew.repalamod.content.amulet.AmuletItem;
 import net.mew.repalamod.content.arrow.ModArrowEntity;
 import net.mew.repalamod.content.arrow.ModArrowItem;
@@ -92,6 +96,7 @@ import net.minecraftforge.common.ForgeMod;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.Item;
@@ -115,6 +120,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -124,6 +130,7 @@ import java.util.function.Supplier;
  */
 public final class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, RepalamodMod.MODID);
+    public static final Map<Glueball, RegistryObject<Item>> GLUEBALLS = new EnumMap<>(Glueball.class);
 
     // --- Raw ores and nuggets ------------------------------------------------------------------------------------------
     public static final RegistryObject<Item> ENDIUM_FRAGMENT = item("endium_fragment", UNCOMMON);
@@ -492,7 +499,19 @@ public final class ModItems {
             .nutrition(9).saturationMod(1.2F).alwaysEat().effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1)
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1), 1).effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2400, 1), 1).build())));
     public static final RegistryObject<Item> XP_BERRY = snack("xp_berry", UNCOMMON, 2, () -> new MobEffectInstance(MobEffects.LUCK, 600));
-    public static final RegistryObject<Item> FLASK_BOTTLE = register("flask_bottle", () -> new FlaskItem(new Item.Properties().rarity(UNCOMMON).stacksTo(1)));
+    public static final RegistryObject<Item> FLASK_BOTTLE = register("flask_bottle", () -> new FlaskItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> EXTRACTOR = register("extractor", () -> new BlockItem(ModBlocks.EXTRACTOR.get(), new Item.Properties().rarity(UNCOMMON).durability(ExtractorBlock.USES)));
+    public static final RegistryObject<Item> GLUEBALL_PATTERN = item("glueball_pattern");
+    public static final RegistryObject<Item> GREEN_GLUEBALL = glueball("green_glueball", Glueball.GREEN);
+    public static final RegistryObject<Item> BLUE_GLUEBALL = glueball("blue_glueball", Glueball.BLUE);
+    public static final RegistryObject<Item> YELLOW_GLUEBALL = glueball("yellow_glueball", Glueball.YELLOW);
+    public static final RegistryObject<Item> RED_GLUEBALL = glueball("red_glueball", Glueball.RED);
+    public static final RegistryObject<Item> ORANGE_GLUEBALL = glueball("orange_glueball", Glueball.ORANGE);
+    public static final RegistryObject<Item> GRAY_GLUEBALL = glueball("gray_glueball", Glueball.GRAY);
+    public static final RegistryObject<Item> PURPLE_GLUEBALL = glueball("purple_glueball", Glueball.PURPLE);
+    public static final RegistryObject<Item> GREEN_FLASH_GLUEBALL = glueball("green_flash_glueball", Glueball.GREEN_FLASH);
+    public static final RegistryObject<Item> GREEN_DARK_GLUEBALL = glueball("green_dark_glueball", Glueball.GREEN_DARK);
+    public static final RegistryObject<Item> CYAN_GLUEBALL = glueball("cyan_glueball", Glueball.CYAN);
     public static final RegistryObject<Item> LIGHTNING_POTION = gadget("lightning_potion", UNCOMMON, 16, 100, true, Gadgets::lightning);
     public static final RegistryObject<Item> POTION_LAUNCHER = gadget("potion_launcher", UNCOMMON, 1, 20, false, FieldGadgets::launchPotion);
     public static final RegistryObject<Item> CORRUPTED_POTION = gadget("corrupted_potion", RARE, 16, 100, true, Gadgets::corrupt);
@@ -714,6 +733,12 @@ public final class ModItems {
     public static final RegistryObject<Item> NATIONS_GLORY_DISC = register("nations_glory_disc", NationsGloryDiscItem::new);
 
     private ModItems() {}
+
+    private static RegistryObject<Item> glueball(String id, Glueball ball) {
+        RegistryObject<Item> item = register(id, () -> new GlueballItem(new Item.Properties().rarity(UNCOMMON).stacksTo(16), ball));
+        GLUEBALLS.put(ball, item);
+        return item;
+    }
 
     private static RegistryObject<Item> compass(String id, Rarity rarity, MetalCompassItem.Quest quest) {
         return register(id, () -> new MetalCompassItem(quest, new Item.Properties().stacksTo(1).rarity(rarity)));

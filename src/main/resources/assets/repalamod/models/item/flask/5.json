@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "repalamod:item/flask5"
+    "layer0": "repalamod:item/flask0",
+    "layer1": "repalamod:item/flask_liquid_5"
   }
 }

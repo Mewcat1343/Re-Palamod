@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,running=true": {
+      "model": "repalamod:block/extractor_on"
+    },
+    "facing=east,running=false": {
+      "model": "repalamod:block/extractor_off"
+    },
+    "facing=south,running=true": {
+      "model": "repalamod:block/extractor_on",
+      "y": 90
+    },
+    "facing=south,running=false": {
+      "model": "repalamod:block/extractor_off",
+      "y": 90
+    },
+    "facing=west,running=true": {
+      "model": "repalamod:block/extractor_on",
+      "y": 180
+    },
+    "facing=west,running=false": {
+      "model": "repalamod:block/extractor_off",
+      "y": 180
+    },
+    "facing=north,running=true": {
+      "model": "repalamod:block/extractor_on",
+      "y": 270
+    },
+    "facing=north,running=false": {
+      "model": "repalamod:block/extractor_off",
+      "y": 270
+    }
+  }
+}

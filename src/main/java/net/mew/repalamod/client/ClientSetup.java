@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.mew.repalamod.registry.ModTabs;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.alchemy.FluidLook;
 import net.mew.repalamod.client.mount.MountInventoryScreen;
 import net.mew.repalamod.content.gadget.CaptureStoneItem;
 import net.mew.repalamod.content.gadget.HangGliderItem;
@@ -26,6 +27,7 @@ import net.mew.repalamod.client.screens.GrinderScreen;
 import net.mew.repalamod.client.screens.MetalChestScreen;
 import net.mew.repalamod.client.screens.PalafurnaceScreen;
 import net.mew.repalamod.client.screens.PalamachineScreen;
+import net.mew.repalamod.content.alchemy.GlueBlock;
 import net.mew.repalamod.content.block.ElevatorBlock;
 import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.content.grinder.GrinderRegistry;
@@ -39,6 +41,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -70,7 +73,7 @@ public final class ClientSetup {
             MenuScreens.register(MachineRegistry.MOUNT_MENU.get(), MountInventoryScreen::new);
             ItemProperties.register(ModItems.MOUNT_GEMSTONE.get(), RepalamodMod.id("tame"), (stack, level, entity, seed) -> MountGemItem.isTame(stack) ? 1 : 0);
             registerBowAnimation(ModItems.PALADIUM_BOW.get());
-            ItemProperties.register(ModItems.FLASK_BOTTLE.get(), RepalamodMod.id("fill"), (stack, level, entity, seed) -> FlaskItem.fill(stack));
+            ItemProperties.register(ModItems.FLASK_BOTTLE.get(), RepalamodMod.id("fill"), (stack, level, entity, seed) -> FlaskItem.look(stack) / 6.0F);
             ItemProperties.register(ModItems.GOD_PICKAXE.get(), RepalamodMod.id("level"), (stack, level, entity, seed) -> GodPickaxeItem.level(stack) / (float) GodPickaxeItem.MAX_LEVEL);
             for (var compass : List.of(ModItems.AMETHYST_COMPASS, ModItems.TITANE_COMPASS, ModItems.PALADIUM_COMPASS, ModItems.ENDIUM_COMPASS)) {
                 ItemProperties.register(compass.get(), new ResourceLocation("angle"), new CompassItemPropertyFunction((level, stack, entity) -> MetalCompassItem.target(stack)));
@@ -95,6 +98,12 @@ public final class ClientSetup {
     public static void onColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> state.getValue(MetalPortalBlock.METAL).color, ModBlocks.METAL_PORTAL.get());
         event.register((state, level, pos, tint) -> ElevatorBlock.tint(state.getValue(ElevatorBlock.COLOR)), ModBlocks.ELEVATOR.get());
+        event.register((state, level, pos, tint) -> state.getValue(GlueBlock.BALL).color, ModBlocks.GLUE.get());
+    }
+
+    @SubscribeEvent
+    public static void onItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, layer) -> layer == 0 ? -1 : FlaskItem.doses(stack) > 0 ? PotionUtils.getColor(FlaskItem.potion(stack)) : FluidLook.color(FlaskItem.fluid(stack)), ModItems.FLASK_BOTTLE.get());
     }
 
     /** Same item properties as the vanilla bow, so the model can show the string being pulled. */

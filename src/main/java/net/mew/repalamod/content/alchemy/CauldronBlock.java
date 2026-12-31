@@ -7,6 +7,7 @@ import net.mew.repalamod.content.job.JobEvents;
 import net.mew.repalamod.content.job.JobSources;
 import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.content.milestone.Milestones;
+import net.mew.repalamod.content.treasure.FlaskItem;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.minecraft.ChatFormatting;
@@ -54,7 +55,7 @@ public class CauldronBlock extends Block implements EntityBlock {
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
-        boolean flower = Alchemy.essences().containsKey(held.getItem()), bottle = held.is(Items.GLASS_BOTTLE);
+        boolean flower = Alchemy.essences().containsKey(held.getItem()), bottle = held.is(Items.GLASS_BOTTLE) || held.getItem() instanceof FlaskItem;
         if (hand != InteractionHand.MAIN_HAND || !flower && !bottle && !held.isEmpty()) return InteractionResult.PASS;
         if (!(player instanceof ServerPlayer worker) || !(level.getBlockEntity(pos) instanceof CauldronEntity cauldron)) return InteractionResult.sidedSuccess(level.isClientSide);
         if (!Profiles.of(level).is(Toggle.MACHINES)) {
@@ -79,16 +80,28 @@ public class CauldronBlock extends Block implements EntityBlock {
 
     private static void fill(ServerPlayer player, ItemStack bottles, Level level, BlockPos pos, CauldronEntity cauldron) {
         long kinds = cauldron.flowers().stream().map(ItemStack::getItem).distinct().count();
-        ItemStack elixir = cauldron.fill();
-        if (elixir.isEmpty()) {
+        int filled = 0;
+        if (bottles.getItem() instanceof FlaskItem) {
+            // a flask takes all the bottles at once
+            for (ItemStack elixir = cauldron.elixir(); !elixir.isEmpty() && FlaskItem.pour(bottles, elixir); elixir = cauldron.elixir()) {
+                cauldron.fill();
+                filled++;
+            }
+        } else {
+            ItemStack elixir = cauldron.fill();
+            if (!elixir.isEmpty()) {
+                filled++;
+                if (!player.getAbilities().instabuild) bottles.shrink(1);
+                ItemHandlerHelper.giveItemToPlayer(player, elixir);
+            }
+        }
+        if (filled == 0) {
             tell(player, cauldron);
             return;
         }
-        if (!player.getAbilities().instabuild) bottles.shrink(1);
-        ItemHandlerHelper.giveItemToPlayer(player, elixir);
         sound(level, pos, SoundEvents.BOTTLE_FILL, 1.0F);
-        Contracts.count(player, Contract.POTIONS);
-        JobEvents.pay(player, JobSources.find(JobSources.Way.CAULDRON, null), kinds);
+        for (int i = 0; i < filled; i++) Contracts.count(player, Contract.POTIONS);
+        JobEvents.pay(player, JobSources.find(JobSources.Way.CAULDRON, null), kinds * filled);
         if (kinds == Alchemy.FLOWERS) Milestones.reach(player, "elixir");
     }
 

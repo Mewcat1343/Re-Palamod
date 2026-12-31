@@ -1,6 +1,7 @@
 package net.mew.repalamod.registry;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.alchemy.GlueballEntity;
 import net.mew.repalamod.content.corruption.CorruptedSkeleton;
 import net.mew.repalamod.content.corruption.CorruptedSlime;
 import net.mew.repalamod.content.corruption.CorruptedZombie;
@@ -46,6 +47,9 @@ public final class ModEntities {
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build("dynamite_projectile"));
+
+    public static final RegistryObject<EntityType<GlueballEntity>> GLUEBALL = ENTITIES.register("glueball",
+            () -> EntityType.Builder.<GlueballEntity>of(GlueballEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("glueball"));
 
     public static final RegistryObject<EntityType<ModTntEntity>> TNT = ENTITIES.register("tnt",
             () -> EntityType.Builder.<ModTntEntity>of(ModTntEntity::new, MobCategory.MISC).fireImmune().sized(0.98F, 0.98F)

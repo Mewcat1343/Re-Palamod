@@ -1,0 +1,7 @@
+{
+  "parent": "repalamod:block/dying/log",
+  "textures": {
+    "side": "repalamod:block/dying/side_9",
+    "top": "repalamod:block/dying/top_9"
+  }
+}

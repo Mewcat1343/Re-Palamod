@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "repalamod:block/glue"
+      },
+      {
+        "model": "repalamod:block/glue",
+        "y": 90
+      },
+      {
+        "model": "repalamod:block/glue",
+        "y": 180
+      }
+    ]
+  }
+}

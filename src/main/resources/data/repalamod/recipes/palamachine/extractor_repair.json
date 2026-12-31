@@ -1,0 +1,24 @@
+{
+  "type": "repalamod:palamachine",
+  "repair": true,
+  "ingredients": [
+    {
+      "item": "repalamod:extractor"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    },
+    {
+      "item": "repalamod:paladium_ingot"
+    }
+  ],
+  "result": {
+    "item": "repalamod:extractor"
+  }
+}

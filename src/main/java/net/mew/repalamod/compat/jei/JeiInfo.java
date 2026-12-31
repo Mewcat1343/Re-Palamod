@@ -42,6 +42,10 @@ final class JeiInfo {
         add(registration, "outpost", ModBlocks.OUTPOST_TOTEM);
         add(registration, "elevator", ModBlocks.ELEVATOR);
         add(registration, "cauldron", ModBlocks.CAULDRON_CORE, ModBlocks.CAULDRON_CASING);
+        add(registration, "flask", ModItems.FLASK_BOTTLE);
+        add(registration, "extractor", ModItems.EXTRACTOR);
+        add(registration, "glueballs", ModItems.GLUEBALL_PATTERN, ModItems.GREEN_GLUEBALL, ModItems.BLUE_GLUEBALL, ModItems.YELLOW_GLUEBALL, ModItems.RED_GLUEBALL, ModItems.ORANGE_GLUEBALL,
+                ModItems.GRAY_GLUEBALL, ModItems.PURPLE_GLUEBALL, ModItems.GREEN_FLASH_GLUEBALL, ModItems.GREEN_DARK_GLUEBALL, ModItems.CYAN_GLUEBALL);
         add(registration, "corruption", ModItems.VORAGOS_KEY, ModItems.CORRUPTION_IMMUNITY_POTION);
         add(registration, "mining_world", ModBlocks.MINING_GATE);
         add(registration, "portals", ModItems.PORTAL_KEY, ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_ANGLE, ModBlocks.ENDIUM_PORTAL_HEART);

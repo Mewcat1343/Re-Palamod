@@ -6,37 +6,37 @@
   "overrides": [
     {
       "predicate": {
-        "repalamod:fill": 0.0007
+        "repalamod:fill": 0.157
       },
       "model": "repalamod:item/flask/1"
     },
     {
       "predicate": {
-        "repalamod:fill": 0.25
+        "repalamod:fill": 0.323
       },
       "model": "repalamod:item/flask/2"
     },
     {
       "predicate": {
-        "repalamod:fill": 0.417
+        "repalamod:fill": 0.49
       },
       "model": "repalamod:item/flask/3"
     },
     {
       "predicate": {
-        "repalamod:fill": 0.583
+        "repalamod:fill": 0.657
       },
       "model": "repalamod:item/flask/4"
     },
     {
       "predicate": {
-        "repalamod:fill": 0.75
+        "repalamod:fill": 0.823
       },
       "model": "repalamod:item/flask/5"
     },
     {
       "predicate": {
-        "repalamod:fill": 1.0
+        "repalamod:fill": 0.99
       },
       "model": "repalamod:item/flask/6"
     }

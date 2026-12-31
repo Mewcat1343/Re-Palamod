@@ -201,7 +201,9 @@ public final class ModTabs {
             ModBlocks.HARPAGOPHYTUM, ModBlocks.MINERAL_FLOWER, ModBlocks.PALADIUM_FLOWER, ModBlocks.ENDIUM_FLOWER, ModItems.AMETHYST_POLLEN,
             ModItems.TITANE_POLLEN, ModItems.PALADIUM_POLLEN, ModItems.ENDIUM_POLLEN,
             // Alchemy
-            ModBlocks.CAULDRON_CORE, ModBlocks.CAULDRON_CASING, ModItems.SULFURIC_WATER_BUCKET, ModItems.ANGELIC_WATER_BUCKET, ModItems.IMPERFECT_PURIFITE,
+            ModBlocks.CAULDRON_CORE, ModBlocks.CAULDRON_CASING, ModItems.EXTRACTOR, ModItems.FLASK_BOTTLE, ModItems.GLUEBALL_PATTERN, ModItems.GREEN_GLUEBALL,
+            ModItems.BLUE_GLUEBALL, ModItems.YELLOW_GLUEBALL, ModItems.RED_GLUEBALL, ModItems.ORANGE_GLUEBALL, ModItems.GRAY_GLUEBALL, ModItems.PURPLE_GLUEBALL,
+            ModItems.GREEN_FLASH_GLUEBALL, ModItems.GREEN_DARK_GLUEBALL, ModItems.CYAN_GLUEBALL, ModItems.SULFURIC_WATER_BUCKET, ModItems.ANGELIC_WATER_BUCKET, ModItems.IMPERFECT_PURIFITE,
             ModItems.MEDIUM_PURIFITE, ModItems.AWESOME_PURIFITE, ModItems.PERFECT_PURIFITE);
 
     /** The lucky blocks, then what only they give. */
@@ -216,7 +218,7 @@ public final class ModTabs {
             // Items
             ModBlocks.HUNTER_FLOWER, ModBlocks.LUCKY_FLOWER, ModBlocks.KAWAII_TNT, ModBlocks.LESS_KAWAII_TNT, ModBlocks.SAFE, ModBlocks.MEGASAFE,
             ModBlocks.ULTRASAFE, ModItems.CORRUPTED_LEGENDARY_STONE, ModItems.HALLOWEEN_STONE, ModItems.SHATTERED_HALLOWEEN_STONE, ModItems.CHRISTMAS_STONE,
-            ModItems.FLASK_BOTTLE, ModItems.PET_SNACK, ModItems.FUNNY_WITHER_GEM, ModItems.BLUE_CANDY, ModItems.GREEN_CANDY, ModItems.PURPLE_CANDY,
+            ModItems.PET_SNACK, ModItems.FUNNY_WITHER_GEM, ModItems.BLUE_CANDY, ModItems.GREEN_CANDY, ModItems.PURPLE_CANDY,
             ModItems.YELLOW_CANDY, ModItems.RAINBOW_CANDY, ModItems.MEDIUM_PET_XP, ModItems.GIFT, ModItems.RADIO, ModItems.PARALYZING_RADIO, ModItems.ADMIN_RADIO,
             ModItems.SPEED_APPLE, ModItems.CANDY, ModItems.BLAZE_AND_STEEL, ModItems.GALETTE, ModItems.POCKET_ENDER_CHEST, ModItems.VOLLEY_BALL,
             ModItems.BIONIC_SNOWBALL, ModItems.CHUNK_ANALYSER, ModItems.DOLPHIN_NOISE_BOX, ModItems.DOUBLE_ICE_CREAM, ModItems.DRUM, ModItems.LASSO,

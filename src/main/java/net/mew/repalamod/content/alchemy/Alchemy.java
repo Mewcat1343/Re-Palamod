@@ -30,7 +30,7 @@ public final class Alchemy {
 
     /** The liquid decides how long the elixir lasts and whether it is thrown. */
     public enum Base {
-        WATER(1.0D, false), ANGELIC(2.0D, false), SULFURIC(0.75D, true);
+        WATER(1.0D, false), ANGELIC(2.0D, false), SULFURIC(0.75D, true), SAP(1.5D, false);
 
         final double length;
         final boolean thrown;
@@ -42,7 +42,7 @@ public final class Alchemy {
 
         @Nullable
         public static Base of(Fluid fluid) {
-            return fluid.isSame(Fluids.WATER) ? WATER : fluid.isSame(ModFluids.ANGELIC_WATER.get()) ? ANGELIC : fluid.isSame(ModFluids.SULFURIC_WATER.get()) ? SULFURIC : null;
+            return fluid.isSame(Fluids.WATER) ? WATER : fluid.isSame(ModFluids.ANGELIC_WATER.get()) ? ANGELIC : fluid.isSame(ModFluids.SULFURIC_WATER.get()) ? SULFURIC : Sap.of(fluid) != null ? SAP : null;
         }
     }
 

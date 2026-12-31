@@ -27,7 +27,7 @@ import java.util.List;
 
 /** The flowers in the core. Three bottles are filled from them, then they are used up. */
 public class CauldronEntity extends BlockEntity {
-    public static final int BOTTLES = 3, PER_BOTTLE = 250;
+    public static final int BOTTLES = 3, PER_BOTTLE = 250, PER_GLUEBALL = 500;
     private static final String FLOWERS = "Flowers", FILLED = "Filled";
 
     private final List<ItemStack> flowers = new ArrayList<>();
@@ -61,6 +61,27 @@ public class CauldronEntity extends BlockEntity {
         return null;
     }
 
+    /** A ball of glue from the saps of two tanks, or of one. Empty when they do not make any. */
+    ItemStack mould() {
+        List<TankBlockEntity> saps = new ArrayList<>();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (level.getBlockEntity(worldPosition.relative(side).above()) instanceof TankBlockEntity tank && tank.tank().getFluidAmount() >= PER_GLUEBALL && sap(tank) != null
+                    && saps.stream().noneMatch(other -> sap(other) == sap(tank))) saps.add(tank);
+        }
+        for (int count = Math.min(2, saps.size()); count > 0; count--) {
+            Glueball ball = Glueball.of(sap(saps.get(0)), count == 2 ? sap(saps.get(1)) : null);
+            if (ball == null) continue;
+            for (TankBlockEntity tank : saps.subList(0, count)) tank.tank().drain(PER_GLUEBALL, IFluidHandler.FluidAction.EXECUTE);
+            return new ItemStack(ball.item());
+        }
+        return ItemStack.EMPTY;
+    }
+
+    @Nullable
+    private static Sap sap(TankBlockEntity tank) {
+        return Sap.of(tank.tank().getFluid().getFluid());
+    }
+
     boolean add(ItemStack flower) {
         if (filled > 0 || flowers.size() >= Alchemy.FLOWERS || !Alchemy.essences().containsKey(flower.getItem())) return false;
         flowers.add(new ItemStack(flower.getItem()));
@@ -85,10 +106,16 @@ public class CauldronEntity extends BlockEntity {
         return flowers.isEmpty() ? "flowers" : null;
     }
 
+    /** What the next bottle will hold. */
+    ItemStack elixir() {
+        TankBlockEntity tank = tank();
+        return tank == null || missing() != null ? ItemStack.EMPTY : Alchemy.brew(flowers, Alchemy.Base.of(tank.tank().getFluid().getFluid()));
+    }
+
     ItemStack fill() {
         TankBlockEntity tank = tank();
-        if (tank == null || missing() != null) return ItemStack.EMPTY;
-        ItemStack elixir = Alchemy.brew(flowers, Alchemy.Base.of(tank.tank().getFluid().getFluid()));
+        ItemStack elixir = elixir();
+        if (elixir.isEmpty()) return elixir;
         tank.tank().drain(PER_BOTTLE, IFluidHandler.FluidAction.EXECUTE);
         if (++filled >= BOTTLES) {
             filled = 0;

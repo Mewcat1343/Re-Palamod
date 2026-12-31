@@ -1,0 +1,27 @@
+{
+  "parent": "repalamod:job",
+  "display": {
+    "icon": {
+      "item": "repalamod:extractor"
+    },
+    "title": {
+      "translate": "advancements.repalamod.sap.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.sap.descr"
+    }
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

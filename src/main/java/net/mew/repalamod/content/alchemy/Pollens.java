@@ -20,23 +20,39 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.List;
+
 /** What is thrown into a hot cauldron: the flower of an ore becomes its pollen, and the pollen becomes the metal. */
 final class Pollens {
     private Pollens() {}
 
     static void collect(ServerLevel level, BlockPos pos, CauldronEntity cauldron) {
-        for (ItemEntity thrown : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).expandTowards(0, 0.6D, 0).deflate(0.1D, 0, 0.1D))) {
+        // what comes out jumps up: it is not thrown in
+        List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).expandTowards(0, 0.6D, 0).deflate(0.1D, 0, 0.1D), item -> !item.getTags().contains("repalamod_cauldron"));
+        if (items.isEmpty() || !cauldron.formed() || !cauldron.heated() || !Profiles.of(level).is(Toggle.MACHINES)) return;
+        for (ItemEntity thrown : items) {
             ItemStack stack = thrown.getItem();
-            // what comes out jumps up: it is not thrown in
-            if (thrown.getTags().contains("repalamod_cauldron") || of(stack.getItem(), level.random).isEmpty()) continue;
-            if (!cauldron.formed() || !cauldron.heated() || !Profiles.of(level).is(Toggle.MACHINES)) return;
+            for (ItemStack ball; stack.is(ModItems.GLUEBALL_PATTERN.get()) && thrown.isAlive() && !(ball = cauldron.mould()).isEmpty(); stack = thrown.getItem()) {
+                CauldronCrafts.use(thrown);
+                out(level, pos, ball);
+                bubble(level, pos, 1.0F);
+            }
+            if (of(stack.getItem(), level.random).isEmpty()) continue;
             boolean flower = !isPollen(stack.getItem());
             for (int i = 0; i < stack.getCount(); i++) out(level, pos, of(stack.getItem(), level.random));
             if (flower && thrown.getOwner() instanceof ServerPlayer player) JobEvents.pay(player, JobSources.find(JobSources.Way.POLLEN, null), stack.getCount());
             thrown.discard();
-            level.sendParticles(ParticleTypes.WITCH, pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D, 25, 0.3D, 0.2D, 0.3D, 0.1D);
-            level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8F, flower ? 1.4F : 0.8F);
+            bubble(level, pos, flower ? 1.4F : 0.8F);
         }
+        for (ItemStack made; !(made = CauldronCrafts.make(items)).isEmpty(); ) {
+            out(level, pos, made);
+            bubble(level, pos, 1.2F);
+        }
+    }
+
+    private static void bubble(ServerLevel level, BlockPos pos, float pitch) {
+        level.sendParticles(ParticleTypes.WITCH, pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D, 25, 0.3D, 0.2D, 0.3D, 0.1D);
+        level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8F, pitch);
     }
 
     private static void out(ServerLevel level, BlockPos pos, ItemStack stack) {

@@ -5,6 +5,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.alchemy.CauldronEntity;
+import net.mew.repalamod.content.alchemy.ExtractorBlock;
+import net.mew.repalamod.content.alchemy.ExtractorEntity;
 import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.content.machine.TankBlockEntity;
 import net.minecraft.client.Minecraft;
@@ -37,6 +39,7 @@ public final class AlchemyRenderers {
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(MachineRegistry.CAULDRON.get(), context -> AlchemyRenderers::cauldron);
         event.registerBlockEntityRenderer(MachineRegistry.TANK.get(), context -> AlchemyRenderers::tank);
+        event.registerBlockEntityRenderer(MachineRegistry.EXTRACTOR.get(), context -> AlchemyRenderers::extractor);
     }
 
     private static void cauldron(CauldronEntity cauldron, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
@@ -53,6 +56,21 @@ public final class AlchemyRenderers {
             Minecraft.getInstance().getItemRenderer().renderStatic(flowers.get(i), ItemDisplayContext.FIXED, lit, OverlayTexture.NO_OVERLAY, pose, buffers, cauldron.getLevel(), i);
             pose.popPose();
         }
+    }
+
+    /** The flask hangs under the tap, and shows how full it is. */
+    private static void extractor(ExtractorEntity tap, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (tap.flask().isEmpty()) return;
+        pose.pushPose();
+        pose.translate(0.5, 0.17, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(-tap.getBlockState().getValue(ExtractorBlock.FACING).toYRot()));
+        pose.scale(0.42F, 0.42F, 0.42F);
+        // two crossed pictures give it a body
+        for (int i = 0; i < 2; i++) {
+            pose.mulPose(Axis.YP.rotationDegrees(i == 0 ? 45 : 90));
+            Minecraft.getInstance().getItemRenderer().renderStatic(tap.flask(), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, pose, buffers, tap.getLevel(), 0);
+        }
+        pose.popPose();
     }
 
     private static void tank(TankBlockEntity tank, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {

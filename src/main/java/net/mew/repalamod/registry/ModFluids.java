@@ -1,6 +1,7 @@
 package net.mew.repalamod.registry;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.alchemy.Sap;
 import net.mew.repalamod.content.fluid.ModFluidType;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,6 +15,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import org.joml.Vector3f;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 public final class ModFluids {
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, RepalamodMod.MODID);
@@ -42,6 +46,17 @@ public final class ModFluids {
                     return ParticleTypes.DRIPPING_WATER;
                 }
             });
+
+    /** The saps only flow into flasks and tanks: they have no block and no bucket. */
+    public static final Map<Sap, RegistryObject<Fluid>> SAPS = new EnumMap<>(Sap.class);
+
+    static {
+        for (Sap sap : Sap.values()) {
+            String id = sap.getSerializedName() + "_sap";
+            RegistryObject<FluidType> type = FLUID_TYPES.register(id, () -> new ModFluidType(sap.color));
+            SAPS.put(sap, FLUIDS.register(id, () -> new ForgeFlowingFluid.Source(new ForgeFlowingFluid.Properties(type, sap::fluid, sap::fluid))));
+        }
+    }
 
     private ModFluids() {}
 

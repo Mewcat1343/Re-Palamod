@@ -22,7 +22,7 @@ import java.util.List;
  * the first steps those of the Bedrock tables. The other figures, and the last steps, are choices of this mod.
  */
 public final class JobSources {
-    public enum Way { BREAK, HARVEST, KILL, BREED, CRAFT, SMELT, BREW, POLLEN, CAULDRON, BOSS }
+    public enum Way { BREAK, HARVEST, KILL, BREED, CRAFT, SMELT, BREW, POLLEN, CAULDRON, SAP, BOSS }
 
     /** {@code target}: a block, a creature or an item, or a tag with its #. */
     public record Source(Job job, Way way, String target, String icon, int experience, int from, int to) {
@@ -107,6 +107,7 @@ public final class JobSources {
         add(Job.ALCHEMIST, Way.BREW, "", "minecraft:brewing_stand", 25, 1, END);
         add(Job.ALCHEMIST, Way.POLLEN, "", "repalamod:amethyst_pollen", 25, 1, END);
         add(Job.ALCHEMIST, Way.CAULDRON, "", "repalamod:cauldron_core", 40, 4, END);
+        add(Job.ALCHEMIST, Way.SAP, "", "repalamod:extractor", 5, 1, END);
     }
 
     private JobSources() {}

@@ -3,6 +3,7 @@ package net.mew.repalamod.content.machine;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.event.EventEntity;
 import net.mew.repalamod.content.alchemy.CauldronEntity;
+import net.mew.repalamod.content.alchemy.ExtractorEntity;
 import net.mew.repalamod.content.block.MetalSpawnerBlock;
 import net.mew.repalamod.content.chest.MetalChestBlockEntity;
 import net.mew.repalamod.content.chest.MetalChestMenu;
@@ -71,6 +72,8 @@ public final class MachineRegistry {
             () -> BlockEntityType.Builder.of(EventEntity::new, ModBlocks.EVENT_BLOCK.get()).build(null));
     public static final RegistryObject<BlockEntityType<CauldronEntity>> CAULDRON = BLOCK_ENTITIES.register("cauldron",
             () -> BlockEntityType.Builder.of(CauldronEntity::new, ModBlocks.CAULDRON_CORE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<ExtractorEntity>> EXTRACTOR = BLOCK_ENTITIES.register("extractor",
+            () -> BlockEntityType.Builder.of(ExtractorEntity::new, ModBlocks.EXTRACTOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<ExpeditionGateBlock.Entity>> EXPEDITION_GATE = BLOCK_ENTITIES.register("expedition_gate",
             () -> BlockEntityType.Builder.of(ExpeditionGateBlock.Entity::new, ModBlocks.EXPEDITION_GATE.get()).build(null));
     public static final RegistryObject<BlockEntityType<DungeonChestBlock.Entity>> DUNGEON_CHEST = BLOCK_ENTITIES.register("dungeon_chest",

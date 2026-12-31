@@ -5,6 +5,11 @@ import net.mew.repalamod.client.grinder.GrinderBlueprint;
 import net.mew.repalamod.client.grinder.GrinderModel;
 import net.mew.repalamod.client.lucky.LuckyScreen;
 import net.mew.repalamod.client.lucky.LuckyStatsScreen;
+import net.mew.repalamod.content.alchemy.ExtractorBlock;
+import net.mew.repalamod.content.alchemy.GlueBlock;
+import net.mew.repalamod.content.alchemy.Glueball;
+import net.mew.repalamod.content.alchemy.Sap;
+import net.mew.repalamod.content.alchemy.TappedLogBlock;
 import net.mew.repalamod.content.grinder.GrinderStructure;
 import net.mew.repalamod.content.lucky.LuckyPool;
 import net.mew.repalamod.content.lucky.LuckyStats;
@@ -18,16 +23,18 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear");
+    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -48,6 +55,7 @@ final class MorePhotos {
             net.mew.repalamod.profile.Profiles.change(player.server, net.mew.repalamod.profile.Toggle.BEDROCK_CONTENT, name.endsWith("on"));
         }
         if (name.equals("trees")) trees(player);
+        if (name.startsWith("sap_")) saps(player, name.equals("sap_tank"));
         if (name.startsWith("l3_")) third(player, name.substring(3));
         if (name.startsWith("mt_")) net.mew.repalamod.content.mount.MountPhotos.scene(player, name.substring(3));
         if (name.startsWith("cv_")) net.mew.repalamod.content.cave.CavePhotos.scene(player, name.substring(3));
@@ -135,7 +143,8 @@ final class MorePhotos {
             if (name.startsWith("bedrock_")) minecraft.screen.mouseScrolled(x, y + 60, -3);
         }
         if (step == 22 && name.equals("curios")) button(minecraft, "curios");
-        if (step == 4 && name.equals("trees")) minecraft.setScreen(null);
+        if (step == 4 && (name.equals("trees") || name.startsWith("sap_"))) minecraft.setScreen(null);
+        if (step == 4 && name.equals("options")) minecraft.setScreen(new net.minecraft.client.gui.screens.OptionsScreen(null, minecraft.options));
         if (name.startsWith("l3_") && step == 4 && !name.equals("l3_bridge")) minecraft.setScreen(null);
         if ((name.equals("mt_dig") || name.equals("mt_fly")) && step == 5) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
         if (name.equals("mt_fly") && step == 8) minecraft.options.keyJump.setDown(true);
@@ -209,6 +218,38 @@ final class MorePhotos {
             }
         }
         net.mew.repalamod.RepalamodMod.LOGGER.error("no button {} among {}", wanted, minecraft.screen.children());
+    }
+
+    /** Taps at work, logs in every state, puddles; then a tank of sap in sight. */
+    private static void saps(ServerPlayer player, boolean tank) {
+        ServerLevel level = player.serverLevel();
+        BlockPos corner = new BlockPos(player.getBlockX() & ~15, 200, (player.getBlockZ() & ~15) - 64);
+        if (tank) {
+            player.teleportTo(level, pos.getX() + 0.5, 200, pos.getZ() - 2.6, 0, 22);
+            return;
+        }
+        player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        for (BlockPos at : BlockPos.betweenClosed(corner.offset(-8, -1, -8), corner.offset(8, 7, 6))) level.setBlock(at, (at.getY() < 200 ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
+        for (Sap sap : Sap.values()) {
+            BlockPos log = corner.offset(-4 + 2 * sap.ordinal(), 1, 1), tap = log.north();
+            level.setBlockAndUpdate(log.below(), sap.wood().log().get().defaultBlockState());
+            level.setBlockAndUpdate(log, sap.wood().log().get().defaultBlockState());
+            level.setBlockAndUpdate(log.above(), ModBlocks.TAPPED_LOG.get().defaultBlockState().setValue(TappedLogBlock.WOOD, sap).setValue(TappedLogBlock.SAP, 35 - 8 * sap.ordinal()));
+            level.setBlockAndUpdate(log.above(2), ModBlocks.TAPPED_LOG.get().defaultBlockState().setValue(TappedLogBlock.WOOD, sap).setValue(TappedLogBlock.SAP, 18).setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, Direction.Axis.X));
+            level.setBlockAndUpdate(tap, ModBlocks.EXTRACTOR.get().defaultBlockState().setValue(ExtractorBlock.FACING, Direction.NORTH));
+            ItemStack flask = new ItemStack(ModItems.FLASK_BOTTLE.get());
+            net.mew.repalamod.content.treasure.FlaskItem.fill(flask, new net.minecraftforge.fluids.FluidStack(sap.fluid(), 167 * sap.ordinal()), false);
+            player.setItemInHand(InteractionHand.MAIN_HAND, flask);
+            level.getBlockState(tap).use(level, player, InteractionHand.MAIN_HAND, new BlockHitResult(tap.getCenter(), Direction.NORTH, tap, false));
+            level.setBlockAndUpdate(corner.offset(-4 + 2 * sap.ordinal(), 0, -2), ModBlocks.GLUE.get().defaultBlockState().setValue(GlueBlock.BALL, Glueball.values()[sap.ordinal() * 2 + 1]));
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PURPLE_GLUEBALL.get()));
+        BlockPos other = corner.offset(4, 0, 64);
+        for (BlockPos at : BlockPos.betweenClosed(other.offset(-5, -1, -5), other.offset(5, 5, 5))) level.setBlock(at, (at.getY() < 200 ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
+        pos = other;
+        level.setBlockAndUpdate(other, ModBlocks.PALADIUM_TANK.get().defaultBlockState());
+        ((net.mew.repalamod.content.machine.TankBlockEntity) level.getBlockEntity(other)).tank().fill(new net.minecraftforge.fluids.FluidStack(Sap.OSTRYA.fluid(), 12500), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        player.teleportTo(level, corner.getX() + 0.5, 200, corner.getZ() - 3.6, 0, 2);
     }
 
     /** The wild trees of the mod, then the golden ones. */

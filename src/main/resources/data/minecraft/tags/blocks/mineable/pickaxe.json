@@ -513,6 +513,7 @@
     "repalamod:rare_geode",
     "repalamod:epic_geode",
     "repalamod:legendary_geode",
-    "repalamod:geode_cracker"
+    "repalamod:geode_cracker",
+    "repalamod:extractor"
   ]
 }

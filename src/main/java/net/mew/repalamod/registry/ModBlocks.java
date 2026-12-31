@@ -9,6 +9,9 @@ import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.event.EventBlock;
 import net.mew.repalamod.content.event.EventKind;
 import net.mew.repalamod.content.alchemy.CauldronBlock;
+import net.mew.repalamod.content.alchemy.ExtractorBlock;
+import net.mew.repalamod.content.alchemy.GlueBlock;
+import net.mew.repalamod.content.alchemy.TappedLogBlock;
 import net.mew.repalamod.content.anvil.MetalAnvilBlock;
 import net.mew.repalamod.content.bedrock.ShownItem;
 import net.mew.repalamod.content.block.ElevatorBlock;
@@ -295,6 +298,10 @@ public final class ModBlocks {
     /** Never broken: it belongs to its outpost. */
     public static final RegistryObject<Block> OUTPOST_TOTEM = register("outpost_totem", EPIC, () -> new OutpostTotemBlock(Properties.of().strength(-1, 3600000).noOcclusion().noLootTable().sound(SoundType.WOOD).lightLevel(state -> state.getValue(OutpostTotemBlock.HELD) ? 12 : 4).pushReaction(PushReaction.BLOCK)));
     public static final RegistryObject<Block> CAULDRON_CORE = register("cauldron_core", RARE, () -> new CauldronBlock(solid(SoundType.METAL, 4, 8).lightLevel(state -> 6)));
+    public static final RegistryObject<Block> EXTRACTOR = BLOCKS.register("extractor", () -> new ExtractorBlock(solid(SoundType.METAL, 2, 3).noOcclusion().noLootTable()));
+    /** A log under a tap. It has no item: broken, it is dead wood. */
+    public static final RegistryObject<Block> TAPPED_LOG = BLOCKS.register("tapped_log", () -> new TappedLogBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(2, 3).ignitedByLava()));
+    public static final RegistryObject<Block> GLUE = BLOCKS.register("glue", () -> new GlueBlock(Properties.of().sound(SoundType.HONEY_BLOCK).strength(0.2F).noOcclusion().noCollission().randomTicks().noLootTable().pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> CAULDRON_CASING = register("cauldron_casing", UNCOMMON, () -> new Block(solid(SoundType.METAL, 4, 8)));
     public static final RegistryObject<Block> MINING_GATE = register("mining_gate", RARE, () -> new GateBlock(solid(SoundType.DEEPSLATE_TILES, 5, 1200).lightLevel(state -> 9), () -> MiningWorld.GATE, ParticleTypes.PORTAL));
     public static final RegistryObject<Block> ELEVATOR = register("elevator", UNCOMMON, () -> new ElevatorBlock(solid(SoundType.METAL, 3, 8)));
