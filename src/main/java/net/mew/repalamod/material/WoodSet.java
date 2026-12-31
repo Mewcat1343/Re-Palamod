@@ -54,15 +54,15 @@ public record WoodSet(String name,
         return new Builder(name);
     }
 
-    /** By default: hardness 4, blast resistance 15, common, no leaves, no shiny logs. */
+    /** By default: as quick to break as the wood of the game, common, no leaves, no shiny logs. */
     public static final class Builder {
         private final String name;
         private Rarity rarity = Rarity.COMMON;
         private SoundType sound = SoundType.WOOD;
-        private float[] trunk = {4, 15};
-        private float[] stripped = {4, 15};
-        private float[] planks = {4, 15};
-        private float[] crafted = {4, 15};
+        private float[] trunk = {2, 3};
+        private float[] stripped = {2, 3};
+        private float[] planks = {2, 3};
+        private float[] crafted = {2, 3};
         private float[] leaves;
         private boolean shiny;
 

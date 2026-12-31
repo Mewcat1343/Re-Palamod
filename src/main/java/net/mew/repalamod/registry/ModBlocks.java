@@ -19,6 +19,7 @@ import net.mew.repalamod.content.outpost.OutpostTotemBlock;
 import net.mew.repalamod.content.block.RedstoneObsidianBlock;
 import net.mew.repalamod.content.block.UnstableOreBlock;
 import net.mew.repalamod.content.block.XpBushBlock;
+import net.mew.repalamod.content.block.XpOreBlock;
 import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
 import net.mew.repalamod.content.machine.FastHopperBlock;
 import net.mew.repalamod.content.portal.MetalPortalBlock;
@@ -86,13 +87,13 @@ public final class ModBlocks {
     public static final DeferredRegister<Item> BLOCK_ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, RepalamodMod.MODID);
 
     // --- Trees -------------------------------------------------------------------------------------------------------
-    public static final WoodSet JACARANDA = WoodSet.wood("jacaranda").leaves(1, 10).shiny().register();
-    public static final WoodSet JUDEECERCIS = WoodSet.wood("judeecercis").leaves(1, 10).shiny().register();
-    public static final WoodSet MAPLE = WoodSet.wood("maple").leaves(1, 10).shiny().register();
-    public static final WoodSet OSTRYA = WoodSet.wood("ostrya").rarity(UNCOMMON).trunk(5, 15).planks(5, 15).leaves(1, 10).shiny().register();
-    public static final WoodSet DEAD = WoodSet.wood("dead").trunk(2, 15).stripped(2, 2).planks(3, 15).register();
+    public static final WoodSet JACARANDA = WoodSet.wood("jacaranda").leaves(0.2F, 0.2F).shiny().register();
+    public static final WoodSet JUDEECERCIS = WoodSet.wood("judeecercis").leaves(0.2F, 0.2F).shiny().register();
+    public static final WoodSet MAPLE = WoodSet.wood("maple").leaves(0.2F, 0.2F).shiny().register();
+    public static final WoodSet OSTRYA = WoodSet.wood("ostrya").rarity(UNCOMMON).leaves(0.2F, 0.2F).shiny().register();
+    public static final WoodSet DEAD = WoodSet.wood("dead").register();
     public static final WoodSet WATER_BIRCH = WoodSet.wood("water_birch").rarity(UNCOMMON).sound(SoundType.NETHER_WOOD)
-            .trunk(2, 2).stripped(2, 2).planks(2, 2).crafted(2, 2).leaves(0.2F, 0.2F).register();
+            .leaves(0.2F, 0.2F).register();
 
     /** Doors, trapdoors, signs and boats of all these woods. */
     public static final List<Joinery> JOINERY = WoodSet.all().stream().map(Joinery::register).toList();
@@ -129,8 +130,8 @@ public final class ModBlocks {
     public static final RegistryObject<Block> PALADIUM_NUGGET_ORE = ore("paladium_nugget_ore", COMMON, SoundType.STONE, 3, 5, 0, 6);
     public static final RegistryObject<Block> GREEN_PALADIUM_NUGGET_ORE = ore("green_paladium_nugget_ore", UNCOMMON, SoundType.STONE, 6, 17, 0, 8);
     public static final RegistryObject<Block> DEEPSLATE_RANDOM_ORE = ore("deepslate_random_ore", UNCOMMON, SoundType.DEEPSLATE, 7, 22, 2, 8);
-    public static final RegistryObject<Block> XP_ORE = ore("xp_ore", UNCOMMON, SoundType.STONE, 3, 5, 5, 250);
-    public static final RegistryObject<Block> DEEPSLATE_XP_ORE = ore("deepslate_xp_ore", UNCOMMON, SoundType.DEEPSLATE, 7, 18, 5, 250);
+    public static final RegistryObject<Block> XP_ORE = register("xp_ore", UNCOMMON, () -> new XpOreBlock(solid(SoundType.STONE, 3, 5)));
+    public static final RegistryObject<Block> DEEPSLATE_XP_ORE = register("deepslate_xp_ore", UNCOMMON, () -> new XpOreBlock(solid(SoundType.DEEPSLATE, 4.5F, 6)));
 
     // --- Obsidians -----------------------------------------------------------------------------------------------------
     public static final RegistryObject<Block> BIG_OBSIDIAN = obsidian("big_obsidian", COMMON);

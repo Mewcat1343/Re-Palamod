@@ -466,7 +466,9 @@ public final class ModItems {
     public static final RegistryObject<Item> ORANGEBLUE_SEEDS = seeds("orangeblue_seeds", RARE, () -> ModBlocks.ORANGEBLUE_CROP.get());
 
     // --- Food and potions ----------------------------------------------------------------------------------------------
-    public static final RegistryObject<Item> PALA_APPLE = food("pala_apple", UNCOMMON, 9, 6.4F);
+    public static final RegistryObject<Item> PALA_APPLE = register("pala_apple", () -> new Item(new Item.Properties().rarity(UNCOMMON).food(new FoodProperties.Builder()
+            .nutrition(9).saturationMod(1.2F).alwaysEat().effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1)
+            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1), 1).effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2400, 1), 1).build())));
     public static final RegistryObject<Item> XP_BERRY = snack("xp_berry", UNCOMMON, 2, () -> new MobEffectInstance(MobEffects.LUCK, 600));
     public static final RegistryObject<Item> FLASK_BOTTLE = register("flask_bottle", () -> new FlaskItem(new Item.Properties().rarity(UNCOMMON).stacksTo(1)));
     public static final RegistryObject<Item> LIGHTNING_POTION = gadget("lightning_potion", UNCOMMON, 16, 100, true, Gadgets::lightning);
@@ -802,7 +804,7 @@ public final class ModItems {
     }
 
     private static RegistryObject<Item> ring(String id, Rarity rarity, RingSize size) {
-        return register(id, () -> new RingItem(size, rarity));
+        return register(id, () -> new RingItem(size, rarity, id.substring(0, id.indexOf(size.name().toLowerCase(java.util.Locale.ROOT)) - 1)));
     }
 
     private static RegistryObject<Item> backpack(String id, Rarity rarity, int storageSlots, int ringLines, int color) {
