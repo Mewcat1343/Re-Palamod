@@ -3075,5 +3075,11 @@
   "choice.repalamod.job_levels.hundred": "Hasta 100",
   "choice.repalamod.job_levels.hundred.info": "Cien niveles: un peldaño cada cinco, algo de dinero entre medias.",
   "choice.repalamod.job_levels.endless": "100 y más",
-  "choice.repalamod.job_levels.endless.info": "Como cien niveles y luego sin fin. El ajuste «Premios sin fin» dice si aún se gana algo."
+  "choice.repalamod.job_levels.endless.info": "Como cien niveles y luego sin fin. El ajuste «Premios sin fin» dice si aún se gana algo.",
+  "group.repalamod.interface": "Pantalla",
+  "choice.repalamod.interface": "Tamaño de las interfaces",
+  "choice.repalamod.interface.medium": "Medianas",
+  "choice.repalamod.interface.medium.info": "Las ventanas del mod conservan la escala del juego.",
+  "choice.repalamod.interface.large": "Grandes",
+  "choice.repalamod.interface.large.info": "Como en Paladium: casi toda la pantalla, con el juego visible alrededor."
 }

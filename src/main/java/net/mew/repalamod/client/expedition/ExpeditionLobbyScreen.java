@@ -1,6 +1,7 @@
 package net.mew.repalamod.client.expedition;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.profile.Profiles;
@@ -21,7 +22,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
 /** The team on the left, the dungeon and its size on the right. */
-public class ExpeditionLobbyScreen extends Screen {
+public class ExpeditionLobbyScreen extends Screen implements InterfaceSize.Sized {
     private static final int WIDTH = 362, HEIGHT = 226, LEFT = 20, ROW = 24, RIGHT = 162, STEP = 46, SIZES = 126, START = 196;
     private Lobby lobby;
     /** The server already knows that this player is out. */
@@ -200,5 +201,15 @@ public class ExpeditionLobbyScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public int windowWidth() {
+        return WIDTH;
+    }
+
+    @Override
+    public int windowHeight() {
+        return HEIGHT;
     }
 }

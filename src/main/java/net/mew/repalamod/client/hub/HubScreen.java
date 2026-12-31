@@ -1,6 +1,7 @@
 package net.mew.repalamod.client.hub;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.client.job.JobsClient;
@@ -22,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Locale;
 
 /** One window of the menus: its frame, the way back to the main menu and the last answer of the server at the bottom. */
-public abstract class HubScreen extends Screen {
+public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
     protected static final int WIDTH = 330, HEIGHT = 214;
     @Nullable
     private final Page page;
@@ -171,5 +172,15 @@ public abstract class HubScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public int windowWidth() {
+        return windowWidth;
+    }
+
+    @Override
+    public int windowHeight() {
+        return windowHeight;
     }
 }

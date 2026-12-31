@@ -1,6 +1,7 @@
 package net.mew.repalamod.client.lucky;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.content.lucky.LuckyBlock;
@@ -24,7 +25,7 @@ import java.util.List;
 import java.util.Random;
 
 /** The slot machine of a lucky block, laid out as on Paladium: three reels, the name of the event, and the block on the right. */
-public class LuckyScreen extends Screen {
+public class LuckyScreen extends Screen implements InterfaceSize.Sized {
     private static final int WIDTH = 250, HEIGHT = 214, SIDE_WIDTH = 95, SIDE_HEIGHT = 130, GAP = 10;
     private static final int REELS_WIDTH = 210, REELS_HEIGHT = 113, ICON = 30, PITCH = 35;
     private static final int BUTTON_WIDTH = 70, BUTTON_HEIGHT = 16;
@@ -224,5 +225,15 @@ public class LuckyScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public int windowWidth() {
+        return WIDTH + GAP + SIDE_WIDTH;
+    }
+
+    @Override
+    public int windowHeight() {
+        return HEIGHT;
     }
 }

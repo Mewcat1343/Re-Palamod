@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.configpanel;
 
+import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.profile.Choice;
 import net.mew.repalamod.profile.Preset;
@@ -68,6 +69,9 @@ public final class ConfigPanel {
         if (live == null) {
             add(Kind.VERSION, null, null, version(), Component.translatable("preset.repalamod." + draft.preset() + ".info"));
         }
+        length += entries.isEmpty() ? 0 : 8;
+        add(Kind.SECTION, null, null, Component.translatable("group.repalamod.interface"), null);
+        choice(null);
         for (Toggle.Group group : Toggle.Group.values()) {
             List<Toggle> toggles = java.util.Arrays.stream(Toggle.values()).filter(toggle -> toggle.group == group && (live == null || toggle.isLive())).toList();
             if (toggles.isEmpty()) continue;
@@ -92,11 +96,16 @@ public final class ConfigPanel {
         add(Kind.SECTION, null, null, Component.translatable("group.repalamod." + (group == null ? "rates" : group.name().toLowerCase(Locale.ROOT))), null);
     }
 
-    private void choice(Choice choice) {
-        String key = "choice.repalamod." + choice.id();
-        List<FormattedCharSequence> lines = font.split(Component.translatable(key + "." + choice.values.get(draft.get(choice)) + ".info"), width() - INDENT);
+    /** Null for the size of the interfaces, which belongs to the player. */
+    private void choice(@Nullable Choice choice) {
+        String key = "choice.repalamod." + (choice == null ? "interface" : choice.id());
+        List<FormattedCharSequence> lines = font.split(answer(choice, ".info"), width() - INDENT);
         entries.add(new Entry(Kind.CHOICE, null, null, choice, Component.translatable(key), lines, length, 34 + lines.size() * LINE));
         length += 34 + lines.size() * LINE;
+    }
+
+    private Component answer(@Nullable Choice choice, String end) {
+        return Component.translatable("choice.repalamod." + (choice == null ? "interface." + InterfaceSize.current().id() : choice.id() + "." + choice.values.get(draft.get(choice))) + end);
     }
 
     private void add(Kind kind, @Nullable Toggle toggle, @Nullable Rate rate, Component name, @Nullable Component info) {
@@ -211,7 +220,7 @@ public final class ConfigPanel {
                 case CHOICE -> {
                     if (lit) lit(g, entry, y);
                     g.drawString(font, entry.name, LEFT + INDENT, y + 4, PaladiumGui.WHITE, false);
-                    arrows(g, entry, y + 15, Component.translatable("choice.repalamod." + entry.choice.id() + "." + entry.choice.values.get(draft.get(entry.choice))), PaladiumGui.WHITE, mouseX, mouseY);
+                    arrows(g, entry, y + 15, answer(entry.choice, ""), PaladiumGui.WHITE, mouseX, mouseY);
                     info(g, entry, LEFT + INDENT, y + 33);
                 }
                 case SLIDER -> renderSlider(g, entry, y, lit);
@@ -313,7 +322,8 @@ public final class ConfigPanel {
             case CHOICE -> {
                 boolean next = onArrow(entry, true, mouseX, mouseY);
                 if (!next && !onArrow(entry, false, mouseX, mouseY)) return;
-                draft.edit(entry.choice, draft.get(entry.choice) + (next ? 1 : -1));
+                if (entry.choice == null) InterfaceSize.set(InterfaceSize.values()[(InterfaceSize.current().ordinal() + 1) % InterfaceSize.values().length]);
+                else draft.edit(entry.choice, draft.get(entry.choice) + (next ? 1 : -1));
             }
             case VERSION -> {
                 boolean next = onArrow(entry, true, mouseX, mouseY);

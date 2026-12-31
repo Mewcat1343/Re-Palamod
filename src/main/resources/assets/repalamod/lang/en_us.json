@@ -3075,5 +3075,11 @@
   "choice.repalamod.job_levels.hundred": "Up to 100",
   "choice.repalamod.job_levels.hundred.info": "A hundred levels: a step every five levels, some money in between.",
   "choice.repalamod.job_levels.endless": "100 and more",
-  "choice.repalamod.job_levels.endless.info": "Like a hundred levels, then without end. The \"Endless job gifts\" setting says whether they still give something."
+  "choice.repalamod.job_levels.endless.info": "Like a hundred levels, then without end. The \"Endless job gifts\" setting says whether they still give something.",
+  "group.repalamod.interface": "Display",
+  "choice.repalamod.interface": "Interface size",
+  "choice.repalamod.interface.medium": "Medium",
+  "choice.repalamod.interface.medium.info": "The windows of the mod keep the scale of the game.",
+  "choice.repalamod.interface.large": "Large",
+  "choice.repalamod.interface.large.info": "As on Paladium: almost the whole screen, with the game visible around."
 }

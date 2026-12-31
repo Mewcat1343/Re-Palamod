@@ -3,6 +3,7 @@ package net.mew.repalamod.client.lucky;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.content.lucky.LuckyEvent;
@@ -24,7 +25,7 @@ import java.util.List;
 import java.util.Locale;
 
 /** The events met in the lucky blocks: first the kinds of blocks, then the events of one of them with their four rewards. */
-public class LuckyStatsScreen extends Screen {
+public class LuckyStatsScreen extends Screen implements InterfaceSize.Sized {
     private static final int WIDTH = 330, HEIGHT = 214, ROW = 18, ROWS = 6, COLUMNS = 2, HEX_WIDTH = 37, HEX_HEIGHT = 40, TROPHY_WIDTH = 28, TROPHY_HEIGHT = 30;
     private static final int[] COLORS = {0xE23A2A, 0xF2E02A, 0x9A9AA6, 0xFF8A1F, 0x37B24D, 0xFF9BD2, 0x8BD450, 0x4DA3FF, 0x2F7DE1, 0xFFC94D, 0xB07B4A, 0x8E7CFF, 0x7A2FB0};
     @Nullable
@@ -205,5 +206,15 @@ public class LuckyStatsScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public int windowWidth() {
+        return WIDTH;
+    }
+
+    @Override
+    public int windowHeight() {
+        return HEIGHT;
     }
 }

@@ -1,6 +1,7 @@
 package net.mew.repalamod.client.gadget;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.content.gadget.Radios;
@@ -16,7 +17,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /** One button for each song, and one for silence. */
-public class AdminRadioScreen extends Screen {
+public class AdminRadioScreen extends Screen implements InterfaceSize.Sized {
     private static final int WIDTH = 220, ROW = 20, TOP = 40;
     private final int height = TOP + (Radios.SONGS.size() + 1) * ROW + 10;
     private int left, top;
@@ -73,5 +74,15 @@ public class AdminRadioScreen extends Screen {
         public static void onSetup(FMLClientSetupEvent event) {
             Radios.onOpen = () -> net.minecraft.client.Minecraft.getInstance().setScreen(new AdminRadioScreen());
         }
+    }
+
+    @Override
+    public int windowWidth() {
+        return WIDTH;
+    }
+
+    @Override
+    public int windowHeight() {
+        return height;
     }
 }

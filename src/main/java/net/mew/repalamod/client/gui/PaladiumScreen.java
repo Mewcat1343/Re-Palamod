@@ -12,7 +12,7 @@ import net.minecraft.world.inventory.Slot;
 import org.jetbrains.annotations.Nullable;
 
 /** Window of a machine: frame, title, red button, and one case under each slot of the menu, wherever the menu puts it. */
-public abstract class PaladiumScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
+public abstract class PaladiumScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> implements InterfaceSize.Sized {
     protected PaladiumScreen(T menu, Inventory inventory, Component title, int width, int height) {
         super(menu, inventory, title);
         imageWidth = width;
@@ -87,5 +87,15 @@ public abstract class PaladiumScreen<T extends AbstractContainerMenu> extends Ab
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public int windowWidth() {
+        return imageWidth;
+    }
+
+    @Override
+    public int windowHeight() {
+        return imageHeight;
     }
 }

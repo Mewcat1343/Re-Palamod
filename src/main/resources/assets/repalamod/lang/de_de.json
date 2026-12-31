@@ -3075,5 +3075,11 @@
   "choice.repalamod.job_levels.hundred": "Bis 100",
   "choice.repalamod.job_levels.hundred.info": "Hundert Stufen: alle fünf ein Schritt, dazwischen etwas Geld.",
   "choice.repalamod.job_levels.endless": "100 und mehr",
-  "choice.repalamod.job_levels.endless.info": "Wie hundert Stufen, dann ohne Ende. „Endlose Berufsbelohnungen“ legt fest, ob es noch etwas gibt."
+  "choice.repalamod.job_levels.endless.info": "Wie hundert Stufen, dann ohne Ende. „Endlose Berufsbelohnungen“ legt fest, ob es noch etwas gibt.",
+  "group.repalamod.interface": "Anzeige",
+  "choice.repalamod.interface": "Größe der Fenster",
+  "choice.repalamod.interface.medium": "Mittel",
+  "choice.repalamod.interface.medium.info": "Die Fenster der Mod behalten die Skalierung des Spiels.",
+  "choice.repalamod.interface.large": "Groß",
+  "choice.repalamod.interface.large.info": "Wie auf Paladium: fast der ganze Bildschirm, das Spiel bleibt am Rand sichtbar."
 }
