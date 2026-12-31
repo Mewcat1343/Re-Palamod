@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.20.0
+
+Les donjons de Paladium, les Lucky Blocks et des fenêtres séparées, faits avec ses propres fichiers.
+
+### Les quatre donjons
+
+Ils remplacent les expéditions.
+
+- **Nimbria** (mineur), **Talikus** (farmer), **Vitalys** (chasseur) et **Manelios** (alchimiste), chacun avec sa clé, son décor, ses ennemis et son butin. Chaque salle rapporte de l'expérience de son métier.
+- **Entrées naturelles**, rares, dans l'Overworld et le Nether seulement. Plus l'entrée est grande, plus le donjon l'est. La porte de donjon fabriquée mène aux quatre.
+- **Quatre tailles** : Petit, Moyen, Grand et Gigantesque (4, 6, 8 et 12 salles), de plus en plus dures et riches. À la porte fabriquée, il faut en gagner une pour ouvrir la suivante. « Gradual Dungeons » les retire.
+- **Se protéger** : sans équipement de donjon, armure d'invocateur ni Invoker Stone, un coup suffit.
+- **Rapporter le butin** : il faut un sac à dos de donjon (en cuir à fabriquer, robuste et expert à trouver). Seul le chef paie la clé.
+- La première salle est un combat, puis l'équipe vote entre une à trois salles : combat, mini-boss, énigme, boost, marchand (Mephisto ou Mammon). Un coffre par joueur après les salles, des jarres à casser.
+- Six rôles d'ennemis : combattant, mage, tireur, volant, puis assassin et tank dès la taille Moyen. Jaune, orange, rouge puis noir : du plus faible au plus fort. Les combattants de Manelios se divisent.
+- Nimbria, Talikus et Vitalys ont le corps, les gestes et les pouvoirs des boss de métier de Paladium, avec une forme « Dark » dans les deux plus grandes tailles. Les clés ne les invoquent plus au sol ; Voragos garde la sienne.
+- Nouveaux réglages : donjons naturels, grands donjons, difficulté, butin, tailles et équipement exigé.
+- Les anciens records d'expédition repartent de zéro, et les anciens sanctuaires gardent leurs coffres mais n'ont pas de porte.
+
+### Lucky Blocks
+
+- Une vraie machine à sous : 422 évènements de Paladium avec leurs images, la fenêtre Lucky Stats et ses récompenses, une page JEI.
+- Les objets Lucky et les Lucky Blocks ne se fabriquent plus : évènements, boutique de la saison et trésors les donnent.
+
+### Contenu de Paladium Bedrock
+
+- Minerais bruts, pépites, potion de power, équipement prototype, et minerais d'XP, aléatoire et instable sont derrière le réglage **« Activer le contenu de Paladium Bedrock »**, coupé par défaut, même dans les mondes existants. Coupé, les pépites deviennent des particules. Il se change en cours de partie.
+- Le minerai d'XP se mine trois fois, un niveau à chaque fois, puis laisse de la pierre taillée.
+
+### Interfaces
+
+- Une fenêtre par menu, d'après celles de Paladium : métiers, quêtes, passe, faction, admin shop, marché, clicker, classement et guide. La touche **J** ouvre le choix, et chacune a sa commande.
+- Le bouton du Config Panel glisse le long du bord droit, puis le panneau arrive en douceur.
+- Onglets créatifs rangés par sujet ; les décorations sont dans l'onglet **Propsy**.
+- Descriptions courtes derrière la touche **Maj** (modifiable dans les contrôles).
+- JEI : le Grinder tourne en 3D, et l'œil rouge affiche son plan dans le monde pour le construire.
+
+### Monde et objets
+
+- Les bois se coupent aussi vite que ceux du jeu. Les arbres sont plus rares, et il existe des **arbres dorés** avec un à trois blocs précieux dans leurs feuilles.
+- **Mini Mod Compat** : les arbres tombent avec Panda's Falling Trees et FallingTree, et les minerais du mod ne se minent pas en veine.
+- **Curios** : trois emplacements d'anneau. Un anneau donne sa durabilité à l'armure et à l'objet tenu du même métal.
+- La Palapple donne régénération, vitesse et absorption.
+- Une première page de progrès que tout le monde ouvre, et 13 nouveaux progrès.
+
 ## 0.19.3
 
 Plus fidèle à Paladium, d'après le wiki et ses propres fichiers.

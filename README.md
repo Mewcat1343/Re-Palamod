@@ -13,13 +13,17 @@ Projet de fans, **non affilié** à Paladium Games, à Recube Studios ni à l'é
 
 ## Pour commencer
 
-En jeu, la touche **J** ouvre le menu : métiers, quêtes, passe de saison, faction, boutique, marché, clicker, classement et un guide en 26 sujets.
+En jeu, la touche **J** ouvre le choix des fenêtres : métiers, quêtes, passe de saison, faction, boutique, marché, clicker, classement et un guide. Maintenez **Maj** sur un objet pour savoir à quoi il sert.
+
+## Les donjons
+
+Nimbria, Talikus, Vitalys et Manelios : un donjon par métier, en quatre tailles, de un à quatre joueurs. Trouvez une entrée dans l'Overworld ou le Nether, ou fabriquez une porte de donjon. Prenez la **clé** du donjon, une **Invoker Stone** (ou un équipement de donjon) pour survivre aux coups, et un **sac à dos de donjon** pour rapporter le butin.
 
 ## Choisir son époque
 
-À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Chaque réglage est expliqué : 45 interrupteurs, et 23 quantités dans les réglages avancés.
+À la création d'un monde, le **Config Panel** propose six profils : `v4`, `classic` (V8.5, celui par défaut), `v9`, `v10`, `v11` et `current`. Chaque réglage est expliqué : 49 interrupteurs, et 28 quantités dans les réglages avancés.
 
-Le choix est **définitif** pour ce monde, sauf l'**évènement Corruption** et la **voile du deltaplane** : le propriétaire du monde et les opérateurs les changent à tout moment dans le Config Panel du menu Échap.
+Le choix est **définitif** pour ce monde, sauf l'**évènement Corruption**, la **voile du deltaplane**, le **contenu de Paladium Bedrock**, **Mini Mod Compat** et l'**équipement de donjon exigé** : le propriétaire du monde et les opérateurs les changent à tout moment dans le Config Panel du menu Échap.
 
 Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu à la création du monde seulement :
 
@@ -31,6 +35,7 @@ Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu
 
 | Commande | Effet |
 |---|---|
+| `/menu`, `/jobs`, `/quests`, `/pass`, `/adminshop`, `/market`, `/ranking`, `/clicker`, `/guide` | Ouvrir une fenêtre |
 | `/f` | Aide des factions : `create`, `invite`, `join`, `claim`, `sethome`, `home`, `chest`, `deposit`, `ally`, `map`, `top`... |
 | `/money`, `/pay`, `/baltop` | Son argent, payer quelqu'un, les plus riches |
 | `/sell <prix>` | Met en vente au marché ce que l'on tient |
