@@ -1,5 +1,14 @@
 package net.mew.repalamod.worldgen;
 
+import net.mew.repalamod.profile.Profiles;
+import net.mew.repalamod.profile.Toggle;
+import net.mew.repalamod.registry.ModBlocks;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.DeferredRegister;
@@ -30,7 +39,9 @@ import com.mojang.serialization.Codec;
 @Mod.EventBusSubscriber
 public class StructureFeature extends Feature<StructureFeatureConfiguration> {
 	public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, RepalamodMod.MODID);
-	public static final RegistryObject<Feature<?>> STRUCTURE_FEATURE = FEATURES.register("structure_feature", () -> new StructureFeature(StructureFeatureConfiguration.CODEC));
+	public static final RegistryObject<Feature<?>> STRUCTURE_FEATURE = FEATURES.register("structure_feature", () -> new StructureFeature(StructureFeatureConfiguration.CODEC, false));
+	/** The gold of the structure becomes one to three {@link Treasure treasures}. */
+	public static final RegistryObject<Feature<?>> TREASURE_STRUCTURE_FEATURE = FEATURES.register("treasure_structure_feature", () -> new StructureFeature(StructureFeatureConfiguration.CODEC, true));
 
 	public static final RegistryObject<Feature<?>> FORGOTTEN_VAULT = FEATURES.register("forgotten_vault", () -> new ForgottenVaultFeature(NoneFeatureConfiguration.CODEC));
 
@@ -41,8 +52,11 @@ public class StructureFeature extends Feature<StructureFeatureConfiguration> {
 	public static final RegistryObject<Feature<?>> OUTPOST = FEATURES.register("outpost", () -> new OutpostFeature(NoneFeatureConfiguration.CODEC));
 
 
-	public StructureFeature(Codec<StructureFeatureConfiguration> codec) {
+	private final boolean treasure;
+
+	public StructureFeature(Codec<StructureFeatureConfiguration> codec, boolean treasure) {
 		super(codec);
+		this.treasure = treasure;
 	}
 
 	public boolean place(FeaturePlaceContext<StructureFeatureConfiguration> context) {
@@ -55,9 +69,35 @@ public class StructureFeature extends Feature<StructureFeatureConfiguration> {
 		StructureTemplateManager structureManager = worldGenLevel.getLevel().getServer().getStructureManager();
 		StructureTemplate template = structureManager.getOrCreate(config.structure());
 		StructurePlaceSettings placeSettings = (new StructurePlaceSettings()).setRotation(rotation).setMirror(mirror).setRandom(random).setIgnoreEntities(false)
-				.addProcessor(new BlockIgnoreProcessor(config.ignoredBlocks().stream().map(Holder::get).toList()));
+				.addProcessor(new BlockIgnoreProcessor(config.ignoredBlocks().stream().map(Holder::get).toList()))
+				.addProcessor(new TreeProcessor(treasure ? Treasure.count(random) : 0, random));
 		BlockPos placePos = context.origin().offset(StructureTemplate.calculateRelativePosition(placeSettings, new BlockPos(config.offset())));
 		template.placeInWorld(worldGenLevel, placePos, placePos, placeSettings, random, 2);
 		return true;
+	}
+
+	/** The leaves were saved as if a player had placed them, and the mods that fell trees leave those alone. */
+	private static final class TreeProcessor extends StructureProcessor {
+		private final RandomSource random;
+		private int treasures;
+
+		private TreeProcessor(int treasures, RandomSource random) {
+			this.treasures = treasures;
+			this.random = random;
+		}
+
+		@Override
+		public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos from, BlockPos to, StructureTemplate.StructureBlockInfo raw, StructureTemplate.StructureBlockInfo placed, StructurePlaceSettings settings) {
+			BlockState state = placed.state();
+			if (state.is(Blocks.GOLD_BLOCK)) state = treasures-- > 0 ? Treasure.block(random) : ModBlocks.OSTRYA.shinyLog().get().defaultBlockState();
+			else if (state.hasProperty(LeavesBlock.PERSISTENT) && Profiles.server().is(Toggle.MINI_MOD_COMPAT)) state = state.setValue(LeavesBlock.PERSISTENT, state.getValue(LeavesBlock.DISTANCE) >= LeavesBlock.DECAY_DISTANCE);
+			else return placed;
+			return new StructureTemplate.StructureBlockInfo(placed.pos(), state, placed.nbt());
+		}
+
+		@Override
+		protected StructureProcessorType<?> getType() {
+			return StructureProcessorType.NOP;
+		}
 	}
 }

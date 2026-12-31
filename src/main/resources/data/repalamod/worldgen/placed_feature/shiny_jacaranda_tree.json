@@ -1,13 +1,13 @@
 {
-  "feature": "repalamod:shiny_jacaranda_tree",
+  "feature": "repalamod:wild_shiny_jacaranda_tree",
   "placement": [
     {
       "type": "repalamod:profile_rate",
-      "rate": "trees"
+      "rate": "shiny_trees"
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 200
+      "chance": 400
     },
     {
       "type": "minecraft:in_square"

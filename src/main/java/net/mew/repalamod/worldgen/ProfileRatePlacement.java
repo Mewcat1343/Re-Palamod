@@ -1,6 +1,7 @@
 package net.mew.repalamod.worldgen;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.mining.MiningWorld;
@@ -22,19 +23,24 @@ import java.util.stream.Stream;
 /** Multiplies the number of attempts by a rate of the world's profile. 1.5 means one attempt, and a second one half of the time. */
 public class ProfileRatePlacement extends PlacementModifier {
     public static final DeferredRegister<PlacementModifierType<?>> TYPES = DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, RepalamodMod.MODID);
-    public static final Codec<ProfileRatePlacement> CODEC = Codec.STRING.xmap(id -> new ProfileRatePlacement(Rate.byId(id)), placement -> placement.rate.id())
-            .fieldOf("rate").codec();
+    public static final Codec<ProfileRatePlacement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.STRING.xmap(Rate::byId, Rate::id).fieldOf("rate").forGetter(placement -> placement.rate),
+            Codec.BOOL.optionalFieldOf("bedrock", false).forGetter(placement -> placement.bedrock)).apply(instance, ProfileRatePlacement::new));
     public static final RegistryObject<PlacementModifierType<ProfileRatePlacement>> TYPE = TYPES.register("profile_rate", () -> () -> CODEC);
 
     private final Rate rate;
+    /** Only in the worlds that take the content of Paladium Bedrock. */
+    private final boolean bedrock;
 
-    public ProfileRatePlacement(Rate rate) {
+    public ProfileRatePlacement(Rate rate, boolean bedrock) {
         this.rate = rate;
+        this.bedrock = bedrock;
     }
 
     @Override
     public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
-        if (rate == Rate.TREES && !Profiles.server().is(Toggle.NATURAL_TREES)) return Stream.empty();
+        if (bedrock && !Profiles.server().is(Toggle.BEDROCK_CONTENT)) return Stream.empty();
+        if ((rate == Rate.TREES || rate == Rate.SHINY_TREES) && !Profiles.server().is(Toggle.NATURAL_TREES)) return Stream.empty();
         double value = Profiles.server().get(rate) * MiningWorld.richness(context.getLevel().getLevel(), rate);
         int count = (int) value;
         if (value > count && random.nextDouble() < value - count) count++;

@@ -1,13 +1,13 @@
 {
-  "feature": "repalamod:shiny_judeecercis_tree",
+  "feature": "repalamod:wild_shiny_judeecercis_tree",
   "placement": [
     {
       "type": "repalamod:profile_rate",
-      "rate": "trees"
+      "rate": "shiny_trees"
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 250
+      "chance": 450
     },
     {
       "type": "minecraft:in_square"

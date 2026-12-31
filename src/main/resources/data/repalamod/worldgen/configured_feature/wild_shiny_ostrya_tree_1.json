@@ -1,0 +1,8 @@
+{
+  "type": "repalamod:treasure_structure_feature",
+  "config": {
+    "structure": "repalamod:shiny_ostrya2",
+    "random_rotation": true,
+    "ignored_blocks": "minecraft:dirt"
+  }
+}

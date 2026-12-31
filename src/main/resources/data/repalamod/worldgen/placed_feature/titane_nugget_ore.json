@@ -3,7 +3,8 @@
   "placement": [
     {
       "type": "repalamod:profile_rate",
-      "rate": "titane_ore"
+      "rate": "titane_ore",
+      "bedrock": true
     },
     {
       "type": "minecraft:count",

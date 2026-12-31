@@ -1,13 +1,13 @@
 {
-  "feature": "repalamod:shiny_maple_tree",
+  "feature": "repalamod:wild_shiny_maple_tree",
   "placement": [
     {
       "type": "repalamod:profile_rate",
-      "rate": "trees"
+      "rate": "shiny_trees"
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 150
+      "chance": 350
     },
     {
       "type": "minecraft:in_square"
