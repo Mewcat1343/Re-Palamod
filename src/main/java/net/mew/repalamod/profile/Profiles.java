@@ -92,9 +92,41 @@ public final class Profiles {
         }
     }
 
+    /** Changes a live setting of a running world, for everybody. */
+    public static void change(MinecraftServer minecraft, Toggle toggle, boolean on) {
+        if (!toggle.isLive() || server.is(toggle) == on) return;
+        // the version stays: a live setting is not part of what makes it
+        server = server.draft().put(toggle, on).build();
+        write(minecraft.getWorldPath(LevelResource.ROOT).resolve(WORLD_FILE), server);
+        RepalamodMod.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), new Sync(server.toJson()));
+    }
+
+    /** From the panel of a player; the server checks who asks. */
+    public static void ask(Toggle toggle, boolean on) {
+        RepalamodMod.PACKET_HANDLER.sendToServer(new Change(toggle, on));
+    }
+
+    private record Change(Toggle toggle, boolean on) {
+        Change(FriendlyByteBuf buffer) {
+            this(buffer.readEnum(Toggle.class), buffer.readBoolean());
+        }
+
+        void write(FriendlyByteBuf buffer) {
+            buffer.writeEnum(toggle);
+            buffer.writeBoolean(on);
+        }
+    }
+
     public static void registerPacket() {
+        RepalamodMod.addNetworkMessage(Change.class, Change::write, Change::new, (message, context) -> {
+            context.get().enqueueWork(() -> {
+                ServerPlayer player = context.get().getSender();
+                if (player != null && (player.hasPermissions(2) || player.server.isSingleplayerOwner(player.getGameProfile()))) change(player.server, message.toggle, message.on);
+            });
+            context.get().setPacketHandled(true);
+        });
         RepalamodMod.addNetworkMessage(Sync.class, Sync::write, Sync::new, (message, context) -> {
-            context.get().enqueueWork(() -> setClient(Profile.fromJson(message.json)));
+            if (context.get().getDirection().getReceptionSide().isClient()) context.get().enqueueWork(() -> setClient(Profile.fromJson(message.json)));
             context.get().setPacketHandled(true);
         });
     }

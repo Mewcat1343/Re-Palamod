@@ -49,6 +49,8 @@ public enum Toggle {
     CLAIM_EXPLOSIONS(Group.PLAYERS),
     /** The keys of the four guardians. */
     BOSSES(Group.WORLD),
+    /** The sail in the back of the players who glide. Paladium shows none. */
+    GLIDER_SAIL(Group.ITEMS, false),
     /** Snails, crabs and what they give to their owner. */
     PETS(Group.ITEMS),
     /** Endium hearts: more health, for good. */
@@ -73,6 +75,11 @@ public enum Toggle {
     Toggle(Group group, boolean onByDefault) {
         this.group = group;
         this.onByDefault = onByDefault;
+    }
+
+    /** These can change in a running world: nothing already built or generated depends on them. */
+    public boolean isLive() {
+        return this == GLIDER_SAIL;
     }
 
     public String id() {

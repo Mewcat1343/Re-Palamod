@@ -3,6 +3,8 @@ package net.mew.repalamod.client.configpanel;
 import net.mew.repalamod.profile.Preset;
 import net.mew.repalamod.profile.Profile;
 import net.mew.repalamod.profile.Profiles;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraftforge.api.distmarker.Dist;
@@ -14,7 +16,7 @@ import org.lwjgl.glfw.GLFW;
 @Mod.EventBusSubscriber(modid = "repalamod", value = Dist.CLIENT)
 public final class ConfigPanelEvents {
     private static ConfigPanel panel;
-    private static CreateWorldScreen owner;
+    private static Screen owner;
 
     private ConfigPanelEvents() {}
 
@@ -24,14 +26,29 @@ public final class ConfigPanelEvents {
 
     @SubscribeEvent
     public static void onInit(ScreenEvent.Init.Post e) {
-        if (!(e.getScreen() instanceof CreateWorldScreen screen)) return;
-        if (owner != screen) {
-            owner = screen;
-            Profile.Draft draft = Preset.CLASSIC.draft();
-            Profiles.setPending(draft);
-            panel = new ConfigPanel(draft);
+        Screen screen = e.getScreen();
+        if (screen instanceof CreateWorldScreen) {
+            if (owner != screen) {
+                Profile.Draft draft = Preset.CLASSIC.draft();
+                Profiles.setPending(draft);
+                panel = new ConfigPanel(draft, null);
+            }
+        } else if (inGame(screen)) {
+            if (owner != screen) {
+                Profile.Draft draft = Profiles.of(Minecraft.getInstance().level).draft();
+                panel = new ConfigPanel(draft, toggle -> Profiles.ask(toggle, draft.is(toggle)));
+            }
+        } else {
+            return;
         }
+        owner = screen;
         panel.layout(screen.width, screen.height);
+    }
+
+    /** The pause menu of those who may change the world: its owner and the operators. */
+    private static boolean inGame(Screen screen) {
+        Minecraft minecraft = Minecraft.getInstance();
+        return screen instanceof PauseScreen && minecraft.player != null && minecraft.level != null && (minecraft.hasSingleplayerServer() || minecraft.player.hasPermissions(2));
     }
 
     @SubscribeEvent

@@ -10,7 +10,7 @@ import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
 
-/** The settings of a world. Never changes once the world exists: {@link Draft} is the editable form. */
+/** The settings of a world. Once it exists, only the few {@link Toggle#isLive live} ones change: {@link Draft} is the editable form. */
 public final class Profile {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     public static final Profile CLASSIC = Preset.CLASSIC.draft().build();
@@ -35,6 +35,13 @@ public final class Profile {
 
     public double get(Rate rate) {
         return rates.getOrDefault(rate, 1.0D);
+    }
+
+    public Draft draft() {
+        Draft draft = new Draft(preset);
+        for (Toggle toggle : Toggle.values()) draft.put(toggle, is(toggle));
+        draft.rates.putAll(rates);
+        return draft;
     }
 
     public String toJson() {
@@ -71,7 +78,7 @@ public final class Profile {
         }
     }
 
-    /** A profile being edited, before the world is created. */
+    /** A profile being edited. */
     public static final class Draft {
         public static final String CUSTOM = "custom";
 

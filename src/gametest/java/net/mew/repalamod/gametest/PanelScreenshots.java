@@ -38,7 +38,7 @@ public final class PanelScreenshots {
             minecraft.stop();
         }
         if (!(minecraft.screen instanceof CreateWorldScreen screen)) return;
-        int right = screen.width - 11, middle = screen.height / 2, tabs = screen.width >= 560 ? 70 : 90;
+        int right = screen.width - 11, middle = screen.height / 2;
         switch (++ticks) {
             case 20 -> photo("panel-closed");
             case 21 -> click(screen, right, 50);
@@ -46,18 +46,17 @@ public final class PanelScreenshots {
             case 30 -> photo("panel-move-2");
             case 34 -> photo("panel-move-3");
             case 37 -> photo("panel-move-4");
-            case 60 -> photo("panel-simple");
-            case 61 -> {
-                for (int i = 0; i < 9; i++) MinecraftForge.EVENT_BUS.post(new ScreenEvent.MouseScrolled.Pre(screen, 100, middle, -1));
-            }
-            case 65 -> photo("panel-simple-end");
-            case 66 -> click(screen, 330, tabs);
-            case 70 -> photo("panel-world");
-            case 71 -> click(screen, 120, tabs);
-            case 80 -> photo("panel-advanced");
-            case 81 -> click(screen, 240, tabs);
-            case 83 -> click(screen, 90, tabs + 24);
-            case 90 -> photo("panel-custom");
+            case 60 -> photo("panel-top");
+            case 61 -> click(screen, 192, 88);
+            case 65 -> photo("panel-version");
+            case 66 -> scroll(screen, 9);
+            case 70 -> photo("panel-middle");
+            case 71 -> scroll(screen, 200);
+            case 72 -> click(screen, 41, screen.height - 34);
+            case 76 -> photo("panel-advanced");
+            case 77 -> click(screen, 100, middle);
+            case 78 -> scroll(screen, 200);
+            case 82 -> photo("panel-end");
             case 91 -> click(screen, right, middle);
             case 98 -> photo("panel-close-1");
             case 130 -> photo("panel-closed-again");
@@ -65,6 +64,10 @@ public final class PanelScreenshots {
                     .forEach(child -> ((Button) child).onPress());
             default -> {}
         }
+    }
+
+    private static void scroll(Screen screen, int times) {
+        for (int i = 0; i < times; i++) MinecraftForge.EVENT_BUS.post(new ScreenEvent.MouseScrolled.Pre(screen, 100, screen.height / 2.0, -1));
     }
 
     private static void click(Screen screen, double x, double y) {

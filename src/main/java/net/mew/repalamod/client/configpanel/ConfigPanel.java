@@ -11,9 +11,9 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 
 import org.jetbrains.annotations.Nullable;
@@ -21,119 +21,130 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 /**
- * Settings of the world about to be created, over the whole screen: the presets, then switches in simple mode or
- * multipliers in advanced mode. Everything is placed from the size of the screen at each frame.
+ * The settings over the whole screen, in one column at the left: the version of Paladium, then every switch, and the
+ * multipliers when they are asked for. Each one says what it changes. In a running world, only the few settings that can
+ * still change are there.
  */
 public final class ConfigPanel {
     private static final ResourceLocation BUTTON = PaladiumGui.texture("config_panel_button");
-    private static final int MARGIN = 20, GAP = 5, ROW = 22, ROW_H = 19, CHIP_H = 17, HINT_H = 24, WIDE = 560;
-    private static final int LIT = 0xFF2B2A32, SWITCH_OFF = 0xFF55555F;
+    private static final int LEFT = 30, TOP = 26, BOTTOM = 18, COLUMN = 380, INDENT = 32, LINE = 10, SWITCH_W = 22, SLIDER_W = 150, STEP = 24;
+    private static final int LIT = 0xFF25242B, SWITCH_OFF = 0xFF55555F;
 
-    private record Box(int x, int y, int w, int h) {
-        boolean has(double mouseX, double mouseY) {
-            return PaladiumGui.inside(mouseX, mouseY, x, y, w, h);
-        }
-    }
+    private enum Kind { VERSION, SECTION, SWITCH, SLIDER, ADVANCED }
 
-    /** One setting of the list: a switch or a multiplier. */
-    private record Entry(@Nullable Toggle toggle, @Nullable Rate rate) {
-        String key() {
-            return toggle != null ? "toggle.repalamod." + toggle.id() : "rate.repalamod." + rate.id();
-        }
-
-        Enum<?> group() {
-            return toggle != null ? toggle.group : rate.group;
-        }
-    }
+    /** One line of the list, {@code y} pixels under its top, with its explanation cut to the width of the column. */
+    private record Entry(Kind kind, @Nullable Toggle toggle, @Nullable Rate rate, Component name, List<FormattedCharSequence> info, int y, int height) {}
 
     private final Profile.Draft draft;
+    /** Null before the world exists. In a running world, told of each change. */
+    @Nullable
+    private final Consumer<Toggle> live;
     private final PanelTransition transition = new PanelTransition();
     private final Font font = Minecraft.getInstance().font;
-    private int screenW, screenH;
+    private final List<Entry> entries = new ArrayList<>();
+    private int screenW, screenH, length;
     private boolean advanced;
-    /** 0 shows everything, then come the groups of the switches or of the multipliers. */
-    private int filter;
-    private int scroll;
+    private double scroll;
     @Nullable
     private Rate dragged;
     private boolean draggingBar;
 
-    public ConfigPanel(Profile.Draft draft) {
+    public ConfigPanel(Profile.Draft draft, @Nullable Consumer<Toggle> live) {
         this.draft = draft;
-    }
-
-    public void layout(int w, int h) {
-        screenW = w;
-        screenH = h;
-        scroll = Math.min(scroll, hiddenRows());
+        this.live = live;
     }
 
     // --- Places ------------------------------------------------------------------------------------------------------
 
-    private int right() {
-        return screenW - PanelTransition.BUTTON_W - 12;
+    public void layout(int w, int h) {
+        screenW = w;
+        screenH = h;
+        entries.clear();
+        length = 0;
+        if (live == null) {
+            add(Kind.VERSION, null, null, version(), Component.translatable("preset.repalamod." + draft.preset() + ".info"));
+        }
+        for (Toggle.Group group : Toggle.Group.values()) {
+            List<Toggle> toggles = java.util.Arrays.stream(Toggle.values()).filter(toggle -> toggle.group == group && (live == null || toggle.isLive())).toList();
+            if (toggles.isEmpty()) continue;
+            section(group);
+            for (Toggle toggle : toggles) add(Kind.SWITCH, toggle, null, Component.translatable("toggle.repalamod." + toggle.id()), Component.translatable("toggle.repalamod." + toggle.id() + ".info"));
+        }
+        if (live == null) {
+            section(null);
+            add(Kind.ADVANCED, null, null, Component.translatable("screen.repalamod.mode.advanced"), Component.translatable("screen.repalamod.mode.advanced.info"));
+            if (advanced) for (Rate rate : Rate.values()) add(Kind.SLIDER, null, rate, Component.translatable("rate.repalamod." + rate.id()), Component.translatable("rate.repalamod." + rate.id() + ".info"));
+        }
+        scrollTo(scroll);
     }
 
-    private int columns() {
-        return screenW >= WIDE ? 3 : 2;
+    private Component version() {
+        return Component.translatable("preset.repalamod." + draft.preset());
     }
 
-    private Box chip(int index) {
-        int perRow = screenW >= WIDE ? 6 : 3, width = (right() - MARGIN - (perRow - 1) * GAP) / perRow;
-        return new Box(MARGIN + index % perRow * (width + GAP), 36 + index / perRow * (CHIP_H + 3), width, CHIP_H);
+    private void section(@Nullable Toggle.Group group) {
+        length += entries.isEmpty() ? 0 : 8;
+        add(Kind.SECTION, null, null, Component.translatable("group.repalamod." + (group == null ? "rates" : group.name().toLowerCase(Locale.ROOT))), null);
     }
 
-    private Box tab(int index) {
-        int width = screenW >= WIDE ? 74 : 56;
-        return new Box(MARGIN + index * (width + GAP), chip(Preset.values().length - 1).y + CHIP_H + 8, width, CHIP_H);
+    private void add(Kind kind, @Nullable Toggle toggle, @Nullable Rate rate, Component name, @Nullable Component info) {
+        List<FormattedCharSequence> lines = info == null ? List.of() : font.split(info, width() - (kind == Kind.VERSION ? 0 : INDENT));
+        int height = switch (kind) {
+            case SECTION -> 16;
+            case VERSION -> 38 + lines.size() * LINE;
+            case SLIDER -> 25 + lines.size() * LINE;
+            default -> 16 + lines.size() * LINE;
+        };
+        entries.add(new Entry(kind, toggle, rate, name, lines, length, height));
+        length += height;
     }
 
-    private Enum<?>[] groups() {
-        return advanced ? Rate.Group.values() : Toggle.Group.values();
+    private int width() {
+        return Math.min(COLUMN, screenW - PanelTransition.BUTTON_W - LEFT - 26);
     }
 
-    /** At the right of the two modes. */
-    private Box filter(int index) {
-        int count = groups().length + 1, left = tab(1).x + tab(1).w + 10, width = Math.min(74, (right() - left - (count - 1) * 3) / count);
-        return new Box(left + index * (width + 3), tab(0).y, width, CHIP_H);
+    /** Under the title and its line of text. */
+    private int listTop() {
+        return TOP + 38;
     }
 
-    private int listY() {
-        return tab(0).y + CHIP_H + 6;
+    private int listHeight() {
+        return screenH - BOTTOM - listTop();
     }
 
-    private int visibleRows() {
-        return Math.max(1, (screenH - HINT_H - 6 - listY()) / ROW);
+    private int hidden() {
+        return Math.max(0, length - listHeight());
     }
 
-    private List<Entry> entries() {
-        List<Entry> entries = new ArrayList<>();
-        if (advanced) for (Rate rate : Rate.values()) entries.add(new Entry(null, rate));
-        else for (Toggle toggle : Toggle.values()) entries.add(new Entry(toggle, null));
-        if (filter > 0) entries.removeIf(entry -> entry.group() != groups()[filter - 1]);
-        return entries;
+    private void scrollTo(double value) {
+        scroll = Mth.clamp(value, 0, hidden());
     }
 
-    private int hiddenRows() {
-        return Math.max(0, Mth.positiveCeilDiv(entries().size(), columns()) - visibleRows());
+    private int y(Entry entry) {
+        return listTop() + entry.y - (int) Math.round(scroll);
+    }
+
+    private int barX() {
+        return LEFT + width() + 10;
+    }
+
+    /** The two arrows round the name of the version. */
+    private boolean onArrow(Entry entry, boolean next, double mouseX, double mouseY) {
+        return PaladiumGui.inside(mouseX, mouseY, next ? LEFT + 154 : LEFT, y(entry) + 17, 16, 15);
     }
 
     @Nullable
-    private Box row(int index) {
-        int row = index / columns() - scroll;
-        if (index < 0 || row < 0 || row >= visibleRows()) return null;
-        int width = (right() - 8 - MARGIN - (columns() - 1) * GAP) / columns();
-        return new Box(MARGIN + index % columns() * (width + GAP), listY() + row * ROW, width, ROW_H);
+    private Entry at(double mouseX, double mouseY) {
+        if (mouseY < listTop() || mouseY >= listTop() + listHeight() || mouseX < LEFT - 6 || mouseX >= LEFT + width() + 4) return null;
+        for (Entry entry : entries) if (mouseY >= y(entry) && mouseY < y(entry) + entry.height) return entry;
+        return null;
     }
 
-    private Box bar() {
-        return new Box(right() - 4, listY(), 4, visibleRows() * ROW - 3);
-    }
-
-    private Box button() {
-        return new Box(transition.buttonX(screenW), transition.buttonY(screenH), PanelTransition.BUTTON_W, PanelTransition.BUTTON_H);
+    private boolean onButton(double mouseX, double mouseY) {
+        return PaladiumGui.inside(mouseX, mouseY, transition.buttonX(screenW), transition.buttonY(screenH), PanelTransition.BUTTON_W, PanelTransition.BUTTON_H);
     }
 
     // --- Drawing -----------------------------------------------------------------------------------------------------
@@ -152,115 +163,105 @@ public final class ConfigPanel {
                 g.fill(edge + i, 0, edge + i + 2, screenH, alpha << 24);
             }
         }
-        renderButton(g, mouseX, mouseY);
+        renderButton(g, onButton(mouseX, mouseY));
         g.pose().popPose();
     }
 
-    private void renderButton(GuiGraphics g, int mouseX, int mouseY) {
-        Box box = button();
-        boolean hovered = box.has(mouseX, mouseY), docked = transition.isClosed() || transition.isOpen();
-        int right = docked ? box.w : box.w - 2; // glued to the edge of the screen, whole while it travels
-        g.fill(box.x + 2, box.y, box.x + right, box.y + box.h, PaladiumGui.BACKGROUND);
-        g.fill(box.x, box.y + 2, box.x + box.w, box.y + box.h - 2, PaladiumGui.BACKGROUND);
+    private void renderButton(GuiGraphics g, boolean hovered) {
+        int x = transition.buttonX(screenW), y = transition.buttonY(screenH), w = PanelTransition.BUTTON_W, h = PanelTransition.BUTTON_H;
+        boolean docked = transition.isClosed() || transition.isOpen();
+        int right = docked ? w : w - 2; // glued to the edge of the screen, whole while it travels
+        g.fill(x + 2, y, x + right, y + h, PaladiumGui.BACKGROUND);
+        g.fill(x, y + 2, x + w, y + h - 2, PaladiumGui.BACKGROUND);
         int line = hovered ? PaladiumGui.SLOT_EDGE : PaladiumGui.EDGE;
-        g.fill(box.x + 3, box.y + 2, box.x + right, box.y + 4, line);
-        g.fill(box.x + 3, box.y + box.h - 4, box.x + right, box.y + box.h - 2, line);
-        g.fill(box.x + 2, box.y + 4, box.x + 4, box.y + box.h - 4, line);
-        if (!docked) g.fill(box.x + box.w - 4, box.y + 4, box.x + box.w - 2, box.y + box.h - 4, line);
-        g.blit(BUTTON, box.x + 7, box.y + 9, 12, 12, 5, 7, 6, 6, 13, 31);
+        g.fill(x + 3, y + 2, x + right, y + 4, line);
+        g.fill(x + 3, y + h - 4, x + right, y + h - 2, line);
+        g.fill(x + 2, y + 4, x + 4, y + h - 4, line);
+        if (!docked) g.fill(x + w - 4, y + 4, x + w - 2, y + h - 4, line);
+        g.blit(BUTTON, x + 7, y + 9, 12, 12, 5, 7, 6, 6, 13, 31);
         boolean opened = transition.wantsOpen();
-        g.blit(BUTTON, box.x + (opened && docked ? 4 : 5), box.y + 28, 16, 14, opened ? 12 : 4, 16, opened ? -8 : 8, 7, 13, 31);
+        g.blit(BUTTON, x + (opened && docked ? 4 : 5), y + 28, 16, 14, opened ? 12 : 4, 16, opened ? -8 : 8, 7, 13, 31);
     }
 
     private void renderContent(GuiGraphics g, int mouseX, int mouseY) {
         g.fill(0, 0, screenW, screenH, PaladiumGui.BACKGROUND);
         PaladiumGui.frame(g, 0, 0, screenW, screenH);
-        PaladiumGui.title(g, Component.translatable("screen.repalamod.config_panel"), MARGIN + 1, 14, screenW / 2);
-        boolean custom = draft.preset().equals(Profile.Draft.CUSTOM);
-        if (custom) {
-            Component text = Component.translatable("preset.repalamod.custom");
-            PaladiumGui.label(g, text, right() - PaladiumGui.labelWidth(text), 20, PaladiumGui.ORANGE);
+        PaladiumGui.title(g, Component.translatable("screen.repalamod.config_panel"), LEFT, TOP, width());
+        g.drawString(font, Component.translatable(live == null ? "screen.repalamod.hint" : "screen.repalamod.hint.live"), LEFT, TOP + 20, PaladiumGui.MUTED, false);
+        // cut where the panel is while it slides in: the two frames meet
+        g.enableScissor(0, listTop(), Math.max(0, Math.min(screenW, transition.edge(screenW))), listTop() + listHeight());
+        Entry hovered = transition.isOpen() && !draggingBar ? at(mouseX, mouseY) : null;
+        for (Entry entry : entries) {
+            int y = y(entry);
+            if (y + entry.height < listTop() || y > listTop() + listHeight()) continue;
+            boolean lit = dragged == null ? entry == hovered : dragged == entry.rate;
+            switch (entry.kind) {
+                case SECTION -> PaladiumGui.label(g, entry.name, LEFT, y + 4, PaladiumGui.RED);
+                case VERSION -> renderVersion(g, entry, y, mouseX, mouseY);
+                case SLIDER -> renderSlider(g, entry, y, lit);
+                default -> renderSwitch(g, entry, y, lit, entry.kind == Kind.ADVANCED ? advanced : draft.is(entry.toggle));
+            }
         }
-        Component hint = Component.translatable(custom ? "screen.repalamod.hint.custom" : "screen.repalamod.hint");
-        for (Preset preset : Preset.values()) {
-            Box box = chip(preset.ordinal());
-            chip(g, box, Component.translatable("preset.repalamod." + preset.id()), draft.preset().equals(preset.id()), box.has(mouseX, mouseY));
-            if (box.has(mouseX, mouseY)) hint = Component.translatable("preset.repalamod." + preset.id() + ".info");
-        }
-        for (int i = 0; i < 2; i++) {
-            Box box = tab(i);
-            chip(g, box, Component.translatable(i == 0 ? "screen.repalamod.mode.simple" : "screen.repalamod.mode.advanced"), advanced == (i == 1), box.has(mouseX, mouseY));
-            if (box.has(mouseX, mouseY)) hint = Component.translatable(i == 0 ? "screen.repalamod.mode.simple.info" : "screen.repalamod.mode.advanced.info");
-        }
-        for (int i = 0; i <= groups().length; i++) {
-            Box box = filter(i);
-            chip(g, box, Component.translatable("group.repalamod." + (i == 0 ? "all" : groups()[i - 1].name().toLowerCase(Locale.ROOT))), filter == i, box.has(mouseX, mouseY));
-        }
-        List<Entry> entries = entries();
-        for (int i = 0; i < entries.size(); i++) {
-            Box box = row(i);
-            if (box == null) continue;
-            boolean hovered = dragged == null ? box.has(mouseX, mouseY) : dragged == entries.get(i).rate;
-            if (entries.get(i).toggle != null) renderSwitch(g, box, entries.get(i), hovered);
-            else renderSlider(g, box, entries.get(i), hovered);
-            if (hovered) hint = Component.translatable(entries.get(i).key() + ".info");
-        }
+        g.disableScissor();
         renderBar(g);
-        int y = screenH - HINT_H;
-        g.fill(MARGIN, y - 3, right(), y - 2, PaladiumGui.EDGE);
-        g.drawString(font, fit(hint, right() - MARGIN), MARGIN, y + 2, PaladiumGui.MUTED, false);
     }
 
-    private void chip(GuiGraphics g, Box box, Component text, boolean chosen, boolean hovered) {
-        g.fill(box.x, box.y, box.x + box.w, box.y + box.h, hovered || chosen ? LIT : PaladiumGui.SLOT);
-        PaladiumGui.outline(g, box.x, box.y, box.w, box.h, chosen ? PaladiumGui.RED : hovered ? PaladiumGui.SLOT_EDGE : PaladiumGui.EDGE);
-        String fitted = fit(text, box.w - 4);
-        g.drawString(font, fitted, box.x + (box.w - font.width(fitted)) / 2, box.y + (box.h - 8) / 2, chosen || hovered ? PaladiumGui.WHITE : PaladiumGui.SLOT_EDGE, false);
+    /** What the setting changes, in grey under its name. */
+    private void info(GuiGraphics g, Entry entry, int x, int y) {
+        for (int i = 0; i < entry.info.size(); i++) g.drawString(font, entry.info.get(i), x, y + i * LINE, PaladiumGui.MUTED, false);
     }
 
-    private void renderSwitch(GuiGraphics g, Box box, Entry entry, boolean hovered) {
-        boolean on = draft.is(entry.toggle);
-        row(g, box, entry, hovered, box.w - 38, on ? PaladiumGui.WHITE : PaladiumGui.MUTED);
-        int x = box.x + box.w - 28, y = box.y + 5;
-        g.fill(x, y, x + 22, y + 9, on ? 0xFF1F7A35 : PaladiumGui.BACKGROUND);
-        PaladiumGui.outline(g, x, y, 22, 9, on ? PaladiumGui.GREEN : SWITCH_OFF);
-        int knob = on ? x + 13 : x + 2;
-        g.fill(knob, y + 2, knob + 7, y + 7, on ? PaladiumGui.WHITE : SWITCH_OFF);
+    private void lit(GuiGraphics g, Entry entry, int y) {
+        g.fill(LEFT - 6, y, LEFT + width() + 4, y + entry.height - 1, LIT);
     }
 
-    private void renderSlider(GuiGraphics g, Box box, Entry entry, boolean hovered) {
+    private void renderVersion(GuiGraphics g, Entry entry, int y, int mouseX, int mouseY) {
+        PaladiumGui.label(g, Component.translatable("screen.repalamod.version"), LEFT, y + 4, PaladiumGui.RED);
+        for (boolean next : new boolean[] {false, true}) {
+            int x = next ? LEFT + 154 : LEFT;
+            boolean over = onArrow(entry, next, mouseX, mouseY);
+            g.fill(x, y + 17, x + 16, y + 32, over ? LIT : PaladiumGui.SLOT);
+            PaladiumGui.outline(g, x, y + 17, 16, 15, over ? PaladiumGui.SLOT_EDGE : PaladiumGui.EDGE);
+            g.drawString(font, next ? ">" : "<", x + 6, y + 21, over ? PaladiumGui.WHITE : PaladiumGui.SLOT_EDGE, false);
+        }
+        g.drawString(font, entry.name, LEFT + 85 - font.width(entry.name) / 2, y + 21, draft.preset().equals(Profile.Draft.CUSTOM) ? PaladiumGui.ORANGE : PaladiumGui.WHITE, false);
+        info(g, entry, LEFT, y + 37);
+    }
+
+    private void renderSwitch(GuiGraphics g, Entry entry, int y, boolean lit, boolean on) {
+        if (lit) lit(g, entry, y);
+        g.fill(LEFT, y + 3, LEFT + SWITCH_W, y + 12, on ? 0xFF1F7A35 : PaladiumGui.SLOT);
+        PaladiumGui.outline(g, LEFT, y + 3, SWITCH_W, 9, on ? PaladiumGui.GREEN : SWITCH_OFF);
+        int knob = LEFT + (on ? SWITCH_W - 9 : 2);
+        g.fill(knob, y + 5, knob + 7, y + 10, on ? PaladiumGui.WHITE : SWITCH_OFF);
+        g.drawString(font, entry.name, LEFT + INDENT, y + 4, on ? PaladiumGui.WHITE : PaladiumGui.SLOT_EDGE, false);
+        info(g, entry, LEFT + INDENT, y + 14);
+    }
+
+    private void renderSlider(GuiGraphics g, Entry entry, int y, boolean lit) {
+        if (lit) lit(g, entry, y);
         double value = draft.get(entry.rate);
         String text = String.format(Locale.ROOT, "x%.2f", value);
-        row(g, box, entry, hovered, box.w - font.width(text) - 18, value > 0 ? PaladiumGui.WHITE : PaladiumGui.MUTED);
-        g.drawString(font, text, box.x + box.w - 6 - font.width(text), box.y + 4, value == 1 ? PaladiumGui.SLOT_EDGE : PaladiumGui.ORANGE, false);
-        int left = box.x + 6, width = box.w - 12, y = box.y + box.h - 5, filled = (int) Math.round(width * value / entry.rate.max);
-        g.fill(left, y, left + width, y + 2, PaladiumGui.EDGE);
-        g.fill(left, y, left + filled, y + 2, PaladiumGui.RED);
-        int normal = left + (int) Math.round(width / entry.rate.max);
-        g.fill(normal, y - 1, normal + 1, y + 3, PaladiumGui.SLOT_EDGE); // where x1 stands
-        g.fill(left + filled - 1, y - 2, left + filled + 2, y + 4, PaladiumGui.WHITE);
+        g.drawString(font, text, LEFT, y + 4, value == 1 ? PaladiumGui.SLOT_EDGE : PaladiumGui.ORANGE, false);
+        g.drawString(font, entry.name, LEFT + INDENT, y + 4, value > 0 ? PaladiumGui.WHITE : PaladiumGui.SLOT_EDGE, false);
+        info(g, entry, LEFT + INDENT, y + 14);
+        int left = LEFT + INDENT, line = y + 17 + entry.info.size() * LINE, filled = (int) Math.round(SLIDER_W * value / entry.rate.max);
+        g.fill(left, line, left + SLIDER_W, line + 2, PaladiumGui.EDGE);
+        g.fill(left, line, left + filled, line + 2, PaladiumGui.RED);
+        int normal = left + (int) Math.round(SLIDER_W / entry.rate.max);
+        g.fill(normal, line - 1, normal + 1, line + 3, PaladiumGui.SLOT_EDGE); // where x1 stands
+        g.fill(left + filled - 1, line - 2, left + filled + 2, line + 4, PaladiumGui.WHITE);
     }
 
-    private void row(GuiGraphics g, Box box, Entry entry, boolean hovered, int textWidth, int color) {
-        g.fill(box.x, box.y, box.x + box.w, box.y + box.h, hovered ? LIT : PaladiumGui.SLOT);
-        PaladiumGui.outline(g, box.x, box.y, box.w, box.h, hovered ? PaladiumGui.SLOT_EDGE : PaladiumGui.EDGE);
-        g.drawString(font, fit(Component.translatable(entry.key()), textWidth), box.x + 6, box.y + (entry.rate == null ? 6 : 4), color, false);
+    private int thumb() {
+        return Math.max(16, listHeight() * listHeight() / Math.max(1, length));
     }
 
     private void renderBar(GuiGraphics g) {
-        int hidden = hiddenRows();
-        if (hidden == 0) return;
-        Box bar = bar();
-        int thumb = Math.max(12, bar.h * visibleRows() / (visibleRows() + hidden)), y = bar.y + (bar.h - thumb) * scroll / hidden;
-        g.fill(bar.x, bar.y, bar.x + bar.w, bar.y + bar.h, PaladiumGui.SLOT);
-        g.fill(bar.x, y, bar.x + bar.w, y + thumb, draggingBar ? PaladiumGui.WHITE : PaladiumGui.MUTED);
-    }
-
-    /** Shortened with dots rather than cut in the middle of a letter. */
-    private String fit(Component text, int width) {
-        if (font.width(text) <= width) return text.getString();
-        FormattedText cut = font.substrByWidth(text, width - font.width("..."));
-        return cut.getString() + "...";
+        if (hidden() == 0) return;
+        int x = barX(), y = listTop() + (int) Math.round((listHeight() - thumb()) * scroll / hidden());
+        g.fill(x, listTop(), x + 5, listTop() + listHeight(), PaladiumGui.SLOT);
+        g.fill(x, y, x + 5, y + thumb(), draggingBar ? PaladiumGui.WHITE : PaladiumGui.MUTED);
     }
 
     // --- Mouse and keyboard ------------------------------------------------------------------------------------------
@@ -271,7 +272,7 @@ public final class ConfigPanel {
     }
 
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button().has(mouseX, mouseY)) {
+        if (onButton(mouseX, mouseY)) {
             transition.toggle();
             click();
             return true;
@@ -281,47 +282,47 @@ public final class ConfigPanel {
     }
 
     private void press(double mouseX, double mouseY) {
-        for (Preset preset : Preset.values()) {
-            if (chip(preset.ordinal()).has(mouseX, mouseY)) {
-                draft.load(preset);
-                click();
-            }
-        }
-        for (int i = 0; i < 2; i++) {
-            if (!tab(i).has(mouseX, mouseY) || advanced == (i == 1)) continue;
-            advanced = i == 1;
-            filter = 0;
-            scroll = 0;
-            click();
-            return;
-        }
-        for (int i = 0; i <= groups().length; i++) {
-            if (!filter(i).has(mouseX, mouseY) || filter == i) continue;
-            filter = i;
-            scroll = 0;
-            click();
-            return;
-        }
-        if (hiddenRows() > 0 && bar().has(mouseX, mouseY)) {
+        if (hidden() > 0 && PaladiumGui.inside(mouseX, mouseY, barX() - 3, listTop(), 11, listHeight())) {
             draggingBar = true;
             dragBar(mouseY);
+            return;
         }
-        List<Entry> entries = entries();
-        for (int i = 0; i < entries.size(); i++) {
-            Box box = row(i);
-            if (box == null || !box.has(mouseX, mouseY)) continue;
-            Entry entry = entries.get(i);
-            if (entry.toggle != null) {
+        Entry entry = at(mouseX, mouseY);
+        if (entry == null) return;
+        switch (entry.kind) {
+            case VERSION -> {
+                boolean next = onArrow(entry, true, mouseX, mouseY);
+                if (!next && !onArrow(entry, false, mouseX, mouseY)) return;
+                turn(next ? 1 : -1);
+            }
+            case SWITCH -> {
                 draft.edit(entry.toggle, !draft.is(entry.toggle));
-                click();
-            } else {
+                if (live != null) live.accept(entry.toggle);
+            }
+            case ADVANCED -> advanced = !advanced;
+            case SLIDER -> {
                 dragged = entry.rate;
                 dragRate(mouseX);
+                return;
+            }
+            default -> {
+                return;
             }
         }
+        click();
+        layout(screenW, screenH);
+    }
+
+    /** From changed settings, both arrows go back to a version: the first one or the last one. */
+    private void turn(int step) {
+        Preset[] all = Preset.values();
+        int now = -1;
+        for (Preset preset : all) if (preset.id().equals(draft.preset())) now = preset.ordinal();
+        draft.load(all[now < 0 ? step > 0 ? 0 : all.length - 1 : Math.floorMod(now + step, all.length)]);
     }
 
     public boolean mouseReleased() {
+        if (dragged != null) layout(screenW, screenH);
         dragged = null;
         draggingBar = false;
         return covers();
@@ -335,20 +336,17 @@ public final class ConfigPanel {
 
     /** By steps of 0.05, and an easy stop on x1. */
     private void dragRate(double mouseX) {
-        Box box = row(entries().indexOf(new Entry(null, dragged)));
-        if (box == null) return;
-        double value = Mth.clamp((mouseX - box.x - 6) / (box.w - 12), 0.0D, 1.0D) * dragged.max;
+        double value = Mth.clamp((mouseX - LEFT - INDENT) / SLIDER_W, 0.0D, 1.0D) * dragged.max;
         value = Math.abs(value - 1) < dragged.max * 0.015D ? 1 : Math.round(value * 20) / 20.0D;
         if (value != draft.get(dragged)) draft.edit(dragged, value);
     }
 
     private void dragBar(double mouseY) {
-        Box bar = bar();
-        scroll = Mth.clamp((int) Math.round((mouseY - bar.y) / bar.h * hiddenRows()), 0, hiddenRows());
+        scrollTo((mouseY - listTop() - thumb() / 2.0D) / Math.max(1, listHeight() - thumb()) * hidden());
     }
 
     public boolean scroll(double delta) {
-        if (transition.isOpen()) scroll = Mth.clamp(scroll - (int) Math.signum(delta), 0, hiddenRows());
+        if (transition.isOpen()) scrollTo(scroll - delta * STEP);
         return covers();
     }
 
