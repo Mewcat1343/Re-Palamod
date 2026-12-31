@@ -16,5 +16,8 @@ public final class ModLootModifiers {
     public static final RegistryObject<Codec<? extends IGlobalLootModifier>> ADD_ITEM =
             LOOT_MODIFIERS.register("add_item", AddItemModifier.CODEC);
 
+    public static final RegistryObject<Codec<? extends IGlobalLootModifier>> BEDROCK =
+            LOOT_MODIFIERS.register("bedrock", BedrockLootModifier.CODEC);
+
     private ModLootModifiers() {}
 }

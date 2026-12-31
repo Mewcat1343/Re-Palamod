@@ -1,7 +1,7 @@
 package net.mew.repalamod.content.armor;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.client.armor.AntiqueArmorModel;
+import net.mew.repalamod.client.armor.GeoArmorModel;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.material.ModArmorMaterial;
 import net.mew.repalamod.registry.ModItems;
@@ -66,6 +66,6 @@ public class AntiqueArmorItem extends ArmorItem {
 
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(AntiqueArmorModel.EXTENSIONS);
+        consumer.accept(GeoArmorModel.ANTIQUE);
     }
 }

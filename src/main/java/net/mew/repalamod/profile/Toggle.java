@@ -22,6 +22,10 @@ public enum Toggle {
     WORLD_EVENTS(Group.WORLD),
     /** The corruption falls on the overworld: bad air at night, corrupted monsters, and Voragos. */
     CORRUPTION(Group.WORLD, false),
+    /** What only exists on Paladium Bedrock: raw ores, nuggets, the experience, random and unstable ores, the prototype gear. */
+    BEDROCK_CONTENT(Group.WORLD, false),
+    /** Trees that the falling tree mods can cut, ores that the vein mining mods cannot. */
+    MINI_MOD_COMPAT(Group.ITEMS),
     /** A second land made for mining, behind its gate. */
     MINING_WORLD(Group.WORLD),
     /** Frames that lead from one place to another. */
@@ -79,7 +83,7 @@ public enum Toggle {
 
     /** These can change in a running world: nothing already built or generated depends on them. */
     public boolean isLive() {
-        return this == GLIDER_SAIL || this == CORRUPTION;
+        return this == GLIDER_SAIL || this == CORRUPTION || this == BEDROCK_CONTENT || this == MINI_MOD_COMPAT;
     }
 
     public String id() {

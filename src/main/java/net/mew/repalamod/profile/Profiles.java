@@ -8,7 +8,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -38,6 +38,9 @@ public final class Profiles {
     private static volatile Profile server = Profile.CLASSIC;
     private static volatile Profile client = Profile.CLASSIC;
 
+    /** The client puts here what depends on the settings, such as the creative tabs. */
+    public static Runnable onClientChange = () -> {};
+
     private Profiles() {}
 
     public static Profile server() {
@@ -59,6 +62,7 @@ public final class Profiles {
 
     public static void setClient(Profile profile) {
         client = profile;
+        onClientChange.run();
     }
 
     @SubscribeEvent
@@ -85,11 +89,11 @@ public final class Profiles {
         server = Profile.CLASSIC;
     }
 
+    /** When a player comes in, before the recipes are sent: what lists the items reads the settings at that moment. */
     @SubscribeEvent
-    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            RepalamodMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new Sync(server.toJson()));
-        }
+    public static void onLogin(OnDatapackSyncEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (player != null) RepalamodMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new Sync(server.toJson()));
     }
 
     /** Changes a live setting of a running world, for everybody. */
@@ -99,6 +103,8 @@ public final class Profiles {
         server = server.draft().put(toggle, on).build();
         write(minecraft.getWorldPath(LevelResource.ROOT).resolve(WORLD_FILE), server);
         RepalamodMod.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), new Sync(server.toJson()));
+        // the recipes are read again, and edited on the way
+        if (toggle == Toggle.BEDROCK_CONTENT) minecraft.reloadResources(minecraft.getPackRepository().getSelectedIds());
     }
 
     /** From the panel of a player; the server checks who asks. */

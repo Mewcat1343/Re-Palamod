@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
+    "repalamod:bedrock",
     "repalamod:auto_smelt",
     "repalamod:eggplant_seeds",
     "repalamod:chervil_seeds",

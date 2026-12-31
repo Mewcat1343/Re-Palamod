@@ -23,6 +23,7 @@ import net.mew.repalamod.registry.ModTabs;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.worldgen.ProfileRatePlacement;
 import net.mew.repalamod.worldgen.StructureFeature;
+import net.mew.repalamod.worldgen.Treasure;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -118,7 +119,7 @@ public class RepalamodMod {
 
         DecorBlocks.load();
         for (DeferredRegister<?> register : List.of(ModSounds.SOUNDS, ModBlocks.BLOCKS, ModBlocks.BLOCK_ITEMS, ModItems.ITEMS,
-                ModTabs.TABS, ModFluids.FLUID_TYPES, ModFluids.FLUIDS, ModEntities.ENTITIES, StructureFeature.FEATURES, ProfileRatePlacement.TYPES,
+                ModTabs.TABS, ModFluids.FLUID_TYPES, ModFluids.FLUIDS, ModEntities.ENTITIES, StructureFeature.FEATURES, ProfileRatePlacement.TYPES, Treasure.TYPES,
                 BackpackMenuTypes.MENUS, PalafurnaceRegistry.BLOCK_ENTITIES, PalafurnaceRegistry.MENUS,
                 MachineRegistry.BLOCK_ENTITIES, MachineRegistry.MENUS, MachineRegistry.RECIPE_TYPES, MachineRegistry.RECIPE_SERIALIZERS,
                 GrinderRegistry.BLOCK_ENTITIES, GrinderRegistry.MENUS, GrinderRegistry.RECIPE_TYPES, GrinderRegistry.RECIPE_SERIALIZERS,

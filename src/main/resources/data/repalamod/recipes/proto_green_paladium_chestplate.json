@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "p p",
+    "ppp",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:raw_green_paladium"
+    }
+  },
+  "result": {
+    "item": "repalamod:proto_green_paladium_chestplate",
+    "count": 1
+  }
+}

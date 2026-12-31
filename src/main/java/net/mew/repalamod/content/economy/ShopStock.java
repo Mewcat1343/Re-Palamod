@@ -4,8 +4,10 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.bedrock.BedrockContent;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
+import net.mew.repalamod.profile.Toggle;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -41,14 +43,15 @@ public final class ShopStock extends SimpleJsonResourceReloadListener {
 
     public record Category(String name, Item icon, int order, List<Entry> entries) {}
 
-    private static volatile List<Category> categories = List.of();
+    private static volatile List<Category> categories = List.of(), javaCategories = List.of();
 
     private ShopStock() {
         super(new Gson(), "repalamod_shop");
     }
 
+    /** Without what the world does not have. */
     public static List<Category> categories() {
-        return categories;
+        return Profiles.server().is(Toggle.BEDROCK_CONTENT) ? categories : javaCategories;
     }
 
     @SubscribeEvent
@@ -77,6 +80,7 @@ public final class ShopStock extends SimpleJsonResourceReloadListener {
         });
         read.sort(Comparator.comparingInt(Category::order).thenComparing(Category::name));
         categories = List.copyOf(read);
+        javaCategories = categories.stream().map(category -> new Category(category.name, category.icon, category.order, category.entries.stream().filter(entry -> !BedrockContent.has(entry.item)).toList())).toList();
     }
 
     private static Item item(String id) {

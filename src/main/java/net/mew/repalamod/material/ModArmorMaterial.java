@@ -19,6 +19,9 @@ public enum ModArmorMaterial implements ArmorMaterial {
     TITANE("titane_armor", 39, new int[] {3, 5, 9, 2}, 7, SoundEvents.ARMOR_EQUIP_IRON, 1.3F, 0.0F, () -> ModItems.TITANE_INGOT.get()),
     PALADIUM("paladium_custom", 41, new int[] {3, 6, 8, 3}, 12, SoundEvents.ARMOR_EQUIP_IRON, 2.6F, 0.1F, () -> ModItems.PALADIUM_INGOT.get()),
     GREEN_PALADIUM("paladium_green_armor", 43, new int[] {3, 6, 8, 4}, 13, SoundEvents.ARMOR_EQUIP_IRON, 2.9F, 0.1F, () -> ModItems.GREEN_PALADIUM_INGOT.get()),
+    /** Paladium Bedrock only. No figures are known: a little under the finished armour. */
+    PROTO_PALADIUM("proto_paladium", 37, new int[] {3, 5, 8, 3}, 11, SoundEvents.ARMOR_EQUIP_IRON, 2.0F, 0.0F, () -> ModItems.RAW_PALADIUM.get()),
+    PROTO_GREEN_PALADIUM("proto_green_paladium", 39, new int[] {3, 6, 8, 3}, 12, SoundEvents.ARMOR_EQUIP_IRON, 2.3F, 0.05F, () -> ModItems.RAW_GREEN_PALADIUM.get()),
     ENDIUM("endium_armor_layer", 48, new int[] {6, 5, 8, 4}, 11, SoundEvents.EMPTY, 3.2F, 0.2F, () -> ModItems.ENDIUM_INGOT.get()),
     SYMBIOTIC("corrupted", 38, new int[] {3, 4, 6, 2}, 9, SoundEvents.ARMOR_EQUIP_NETHERITE, 2.1F, 0.1F, () -> ModItems.SYMBIOTIUM.get()),
     HOOD("hoodhelmet", 4, new int[] {0, 0, 0, 0}, 1, SoundEvents.ARMOR_EQUIP_TURTLE, 0.0F, 0.0F, () -> Items.IRON_INGOT),

@@ -25,6 +25,7 @@ import net.mew.repalamod.content.gadget.Gadgets;
 import net.mew.repalamod.content.armor.AntiqueArmorItem;
 import net.mew.repalamod.content.armor.JetpackItem;
 import net.mew.repalamod.content.armor.LegendaryArmorItem;
+import net.mew.repalamod.content.armor.PrototypeArmorItem;
 import net.mew.repalamod.content.compass.MetalCompassItem;
 import net.mew.repalamod.content.gadget.HangGliderItem;
 import net.mew.repalamod.content.portal.PortalKeyItem;
@@ -263,6 +264,18 @@ public final class ModItems {
     public static final RegistryObject<Item> GREEN_PALADIUM_CHESTPLATE = armor("green_paladium_chestplate", UNCOMMON, ModArmorMaterial.GREEN_PALADIUM, ArmorItem.Type.CHESTPLATE);
     public static final RegistryObject<Item> GREEN_PALADIUM_LEGGINGS = armor("green_paladium_leggings", UNCOMMON, ModArmorMaterial.GREEN_PALADIUM, ArmorItem.Type.LEGGINGS);
     public static final RegistryObject<Item> GREEN_PALADIUM_BOOTS = armor("green_paladium_boots", UNCOMMON, ModArmorMaterial.GREEN_PALADIUM, ArmorItem.Type.BOOTS);
+    // Paladium Bedrock only
+    public static final RegistryObject<Item> PROTO_PALADIUM_HELMET = prototype("proto_paladium_helmet", UNCOMMON, ModArmorMaterial.PROTO_PALADIUM, ArmorItem.Type.HELMET);
+    public static final RegistryObject<Item> PROTO_PALADIUM_CHESTPLATE = prototype("proto_paladium_chestplate", UNCOMMON, ModArmorMaterial.PROTO_PALADIUM, ArmorItem.Type.CHESTPLATE);
+    public static final RegistryObject<Item> PROTO_PALADIUM_LEGGINGS = prototype("proto_paladium_leggings", UNCOMMON, ModArmorMaterial.PROTO_PALADIUM, ArmorItem.Type.LEGGINGS);
+    public static final RegistryObject<Item> PROTO_PALADIUM_BOOTS = prototype("proto_paladium_boots", UNCOMMON, ModArmorMaterial.PROTO_PALADIUM, ArmorItem.Type.BOOTS);
+    public static final RegistryObject<Item> PROTO_GREEN_PALADIUM_HELMET = prototype("proto_green_paladium_helmet", RARE, ModArmorMaterial.PROTO_GREEN_PALADIUM, ArmorItem.Type.HELMET);
+    public static final RegistryObject<Item> PROTO_GREEN_PALADIUM_CHESTPLATE = prototype("proto_green_paladium_chestplate", RARE, ModArmorMaterial.PROTO_GREEN_PALADIUM, ArmorItem.Type.CHESTPLATE);
+    public static final RegistryObject<Item> PROTO_GREEN_PALADIUM_LEGGINGS = prototype("proto_green_paladium_leggings", RARE, ModArmorMaterial.PROTO_GREEN_PALADIUM, ArmorItem.Type.LEGGINGS);
+    public static final RegistryObject<Item> PROTO_GREEN_PALADIUM_BOOTS = prototype("proto_green_paladium_boots", RARE, ModArmorMaterial.PROTO_GREEN_PALADIUM, ArmorItem.Type.BOOTS);
+    public static final List<RegistryObject<Item>> PROTOTYPE_ARMOR = List.of(PROTO_PALADIUM_HELMET, PROTO_PALADIUM_CHESTPLATE, PROTO_PALADIUM_LEGGINGS, PROTO_PALADIUM_BOOTS,
+            PROTO_GREEN_PALADIUM_HELMET, PROTO_GREEN_PALADIUM_CHESTPLATE, PROTO_GREEN_PALADIUM_LEGGINGS, PROTO_GREEN_PALADIUM_BOOTS);
+
     public static final RegistryObject<Item> ENDIUM_HELMET = armor("endium_helmet", EPIC, ModArmorMaterial.ENDIUM, ArmorItem.Type.HELMET);
     public static final RegistryObject<Item> ENDIUM_CHESTPLATE = armor("endium_chestplate", EPIC, ModArmorMaterial.ENDIUM, ArmorItem.Type.CHESTPLATE);
     public static final RegistryObject<Item> ENDIUM_LEGGINGS = armor("endium_leggings", EPIC, ModArmorMaterial.ENDIUM, ArmorItem.Type.LEGGINGS);
@@ -745,6 +758,10 @@ public final class ModItems {
                 return RecentStats.durability(this, super.getMaxDamage(stack));
             }
         });
+    }
+
+    private static RegistryObject<Item> prototype(String id, Rarity rarity, ModArmorMaterial material, ArmorItem.Type type) {
+        return register(id, () -> new PrototypeArmorItem(material, type, new Item.Properties().rarity(rarity)));
     }
 
     /** Quick to eat, even without hunger, with an effect. */

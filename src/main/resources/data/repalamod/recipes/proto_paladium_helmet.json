@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ppp",
+    "p p"
+  ],
+  "key": {
+    "p": {
+      "item": "repalamod:raw_paladium"
+    }
+  },
+  "result": {
+    "item": "repalamod:proto_paladium_helmet",
+    "count": 1
+  }
+}

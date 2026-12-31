@@ -28,36 +28,43 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 
 /**
- * Paladium's model of the antique armour, which the boxes of the game cannot hold: each face has its own piece of the
+ * Paladium's own models of armour, which the boxes of the game cannot hold: each face has its own piece of the
  * texture. The file gives, for each slot and each part of the body, its faces: whole set or not, bright or not, the
  * normal, then the place and the texture of four corners.
  */
-public final class AntiqueArmorModel extends HumanoidModel<LivingEntity> {
-    private static final ResourceLocation FILE = RepalamodMod.id("geo/antique_armor.json");
-    /** The pictures of the texture, one under the other, and how many ticks each one stays. */
-    private static final int FRAMES = 5, FRAME_TICKS = 3, NUMBERS = 25;
-    private static final Map<EquipmentSlot, AntiqueArmorModel> MODELS = new EnumMap<>(EquipmentSlot.class);
+public final class GeoArmorModel extends HumanoidModel<LivingEntity> {
+    private static final int FRAME_TICKS = 3, NUMBERS = 25;
+    /** The one of the antique armour moves, and wakes up with the whole set. */
+    public static final IClientItemExtensions ANTIQUE = extensions("antique_armor", 5, AntiqueArmorItem::isWhole);
+    public static final IClientItemExtensions PROTOTYPE = extensions("prototype_armor", 1, wearer -> false);
 
-    public static final IClientItemExtensions EXTENSIONS = new IClientItemExtensions() {
-        @Override
-        public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
-            AntiqueArmorModel model = MODELS.computeIfAbsent(slot, AntiqueArmorModel::new);
-            model.whole = AntiqueArmorItem.isWhole(entity);
-            model.frame = entity.tickCount / FRAME_TICKS % FRAMES;
-            return model;
-        }
-    };
+    /** {@code frames}: the pictures of the texture, one under the other. */
+    private static IClientItemExtensions extensions(String file, int frames, Predicate<LivingEntity> isWhole) {
+        Map<EquipmentSlot, GeoArmorModel> models = new EnumMap<>(EquipmentSlot.class);
+        return new IClientItemExtensions() {
+            @Override
+            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
+                GeoArmorModel model = models.computeIfAbsent(slot, each -> new GeoArmorModel(RepalamodMod.id("geo/" + file + ".json"), each, frames));
+                model.whole = isWhole.test(entity);
+                model.frame = entity.tickCount / FRAME_TICKS % frames;
+                return model;
+            }
+        };
+    }
 
     private final Map<ModelPart, List<float[]>> faces = new HashMap<>();
+    private final int frames;
     private boolean whole;
     private int frame;
 
-    private AntiqueArmorModel(EquipmentSlot slot) {
+    private GeoArmorModel(ResourceLocation file, EquipmentSlot slot, int frames) {
         super(LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64).bakeRoot());
+        this.frames = frames;
         Map<String, ModelPart> parts = Map.of("head", head, "body", body, "left_arm", leftArm, "right_arm", rightArm, "left_leg", leftLeg, "right_leg", rightLeg);
-        try (Reader reader = Minecraft.getInstance().getResourceManager().openAsReader(FILE)) {
+        try (Reader reader = Minecraft.getInstance().getResourceManager().openAsReader(file)) {
             JsonObject own = GsonHelper.parse(reader).getAsJsonObject(slot.getName());
             if (own == null) return;
             for (String name : own.keySet()) {
@@ -86,7 +93,7 @@ public final class AntiqueArmorModel extends HumanoidModel<LivingEntity> {
                 if (face[0] == 1 != whole) continue;
                 int shine = face[1] == 1 ? LightTexture.FULL_BRIGHT : light;
                 for (int i = 5; i < NUMBERS; i += 5) {
-                    out.vertex(at.pose(), face[i] / 16, face[i + 1] / 16, face[i + 2] / 16).color(red, green, blue, alpha).uv(face[i + 3], (face[i + 4] + frame) / FRAMES)
+                    out.vertex(at.pose(), face[i] / 16, face[i + 1] / 16, face[i + 2] / 16).color(red, green, blue, alpha).uv(face[i + 3], (face[i + 4] + frame) / frames)
                             .overlayCoords(overlay).uv2(shine).normal(at.normal(), face[2], face[3], face[4]).endVertex();
                 }
             }
