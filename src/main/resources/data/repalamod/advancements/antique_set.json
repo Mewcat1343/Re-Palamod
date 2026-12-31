@@ -1,0 +1,52 @@
+{
+  "parent": "repalamod:dungeon_all",
+  "display": {
+    "icon": {
+      "item": "repalamod:antique_chestplate"
+    },
+    "title": {
+      "translate": "advancements.repalamod.antique_set.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.antique_set.descr"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:antique_helmet"
+            ]
+          },
+          {
+            "items": [
+              "repalamod:antique_chestplate"
+            ]
+          },
+          {
+            "items": [
+              "repalamod:antique_leggings"
+            ]
+          },
+          {
+            "items": [
+              "repalamod:antique_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

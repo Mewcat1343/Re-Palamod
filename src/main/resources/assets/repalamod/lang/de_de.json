@@ -2962,5 +2962,17 @@
   "advancements.repalamod.dungeon_bag.title": "Platz für Beute",
   "advancements.repalamod.dungeon_bag.descr": "Erhalte einen Dungeon-Rucksack",
   "advancements.repalamod.dungeon_expert_bag.title": "Expertengepäck",
-  "advancements.repalamod.dungeon_expert_bag.descr": "Erhalte den Experten-Dungeon-Rucksack"
+  "advancements.repalamod.dungeon_expert_bag.descr": "Erhalte den Experten-Dungeon-Rucksack",
+  "advancements.repalamod.dungeon_jar.title": "Scherben bringen Glück",
+  "advancements.repalamod.dungeon_jar.descr": "Zerbrich einen Krug in einem Dungeon",
+  "advancements.repalamod.dungeon_dark.title": "Schwärzer als schwarz",
+  "advancements.repalamod.dungeon_dark.descr": "Besiege die dunkle Form eines Wächters in einem großen Dungeon",
+  "advancements.repalamod.invoker_stone.title": "Steinhaut",
+  "advancements.repalamod.invoker_stone.descr": "Erhalte einen Invoker Stone, um Dungeon-Schläge auszuhalten",
+  "advancements.repalamod.antique_set.title": "Museumsstück",
+  "advancements.repalamod.antique_set.descr": "Erhalte alle vier Teile der antiken Rüstung",
+  "advancements.repalamod.lucky_events.title": "Hundert Leben",
+  "advancements.repalamod.lucky_events.descr": "Triff auf 100 verschiedene Lucky-Block-Ereignisse",
+  "advancements.repalamod.shiny_tree.title": "Alles, was glänzt",
+  "advancements.repalamod.shiny_tree.descr": "Finde einen goldenen Baum"
 }

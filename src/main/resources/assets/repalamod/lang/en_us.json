@@ -2962,5 +2962,17 @@
   "advancements.repalamod.dungeon_bag.title": "Room for the Loot",
   "advancements.repalamod.dungeon_bag.descr": "Get a dungeon backpack",
   "advancements.repalamod.dungeon_expert_bag.title": "Expert Packer",
-  "advancements.repalamod.dungeon_expert_bag.descr": "Get the expert dungeon backpack"
+  "advancements.repalamod.dungeon_expert_bag.descr": "Get the expert dungeon backpack",
+  "advancements.repalamod.dungeon_jar.title": "Breaking the China",
+  "advancements.repalamod.dungeon_jar.descr": "Break a jar in a dungeon",
+  "advancements.repalamod.dungeon_dark.title": "Darker Than Black",
+  "advancements.repalamod.dungeon_dark.descr": "Defeat the Dark form of a guardian, in a large dungeon",
+  "advancements.repalamod.invoker_stone.title": "Stone Skin",
+  "advancements.repalamod.invoker_stone.descr": "Get an Invoker Stone, to stand the blows of the dungeons",
+  "advancements.repalamod.antique_set.title": "Museum Piece",
+  "advancements.repalamod.antique_set.descr": "Get the four pieces of the antique armour",
+  "advancements.repalamod.lucky_events.title": "A Hundred Lives",
+  "advancements.repalamod.lucky_events.descr": "Meet 100 different lucky block events",
+  "advancements.repalamod.shiny_tree.title": "All That Glitters",
+  "advancements.repalamod.shiny_tree.descr": "Find a golden tree"
 }

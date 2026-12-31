@@ -1,0 +1,28 @@
+{
+  "parent": "repalamod:lucky",
+  "display": {
+    "icon": {
+      "item": "repalamod:endium_lucky_block"
+    },
+    "title": {
+      "translate": "advancements.repalamod.lucky_events.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.lucky_events.descr"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

@@ -557,6 +557,7 @@ public final class ExpeditionRun {
     /** A jar broken by a player: shards, care, or only pieces. */
     void jar(ServerPlayer player, BlockPos pos) {
         level.destroyBlock(pos, false);
+        Milestones.reach(player, "dungeon_jar");
         float roll = random.nextFloat();
         if (roll < 0.4F) shards += 1 + random.nextInt(2);
         else if (roll < 0.55F) player.heal(4.0F);
@@ -724,6 +725,7 @@ public final class ExpeditionRun {
                 Expeditions.record(player, dungeon, difficulty, rank);
                 Jobs.work(player, dungeon.job(), 120.0D * difficulty);
                 Milestones.reach(player, "dungeon_" + dungeon.id());
+                if (difficulty >= 3) Milestones.reach(player, "dungeon_dark");
                 if (BossKind.GUARDIANS.stream().allMatch(kind -> Expeditions.best(player, kind, DIFFICULTIES) >= 0)) Milestones.reach(player, "dungeon_all");
                 SeasonPass.earn(player, 15 * difficulty);
                 Milestones.reach(player, "expedition");

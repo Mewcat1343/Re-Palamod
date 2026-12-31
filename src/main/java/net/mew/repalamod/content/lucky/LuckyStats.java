@@ -2,6 +2,7 @@ package net.mew.repalamod.content.lucky;
 
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.bedrock.BedrockContent;
+import net.mew.repalamod.content.milestone.Milestones;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -103,7 +104,11 @@ public final class LuckyStats extends SavedData {
     }
 
     public void discover(ServerPlayer player, LuckyEvent event) {
-        if (progress(player.getUUID(), event.pool()).seen.add(event.id())) setDirty();
+        if (!progress(player.getUUID(), event.pool()).seen.add(event.id())) return;
+        setDirty();
+        int seen = 0;
+        for (LuckyPool pool : LuckyPool.values()) seen += view(player, pool).seen.size();
+        if (seen >= 100) Milestones.reach(player, "lucky_events");
     }
 
     public boolean claim(ServerPlayer player, LuckyPool pool, int tier) {

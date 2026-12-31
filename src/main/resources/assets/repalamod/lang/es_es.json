@@ -2962,5 +2962,17 @@
   "advancements.repalamod.dungeon_bag.title": "Sitio para el botín",
   "advancements.repalamod.dungeon_bag.descr": "Consigue una mochila de mazmorra",
   "advancements.repalamod.dungeon_expert_bag.title": "Equipaje experto",
-  "advancements.repalamod.dungeon_expert_bag.descr": "Consigue la mochila de mazmorra experta"
+  "advancements.repalamod.dungeon_expert_bag.descr": "Consigue la mochila de mazmorra experta",
+  "advancements.repalamod.dungeon_jar.title": "Rompevajillas",
+  "advancements.repalamod.dungeon_jar.descr": "Rompe una vasija en una mazmorra",
+  "advancements.repalamod.dungeon_dark.title": "Más negro que el negro",
+  "advancements.repalamod.dungeon_dark.descr": "Derrota la forma oscura de un guardián en una mazmorra grande",
+  "advancements.repalamod.invoker_stone.title": "Piel de piedra",
+  "advancements.repalamod.invoker_stone.descr": "Consigue una Invoker Stone para aguantar los golpes de las mazmorras",
+  "advancements.repalamod.antique_set.title": "Pieza de museo",
+  "advancements.repalamod.antique_set.descr": "Consigue las cuatro piezas de la armadura antigua",
+  "advancements.repalamod.lucky_events.title": "Cien vidas",
+  "advancements.repalamod.lucky_events.descr": "Encuentra 100 eventos distintos de lucky block",
+  "advancements.repalamod.shiny_tree.title": "Todo lo que brilla",
+  "advancements.repalamod.shiny_tree.descr": "Encuentra un árbol dorado"
 }

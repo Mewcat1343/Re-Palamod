@@ -1,0 +1,24 @@
+{
+  "parent": "repalamod:expedition_gate",
+  "display": {
+    "icon": {
+      "item": "repalamod:dungeon_jar"
+    },
+    "title": {
+      "translate": "advancements.repalamod.dungeon_jar.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.dungeon_jar.descr"
+    }
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}

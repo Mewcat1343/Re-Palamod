@@ -2962,5 +2962,17 @@
   "advancements.repalamod.dungeon_bag.title": "De la place pour le butin",
   "advancements.repalamod.dungeon_bag.descr": "Obtenez un sac à dos de donjon",
   "advancements.repalamod.dungeon_expert_bag.title": "Bagage d'expert",
-  "advancements.repalamod.dungeon_expert_bag.descr": "Obtenez le sac à dos de donjon expert"
+  "advancements.repalamod.dungeon_expert_bag.descr": "Obtenez le sac à dos de donjon expert",
+  "advancements.repalamod.dungeon_jar.title": "Casseur de vaisselle",
+  "advancements.repalamod.dungeon_jar.descr": "Cassez une jarre dans un donjon",
+  "advancements.repalamod.dungeon_dark.title": "Plus noir que noir",
+  "advancements.repalamod.dungeon_dark.descr": "Battez la forme Dark d'un gardien, dans un Grand donjon",
+  "advancements.repalamod.invoker_stone.title": "Peau de pierre",
+  "advancements.repalamod.invoker_stone.descr": "Obtenez une Invoker Stone, pour encaisser les coups des donjons",
+  "advancements.repalamod.antique_set.title": "Pièce de musée",
+  "advancements.repalamod.antique_set.descr": "Obtenez les quatre pièces de l'armure antique",
+  "advancements.repalamod.lucky_events.title": "Cent vies",
+  "advancements.repalamod.lucky_events.descr": "Rencontrez 100 évènements de lucky block différents",
+  "advancements.repalamod.shiny_tree.title": "Tout ce qui brille",
+  "advancements.repalamod.shiny_tree.descr": "Trouvez un arbre doré"
 }

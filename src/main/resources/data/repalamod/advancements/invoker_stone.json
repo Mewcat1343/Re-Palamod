@@ -1,0 +1,33 @@
+{
+  "parent": "repalamod:dungeon_bag",
+  "display": {
+    "icon": {
+      "item": "repalamod:invoker_stone"
+    },
+    "title": {
+      "translate": "advancements.repalamod.invoker_stone.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.invoker_stone.descr"
+    }
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:invoker_stone"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ]
+}
