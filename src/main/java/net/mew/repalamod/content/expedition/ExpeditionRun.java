@@ -7,17 +7,16 @@ import net.mew.repalamod.content.milestone.Milestones;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
+import net.mew.repalamod.content.dungeon.DungeonFeature;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.Card;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.OfferKind;
 import net.mew.repalamod.content.job.Jobs;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
-import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModEntities;
 import net.mew.repalamod.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -35,7 +34,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -46,11 +44,9 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
@@ -67,11 +63,13 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/** One team in its rooms, from the first wave to the guardian. The rooms are built one after the other, as the team chooses them. */
+/** One team shut in a dungeon, from the first wave to the guardian. The trials follow one another in the same hall, as the team chooses them. */
 public final class ExpeditionRun {
     /** The sizes, from small to gigantic, and the one of a world without them. */
     public static final int DIFFICULTIES = 4, PLAIN = 2;
-    private static final int[] ROOMS = {4, 6, 8, 12};
+    /** In each chest, for each size. */
+    private static final int[] PRIZES = {3, 4, 5, 7};
+    private static final int[] ROOMS = {3, 4, 5, 6};
     enum Phase { ENTER, PLAY, CHOICE, END }
 
     /** What the merchant sells, with its price in shards. */
@@ -86,15 +84,17 @@ public final class ExpeditionRun {
     }
 
     private static final UUID HEALTH = UUID.fromString("6d3c5c2e-6a0f-4a55-9d3b-0f7c1b7a1e01"), SPEED = UUID.fromString("6d3c5c2e-6a0f-4a55-9d3b-0f7c1b7a1e02");
-    private static final int STRAGGLERS = 160, VOTE = 600, PATIENCE = 2400, END = 300, PUZZLE_LIMIT = 2400, BOOST_LIMIT = 800, PUNISHERS = 6, LOOTING = 240;
+    private static final int FIRST = 60, BREATH = 40, BAR = 4, AWAY = 60, VOTE = 600, PATIENCE = 2400, LOOTING = 2400, DEFEAT = 100, PUZZLE_LIMIT = 2400, BOOST_LIMIT = 800, PUNISHERS = 6;
+    /** On its monsters: those of a server that stopped meanwhile are taken away. */
+    static final String FOE = "repalamod_dungeon";
 
     private static final float ANTIQUE_CHANCE = 0.25F;
 
-    final int slot, difficulty;
+    final Hall hall;
+    final int difficulty;
     final BossKind dungeon;
     final int total;
-    final RoomTheme theme;
-    private final ServerLevel level;
+    final ServerLevel level;
     private final RandomSource random;
     private final Set<UUID> members = new LinkedHashSet<>();
     private final Map<UUID, EnumMap<Boost, Integer>> boosts = new HashMap<>();
@@ -102,14 +102,12 @@ public final class ExpeditionRun {
     private final Map<UUID, Integer> votes = new HashMap<>();
     private final Set<UUID> mobs = new HashSet<>();
     private final Map<UUID, DungeonFoe> roles = new HashMap<>();
-    /** Who already opened the chest of the room. */
-    private final Set<UUID> looted = new HashSet<>();
-    @Nullable
-    private BlockPos chest;
-    private int prizes;
+    /** Who already opened each chest. */
+    private final Map<BlockPos, Set<UUID>> looted = new HashMap<>();
+    /** How long each player has been out of the hall. */
+    private final Map<UUID, Integer> away = new HashMap<>();
     private final List<RoomKind> rooms = new ArrayList<>();
     private List<RoomKind> choices = List.of();
-    private Room room;
     private Phase phase = Phase.ENTER;
     @Nullable
     private Puzzle puzzle;
@@ -117,17 +115,18 @@ public final class ExpeditionRun {
     private double score = 100;
     private boolean won, over;
 
-    ExpeditionRun(ServerLevel level, int slot, BossKind dungeon, int difficulty, Collection<ServerPlayer> team, long seed) {
+    ExpeditionRun(ServerLevel level, Hall hall, int difficulty, Collection<ServerPlayer> team, long seed) {
         this.level = level;
-        this.slot = slot;
-        this.dungeon = dungeon;
+        this.hall = hall;
+        this.dungeon = hall.kind();
         this.difficulty = difficulty;
         this.total = ROOMS[difficulty - 1];
         this.random = RandomSource.create(seed);
-        this.theme = RoomTheme.of(dungeon);
         this.lives = 2 + team.size();
         team.forEach(player -> members.add(player.getUUID()));
-        build(RoomKind.CLASSIC);
+        hall.mend(level);
+        hall.lock(level, true);
+        announce(RoomKind.CLASSIC);
     }
 
     public static int rooms(int size) {
@@ -148,8 +147,8 @@ public final class ExpeditionRun {
         return phase;
     }
 
-    Room room() {
-        return room;
+    RoomKind kind() {
+        return rooms.get(rooms.size() - 1);
     }
 
     List<RoomKind> rooms() {
@@ -219,6 +218,12 @@ public final class ExpeditionRun {
         if (members.isEmpty()) stop();
     }
 
+    private void place(ServerPlayer player) {
+        Vec3 up = hall.entrance();
+        player.teleportTo(level, up.x, up.y, up.z, 180.0F, 0.0F);
+        player.resetFallDistance();
+    }
+
     /** Nobody dies here: a life of the team is lost, and the expedition with the last one. */
     void fall(ServerPlayer player) {
         player.setHealth(player.getMaxHealth());
@@ -235,19 +240,16 @@ public final class ExpeditionRun {
             end(false);
             return;
         }
-        Vec3 up = room.entrance();
-        player.teleportTo(level, up.x, up.y, up.z, -90.0F, 0.0F);
+        place(player);
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 4, false, false));
         level.playSound(null, player.blockPosition(), ModSounds.DUNGEON_RESPAWN.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
     // --- The rooms ---------------------------------------------------------------------------------------------------
 
-    private void build(RoomKind kind) {
+    private void announce(RoomKind kind) {
         rooms.add(kind);
-        room = Room.at(level, slot, rooms.size() - 1, theme, kind);
-        room.build(random, rooms.size() == 1, rooms.size() == total);
-        if (kind == RoomKind.CLASSIC || kind == RoomKind.MINIBOSS) room.jars(random);
+        if (kind == RoomKind.CLASSIC || kind == RoomKind.MINIBOSS) hall.jars(level, random);
         phase = Phase.ENTER;
         phaseTicks = 0;
     }
@@ -255,38 +257,54 @@ public final class ExpeditionRun {
     void tick() {
         if (over) return;
         List<ServerPlayer> team = team();
+        if (clock % 20 == 0) guard(team);
+        if (over) return;
         phaseTicks++;
-        if (phase == Phase.PLAY && room.kind() != RoomKind.BOOST) spent++;
+        if (phase == Phase.PLAY && kind() != RoomKind.BOOST) spent++;
         clock++;
         switch (phase) {
             case ENTER -> enter(team);
             case PLAY -> play(team);
             case CHOICE -> choose(team);
             case END -> {
-                if (phaseTicks < END || team.isEmpty()) return;
-                gather(team);
-                for (ServerPlayer player : team) Expeditions.sendHome(player);
+                if (phaseTicks < (won ? LOOTING : DEFEAT) && !emptied(team)) break;
+                for (ServerPlayer player : List.copyOf(team)) forget(player);
+                return;
             }
         }
         if (clock % 40 == 0) for (ServerPlayer player : team) if (boost(player, Boost.REGENERATION) > 0) player.heal(boost(player, Boost.REGENERATION));
         if (clock % 10 == 0 && !over) sync(team);
     }
 
+    /** The doors stay shut on both sides: whoever got out is no longer of the team, whoever got in is put out. */
+    private void guard(List<ServerPlayer> team) {
+        if (phase == Phase.END || rooms.size() == 1 && phase == Phase.ENTER) return;
+        for (UUID id : List.copyOf(members)) {
+            ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
+            if (player == null) continue;
+            if (player.level() == level && hall.holds(player.blockPosition())) away.remove(id);
+            else if (away.merge(id, 20, Integer::sum) >= AWAY) forget(player);
+        }
+        for (ServerPlayer player : List.copyOf(level.players())) {
+            if (team.contains(player) || Expeditions.free(player) || !hall.inside().contains(player.position())) continue;
+            Vec3 out = hall.outside(level);
+            player.teleportTo(level, out.x, out.y, out.z, 0.0F, 0.0F);
+        }
+    }
+
+    /** The bars fall from the top while the team gathers; then a short rest between two trials. */
     private void enter(List<ServerPlayer> team) {
         boolean first = rooms.size() == 1;
-        long inside = team.stream().filter(player -> room.inside().contains(player.position())).count();
-        if (inside == 0 && !first) {
-            phaseTicks = 0;
-            return;
+        if (first) {
+            int fallen = phaseTicks - FIRST / 3;
+            if (fallen == 0) for (ServerPlayer player : team) if (!hall.inside().contains(player.position())) place(player);
+            if (fallen >= 0 && fallen % BAR == 0 && fallen / BAR < Hall.ROWS) hall.bars(level, Hall.ROWS - fallen / BAR, true);
         }
-        if (first ? phaseTicks < 60 : inside < team.size() && phaseTicks < STRAGGLERS || phaseTicks < 15) return;
-        for (ServerPlayer player : team) {
-            if (!room.inside().contains(player.position())) player.teleportTo(level, room.entrance().x, room.entrance().y, room.entrance().z, -90.0F, 0.0F);
-        }
-        if (!first) room.closeBehind();
+        if (phaseTicks < (first ? FIRST : BREATH)) return;
+        if (first) for (ServerPlayer player : team) if (!hall.inside().contains(player.position())) place(player);
         phase = Phase.PLAY;
         phaseTicks = 0;
-        par += Math.round(room.kind().par * (0.85F + 0.15F * difficulty));
+        par += Math.round(kind().par * (0.85F + 0.15F * difficulty));
         start(team);
     }
 
@@ -294,17 +312,16 @@ public final class ExpeditionRun {
         mobs.clear();
         roles.clear();
         for (ServerPlayer player : team) {
-            player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("expedition.repalamod." + room.kind().id() + ".goal").withStyle(ChatFormatting.GRAY)));
-            player.connection.send(new ClientboundSetTitleTextPacket(name(room.kind()).withStyle(ChatFormatting.RED)));
+            player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("expedition.repalamod." + kind().id() + ".goal").withStyle(ChatFormatting.GRAY)));
+            player.connection.send(new ClientboundSetTitleTextPacket(name(kind()).withStyle(ChatFormatting.RED)));
         }
-        sound(SoundEvents.IRON_DOOR_CLOSE, 0.7F);
-        switch (room.kind()) {
+        switch (kind()) {
             case CLASSIC -> {
                 waves = difficulty >= 3 ? 3 : 2;
                 wave(team);
             }
             case MINIBOSS -> champion(team.size());
-            case PUZZLE -> puzzle = Puzzle.draw(level, room.floor(), random, difficulty);
+            case PUZZLE -> puzzle = Puzzle.draw(level, hall.board(), random, difficulty);
             case BOOST -> {
                 offered.clear();
                 for (ServerPlayer player : team) offerBoosts(player);
@@ -312,7 +329,8 @@ public final class ExpeditionRun {
             case MERCHANT -> {
                 DungeonMerchantEntity merchant = ModEntities.DUNGEON_MERCHANT.get().create(level);
                 if (merchant != null) {
-                    merchant.moveTo(room.middle().x, room.middle().y, room.middle().z - 4, 0, 0);
+                    merchant.moveTo(hall.stage().x, hall.stage().y, hall.stage().z, 0, 0);
+                    merchant.addTag(FOE);
                     merchant.name(random.nextBoolean());
                     level.addFreshEntity(merchant);
                 }
@@ -327,12 +345,12 @@ public final class ExpeditionRun {
     }
 
     private void play(List<ServerPlayer> team) {
-        switch (room.kind()) {
+        switch (kind()) {
             case CLASSIC, MINIBOSS, BOSS -> {
                 int left = countMobs();
                 command(team);
                 if (left > 0 || phaseTicks < 20) return;
-                if (room.kind() == RoomKind.CLASSIC && --waves > 0) {
+                if (kind() == RoomKind.CLASSIC && --waves > 0) {
                     phaseTicks = 0;
                     wave(team);
                 } else {
@@ -341,7 +359,7 @@ public final class ExpeditionRun {
             }
             case PUZZLE -> {
                 puzzle.tick();
-                // nobody stays locked in: the door gives way in the end, without a prize
+                // nobody is stuck: it gives way in the end, without a prize
                 if (phaseTicks < PUZZLE_LIMIT) return;
                 score -= 10;
                 puzzle.clear();
@@ -357,7 +375,7 @@ public final class ExpeditionRun {
     }
 
     private void clear(List<ServerPlayer> team) {
-        shards += switch (room.kind()) {
+        shards += switch (kind()) {
             case CLASSIC -> 6;
             case MINIBOSS -> 14;
             case PUZZLE -> 10;
@@ -367,20 +385,9 @@ public final class ExpeditionRun {
             end(true);
             return;
         }
-        level.setBlock(room.floor().above(), Blocks.LODESTONE.defaultBlockState(), 18);
-        looted.clear();
-        chest = switch (room.kind()) {
-            case CLASSIC, MINIBOSS, PUZZLE -> room.floor().offset(0, 1, -4);
-            default -> null;
-        };
-        if (chest != null) {
-            prizes = 1 + (difficulty + 1) / 2 + (room.kind() == RoomKind.MINIBOSS ? 1 : 0);
-            level.setBlock(chest, chest().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), 18);
-            level.sendParticles(ParticleTypes.END_ROD, chest.getX() + 0.5D, chest.getY() + 1.0D, chest.getZ() + 0.5D, 25, 0.4D, 0.4D, 0.4D, 0.03D);
-            level.playSound(null, chest, ModSounds.LOOT_SPAWN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-            for (ServerPlayer player : team) Jobs.work(player, dungeon.job(), 50.0D * difficulty);
-        }
-        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, room.middle().x, room.middle().y + 1, room.middle().z, 30, 0.6D, 0.6D, 0.6D, 0.0D);
+        if (kind() != RoomKind.MERCHANT && kind() != RoomKind.BOOST) for (ServerPlayer player : team) Jobs.work(player, dungeon.job(), 50.0D * difficulty);
+        BlockPos hub = hall.hub();
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, hub.getX() + 0.5D, hub.getY() + 1.5D, hub.getZ() + 0.5D, 30, 0.6D, 0.6D, 0.6D, 0.0D);
         sound(ModSounds.DUNGEON_SUCCESS.get(), 1.0F);
         phase = Phase.CHOICE;
         phaseTicks = 0;
@@ -408,10 +415,8 @@ public final class ExpeditionRun {
                 next(choices.get(0));
                 return;
             }
-            if (room.kind() != RoomKind.MERCHANT && chest == null) for (ServerPlayer player : team) offerRooms(player);
+            if (kind() != RoomKind.MERCHANT) for (ServerPlayer player : team) offerRooms(player);
         }
-        // the chest first; the lodestone is there for those in a hurry
-        if (phaseTicks == LOOTING && chest != null) for (ServerPlayer player : team) if (!votes.containsKey(player.getUUID())) offerRooms(player);
         if (team.isEmpty()) return;
         boolean all = team.stream().allMatch(player -> votes.containsKey(player.getUUID()));
         if (!all && (firstVote < 0 || phaseTicks - firstVote < VOTE) && phaseTicks < PATIENCE) return;
@@ -425,10 +430,8 @@ public final class ExpeditionRun {
     }
 
     private void next(RoomKind kind) {
-        Room before = room;
-        build(kind);
-        before.openFront();
-        level.playSound(null, before.floor().offset(Room.HALF, 2, 0), SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 2.0F, 0.6F);
+        for (Entity left : level.getEntitiesOfClass(DungeonMerchantEntity.class, hall.inside())) left.discard();
+        announce(kind);
         for (ServerPlayer player : team()) player.displayClientMessage(Component.translatable("message.repalamod.expedition.open", name(kind)).withStyle(ChatFormatting.GOLD), true);
     }
 
@@ -439,7 +442,7 @@ public final class ExpeditionRun {
         if (clock % 20 == 0) {
             for (UUID id : mobs) {
                 Entity mob = level.getEntity(id);
-                if (mob != null && !room.inside().inflate(1).contains(mob.position())) mob.moveTo(room.middle());
+                if (mob != null && !hall.inside().inflate(1).contains(mob.position())) mob.moveTo(hall.stage());
                 if (mobs.size() <= 2 && phaseTicks > 600 && mob instanceof LivingEntity hidden) hidden.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60));
             }
         }
@@ -474,7 +477,8 @@ public final class ExpeditionRun {
     private void guardian(int players) {
         GuardianBossEntity boss = ModEntities.BOSSES.get(dungeon).get().create(level);
         if (boss == null) return;
-        boss.moveTo(room.middle().x, room.middle().y, room.middle().z, 90.0F, 0.0F);
+        boss.moveTo(hall.stage().x, hall.stage().y, hall.stage().z, 0.0F, 0.0F);
+        boss.addTag(FOE);
         boss.rise();
         boolean dark = difficulty >= 3;
         double health = boss.getMaxHealth() * (0.4D + 0.2D * difficulty) * (1.0D + 0.35D * (players - 1)) * (dark ? 1.15D : 1.0D) * hardness();
@@ -503,16 +507,19 @@ public final class ExpeditionRun {
         Mob mob = foe.type(dungeon).create(level);
         if (mob == null) return null;
         List<ServerPlayer> team = team();
-        for (int i = 0; i < 30 && at == null; i++) {
-            BlockPos place = room.floor().offset(random.nextInt(2 * Room.HALF - 1) - Room.HALF + 1, 1, random.nextInt(2 * Room.HALF - 1) - Room.HALF + 1);
+        int reach = hall.half() - 2;
+        for (int i = 0; i < 40 && at == null; i++) {
+            BlockPos place = hall.floor().offset(random.nextInt(2 * reach + 1) - reach, 1, random.nextInt(2 * reach + 1) - reach);
             mob.moveTo(place, random.nextFloat() * 360.0F, 0.0F);
-            if (level.noCollision(mob) && team.stream().noneMatch(player -> player.distanceToSqr(mob) < 49)) break;
+            if (level.noCollision(mob) && team.stream().noneMatch(player -> player.distanceToSqr(mob) < 49)) at = mob.position();
         }
-        if (at != null) mob.moveTo(at.x, at.y, at.z, random.nextFloat() * 360.0F, 0.0F);
+        if (at == null) at = hall.stage();
+        mob.moveTo(at.x, at.y, at.z, random.nextFloat() * 360.0F, 0.0F);
         // never a chicken nor a horse: they would not be counted
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.STRUCTURE, mob instanceof Zombie ? new Zombie.ZombieGroupData(false, false) : null, null);
         if (mob instanceof Raider raider) raider.setCanJoinRaid(false);
         mob.setPersistenceRequired();
+        mob.addTag(FOE);
         List.copyOf(mob.getPassengers()).forEach(Entity::discard);
         AttributeInstance help = mob.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE);
         if (help != null) help.setBaseValue(0.0D);
@@ -543,13 +550,21 @@ public final class ExpeditionRun {
         }
     }
 
+    void enlist(Entity foe) {
+        mobs.add(foe.getUUID());
+    }
+
+    int looted() {
+        return looted.values().stream().mapToInt(Set::size).sum();
+    }
+
     boolean isFoe(Entity entity) {
         return mobs.contains(entity.getUUID());
     }
 
     /** The fighters of Manelios split when they die, once. */
     void killed(Entity foe) {
-        if (room.kind() != RoomKind.PUZZLE) shards++;
+        if (kind() != RoomKind.PUZZLE) shards++;
         if (dungeon != BossKind.MANELIOS || roles.get(foe.getUUID()) != DungeonFoe.MELEE || foe instanceof Zombie small && small.isBaby()) return;
         for (int i = -1; i <= 1; i += 2) if (spawn(DungeonFoe.MELEE, 0.35D, foe.position().add(0.4D * i, 0.0D, 0.0D)) instanceof Zombie half) half.setBaby(true);
     }
@@ -567,24 +582,14 @@ public final class ExpeditionRun {
         level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.5F, 1.4F);
     }
 
-    /** The metal of the chests grows with the dungeon. */
-    private Block chest() {
-        return switch (difficulty) {
-            case 1 -> ModBlocks.AMETHYST_CHEST.get();
-            case 2 -> ModBlocks.TITANE_CHEST.get();
-            case 3 -> ModBlocks.PALADIUM_CHEST.get();
-            default -> ModBlocks.ENDIUM_CHEST.get();
-        };
-    }
-
-    @Nullable
-    BlockPos chestPlace() {
-        return chest;
-    }
-
-    /** Everyone has their own prizes in it, once, and needs a bag to carry them. */
-    private void open(ServerPlayer player) {
-        if (looted.contains(player.getUUID())) {
+    /** Everyone has their own prizes in each chest, once, and needs a bag to carry them. */
+    private void open(ServerPlayer player, BlockPos chest) {
+        if (!won) {
+            player.displayClientMessage(Component.translatable("message.repalamod.expedition.chained").withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        Set<UUID> done = looted.computeIfAbsent(chest, pos -> new HashSet<>());
+        if (done.contains(player.getUUID())) {
             player.displayClientMessage(Component.translatable("message.repalamod.expedition.looted").withStyle(ChatFormatting.GRAY), true);
             return;
         }
@@ -593,11 +598,19 @@ public final class ExpeditionRun {
             player.playNotifySound(ModSounds.DUNGEON_ERROR.get(), SoundSource.PLAYERS, 0.7F, 1.0F);
             return;
         }
-        looted.add(player.getUUID());
-        List<Card> cards = draw(player, prizes, difficulty * 2 - 2);
-        for (Card card : cards) Expeditions.keep(player, card.stack().copy());
+        done.add(player.getUUID());
+        List<Card> cards = draw(player, PRIZES[difficulty - 1], difficulty * 2 - 2);
+        // and some of what the place itself has kept
+        List<ItemStack> kept = new ArrayList<>(level.getServer().getLootData().getLootTable(DungeonFeature.chest(dungeon)).getRandomItems(new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, chest.getCenter()).create(LootContextParamSets.CHEST)));
+        for (int i = 0; i < 2 && !kept.isEmpty(); i++) cards.add(new Card(Rarity.COMMON, kept.remove(random.nextInt(kept.size()))));
+        for (Card card : cards) DungeonGear.give(player, card.stack().copy());
         level.blockEvent(chest, level.getBlockState(chest).getBlock(), 1, 1);
+        level.playSound(null, chest, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.8F, 0.8F);
         ExpeditionNetwork.send(player, new ExpeditionNetwork.Result(true, true, 0, 0, 0, cards));
+    }
+
+    private boolean emptied(List<ServerPlayer> team) {
+        return won && looted.size() == hall.chests().size() && looted.values().stream().allMatch(done -> team.stream().allMatch(player -> done.contains(player.getUUID())));
     }
 
     // --- The cards ---------------------------------------------------------------------------------------------------
@@ -665,16 +678,13 @@ public final class ExpeditionRun {
 
     /** A click on a block. True when it was for the expedition. */
     boolean click(ServerPlayer player, BlockPos pos) {
-        if (pos.equals(chest)) {
-            open(player);
+        if (hall.chests().containsKey(pos)) {
+            open(player, pos);
             return true;
         }
-        if (phase == Phase.CHOICE && level.getBlockState(pos).is(Blocks.LODESTONE)) {
-            if (choices.size() > 1) offerRooms(player);
-            return true;
-        }
-        if (phase == Phase.PLAY && offered.containsKey(player.getUUID())) {
-            offerBoosts(player);
+        if (pos.equals(hall.hub())) {
+            if (phase == Phase.CHOICE && choices.size() > 1) offerRooms(player);
+            else if (phase == Phase.PLAY && offered.containsKey(player.getUUID())) offerBoosts(player);
             return true;
         }
         if (phase != Phase.PLAY || puzzle == null) return false;
@@ -698,9 +708,8 @@ public final class ExpeditionRun {
         return true;
     }
 
-    /** The merchant still sells while the team walks to the next room. */
     private boolean shopOpen() {
-        return room.kind() == RoomKind.MERCHANT || phase == Phase.ENTER && rooms.size() > 1 && rooms.get(rooms.size() - 2) == RoomKind.MERCHANT;
+        return kind() == RoomKind.MERCHANT;
     }
 
     boolean talk(ServerPlayer player, Entity entity) {
@@ -712,7 +721,7 @@ public final class ExpeditionRun {
 
     // --- The end -----------------------------------------------------------------------------------------------------
 
-    private void end(boolean victory) {
+    void end(boolean victory) {
         won = victory;
         phase = Phase.END;
         phaseTicks = 0;
@@ -732,11 +741,22 @@ public final class ExpeditionRun {
                 if (rank == Rank.S_PLUS) Milestones.reach(player, "expedition_perfect");
                 if (difficulty == DIFFICULTIES) Milestones.reach(player, "expedition_last");
             }
-            for (Card card : cards) Expeditions.keep(player, card.stack().copy());
+            for (Card card : cards) DungeonGear.give(player, card.stack().copy());
             ExpeditionNetwork.send(player, new ExpeditionNetwork.Result(false, victory, rank.ordinal(), seconds, (int) score(), cards));
         }
         sound(victory ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.WITHER_SPAWN, victory ? 1.0F : 0.6F);
         for (UUID id : mobs) if (level.getEntity(id) instanceof Mob mob) mob.discard();
+        hall.openAll(level);
+        if (victory) {
+            hall.lock(level, false);
+            for (BlockPos chest : hall.chests().keySet()) {
+                level.sendParticles(ParticleTypes.END_ROD, chest.getX() + 0.5D, chest.getY() + 1.0D, chest.getZ() + 0.5D, 25, 0.4D, 0.4D, 0.4D, 0.03D);
+                level.playSound(null, chest, ModSounds.LOOT_SPAWN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
+        } else {
+            Vec3 out = hall.outside(level);
+            for (ServerPlayer player : team()) player.teleportTo(level, out.x, out.y, out.z, 0.0F, 0.0F);
+        }
     }
 
     private List<Card> cards(ServerPlayer player, Rank rank) {
@@ -762,39 +782,27 @@ public final class ExpeditionRun {
         return RepalamodMod.id("dungeon/" + dungeon.id() + "/" + rarity.id());
     }
 
-    /** Monsters leave nothing here: whatever lies on the ground was thrown by a player, who gets it back. */
-    private void gather(List<ServerPlayer> team) {
-        for (int i = 0; i < rooms.size(); i++) {
-            for (ItemEntity left : level.getEntitiesOfClass(ItemEntity.class, Room.at(level, slot, i, theme, rooms.get(i)).inside().inflate(4))) {
-                ServerPlayer owner = team.stream().filter(player -> player == left.getOwner()).findFirst().orElse(team.get(0));
-                Expeditions.keep(owner, left.getItem().copy());
-                left.discard();
-            }
-        }
-    }
-
-    /** Empties the last room; the next expedition builds over the walls. */
+    /** The hall waits for the next team. */
     private void stop() {
+        if (over) return;
         over = true;
-        for (int i = 0; i < rooms.size(); i++) {
-            Room each = Room.at(level, slot, i, theme, rooms.get(i));
-            for (Entity left : level.getEntities((Entity) null, each.inside().inflate(4), entity -> !(entity instanceof ServerPlayer))) left.discard();
-        }
+        if (puzzle != null) puzzle.clear();
+        Expeditions.release(level, hall);
     }
 
     private void sync(List<ServerPlayer> team) {
         String goal = switch (phase) {
-            case ENTER -> rooms.size() == 1 ? "ready" : "advance";
-            case PLAY -> room.kind() == RoomKind.PUZZLE && puzzle != null ? puzzle.id() : room.kind().id();
-            case CHOICE -> room.kind() == RoomKind.MERCHANT && phaseTicks < 200 ? "merchant" : "choice";
+            case ENTER -> "ready";
+            case PLAY -> kind() == RoomKind.PUZZLE && puzzle != null ? puzzle.id() : kind().id();
+            case CHOICE -> kind() == RoomKind.MERCHANT && phaseTicks < 200 ? "merchant" : "choice";
             case END -> won ? "won" : "lost";
         };
-        int count = phase == Phase.PLAY ? mobs.size() : phase == Phase.END ? (END - phaseTicks) / 20 : phase == Phase.ENTER && rooms.size() == 1 ? 3 - phaseTicks / 20 : 0;
+        int count = phase == Phase.PLAY ? mobs.size() : phase == Phase.END ? ((won ? LOOTING : DEFEAT) - phaseTicks) / 20 : phase == Phase.ENTER ? ((rooms.size() == 1 ? FIRST : BREATH) - phaseTicks + 19) / 20 : 0;
         ExpeditionNetwork.State state = new ExpeditionNetwork.State(rooms.stream().mapToInt(Enum::ordinal).toArray(), total, lives, shards, spent / 20, (int) score(), phase == Phase.PLAY, goal, count, BossKind.GUARDIANS.indexOf(dungeon), difficulty);
         for (ServerPlayer player : team) ExpeditionNetwork.send(player, state);
     }
 
     private void sound(SoundEvent sound, float pitch) {
-        level.playSound(null, room.middle().x, room.middle().y + 1, room.middle().z, sound, SoundSource.HOSTILE, 1.5F, pitch);
+        level.playSound(null, hall.stage().x, hall.stage().y + 1, hall.stage().z, sound, SoundSource.HOSTILE, 1.5F, pitch);
     }
 }

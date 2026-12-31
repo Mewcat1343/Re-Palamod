@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "repalamod:block/expedition_gate_front",
-    "side": "repalamod:block/decor/manelios_gold_tiles",
-    "top": "repalamod:block/decor/manelios_sea_stone_gilded_tiles"
-  }
-}

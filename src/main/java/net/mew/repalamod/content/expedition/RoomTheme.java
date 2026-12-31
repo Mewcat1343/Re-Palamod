@@ -47,6 +47,24 @@ public enum RoomTheme {
         return light != null ? DecorBlocks.get(light) : this == MANELIOS ? Blocks.SEA_LANTERN : Blocks.SHROOMLIGHT;
     }
 
+    Block stairs() {
+        return DecorBlocks.get(switch (this) {
+            case NIMBRIA -> "frost_stone_bricks_stairs";
+            case TALIKUS -> "talikus_jungle_rock_bricks_stairs";
+            case VITALYS -> "vitalys_red_bricks_stairs";
+            case MANELIOS -> "sea_stone_bricks_stairs";
+        });
+    }
+
+    Block banner() {
+        return switch (this) {
+            case NIMBRIA -> Blocks.ORANGE_WALL_BANNER;
+            case TALIKUS -> Blocks.GREEN_WALL_BANNER;
+            case VITALYS -> Blocks.RED_WALL_BANNER;
+            case MANELIOS -> Blocks.CYAN_WALL_BANNER;
+        };
+    }
+
     String jar() {
         return this == NIMBRIA ? "jar_dwarven" : this == MANELIOS ? "jar_special" : "dungeon_jar";
     }

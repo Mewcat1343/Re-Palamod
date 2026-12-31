@@ -1,7 +1,7 @@
 package net.mew.repalamod.content.travel;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.expedition.ExpeditionWorld;
+import net.mew.repalamod.content.expedition.Expeditions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
@@ -70,7 +70,7 @@ public final class Travel {
     /** False, and says why, for those who may not leave. */
     public static boolean mayLeave(ServerPlayer player) {
         if (Combat.holds(player)) return false;
-        if (!ExpeditionWorld.is(player.level())) return true;
+        if (Expeditions.of(player) == null) return true;
         say(player, false, "travel.repalamod.expedition");
         return false;
     }

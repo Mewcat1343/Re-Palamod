@@ -29,7 +29,7 @@ import net.mew.repalamod.content.machine.CrusherBlockEntity;
 import net.mew.repalamod.content.machine.PalamachineBlockEntity;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
-import net.mew.repalamod.content.dungeon.DungeonEntranceFeature;
+import net.mew.repalamod.content.expedition.Hall;
 import net.mew.repalamod.content.pet.PetEntity;
 import net.mew.repalamod.content.pet.PetSpecies;
 import net.mew.repalamod.content.treasure.FlaskItem;
@@ -76,7 +76,7 @@ public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
     private static final List<String> SCREENS = wanted("world", "panel_live", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "jobs_job", "jobs_levels", "jobs_sources", "large_jobs", "large_palamachine", "large_crusher", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
-            "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_faction", "hub_relations", "hub_bank", "hub_members", "hub_land", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_theme1", "exp_theme2", "exp_theme3", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint");
+            "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_faction", "hub_relations", "hub_bank", "hub_members", "hub_land", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_win", "exp_theme1", "exp_theme2", "exp_theme3", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint");
     private static final List<String> PAGES = wanted("grinder_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "lucky", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
     private static final List<RegistryObject<Block>> LUCKY = List.of(ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK, ModBlocks.JUNE_LUCKY_BLOCK, ModBlocks.JULY_LUCKY_BLOCK,
@@ -185,7 +185,7 @@ public final class ScreenPhotos implements IModPlugin {
         var cards = List.of(new ExpeditionNetwork.Card(Rarity.COMMON, new ItemStack(ModItems.TITANE_INGOT.get(), 5)), new ExpeditionNetwork.Card(Rarity.RARE, new ItemStack(ModItems.PALADIUM_INGOT.get(), 3)),
                 new ExpeditionNetwork.Card(Rarity.LEGENDARY, new ItemStack(ModItems.ENDIUM_HEART.get())), new ExpeditionNetwork.Card(Rarity.EPIC, new ItemStack(ModItems.ENDIUM_FRAGMENT.get(), 2)), new ExpeditionNetwork.Card(Rarity.COMMON, new ItemStack(Items.GOLD_INGOT, 8)));
         switch (name) {
-            case "exp_lobby" -> minecraft.setScreen(new ExpeditionLobbyScreen(new ExpeditionNetwork.Lobby(ground, List.of("Mewcat", "Alex", "Steve"), new int[] {3, 1, 2}, 0, 1, 2, 3, false, 3, new int[] {-1, -1, -1, -1, 5, 3, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1})));
+            case "exp_lobby" -> minecraft.setScreen(new ExpeditionLobbyScreen(new ExpeditionNetwork.Lobby(ground, List.of("Mewcat", "Alex", "Steve"), new int[] {3, 1, 2}, 0, 1, 2, false, new int[] {-1, -1, -1, -1, 5, 3, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1})));
             case "exp_rooms" -> minecraft.setScreen(new ExpeditionCardsScreen(new ExpeditionNetwork.Offer(ExpeditionNetwork.OfferKind.ROOMS, new int[] {1, 2, 4}, new int[0], 12)));
             case "exp_boosts" -> minecraft.setScreen(new ExpeditionCardsScreen(new ExpeditionNetwork.Offer(ExpeditionNetwork.OfferKind.BOOSTS, new int[] {0, 7, 10}, new int[0], 12)));
             case "exp_shop" -> minecraft.setScreen(new ExpeditionCardsScreen(new ExpeditionNetwork.Offer(ExpeditionNetwork.OfferKind.SHOP, new int[] {0, 1, 2}, new int[] {8, 18, 25}, 19)));
@@ -379,14 +379,16 @@ public final class ScreenPhotos implements IModPlugin {
             return;
         }
         if (name.startsWith("exp_")) {
-            if (name.equals("exp_start") || name.startsWith("exp_theme")) {
-                ServerPlayer explorer = player;
-                if (Expeditions.of(player) != null) {
-                    var spawn = player.server.overworld().getSharedSpawnPos();
-                    player.teleportTo(player.server.overworld(), spawn.getX(), 200, spawn.getZ(), 0, 0);
-                }
-                explorer.getInventory().clearContent();
-                Expeditions.start(List.of(explorer), name.equals("exp_theme1") ? BossKind.TALIKUS : name.equals("exp_theme2") ? BossKind.VITALYS : name.equals("exp_theme3") ? BossKind.MANELIOS : BossKind.NIMBRIA, 3);
+            if (name.equals("exp_start") || name.startsWith("exp_theme") || name.equals("exp_win")) {
+                BossKind kind = name.equals("exp_theme1") || name.equals("exp_win") ? BossKind.TALIKUS : name.equals("exp_theme2") ? BossKind.VITALYS : name.equals("exp_theme3") ? BossKind.MANELIOS : BossKind.NIMBRIA;
+                var hall = new Hall(new BlockPos(ground.getX() + 90, 215, ground.getZ() + 60 * kind.ordinal()), kind, kind == BossKind.MANELIOS ? 1 : kind == BossKind.NIMBRIA ? 2 : 3);
+                hall.build(level);
+                player.getInventory().clearContent();
+                player.addItem(new ItemStack(ModItems.INVOKER_STONE.get()));
+                player.addItem(new ItemStack(ModItems.DUNGEON_LEATHER_BACKPACK.get()));
+                player.teleportTo(level, hall.floor().getX() + 0.5, hall.floor().getY() + 1, hall.floor().getZ() + hall.half() - 3, 180, 0);
+                var run = Expeditions.start(List.of(player), level, hall, hall.size());
+                if (name.equals("exp_win")) net.mew.repalamod.content.expedition.DungeonPhotos.win(player, run);
             }
             return;
         }
@@ -587,12 +589,13 @@ public final class ScreenPhotos implements IModPlugin {
         }
         if (name.startsWith("sanctuary_")) {
             var kind = net.mew.repalamod.content.boss.BossKind.valueOf(name.substring(10).toUpperCase(java.util.Locale.ROOT));
-            BlockPos floor = ground.offset(90, 0, 60 * kind.ordinal());
+            BlockPos floor = new BlockPos(ground.getX() + 60, 215, ground.getZ() - 60 * kind.ordinal());
+            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) level.getChunk((floor.getX() >> 4) + x, (floor.getZ() >> 4) + z);
             for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-30, -2, -30), floor.offset(30, -1, 30))) level.setBlock(pos, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
             for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-26, 0, -26), floor.offset(26, 22, 26))) if (!level.isEmptyBlock(pos)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
             int size = kind == BossKind.MANELIOS ? 1 : kind == BossKind.NIMBRIA ? 2 : kind == BossKind.TALIKUS ? 3 : 4;
-            DungeonEntranceFeature.build(level, net.minecraft.util.RandomSource.create(3), floor.below(), kind, size);
-            player.teleportTo(level, floor.getX() + 6.5, floor.getY() + 5 + 2 * size, floor.getZ() + 8 + 5 * size, 165, 20);
+            new Hall(floor.below(), kind, size).build(level);
+            player.teleportTo(level, floor.getX() + 10 + 2 * size, floor.getY() + 3 + size, floor.getZ() + 24 + 3 * size, 150, 5);
             player.getAbilities().flying = true;
             player.onUpdateAbilities();
             return;
@@ -675,15 +678,15 @@ public final class ScreenPhotos implements IModPlugin {
         }
         if (name.startsWith("sanctuary")) {
             BossKind kind = BossKind.values()[name.charAt(9) - '0'];
-            BlockPos floor = ground.offset(60, 0, 60 + 48 * kind.ordinal());
-            DungeonEntranceFeature.build(level, level.getRandom(), floor, kind, 2);
+            BlockPos floor = new BlockPos(ground.getX() + 60, 215, ground.getZ() + 60 + 48 * kind.ordinal());
+            new Hall(floor, kind, 2).build(level);
             var boss = ModEntities.BOSSES.get(kind).get().create(level);
             boss.setNoAi(true);
-            boss.moveTo(floor.getX() + 0.5, floor.getY() + 1, floor.getZ() - 6.5, 160, 0);
-            boss.setYHeadRot(160);
-            boss.yBodyRot = 160;
+            boss.moveTo(floor.getX() + 0.5, floor.getY() + 1, floor.getZ() - 5.5, 0, 0);
+            boss.setYHeadRot(0);
+            boss.yBodyRot = 0;
             level.addFreshEntity(boss);
-            player.teleportTo(level, floor.getX() + 6, floor.getY() + 7, floor.getZ() - 18, 18, 22);
+            player.teleportTo(level, floor.getX() + 4.5, floor.getY() + 2, floor.getZ() + 9.5, 155, 8);
             return;
         }
         if (name.equals("job_gain")) {

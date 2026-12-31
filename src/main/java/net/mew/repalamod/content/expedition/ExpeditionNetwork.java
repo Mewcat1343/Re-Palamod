@@ -22,27 +22,29 @@ public final class ExpeditionNetwork {
     public static Consumer<State> onState = message -> {};
     public static Consumer<Offer> onOffer = message -> {};
     public static Consumer<Result> onResult = message -> {};
+    /** The hall of each pedestal the client sees, every second. */
+    public static Consumer<Hall> onHall = hall -> {};
 
     private ExpeditionNetwork() {}
 
     /**
      * The team in front of a gate; an empty one closes the screen. {@code ready} has one number for each member: 1 for the protection, 2 for the bag.
-     * {@code ranks} has the best rank of each size of each dungeon, -1 for none. {@code choice} tells what the leader may change: 1 the dungeon, 2 the size.
+     * {@code ranks} has the best rank of each size of each dungeon, -1 for none.
      */
-    public record Lobby(BlockPos gate, List<String> members, int[] ready, int self, int dungeon, int difficulty, int choice, boolean closed, int unlocked, int[] ranks) {
+    public record Lobby(BlockPos gate, List<String> members, int[] ready, int self, int dungeon, int difficulty, boolean closed, int[] ranks) {
         static Lobby none(BlockPos gate) {
-            return new Lobby(gate, List.of(), new int[0], 0, 0, 1, 0, false, 0, new int[0]);
+            return new Lobby(gate, List.of(), new int[0], 0, 0, 1, false, new int[0]);
         }
 
         Lobby(FriendlyByteBuf b) {
-            this(b.readBlockPos(), b.readList(FriendlyByteBuf::readUtf), b.readVarIntArray(8), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readVarIntArray(32));
+            this(b.readBlockPos(), b.readList(FriendlyByteBuf::readUtf), b.readVarIntArray(8), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarIntArray(32));
         }
 
         void write(FriendlyByteBuf b) {
             b.writeBlockPos(gate);
             b.writeCollection(members, FriendlyByteBuf::writeUtf);
-            b.writeVarIntArray(ready).writeVarInt(self).writeVarInt(dungeon).writeVarInt(difficulty).writeVarInt(choice).writeBoolean(closed);
-            b.writeVarInt(unlocked).writeVarIntArray(ranks);
+            b.writeVarIntArray(ready).writeVarInt(self).writeVarInt(dungeon).writeVarInt(difficulty).writeBoolean(closed);
+            b.writeVarIntArray(ranks);
         }
 
         public BossKind kind() {
@@ -56,7 +58,7 @@ public final class ExpeditionNetwork {
         }
     }
 
-    public enum Click { DUNGEON, DIFFICULTY, CLOSED, KICK, START, LEAVE }
+    public enum Click { CLOSED, KICK, START, LEAVE }
 
     /** A click in the screen of the gate. */
     public record LobbyClick(BlockPos gate, Click click, int value) {

@@ -20,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
@@ -39,6 +40,8 @@ public final class ExpeditionClient {
     /** Of the dungeons, instead of the one of the game. */
     @Nullable
     private static SoundInstance music;
+    /** Ticks since the player was last seen in a hall whose doors are open. */
+    private static int since = 1000;
 
     private ExpeditionClient() {}
 
@@ -67,12 +70,13 @@ public final class ExpeditionClient {
         return Profiles.current().is(Toggle.GRADUAL_DUNGEONS) ? Component.translatable("dungeon.repalamod.name", name, Component.translatable("dungeon.repalamod.size." + size)) : name;
     }
 
-    /** The music of the rooms, the one of the gate, or none. */
+    /** The music of the fights, the one of a quiet hall, or none. */
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft minecraft = Minecraft.getInstance();
-        SoundEvent wanted = minecraft.level == null ? null : state.total() > 0 ? ModSounds.DUNGEON_ROOM_MUSIC.get() : minecraft.screen instanceof ExpeditionLobbyScreen ? ModSounds.DUNGEON_HUB_MUSIC.get() : null;
+        since++;
+        SoundEvent wanted = minecraft.level == null ? null : state.total() > 0 ? ModSounds.DUNGEON_ROOM_MUSIC.get() : since < 40 || minecraft.screen instanceof ExpeditionLobbyScreen ? ModSounds.DUNGEON_HUB_MUSIC.get() : null;
         if (music != null && (wanted == null || !music.getLocation().equals(wanted.getLocation()))) {
             minecraft.getSoundManager().stop(music);
             music = null;
@@ -145,6 +149,10 @@ public final class ExpeditionClient {
         @SubscribeEvent
         public static void onSetup(FMLClientSetupEvent event) {
             ExpeditionNetwork.onState = message -> state = message;
+            ExpeditionNetwork.onHall = hall -> {
+                Player player = Minecraft.getInstance().player;
+                if (player != null && hall.inside().contains(player.position())) since = 0;
+            };
             ExpeditionNetwork.onLobby = ExpeditionLobbyScreen::receive;
             ExpeditionNetwork.onOffer = message -> Minecraft.getInstance().setScreen(new ExpeditionCardsScreen(message));
             ExpeditionNetwork.onResult = message -> Minecraft.getInstance().setScreen(new ExpeditionResultScreen(message));

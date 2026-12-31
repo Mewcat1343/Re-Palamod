@@ -3,10 +3,11 @@ package net.mew.repalamod.content.expedition;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.dungeon.JarBlock;
+import net.mew.repalamod.content.milestone.Milestones;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -22,21 +23,26 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityTeleportEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.event.entity.player.FillBucketEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -46,7 +52,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The expeditions under way, the rules of their dimension and what each player keeps of them. */
+/** The dungeons under way, their rules and what each player keeps of them. */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public final class Expeditions {
     private static final String DATA = "repalamod_expedition", HOME = "Home", GIFTS = "Gifts", BEST = "Ranks";
@@ -62,34 +68,31 @@ public final class Expeditions {
         return null;
     }
 
-    /** Builds the first room and sends the team there. */
-    public static ExpeditionRun start(List<ServerPlayer> team, BossKind dungeon, int difficulty) {
-        ServerLevel level = ExpeditionWorld.of(team.get(0).server);
-        int slot = 0;
-        while (taken(slot)) slot++;
-        ExpeditionRun run = new ExpeditionRun(level, slot, dungeon, difficulty, team, RandomSource.create().nextLong());
+    /** The dungeon under way around a place. */
+    @Nullable
+    static ExpeditionRun at(LevelAccessor level, BlockPos pos) {
+        for (ExpeditionRun run : RUNS) if (!run.isOver() && run.level == level && run.hall.holds(pos)) return run;
+        return null;
+    }
+
+    /** The doors will close on the team. */
+    public static ExpeditionRun start(List<ServerPlayer> team, ServerLevel level, Hall hall, int difficulty) {
+        for (Monster wild : level.getEntitiesOfClass(Monster.class, hall.inside(), foe -> !foe.isPersistenceRequired())) wild.discard();
+        for (ServerPlayer player : team) if (of(player) != null) of(player).forget(player);
+        ExpeditionRun run = new ExpeditionRun(level, hall, difficulty, team, RandomSource.create().nextLong());
         RUNS.add(run);
         for (ServerPlayer player : team) {
             player.closeContainer();
-            CompoundTag data = data(player), home = new CompoundTag();
-            // from one expedition straight to another, the way home stays the same
-            if (!ExpeditionWorld.is(player.level())) {
-                home.putString("Dimension", player.level().dimension().location().toString());
-                home.putDouble("X", player.getX());
-                home.putDouble("Y", player.getY());
-                home.putDouble("Z", player.getZ());
-                home.putFloat("Turn", player.getYRot());
-                data.put(HOME, home);
-                save(player, data);
-            }
-            var place = run.room().entrance();
-            player.teleportTo(level, place.x, place.y, place.z, -90.0F, 0.0F);
+            Milestones.reach(player, "expedition_gate");
         }
         return run;
     }
 
-    private static boolean taken(int slot) {
-        return RUNS.stream().anyMatch(run -> run.slot == slot);
+    /** Doors open, chests in chains, nobody left of the last fight. */
+    static void release(ServerLevel level, Hall hall) {
+        hall.openAll(level);
+        hall.lock(level, true);
+        for (Entity left : level.getEntities((Entity) null, hall.inside().inflate(3), entity -> entity.getTags().contains(ExpeditionRun.FOE))) left.discard();
     }
 
     // --- What a player keeps -----------------------------------------------------------------------------------------
@@ -136,39 +139,14 @@ public final class Expeditions {
         save(player, data);
     }
 
-    /** The prizes wait for the way home: nothing falls in the empty dimension. */
-    static void keep(ServerPlayer player, ItemStack prize) {
-        CompoundTag data = data(player);
-        ListTag gifts = data.getList(GIFTS, Tag.TAG_COMPOUND);
-        gifts.add(prize.save(new CompoundTag()));
-        data.put(GIFTS, gifts);
-        save(player, data);
-    }
-
-    /** How many prizes wait for the way home. */
-    static int kept(Player player) {
-        return data(player).getList(GIFTS, Tag.TAG_COMPOUND).size();
-    }
-
-    static void sendHome(ServerPlayer player) {
-        CompoundTag home = data(player).getCompound(HOME);
-        ServerLevel level = home.contains("Dimension") ? player.server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(home.getString("Dimension")))) : null;
-        if (level != null && !ExpeditionWorld.is(level)) {
-            player.teleportTo(level, home.getDouble("X"), home.getDouble("Y"), home.getDouble("Z"), home.getFloat("Turn"), 0.0F);
-        } else {
-            ServerLevel overworld = player.server.overworld();
-            var spawn = overworld.getSharedSpawnPos();
-            player.teleportTo(overworld, spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D, 0.0F, 0.0F);
-        }
-        left(player);
-    }
-
-    /** Out of the dimension, by the end of the expedition or by any other way. */
-    private static void left(ServerPlayer player) {
-        ExpeditionRun run = of(player);
-        if (run != null) run.forget(player);
-        CompoundTag data = data(player);
+    /** Dungeons used to be a dimension of their own: whoever left the game in it gets back home, with the prizes that waited there. */
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        CompoundTag data = data(player), home = data.getCompound(HOME);
         if (!data.contains(HOME) && !data.contains(GIFTS)) return;
+        ServerLevel level = home.contains("Dimension") ? player.server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(home.getString("Dimension")))) : null;
+        if (level != null) player.teleportTo(level, home.getDouble("X"), home.getDouble("Y"), home.getDouble("Z"), home.getFloat("Turn"), 0.0F);
         for (Tag gift : data.getList(GIFTS, Tag.TAG_COMPOUND)) {
             ItemStack stack = ItemStack.of((CompoundTag) gift);
             if (!stack.isEmpty()) DungeonGear.give(player, stack);
@@ -187,9 +165,6 @@ public final class Expeditions {
         ExpeditionLobbies.tick(event.getServer());
         for (ExpeditionRun run : List.copyOf(RUNS)) run.tick();
         RUNS.removeIf(ExpeditionRun::isOver);
-        ServerLevel level = ExpeditionWorld.of(event.getServer());
-        if (level == null || event.getServer().getTickCount() % 20 != 0) return;
-        for (ServerPlayer player : List.copyOf(level.players())) if (!free(player) && of(player) == null) sendHome(player);
     }
 
     @SubscribeEvent
@@ -204,15 +179,10 @@ public final class Expeditions {
         if (run != null) run.forget((ServerPlayer) event.getEntity());
     }
 
-    @SubscribeEvent
-    public static void onDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getFrom() == ExpeditionWorld.KEY && event.getEntity() instanceof ServerPlayer player) left(player);
-    }
-
     /** Before every other mod: nobody dies, so nothing else has to hear of it. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDeath(LivingDeathEvent event) {
-        if (!ExpeditionWorld.is(event.getEntity().level())) return;
+        if (RUNS.isEmpty()) return;
         if (event.getEntity() instanceof ServerPlayer player) {
             ExpeditionRun run = of(player);
             if (run == null) return;
@@ -227,7 +197,7 @@ public final class Expeditions {
     /** The prizes are the cards: monsters made on demand would be a farm. */
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
-        if (ExpeditionWorld.is(event.getEntity().level()) && !(event.getEntity() instanceof Player)) event.setCanceled(true);
+        if (event.getEntity().getTags().contains(ExpeditionRun.FOE)) event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -240,7 +210,7 @@ public final class Expeditions {
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent event) {
         LivingEntity hurt = event.getEntity();
-        if (!ExpeditionWorld.is(hurt.level())) return;
+        if (RUNS.isEmpty()) return;
         DamageSource source = event.getSource();
         if (hurt instanceof ServerPlayer player) {
             ExpeditionRun run = of(player);
@@ -264,7 +234,7 @@ public final class Expeditions {
         }
         if (!(source.getEntity() instanceof ServerPlayer player)) return;
         ExpeditionRun run = of(player);
-        if (run == null) return;
+        if (run == null || !run.isFoe(hurt)) return;
         float amount = event.getAmount() * (1.0F + 0.2F * run.boost(player, Boost.STRENGTH));
         if (player.getRandom().nextFloat() < 0.2F * run.boost(player, Boost.CRITICAL)) {
             amount *= 2.0F;
@@ -277,47 +247,52 @@ public final class Expeditions {
         if (frost > 0) hurt.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, frost));
     }
 
-    // --- The rooms stay as they are ----------------------------------------------------------------------------------
+    // --- The hall stays as it is ----------------------------------------------------------------------------------
 
-    private static boolean free(Player player) {
+    static boolean free(Player player) {
         return player.isCreative() || player.isSpectator();
     }
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
-        if (!ExpeditionWorld.is(event.getPlayer().level()) || free(event.getPlayer())) return;
+        ExpeditionRun run = free(event.getPlayer()) ? null : at(event.getLevel(), event.getPos());
+        if (run == null) return;
         event.setCanceled(true);
-        ExpeditionRun run = of(event.getPlayer());
-        if (run != null && event.getState().getBlock() instanceof JarBlock && event.getPlayer() instanceof ServerPlayer player) run.jar(player, event.getPos());
+        if (event.getState().getBlock() instanceof JarBlock && event.getPlayer() instanceof ServerPlayer player) run.jar(player, event.getPos());
     }
 
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
-        if (event.getLevel() instanceof Level level && ExpeditionWorld.is(level) && !(event.getEntity() instanceof Player player && free(player))) event.setCanceled(true);
+        if (at(event.getLevel(), event.getPos()) != null && !(event.getEntity() instanceof Player player && free(player))) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onBucket(FillBucketEvent event) {
-        if (ExpeditionWorld.is(event.getLevel()) && !free(event.getEntity())) event.setCanceled(true);
+        if (event.getTarget() instanceof BlockHitResult hit && at(event.getLevel(), hit.getBlockPos()) != null && !free(event.getEntity())) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onExplosion(ExplosionEvent.Detonate event) {
-        if (ExpeditionWorld.is(event.getLevel())) event.getAffectedBlocks().clear();
+        if (!RUNS.isEmpty()) event.getAffectedBlocks().removeIf(pos -> at(event.getLevel(), pos) != null);
+    }
+
+    /** Only its own monsters fight in a dungeon. */
+    @SubscribeEvent
+    public static void onSpawn(MobSpawnEvent.PositionCheck event) {
+        if (!RUNS.isEmpty() && event.getSpawnType() == MobSpawnType.NATURAL && at(event.getLevel().getLevel(), event.getEntity().blockPosition()) != null) event.setResult(Event.Result.DENY);
     }
 
     /** Pearls and fruits do not lead behind a closed door. */
     @SubscribeEvent
     public static void onTeleport(EntityTeleportEvent event) {
         if (event instanceof EntityTeleportEvent.TeleportCommand || event instanceof EntityTeleportEvent.SpreadPlayersCommand) return;
-        if (!ExpeditionWorld.is(event.getEntity().level())) return;
-        for (ExpeditionRun run : RUNS) if (run.room().inside().contains(event.getTarget())) return;
-        event.setCanceled(true);
+        ExpeditionRun from = of(event.getEntity()), to = at(event.getEntity().level(), BlockPos.containing(event.getTarget()));
+        if (from == null || from.phase() == ExpeditionRun.Phase.END ? to != null && to != from : !from.hall.inside().contains(event.getTarget())) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onUse(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer player) || !ExpeditionWorld.is(event.getLevel())) return;
+        if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer player) || RUNS.isEmpty()) return;
         ExpeditionRun run = of(player);
         if (run == null || !run.click(player, event.getPos())) return;
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -326,7 +301,7 @@ public final class Expeditions {
 
     @SubscribeEvent
     public static void onTalk(PlayerInteractEvent.EntityInteract event) {
-        if (!ExpeditionWorld.is(event.getLevel())) return;
+        if (RUNS.isEmpty()) return;
         ExpeditionRun run = event.getHand() == InteractionHand.MAIN_HAND ? of(event.getEntity()) : null;
         if (run != null && event.getEntity() instanceof ServerPlayer player) run.talk(player, event.getTarget());
         if (event.getTarget() instanceof DungeonMerchantEntity) {

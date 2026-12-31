@@ -129,7 +129,7 @@ public final class ModTabs {
             ModItems.HUNTER_XP_BOTTLE, ModItems.ALCHEMIST_XP_BOTTLE,
             // Dungeons, land and events
             ModItems.NIMBRIA_KEY, ModItems.TALIKUS_KEY, ModItems.VITALYS_KEY, ModItems.MANELIOS_KEY, ModItems.VORAGOS_KEY, ModItems.COMMON_RUNE_FRAGMENT,
-            ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModBlocks.EXPEDITION_GATE,
+            ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModBlocks.EXPEDITION_GATE, ModBlocks.DUNGEON_CHEST, ModBlocks.DUNGEON_BARS,
             ModBlocks.VAULT, ModItems.AMETHYST_KEY, ModItems.TITANE_KEY, ModItems.PALADIUM_KEY, ModItems.ENDIUM_KEY, ModItems.PARCHMENT, ModBlocks.MINING_GATE,
             ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK,
             ModBlocks.ENDIUM_PORTAL_ANGLE, ModBlocks.ENDIUM_PORTAL_HEART, ModItems.PORTAL_KEY, ModBlocks.OUTPOST_TOTEM, ModBlocks.HOME_FINDER,

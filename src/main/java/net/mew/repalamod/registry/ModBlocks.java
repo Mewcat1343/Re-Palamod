@@ -40,6 +40,8 @@ import net.mew.repalamod.content.block.TrapObsidianBlock;
 import net.mew.repalamod.content.chest.MetalChestBlock;
 import net.mew.repalamod.content.chest.MetalChestItem;
 import net.mew.repalamod.content.dungeon.VaultBlock;
+import net.mew.repalamod.content.expedition.DungeonBarsBlock;
+import net.mew.repalamod.content.expedition.DungeonChestBlock;
 import net.mew.repalamod.content.explosive.ModTntBlock;
 import net.mew.repalamod.content.furnace.PalafurnaceBlock;
 import net.mew.repalamod.content.grinder.GrinderBlock;
@@ -71,7 +73,6 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.registries.DeferredRegister;
@@ -83,7 +84,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
-import java.util.stream.Stream;
 
 /** Every block, with the item that places it. Models, drops, tags and recipes are generated: see the datagen package. */
 public final class ModBlocks {
@@ -269,7 +269,10 @@ public final class ModBlocks {
     public static final RegistryObject<Block> SAFE = safe("safe", UNCOMMON, 27);
     public static final RegistryObject<Block> MEGASAFE = safe("megasafe", RARE, 54);
     public static final RegistryObject<Block> ULTRASAFE = safe("ultrasafe", EPIC, 84);
-    public static final RegistryObject<Block> EXPEDITION_GATE = register("expedition_gate", RARE, () -> new ExpeditionGateBlock(solid(SoundType.LODESTONE, 5, 1200).lightLevel(state -> 9)));
+    public static final RegistryObject<Block> EXPEDITION_GATE = shown("expedition_gate", RARE, () -> new ExpeditionGateBlock(solid(SoundType.LODESTONE, 5, 1200).noOcclusion().lightLevel(state -> 9)), "dungeon_hub", "dungeon_hub_nimbria", 0.8F);
+    /** The chests and the doors of the dungeons: only found there. */
+    public static final RegistryObject<Block> DUNGEON_CHEST = shown("dungeon_chest", RARE, () -> new DungeonChestBlock(solid(SoundType.WOOD, -1, 3600000).noOcclusion()), "dungeon_chest", "dungeon_chest_nimbria", 0.75F);
+    public static final RegistryObject<Block> DUNGEON_BARS = register("dungeon_bars", COMMON, () -> new DungeonBarsBlock(solid(SoundType.CHAIN, 5, 1200).noOcclusion()));
     public static final RegistryObject<Block> AMETHYST_PORTAL_BLOCK = block("amethyst_portal_block", COMMON, SoundType.METAL, 5, 1200);
     public static final RegistryObject<Block> TITANE_PORTAL_BLOCK = block("titane_portal_block", COMMON, SoundType.METAL, 5, 1200);
     public static final RegistryObject<Block> PALADIUM_PORTAL_BLOCK = block("paladium_portal_block", UNCOMMON, SoundType.METAL, 5, 1200);

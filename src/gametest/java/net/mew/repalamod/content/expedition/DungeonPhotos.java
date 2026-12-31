@@ -77,6 +77,15 @@ public final class DungeonPhotos {
         player.onUpdateAbilities();
     }
 
+    /** In front of a chest that opens. */
+    public static void win(ServerPlayer player, ExpeditionRun run) {
+        for (int i = 0; i < 50; i++) run.tick();
+        run.end(true);
+        BlockPos chest = run.hall.chests().keySet().iterator().next();
+        player.teleportTo(player.serverLevel(), chest.getX() - 2.5, chest.getY(), chest.getZ() + 1.8, -115, 18);
+        later(25, () -> player.serverLevel().blockEvent(chest, player.serverLevel().getBlockState(chest).getBlock(), 1, 1));
+    }
+
     /** Once the client knows those it is about. */
     private static void later(int ticks, Runnable task) {
         int[] left = {ticks};

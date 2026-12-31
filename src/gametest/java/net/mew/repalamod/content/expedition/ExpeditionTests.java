@@ -8,7 +8,6 @@ import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.Click;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.LobbyClick;
-import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -23,7 +22,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -39,25 +37,30 @@ public class ExpeditionTests {
     @GameTest(template = "empty", timeoutTicks = 1200)
     public static void wholeExpedition(GameTestHelper helper) {
         ServerPlayer player = join(helper);
-        Vec3 home = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(4, 2, 4)));
-        player.teleportTo(home.x, home.y, home.z);
         player.getInventory().add(new ItemStack(ModItems.DUNGEON_LEATHER_BACKPACK.get()));
-        ExpeditionRun run = Expeditions.start(List.of(player), BossKind.MANELIOS, 2);
-        check(ExpeditionWorld.is(player.level()) && Expeditions.of(player) == run, "not sent");
-        check(run.room().floor().distToCenterSqr(player.position()) < 200, "far from the room: " + player.position());
-        check(level(player).getBlockState(run.room().floor().offset(12, 2, 0)).is(Blocks.IRON_BARS), "the door is open");
+        ExpeditionRun run = start(helper, player, BossKind.MANELIOS, 2);
+        check(Expeditions.of(player) == run && !run.hall.isShut(player.level()), "shut from the start");
+        for (int i = 0; i < 50; i++) run.tick();
+        check(run.hall.isShut(player.level()) && run.hall.inside().contains(player.position()), "the doors are open, or the player is out: " + player.position());
+        run.hall.chests().keySet().forEach(chest -> run.click(player, chest));
+        check(player.getInventory().items.stream().noneMatch(stack -> stack.is(ModItems.PALADIUM_INGOT.get())), "a chest opens before the end");
         helper.onEachTick(() -> {
             if (run.isOver()) return;
             for (int i = 0; i < 6 && run.phase() != ExpeditionRun.Phase.END; i++) {
                 run.tick();
                 act(run, player);
             }
-            if (run.phase() == ExpeditionRun.Phase.END) for (int i = 0; i < 100 && !run.isOver(); i++) run.tick();
+            if (run.phase() == ExpeditionRun.Phase.END) {
+                check(!run.hall.isShut(player.level()), "still shut in");
+                run.hall.chests().keySet().forEach(chest -> run.click(player, chest));
+                run.tick();
+            }
         });
         helper.succeedWhen(() -> {
             check(run.isOver(), "at " + run.rooms() + " " + run.phase());
-            check(run.total == 6 && run.rooms().size() == 6 && run.rooms().get(0) == RoomKind.CLASSIC && run.rooms().get(5) == RoomKind.BOSS, "rooms " + run.rooms());
-            check(player.level() == helper.getLevel() && player.position().distanceTo(home) < 1, "not at home: " + player.position());
+            check(run.total == 4 && run.rooms().size() == 4 && run.rooms().get(0) == RoomKind.CLASSIC && run.rooms().get(3) == RoomKind.BOSS, "rooms " + run.rooms());
+            check(run.looted() == 2, run.looted() + " chests opened");
+            check(level(player).getBlockState(run.hall.chests().keySet().iterator().next()).getValue(DungeonChestBlock.LOCKED), "the chests stay open");
             check(Expeditions.best(player, BossKind.MANELIOS, 2) >= 0 && Expeditions.best(player, BossKind.NIMBRIA, 2) < 0, "not recorded");
             check(BackpackContainer.read(player.getInventory().items.stream().filter(stack -> stack.is(ModItems.DUNGEON_LEATHER_BACKPACK.get())).findFirst().orElseThrow()).stream().anyMatch(stack -> !stack.isEmpty()), "no prize in the bag");
             check(player.getAdvancements().getOrStartProgress(player.server.getAdvancements().getAdvancement(RepalamodMod.id("expedition"))).isDone(), "no advancement");
@@ -72,21 +75,16 @@ public class ExpeditionTests {
     /** What a perfect player would do. */
     private static void act(ExpeditionRun run, ServerPlayer player) {
         switch (run.phase()) {
-            case ENTER -> {
-                Vec3 middle = run.room().middle();
-                if (run.rooms().size() > 1) player.teleportTo(middle.x - 6, middle.y, middle.z);
-            }
+            case ENTER, END -> {}
             case PLAY -> {
                 if (run.puzzle() != null) solve(run, player);
-                else if (run.room().kind() == RoomKind.BOOST) run.pick(player, ExpeditionNetwork.OfferKind.BOOSTS, 1);
-                else for (Mob mob : level(player).getEntitiesOfClass(Mob.class, run.room().inside())) if (run.isFoe(mob)) mob.setHealth(0);
+                else if (run.kind() == RoomKind.BOOST) run.pick(player, ExpeditionNetwork.OfferKind.BOOSTS, 1);
+                else for (Mob mob : level(player).getEntitiesOfClass(Mob.class, run.hall.inside())) if (run.isFoe(mob)) mob.setHealth(0);
             }
             case CHOICE -> {
-                if (run.chestPlace() != null) run.click(player, run.chestPlace());
                 run.pick(player, ExpeditionNetwork.OfferKind.SHOP, 0);
                 run.pick(player, ExpeditionNetwork.OfferKind.ROOMS, run.choices().size() - 1);
             }
-            case END -> {}
         }
     }
 
@@ -144,7 +142,7 @@ public class ExpeditionTests {
     public static void fallingCostsALife(GameTestHelper helper) {
         ServerPlayer player = join(helper);
         player.getInventory().add(new ItemStack(Items.DIAMOND, 7));
-        ExpeditionRun run = Expeditions.start(List.of(player), BossKind.NIMBRIA, 1);
+        ExpeditionRun run = start(helper, player, BossKind.NIMBRIA, 1);
         int lives = run.lives();
         for (int i = 0; i <= lives; i++) {
             check(run.phase() != ExpeditionRun.Phase.END, "over too soon");
@@ -154,7 +152,7 @@ public class ExpeditionTests {
         }
         check(run.phase() == ExpeditionRun.Phase.END, "goes on without lives");
         for (int i = 0; i < 400 && !run.isOver(); i++) run.tick();
-        check(run.isOver() && player.level() == helper.getLevel(), "not sent home");
+        check(run.isOver() && !run.hall.inside().contains(player.position()) && !run.hall.isShut(player.level()), "not put out");
         check(player.getInventory().countItem(Items.DIAMOND) == 7 && Expeditions.best(player, BossKind.NIMBRIA, 1) < 0, "items lost or victory kept");
         player.server.getPlayerList().remove(player);
         helper.succeed();
@@ -163,8 +161,8 @@ public class ExpeditionTests {
     /** The gate gathers a team, the key of the leader pays for all, votes are counted, and a player who leaves does not stop the others. */
     @GameTest(template = "empty", timeoutTicks = 400)
     public static void aTeamGoesTogether(GameTestHelper helper) {
-        BlockPos gate = helper.absolutePos(new BlockPos(4, 2, 4));
-        helper.getLevel().setBlockAndUpdate(gate, ModBlocks.EXPEDITION_GATE.get().defaultBlockState());
+        Hall hall = hall(helper, BossKind.TALIKUS, 1);
+        BlockPos gate = hall.hub();
         ServerPlayer leader = join(helper, false), second = join(helper, false), third = join(helper, false), late = join(helper, false);
         for (ServerPlayer player : List.of(leader, second, third, late)) player.teleportTo(gate.getX() + 1.5, gate.getY(), gate.getZ() + 0.5);
         for (ServerPlayer player : List.of(leader, second, third)) ExpeditionLobbies.join(player, gate);
@@ -172,10 +170,8 @@ public class ExpeditionTests {
         check(Expeditions.of(second) == null, "a member starts without the leader");
         ExpeditionLobbies.click(leader, new LobbyClick(gate, Click.START, 0));
         check(Expeditions.of(leader) == null, "started without a key");
-        ExpeditionLobbies.click(leader, new LobbyClick(gate, Click.DIFFICULTY, 4));
         ExpeditionLobbies.click(leader, new LobbyClick(gate, Click.CLOSED, 0));
         ExpeditionLobbies.join(late, gate);
-        ExpeditionLobbies.click(leader, new LobbyClick(gate, Click.DUNGEON, BossKind.GUARDIANS.indexOf(BossKind.TALIKUS)));
         third.getInventory().add(new ItemStack(ModItems.TALIKUS_KEY.get()));
         ExpeditionLobbies.click(leader, new LobbyClick(gate, Click.START, 0));
         check(Expeditions.of(leader) == null, "started with the key of a member");
@@ -183,12 +179,11 @@ public class ExpeditionTests {
         ExpeditionLobbies.click(leader, new LobbyClick(gate, Click.START, 0));
         ExpeditionRun run = Expeditions.of(leader);
         check(run != null && run.has(second.getUUID()) && run.has(third.getUUID()) && !run.has(late.getUUID()), "wrong team");
-        check(run.difficulty == 1 && run.total == 4 && run.dungeon == BossKind.TALIKUS && leader.getInventory().isEmpty() && !third.getInventory().isEmpty(), "difficulty " + run.difficulty + " or key kept");
-        second.drop(new ItemStack(Items.EMERALD, 3), false, true);
+        check(run.difficulty == 1 && run.total == 3 && run.dungeon == BossKind.TALIKUS && leader.getInventory().isEmpty() && !third.getInventory().isEmpty(), "difficulty " + run.difficulty + " or key kept");
 
         while (run.phase() != ExpeditionRun.Phase.CHOICE) {
             run.tick();
-            if (run.phase() == ExpeditionRun.Phase.PLAY) for (Mob mob : level(leader).getEntitiesOfClass(Mob.class, run.room().inside())) if (run.isFoe(mob)) mob.setHealth(0);
+            if (run.phase() == ExpeditionRun.Phase.PLAY) for (Mob mob : level(leader).getEntitiesOfClass(Mob.class, run.hall.inside())) if (run.isFoe(mob)) mob.setHealth(0);
         }
         // one to three rooms are drawn; the only one opens by itself
         boolean vote = run.choices().size() > 1;
@@ -211,8 +206,7 @@ public class ExpeditionTests {
             leader.kill();
         }
         for (int i = 0; i < 400 && !run.isOver(); i++) run.tick();
-        check(run.isOver() && leader.level() == helper.getLevel() && second.level() == helper.getLevel(), "not all at home");
-        check(second.getInventory().countItem(Items.EMERALD) == 3, "the thrown emeralds are lost");
+        check(run.isOver() && Expeditions.of(second) == null && Expeditions.at(leader.level(), gate) == null, "the hall is not free");
         for (ServerPlayer player : List.of(leader, second, late)) player.server.getPlayerList().remove(player);
         helper.succeed();
     }
@@ -220,7 +214,7 @@ public class ExpeditionTests {
     @GameTest(template = "empty")
     public static void boostsChangeTheBlows(GameTestHelper helper) {
         ServerPlayer player = join(helper);
-        ExpeditionRun run = Expeditions.start(List.of(player), BossKind.NIMBRIA, 1);
+        ExpeditionRun run = start(helper, player, BossKind.NIMBRIA, 1);
         float before = player.getMaxHealth();
         run.give(player, Boost.VITALITY);
         run.give(player, Boost.VITALITY);
@@ -228,14 +222,15 @@ public class ExpeditionTests {
         run.give(player, Boost.EXECUTION);
         run.give(player, Boost.STRENGTH);
         LivingEntity zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(player.serverLevel());
-        zombie.moveTo(run.room().middle());
+        zombie.moveTo(run.hall.stage());
+        run.enlist(zombie);
         zombie.hurt(player.damageSources().playerAttack(player), 5);
         check(zombie.getHealth() < 15.5F && zombie.getHealth() > 13, "strength: " + zombie.getHealth());
         zombie.setHealth(8);
         zombie.invulnerableTime = 0;
         zombie.hurt(player.damageSources().playerAttack(player), 5);
         check(zombie.isDeadOrDying(), "not executed: " + zombie.getHealth());
-        Expeditions.sendHome(player);
+        run.forget(player);
         check(player.getMaxHealth() == before && run.isOver(), "the power stays at home");
         player.server.getPlayerList().remove(player);
         helper.succeed();
@@ -265,36 +260,36 @@ public class ExpeditionTests {
     }
 
     private static void gearAndBag(GameTestHelper helper, ServerPlayer player) {
-        ExpeditionRun run = Expeditions.start(List.of(player), BossKind.VITALYS, 1);
+        ExpeditionRun run = start(helper, player, BossKind.VITALYS, 1);
         while (run.phase() != ExpeditionRun.Phase.PLAY) run.tick();
         // the foes can be found once the chunks of the room are awake
         helper.runAfterDelay(20, () -> gearAndBag(helper, player, run));
     }
 
     private static void gearAndBag(GameTestHelper helper, ServerPlayer player, ExpeditionRun run) {
-        Mob foe = level(player).getEntitiesOfClass(Mob.class, run.room().inside(), run::isFoe).get(0);
+        Mob foe = level(player).getEntitiesOfClass(Mob.class, run.hall.inside(), run::isFoe).get(0);
         int lives = run.lives();
         blow(player, foe);
         check(run.lives() == lives - 1, "a player without protection stands");
         player.getInventory().add(new ItemStack(ModItems.INVOKER_STONE.get()));
         blow(player, foe);
         check(run.lives() == lives - 1 && player.getHealth() < player.getMaxHealth(), "the stone does not protect");
-        while (run.phase() != ExpeditionRun.Phase.CHOICE) {
-            run.tick();
-            for (Mob mob : level(player).getEntitiesOfClass(Mob.class, run.room().inside())) if (run.isFoe(mob)) mob.setHealth(0);
-        }
-        BlockPos chest = run.chestPlace();
-        check(chest != null && level(player).getBlockState(chest).is(ModBlocks.AMETHYST_CHEST.get()), "no chest");
+        BlockPos chest = run.hall.chests().keySet().iterator().next();
+        run.end(true);
         run.click(player, chest);
-        check(Expeditions.kept(player) == 0, "loot without a bag");
+        check(run.looted() == 0, "loot without a bag");
         player.getInventory().add(new ItemStack(ModItems.DUNGEON_LEATHER_BACKPACK.get()));
         run.click(player, chest);
-        int prizes = Expeditions.kept(player);
+        int prizes = prizes(player);
         run.click(player, chest);
-        check(prizes >= 1 && Expeditions.kept(player) == prizes, prizes + " prizes, then " + Expeditions.kept(player));
-        Expeditions.sendHome(player);
+        check(prizes >= 1 && prizes(player) == prizes, prizes + " prizes, then " + prizes(player));
+        run.forget(player);
         player.server.getPlayerList().remove(player);
         helper.succeed();
+    }
+
+    private static int prizes(ServerPlayer player) {
+        return BackpackContainer.read(player.getInventory().items.stream().filter(stack -> stack.is(ModItems.DUNGEON_LEATHER_BACKPACK.get())).findFirst().orElseThrow()).stream().mapToInt(ItemStack::getCount).sum();
     }
 
     private static void blow(ServerPlayer player, Mob foe) {
@@ -316,16 +311,16 @@ public class ExpeditionTests {
                 }
             }
         }
-        ExpeditionRun run = Expeditions.start(List.of(player), BossKind.MANELIOS, 1);
+        ExpeditionRun run = start(helper, player, BossKind.MANELIOS, 1);
         while (run.phase() != ExpeditionRun.Phase.PLAY) run.tick();
         helper.runAfterDelay(20, () -> split(helper, player, run));
     }
 
     private static void split(GameTestHelper helper, ServerPlayer player, ExpeditionRun run) {
         for (int i = 0; i < 40; i++) {
-            Mob fighter = level(player).getEntitiesOfClass(Mob.class, run.room().inside(), run::isFoe).stream().filter(mob -> mob instanceof net.minecraft.world.entity.monster.Drowned drowned && !drowned.isBaby() && mob.isAlive()).findFirst().orElse(null);
+            Mob fighter = level(player).getEntitiesOfClass(Mob.class, run.hall.inside(), run::isFoe).stream().filter(mob -> mob instanceof net.minecraft.world.entity.monster.Drowned drowned && !drowned.isBaby() && mob.isAlive()).findFirst().orElse(null);
             if (fighter == null) {
-                for (Mob mob : level(player).getEntitiesOfClass(Mob.class, run.room().inside())) if (run.isFoe(mob)) mob.discard();
+                for (Mob mob : level(player).getEntitiesOfClass(Mob.class, run.hall.inside())) if (run.isFoe(mob)) mob.discard();
                 for (int j = 0; j < 30; j++) run.tick();
                 if (run.phase() == ExpeditionRun.Phase.PLAY) continue;
                 break;
@@ -333,13 +328,31 @@ public class ExpeditionTests {
             int before = run.countMobs();
             fighter.hurt(player.damageSources().playerAttack(player), 10000);
             check(run.countMobs() == before + 1, "it did not split: " + before + ", " + run.countMobs());
-            for (Mob small : level(player).getEntitiesOfClass(Mob.class, run.room().inside(), mob -> run.isFoe(mob) && mob.isBaby() && mob.isAlive())) small.hurt(player.damageSources().playerAttack(player), 10000);
+            for (Mob small : level(player).getEntitiesOfClass(Mob.class, run.hall.inside(), mob -> run.isFoe(mob) && mob.isBaby() && mob.isAlive())) small.hurt(player.damageSources().playerAttack(player), 10000);
             check(run.countMobs() == before - 1, "they split again");
             break;
         }
-        Expeditions.sendHome(player);
+        run.forget(player);
         player.server.getPlayerList().remove(player);
         helper.succeed();
+    }
+
+    /** Each test has its own hall, high above the others. */
+    private static Hall hall(GameTestHelper helper, BossKind kind, int size) {
+        Hall hall = new Hall(new BlockPos(3000 + 64 * halls++, 100, 3000), kind, size);
+        ServerLevel level = helper.getLevel();
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) level.setChunkForced((hall.floor().getX() >> 4) + x, (hall.floor().getZ() >> 4) + z, true);
+        hall.build(level);
+        return hall;
+    }
+
+    private static int halls;
+
+    private static ExpeditionRun start(GameTestHelper helper, ServerPlayer player, BossKind kind, int size) {
+        Hall hall = hall(helper, kind, size);
+        Vec3 in = hall.entrance();
+        player.teleportTo(helper.getLevel(), in.x, in.y, in.z, 0, 0);
+        return Expeditions.start(List.of(player), helper.getLevel(), hall, size);
     }
 
     /** A player the server really knows: the one of the test helper has no channel. */

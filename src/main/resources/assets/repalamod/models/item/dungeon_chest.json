@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/chest",
+  "textures": {
+    "particle": "repalamod:block/decor/nimbria_large_gray_stone_bricks"
+  }
+}

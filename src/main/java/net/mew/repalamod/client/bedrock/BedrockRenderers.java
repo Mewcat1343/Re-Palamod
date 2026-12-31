@@ -43,6 +43,8 @@ public final class BedrockRenderers {
         event.registerEntityRenderer(ModEntities.BOSSES.get(BossKind.VITALYS).get(), context -> new Guardian(context, "boss_hunter"));
         event.registerEntityRenderer(ModEntities.BOSS_PROP.get(), Prop::new);
         event.registerBlockEntityRenderer(MachineRegistry.WITHER_RECEPTACLE.get(), ShownBlockRenderer::new);
+        event.registerBlockEntityRenderer(MachineRegistry.EXPEDITION_GATE.get(), ShownBlockRenderer::new);
+        event.registerBlockEntityRenderer(MachineRegistry.DUNGEON_CHEST.get(), ShownBlockRenderer::new);
         event.registerEntityRenderer(ModEntities.DUNGEON_MERCHANT.get(), Merchant::new);
     }
 

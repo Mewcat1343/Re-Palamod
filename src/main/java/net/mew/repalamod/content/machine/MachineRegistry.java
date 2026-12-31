@@ -8,6 +8,8 @@ import net.mew.repalamod.content.chest.MetalChestBlockEntity;
 import net.mew.repalamod.content.chest.MetalChestMenu;
 import net.mew.repalamod.content.safe.SafeBlockEntity;
 import net.mew.repalamod.content.anvil.MetalAnvilBlock;
+import net.mew.repalamod.content.expedition.DungeonChestBlock;
+import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
 import net.mew.repalamod.content.outpost.OutpostTotemEntity;
 import net.mew.repalamod.content.wither.WitherReceptacleBlock;
 import net.mew.repalamod.content.wood.ModSigns;
@@ -65,6 +67,10 @@ public final class MachineRegistry {
             () -> BlockEntityType.Builder.of(EventEntity::new, ModBlocks.EVENT_BLOCK.get()).build(null));
     public static final RegistryObject<BlockEntityType<CauldronEntity>> CAULDRON = BLOCK_ENTITIES.register("cauldron",
             () -> BlockEntityType.Builder.of(CauldronEntity::new, ModBlocks.CAULDRON_CORE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<ExpeditionGateBlock.Entity>> EXPEDITION_GATE = BLOCK_ENTITIES.register("expedition_gate",
+            () -> BlockEntityType.Builder.of(ExpeditionGateBlock.Entity::new, ModBlocks.EXPEDITION_GATE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<DungeonChestBlock.Entity>> DUNGEON_CHEST = BLOCK_ENTITIES.register("dungeon_chest",
+            () -> BlockEntityType.Builder.of(DungeonChestBlock.Entity::new, ModBlocks.DUNGEON_CHEST.get()).build(null));
     public static final RegistryObject<BlockEntityType<WitherReceptacleBlock.Entity>> WITHER_RECEPTACLE = BLOCK_ENTITIES.register("wither_receptacle",
             () -> BlockEntityType.Builder.of(WitherReceptacleBlock.Entity::new, ModBlocks.WITHER_RECEPTACLE.get()).build(null));
     public static final RegistryObject<BlockEntityType<OutpostTotemEntity>> OUTPOST_TOTEM = BLOCK_ENTITIES.register("outpost_totem",

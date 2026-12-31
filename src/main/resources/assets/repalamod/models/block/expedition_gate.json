@@ -1,8 +1,5 @@
 {
-  "parent": "minecraft:block/orientable",
   "textures": {
-    "front": "repalamod:block/expedition_gate_front",
-    "side": "repalamod:block/decor/nimbria_runes_dark_stone_tiles",
-    "top": "repalamod:block/decor/nimbria_dark_stone_tiles"
+    "particle": "repalamod:block/decor/nimbria_large_gray_stone_bricks"
   }
 }

@@ -111,7 +111,7 @@ public class ExpeditionLobbyScreen extends Screen implements InterfaceSize.Sized
         for (int i = 1; sized && i <= ExpeditionRun.DIFFICULTIES; i++) {
             if (!over(mouseX, mouseY, x + RIGHT + (i - 1) * STEP, y + SIZES, 42, 28)) continue;
             int best = lobby.rank(i);
-            Component tip = i > lobby.unlocked() ? Component.translatable("screen.repalamod.expedition.locked") : best >= 0 ? Component.translatable("screen.repalamod.expedition.best", Rank.values()[best].id().replace("_plus", "+").toUpperCase())
+            Component tip = best >= 0 ? Component.translatable("screen.repalamod.expedition.best", Rank.values()[best].id().replace("_plus", "+").toUpperCase())
                     : Component.translatable("screen.repalamod.expedition.new");
             g.renderTooltip(font, tip, mouseX, mouseY);
         }
@@ -152,9 +152,9 @@ public class ExpeditionLobbyScreen extends Screen implements InterfaceSize.Sized
     }
 
     private void dungeon(GuiGraphics g, int i, int x, int y, int mouseX, int mouseY) {
-        boolean chosen = i == lobby.dungeon(), open = chosen || (lobby.choice() & 1) != 0;
-        ExpeditionClient.sprite(g, chosen ? "level_selected" : "level", x, y, 38, 38);
-        ExpeditionCardsScreen.item(g, new ItemStack(ExpeditionLobbies.key(BossKind.GUARDIANS.get(i))), x + 19, y + 19, over(mouseX, mouseY, x, y, 38, 38) && open ? 1.6F : 1.4F);
+        boolean open = i == lobby.dungeon();
+        ExpeditionClient.sprite(g, open ? "level_selected" : "level", x, y, 38, 38);
+        ExpeditionCardsScreen.item(g, new ItemStack(ExpeditionLobbies.key(BossKind.GUARDIANS.get(i))), x + 19, y + 19, open ? 1.6F : 1.4F);
         if (open) return;
         g.pose().pushPose();
         g.pose().translate(0, 0, 200);
@@ -163,14 +163,13 @@ public class ExpeditionLobbyScreen extends Screen implements InterfaceSize.Sized
     }
 
     private void size(GuiGraphics g, int i, int x, int y, int mouseX, int mouseY) {
-        boolean open = i <= lobby.unlocked() && ((lobby.choice() & 2) != 0 || i == lobby.difficulty()), chosen = i == lobby.difficulty();
-        g.fill(x, y, x + 42, y + 28, chosen ? PaladiumGui.RED : PaladiumGui.PANEL);
-        PaladiumGui.outline(g, x, y, 42, 28, open && over(mouseX, mouseY, x, y, 42, 28) ? PaladiumGui.WHITE : chosen ? PaladiumGui.DARK_RED : PaladiumGui.EDGE);
+        boolean open = i == lobby.difficulty();
+        g.fill(x, y, x + 42, y + 28, open ? PaladiumGui.RED : PaladiumGui.PANEL);
+        PaladiumGui.outline(g, x, y, 42, 28, open ? PaladiumGui.DARK_RED : PaladiumGui.EDGE);
         Component name = Component.translatable("dungeon.repalamod.size." + i);
         PaladiumWidgets.fitted(g, name, x + 21 - Math.min(38, PaladiumGui.labelWidth(name)) / 2.0F, y + 5, 38, open ? PaladiumGui.WHITE : PaladiumGui.DIM);
         int best = lobby.rank(i);
-        if (!open) ExpeditionClient.sprite(g, "lock", x + 17, y + 14, 8, 10);
-        else if (best >= 0) ExpeditionClient.sprite(g, "rank_" + Rank.values()[best].id(), x + 15, y + 13, 12, 12);
+        if (best >= 0) ExpeditionClient.sprite(g, "rank_" + Rank.values()[best].id(), x + 15, y + 13, 12, 12);
         else PaladiumGui.centeredLabel(g, Component.literal("-"), x + 21, y + 18, PaladiumGui.MUTED);
     }
 
@@ -186,8 +185,6 @@ public class ExpeditionLobbyScreen extends Screen implements InterfaceSize.Sized
         if (!leader()) return super.mouseClicked(mouseX, mouseY, button);
         if (over(mouseX, mouseY, x + LEFT, y + 156, 120, 16)) send(Click.CLOSED, 0);
         else if (overStart(mouseX, mouseY)) send(Click.START, 0);
-        if ((lobby.choice() & 1) != 0) for (int i = 0; i < BossKind.GUARDIANS.size(); i++) if (over(mouseX, mouseY, x + RIGHT + i * STEP, y + 52, 38, 38)) send(Click.DUNGEON, i);
-        if ((lobby.choice() & 2) != 0) for (int i = 1; i <= Math.min(lobby.unlocked(), ExpeditionRun.DIFFICULTIES); i++) if (over(mouseX, mouseY, x + RIGHT + (i - 1) * STEP, y + SIZES, 42, 28)) send(Click.DIFFICULTY, i);
         for (int i = 1; i < lobby.members().size(); i++) if (over(mouseX, mouseY, x + LEFT + 103, y + 54 + i * ROW + 3, 14, 14)) send(Click.KICK, i);
         return true;
     }

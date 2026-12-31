@@ -1,12 +1,12 @@
 package net.mew.repalamod.gametest;
 
 import net.mew.repalamod.content.boss.BossKind;
-import net.mew.repalamod.content.dungeon.DungeonEntranceFeature;
+import net.mew.repalamod.content.dungeon.DungeonFeature;
+import net.mew.repalamod.content.expedition.Hall;
 import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
 import net.mew.repalamod.content.dungeon.TideTowerFeature;
 import net.mew.repalamod.content.dungeon.VaultBlock;
 import net.mew.repalamod.registry.ModBlocks;
-import net.mew.repalamod.registry.ModEntities;
 import net.mew.repalamod.registry.ModItems;
 import net.mew.repalamod.worldgen.StructureFeature;
 import net.minecraft.core.BlockPos;
@@ -112,29 +112,27 @@ public class DungeonTests {
         helper.succeed();
     }
 
-    /** Each entrance has its gate, that nobody breaks, its chests, and keeps its lava and water in place. */
+    /** Each hall has its pedestal, its chests in chains and its doors, open; nobody is stuck in it and it can be mended. */
     @GameTest(template = "empty", timeoutTicks = 400)
-    public static void entrancesLeadToTheirDungeon(GameTestHelper helper) {
+    public static void hallsAreWhole(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos test = helper.absolutePos(CENTER), floor = new BlockPos((test.getX() & ~15) + 8, 260, (test.getZ() & ~15) + 8);
         for (BossKind kind : BossKind.GUARDIANS) {
             for (int size = 1; size <= 4; size++) {
                 String name = kind + " " + size;
-                int radius = DungeonEntranceFeature.radius(size), chests = 0;
-                DungeonEntranceFeature.build(level, RandomSource.create(5), floor, kind, size);
-                BlockPos gate = floor.above(size);
-                BlockState state = level.getBlockState(gate);
-                check(state.getBlock() == ModBlocks.EXPEDITION_GATE.get() && state.getValue(ExpeditionGateBlock.SIZE) == size && state.getValue(ExpeditionGateBlock.DUNGEON) == BossKind.GUARDIANS.indexOf(kind) + 1, name + ": no gate");
-                check(state.getDestroyProgress(helper.makeMockSurvivalPlayer(), level, gate) == 0, name + ": the gate breaks");
-                check(level.isEmptyBlock(gate.south()) && level.isEmptyBlock(gate.south().above()), name + ": nobody can reach the gate");
-                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-radius, 0, -radius), floor.offset(radius, 1, radius))) {
-                    if (level.getBlockState(pos).is(Blocks.CHEST)) chests++;
-                    if (level.getFluidState(pos).isEmpty()) continue;
-                    check(!level.getBlockState(pos.below()).isAir(), name + ": leaks below");
-                    for (Direction side : Direction.Plane.HORIZONTAL) check(!level.getBlockState(pos.relative(side)).isAir(), name + ": leaks to the " + side);
-                }
-                check(chests == (size < 3 ? 2 : 4) && level.getServer().getLootData().getLootTable(DungeonEntranceFeature.chest(kind)) != LootTable.EMPTY, name + ": " + chests + " chests");
-                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-radius - 1, -9, -radius - 1), floor.offset(radius + 1, 18, radius + 1))) {
+                Hall hall = new Hall(floor, kind, size);
+                hall.build(level);
+                check(hall.reach() <= 23, name + ": larger than the land that is ready");
+                BlockState state = level.getBlockState(hall.hub());
+                check(state.getBlock() == ModBlocks.EXPEDITION_GATE.get() && state.getValue(ExpeditionGateBlock.SIZE) == size && state.getValue(ExpeditionGateBlock.DUNGEON) == BossKind.GUARDIANS.indexOf(kind) + 1, name + ": no pedestal");
+                check(state.getDestroyProgress(helper.makeMockSurvivalPlayer(), level, hall.hub()) == 0, name + ": the pedestal breaks");
+                check(hall.chests().size() == (size < 3 ? 2 : 3) && level.getServer().getLootData().getLootTable(DungeonFeature.chest(kind)) != LootTable.EMPTY, name + ": chests");
+                hall.chests().forEach((pos, look) -> {
+                    check(level.getBlockState(pos).is(ModBlocks.DUNGEON_CHEST.get()), name + ": no chest");
+                    check(level.isEmptyBlock(pos.relative(look)) && level.isEmptyBlock(pos.above()), name + ": a chest cannot be reached");
+                });
+                for (int z = 2; z <= hall.reach() - 1; z++) for (int y = 1; y <= 3; y++) check(level.isEmptyBlock(floor.offset(0, y, z)), name + ": the way in is blocked at " + z);
+                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-hall.reach(), -11, -hall.reach()), floor.offset(hall.reach(), 24, hall.reach()))) {
                     if (level.isEmptyBlock(pos)) continue;
                     if (level.getBlockState(pos).hasBlockEntity()) level.removeBlockEntity(pos);
                     level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);

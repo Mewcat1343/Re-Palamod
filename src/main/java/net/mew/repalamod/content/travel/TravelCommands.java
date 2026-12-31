@@ -6,7 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.expedition.ExpeditionWorld;
+import net.mew.repalamod.content.expedition.Expeditions;
 import net.mew.repalamod.content.mining.MiningWorld;
 import net.mew.repalamod.content.travel.Travel.Place;
 import net.mew.repalamod.profile.Profiles;
@@ -108,8 +108,8 @@ public final class TravelCommands {
     }
 
     static boolean setHome(ServerPlayer player, String name) {
-        // the mining world may be made anew, the rooms of an expedition vanish
-        if (ExpeditionWorld.is(player.level()) || MiningWorld.is(player.level())) {
+        // the mining world may be made anew, the doors of a dungeon close
+        if (Expeditions.of(player) != null || MiningWorld.is(player.level())) {
             Travel.say(player, false, "travel.repalamod.not_here");
             return false;
         }
@@ -206,7 +206,7 @@ public final class TravelCommands {
 
     @Nullable
     private static Place beside(ServerPlayer host) {
-        if (host.hasDisconnected() || !host.isAlive() || Combat.fights(host) || ExpeditionWorld.is(host.level())) return null;
+        if (host.hasDisconnected() || !host.isAlive() || Combat.fights(host) || Expeditions.of(host) != null) return null;
         return new Place(host.serverLevel(), host.position(), host.getYRot());
     }
 

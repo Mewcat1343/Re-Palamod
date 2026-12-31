@@ -14,16 +14,7 @@
   },
   "criteria": {
     "a": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "repalamod:expedition_gate"
-            ]
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   },
   "requirements": [

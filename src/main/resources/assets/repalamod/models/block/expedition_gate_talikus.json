@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "repalamod:block/expedition_gate_front",
-    "side": "repalamod:block/decor/talikus_mossy_log",
-    "top": "repalamod:block/decor/talikus_mossy_leaves_1"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "repalamod:block/expedition_gate_front",
-    "side": "repalamod:block/decor/vitalys_red_bricks",
-    "top": "repalamod:block/decor/vitalys_mixed_tile_1"
-  }
-}

@@ -1,62 +1,90 @@
 package net.mew.repalamod.content.expedition;
 
+import javax.annotation.Nullable;
+import net.mew.repalamod.content.bedrock.ShownEntity;
 import net.mew.repalamod.content.boss.BossKind;
-import net.mew.repalamod.content.decor.FacingBlock;
+import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
-
-/** A click gathers the team; the dungeon starts from its screen. The gate of an entrance found in the world leads to one dungeon of one size, the crafted one to all of them. */
-public class ExpeditionGateBlock extends FacingBlock {
-    /** 0 for the crafted gate. Then the guardians, in the order of {@link BossKind#GUARDIANS}, and the sizes. */
+/** The pedestal in the middle of a dungeon. A click gathers the team; the dungeon starts from its screen. */
+public class ExpeditionGateBlock extends BaseEntityBlock {
+    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    /** The guardians, in the order of {@link BossKind#GUARDIANS}, and the sizes. 0 for a pedestal without a dungeon. */
     public static final IntegerProperty DUNGEON = IntegerProperty.create("dungeon", 0, 4), SIZE = IntegerProperty.create("size", 0, 4);
+    private static final VoxelShape SHAPE = box(0, 0, 0, 16, 16, 16);
 
     public ExpeditionGateBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(DUNGEON, 0).setValue(SIZE, 0));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.SOUTH).setValue(DUNGEON, 0).setValue(SIZE, 0));
     }
 
     public static BlockState of(BossKind dungeon, int size) {
         return ModBlocks.EXPEDITION_GATE.get().defaultBlockState().setValue(DUNGEON, BossKind.GUARDIANS.indexOf(dungeon) + 1).setValue(SIZE, size);
     }
 
+    /** The building around a pedestal, null for one that has none. */
     @Nullable
-    static BossKind dungeon(BlockState state) {
-        int dungeon = state.hasProperty(DUNGEON) ? state.getValue(DUNGEON) : 0;
-        return dungeon == 0 ? null : BossKind.GUARDIANS.get(dungeon - 1);
-    }
-
-    static int size(BlockState state) {
-        return state.hasProperty(SIZE) ? state.getValue(SIZE) : 0;
+    static Hall hall(BlockState state, BlockPos pos) {
+        if (!state.is(ModBlocks.EXPEDITION_GATE.get()) || state.getValue(DUNGEON) == 0 || state.getValue(SIZE) == 0) return null;
+        return new Hall(pos.below(), BossKind.GUARDIANS.get(state.getValue(DUNGEON) - 1), state.getValue(SIZE));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(DUNGEON, SIZE);
+        builder.add(FACING, DUNGEON, SIZE);
     }
 
-    /** An entrance stays where it is. */
     @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    /** A dungeon keeps its heart. */
+    @Override
+    @SuppressWarnings("deprecation")
     public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-        return size(state) > 0 ? 0.0F : super.getDestroyProgress(state, player, level, pos);
+        return state.getValue(SIZE) > 0 ? 0.0F : super.getDestroyProgress(state, player, level, pos);
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player instanceof ServerPlayer visitor) ExpeditionLobbies.join(visitor, pos);
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -64,6 +92,46 @@ public class ExpeditionGateBlock extends FacingBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        level.addParticle(ParticleTypes.PORTAL, pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble() * 1.4D, pos.getZ() + random.nextDouble(), random.nextGaussian() * 0.3D, 0.2D, random.nextGaussian() * 0.3D);
+        for (int i = 0; i < 2; i++) level.addParticle(ParticleTypes.ENCHANT, pos.getX() + 0.5D, pos.getY() + 2.0D, pos.getZ() + 0.5D, random.nextGaussian() * 1.5D, random.nextDouble() - 0.6D, random.nextGaussian() * 1.5D);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new Entity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return createTickerHelper(type, MachineRegistry.EXPEDITION_GATE.get(), (world, pos, at, entity) -> entity.tick(world, pos, at));
+    }
+
+    public static class Entity extends ShownEntity {
+        public Entity(BlockPos pos, BlockState state) {
+            super(MachineRegistry.EXPEDITION_GATE.get(), pos, state);
+        }
+
+        private void tick(Level level, BlockPos pos, BlockState state) {
+            if (level.getGameTime() % 20 != 0) return;
+            Hall hall = hall(state, pos);
+            if (hall == null) return;
+            if (level.isClientSide) ExpeditionNetwork.onHall.accept(hall);
+            else if (hall.isShut(level) && Expeditions.at(level, pos) == null) Expeditions.release((ServerLevel) level, hall);
+        }
+
+        @Override
+        public String model() {
+            return "dungeon_hub";
+        }
+
+        @Override
+        public String texture() {
+            return "dungeon_hub_" + DungeonChestBlock.kind(getBlockState());
+        }
+
+        @Override
+        public double size() {
+            return 2;
+        }
     }
 }
