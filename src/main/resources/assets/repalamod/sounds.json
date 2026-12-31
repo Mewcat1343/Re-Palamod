@@ -229,5 +229,55 @@
         "stream": true
       }
     ]
+  },
+  "mount_summon": {
+    "sounds": [
+      "repalamod:mount/summon"
+    ]
+  },
+  "mount_unsummon": {
+    "sounds": [
+      "repalamod:mount/unsummon"
+    ]
+  },
+  "ravirok_idle": {
+    "sounds": [
+      "repalamod:mount/ravirok_idle"
+    ]
+  },
+  "ravirok_flap": {
+    "sounds": [
+      "repalamod:mount/ravirok_flap"
+    ]
+  },
+  "tedarok_idle": {
+    "sounds": [
+      "repalamod:mount/tedarok_idle"
+    ]
+  },
+  "tedarok_walk": {
+    "sounds": [
+      "repalamod:mount/tedarok_walk"
+    ]
+  },
+  "dancarok_idle": {
+    "sounds": [
+      "repalamod:mount/dancarok_idle"
+    ]
+  },
+  "dancarok_walk": {
+    "sounds": [
+      "repalamod:mount/dancarok_walk"
+    ]
+  },
+  "dancarok_jump": {
+    "sounds": [
+      "repalamod:mount/dancarok_jump"
+    ]
+  },
+  "dancarok_destroy": {
+    "sounds": [
+      "repalamod:mount/dancarok_destroy"
+    ]
   }
 }

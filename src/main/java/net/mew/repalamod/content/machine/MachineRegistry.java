@@ -10,6 +10,8 @@ import net.mew.repalamod.content.safe.SafeBlockEntity;
 import net.mew.repalamod.content.anvil.MetalAnvilBlock;
 import net.mew.repalamod.content.expedition.DungeonChestBlock;
 import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
+import net.mew.repalamod.content.mount.BarnBlock;
+import net.mew.repalamod.content.mount.MountMenu;
 import net.mew.repalamod.content.outpost.OutpostTotemEntity;
 import net.mew.repalamod.content.wither.WitherReceptacleBlock;
 import net.mew.repalamod.content.wood.ModSigns;
@@ -71,6 +73,8 @@ public final class MachineRegistry {
             () -> BlockEntityType.Builder.of(ExpeditionGateBlock.Entity::new, ModBlocks.EXPEDITION_GATE.get()).build(null));
     public static final RegistryObject<BlockEntityType<DungeonChestBlock.Entity>> DUNGEON_CHEST = BLOCK_ENTITIES.register("dungeon_chest",
             () -> BlockEntityType.Builder.of(DungeonChestBlock.Entity::new, ModBlocks.DUNGEON_CHEST.get()).build(null));
+    public static final RegistryObject<BlockEntityType<BarnBlock.Entity>> BARN = BLOCK_ENTITIES.register("barn_manager",
+            () -> BlockEntityType.Builder.of(BarnBlock.Entity::new, ModBlocks.BARN_MANAGER.get()).build(null));
     public static final RegistryObject<BlockEntityType<WitherReceptacleBlock.Entity>> WITHER_RECEPTACLE = BLOCK_ENTITIES.register("wither_receptacle",
             () -> BlockEntityType.Builder.of(WitherReceptacleBlock.Entity::new, ModBlocks.WITHER_RECEPTACLE.get()).build(null));
     public static final RegistryObject<BlockEntityType<OutpostTotemEntity>> OUTPOST_TOTEM = BLOCK_ENTITIES.register("outpost_totem",
@@ -81,6 +85,7 @@ public final class MachineRegistry {
     public static final RegistryObject<MenuType<CobblebreakerMenu>> COBBLEBREAKER_MENU = MENUS.register("cobblebreaker", () -> IForgeMenuType.create(CobblebreakerMenu::fromNetwork));
     public static final RegistryObject<MenuType<PalamachineMenu>> PALAMACHINE_MENU = MENUS.register("palamachine", () -> IForgeMenuType.create(PalamachineMenu::fromNetwork));
     public static final RegistryObject<MenuType<CrusherMenu>> CRUSHER_MENU = MENUS.register("crusher", () -> IForgeMenuType.create(CrusherMenu::fromNetwork));
+    public static final RegistryObject<MenuType<MountMenu>> MOUNT_MENU = MENUS.register("mount", () -> IForgeMenuType.create(MountMenu::fromNetwork));
     public static final RegistryObject<MenuType<DrawbridgeMenu>> DRAWBRIDGE_MENU = MENUS.register("drawbridge", () -> IForgeMenuType.create(DrawbridgeMenu::fromNetwork));
 
     public static final RegistryObject<RecipeType<PalamachineRecipe>> PALAMACHINE_RECIPE = RECIPE_TYPES.register("palamachine", () -> RecipeType.simple(RepalamodMod.id("palamachine")));

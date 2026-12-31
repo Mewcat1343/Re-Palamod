@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#repalamod:has_dancarok",
+  "spawners": {
+    "type": "repalamod:dancarok",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

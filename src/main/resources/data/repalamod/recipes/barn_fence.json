@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "   ",
+    "tpt",
+    "tpt"
+  ],
+  "key": {
+    "t": {
+      "item": "minecraft:gray_terracotta"
+    },
+    "p": {
+      "item": "repalamod:paladium_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:barn_fence",
+    "count": 4
+  }
+}

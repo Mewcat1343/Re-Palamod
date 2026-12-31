@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tgt",
+    "tot",
+    "tgt"
+  ],
+  "key": {
+    "t": {
+      "item": "minecraft:gray_terracotta"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    },
+    "o": {
+      "item": "repalamod:heal_orb"
+    }
+  },
+  "result": {
+    "item": "repalamod:barn_incubator",
+    "count": 1
+  }
+}

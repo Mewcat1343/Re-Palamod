@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "sos",
+    "ppp"
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:paper"
+    },
+    "s": {
+      "item": "minecraft:string"
+    },
+    "o": {
+      "item": "repalamod:heal_orb"
+    }
+  },
+  "result": {
+    "item": "repalamod:bandage",
+    "count": 1
+  }
+}

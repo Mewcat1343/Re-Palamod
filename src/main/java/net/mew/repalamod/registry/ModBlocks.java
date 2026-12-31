@@ -55,6 +55,7 @@ import net.mew.repalamod.content.machine.DrawbridgeBlock;
 import net.mew.repalamod.content.machine.MachineBlock;
 import net.mew.repalamod.content.machine.PalamachineBlockEntity;
 import net.mew.repalamod.content.machine.TankBlock;
+import net.mew.repalamod.content.mount.BarnBlock;
 import net.mew.repalamod.content.wither.WitherReceptacleBlock;
 import net.mew.repalamod.material.Joinery;
 import net.mew.repalamod.material.MetalSet;
@@ -69,6 +70,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -297,6 +299,11 @@ public final class ModBlocks {
     public static final RegistryObject<Block> COMPRESSED_QUARTZ = block("compressed_quartz", COMMON, SoundType.STONE, 1.5F, 6);
     public static final RegistryObject<Block> EMPOWERED_QUARTZ = block("empowered_quartz", UNCOMMON, SoundType.STONE, 2, 6);
     public static final RegistryObject<Block> WITHER_RECEPTACLE = shown("wither_receptacle", RARE, () -> new WitherReceptacleBlock(solid(SoundType.STONE, 20, 1).noOcclusion()), "block/wither_receptacle_off", "block/wither_receptacle", 1);
+    /** The stable of the mounts. */
+    public static final RegistryObject<Block> BARN_MANAGER = shown("barn_manager", RARE, () -> new BarnBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(4, 8).noOcclusion()), "mount/barn_manager", "mount/barn_manager", 1);
+    public static final RegistryObject<Block> BARN_FENCE = register("barn_fence", UNCOMMON, () -> new FenceBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8)));
+    public static final RegistryObject<Block> BARN_FOUNDATION = register("barn_foundation", UNCOMMON, () -> new Block(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8)));
+    public static final RegistryObject<Block> BARN_INCUBATOR = register("barn_incubator", RARE, () -> new Block(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8).lightLevel(state -> 7)));
     public static final RegistryObject<Block> HOME_FINDER = register("home_finder", RARE, () -> new HomeFinderBlock(solid(SoundType.STONE, 4, 10).lightLevel(state -> state.getValue(HomeFinderBlock.MODE) == HomeFinderBlock.Mode.OFF ? 0 : 7)));
     public static final RegistryObject<Block> AMETHYST_ANVIL = anvil("amethyst_anvil", COMMON, 75);
     public static final RegistryObject<Block> TITANE_ANVIL = anvil("titane_anvil", UNCOMMON, 50);

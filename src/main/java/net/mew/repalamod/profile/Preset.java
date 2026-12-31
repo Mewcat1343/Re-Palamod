@@ -18,7 +18,7 @@ public enum Preset {
         switch (this) {
             case V4 -> {
                 for (Toggle toggle : new Toggle[] {Toggle.TOOL_MODIFIERS, Toggle.BUILDER_WANDS, Toggle.ENDIUM_DYNAMITE, Toggle.NATURAL_TREES,
-                        Toggle.JOBS, Toggle.EXPEDITIONS, Toggle.OUTPOSTS, Toggle.MINING_WORLD, Toggle.BOUNTIES, Toggle.SEASON_PASS, Toggle.CLICKER, Toggle.PORTALS, Toggle.RUNES, Toggle.CONTRACTS, Toggle.QUESTS, Toggle.LEGENDARY_GEAR, Toggle.BOSSES, Toggle.PETS, Toggle.HEARTS}) {
+                        Toggle.JOBS, Toggle.EXPEDITIONS, Toggle.OUTPOSTS, Toggle.MINING_WORLD, Toggle.BOUNTIES, Toggle.SEASON_PASS, Toggle.CLICKER, Toggle.PORTALS, Toggle.RUNES, Toggle.CONTRACTS, Toggle.QUESTS, Toggle.LEGENDARY_GEAR, Toggle.BOSSES, Toggle.PETS, Toggle.MOUNTS, Toggle.HEARTS}) {
                     draft.put(toggle, false);
                 }
                 draft.put(Rate.PALADIUM_ORE, 0.6).put(Rate.TITANE_ORE, 0.8).put(Rate.GREEN_PALADIUM_ORE, 0)

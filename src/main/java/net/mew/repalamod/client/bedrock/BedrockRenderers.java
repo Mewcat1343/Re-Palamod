@@ -4,11 +4,15 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.mount.BarnRenderer;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.boss.BossPropEntity;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
 import net.mew.repalamod.content.expedition.DungeonMerchantEntity;
 import net.mew.repalamod.content.machine.MachineRegistry;
+import net.mew.repalamod.content.mount.ElephantEntity;
+import net.mew.repalamod.content.mount.MountEntity;
+import net.mew.repalamod.content.mount.MountKind;
 import net.mew.repalamod.registry.ModEntities;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -45,6 +49,9 @@ public final class BedrockRenderers {
         event.registerBlockEntityRenderer(MachineRegistry.WITHER_RECEPTACLE.get(), ShownBlockRenderer::new);
         event.registerBlockEntityRenderer(MachineRegistry.EXPEDITION_GATE.get(), ShownBlockRenderer::new);
         event.registerBlockEntityRenderer(MachineRegistry.DUNGEON_CHEST.get(), ShownBlockRenderer::new);
+        event.registerBlockEntityRenderer(MachineRegistry.BARN.get(), BarnRenderer::new);
+        ModEntities.MOUNTS.values().forEach(type -> event.registerEntityRenderer(type.get(), MountRenderer::new));
+        event.registerEntityRenderer(ModEntities.ELEPHANT.get(), ElephantRenderer::new);
         event.registerEntityRenderer(ModEntities.DUNGEON_MERCHANT.get(), Merchant::new);
     }
 
@@ -155,6 +162,62 @@ public final class BedrockRenderers {
                 // out of the ground and back in 63 ticks of its own time
                 draw(prop, "idle", age * 63.0F / prop.kind().ticks, prop.getYRot(), 1.0F, false, pose, buffers, light);
             }
+        }
+    }
+
+    /** A Dancarok wears the metal of its horn; a tamed Ravirok never folds its wings. */
+    private static final class MountRenderer extends Base<MountEntity> {
+        MountRenderer(EntityRendererProvider.Context context) {
+            super(context, 1.0F, 0.9F);
+        }
+
+        @Override
+        String model(MountEntity mount) {
+            return "mount/" + mount.kind.id();
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(MountEntity mount) {
+            return RepalamodMod.id("textures/entity/" + model(mount) + (mount.horn().isEmpty() ? "" : "_" + mount.horn() + "_helm") + ".png");
+        }
+
+        @Override
+        public void render(MountEntity mount, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+            float age = mount.tickCount + partialTick, since = age - mount.bite(), speed = mount.walkAnimation.speed();
+            boolean bites = mount.kind == MountKind.DANCAROK && since < 15;
+            String animation = switch (mount.kind) {
+                case RAVIROK -> mount.isVehicle() || !mount.onGround() ? "fly" : speed > 0.05F ? "walk" : "idle";
+                case TEDAROK -> speed > 0.75F ? "run" : speed > 0.05F ? "walk" : "idle";
+                case DANCAROK -> mount.isDigging() ? "special" : bites ? "attack" : speed > 0.75F ? "run" : speed > 0.05F ? "walking" : "idle";
+            };
+            pose.pushPose();
+            if (mount.deathTime > 0) pose.mulPose(Axis.ZP.rotationDegrees(Math.min(1, (mount.deathTime + partialTick) / 15) * 90));
+            draw(mount, animation, mount.isDigging() ? age % (BedrockModel.of(model(mount)).length("special") * 20) : bites ? since : age, bodyYaw(mount, partialTick), 1.0F, mount.hurtTime > 0 || mount.deathTime > 0, pose, buffers, light);
+            pose.popPose();
+            super.render(mount, yaw, partialTick, pose, buffers, light);
+        }
+    }
+
+    private static final class ElephantRenderer extends Base<ElephantEntity> {
+        ElephantRenderer(EntityRendererProvider.Context context) {
+            super(context, 0.85F, 1.3F);
+        }
+
+        @Override
+        String model(ElephantEntity elephant) {
+            return "mount/elephant";
+        }
+
+        @Override
+        public void render(ElephantEntity elephant, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+            float age = elephant.tickCount + partialTick, since = age - elephant.blow(), speed = elephant.walkAnimation.speed();
+            boolean strikes = since < 16;
+            pose.pushPose();
+            if (elephant.isBaby()) pose.scale(0.5F, 0.5F, 0.5F);
+            if (elephant.deathTime > 0) pose.mulPose(Axis.ZP.rotationDegrees(Math.min(1, (elephant.deathTime + partialTick) / 15) * 90));
+            draw(elephant, strikes ? "attack" : speed > 0.8F ? "run" : speed > 0.05F ? "walk" : "idle", strikes ? since : age, bodyYaw(elephant, partialTick), 1.0F, elephant.hurtTime > 0 || elephant.deathTime > 0, pose, buffers, light);
+            pose.popPose();
+            super.render(elephant, yaw, partialTick, pose, buffers, light);
         }
     }
 

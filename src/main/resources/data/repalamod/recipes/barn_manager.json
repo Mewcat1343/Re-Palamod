@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ttt",
+    "pcp",
+    "ttt"
+  ],
+  "key": {
+    "t": {
+      "item": "minecraft:gray_terracotta"
+    },
+    "p": {
+      "item": "repalamod:paladium_block"
+    },
+    "c": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "item": "repalamod:barn_manager",
+    "count": 1
+  }
+}

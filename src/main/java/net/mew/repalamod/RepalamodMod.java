@@ -15,6 +15,7 @@ import net.mew.repalamod.content.lucky.LuckyOpenings;
 import net.mew.repalamod.content.job.Jobs;
 import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.content.modifier.ModLootModifiers;
+import net.mew.repalamod.content.mount.Mounts;
 import net.mew.repalamod.registry.DecorBlocks;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModEntities;
@@ -132,6 +133,7 @@ public class RepalamodMod {
 
         Profiles.registerPacket();
         Jobs.registerPacket();
+        Mounts.register();
         Jetpacks.registerPacket();
         ExpeditionNetwork.registerPackets();
         addNetworkMessage(Corruption.Shown.class, Corruption.Shown::write, Corruption.Shown::new, (message, sent) -> {

@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.tool;
 
+import java.util.function.IntSupplier;
 import net.mew.repalamod.content.legendary.GodPickaxeItem;
 import net.mew.repalamod.material.RecentStats;
 import net.mew.repalamod.profile.Profiles;
@@ -35,6 +36,17 @@ public final class HammerMiningZone {
     /** Whether a tool of the mod is breaking the blocks around the one that was hit. */
     public static boolean isBreaking() {
         return breaking;
+    }
+
+    /** Breaks without the hammer of the player, who only guides something else. */
+    public static int alone(IntSupplier work) {
+        boolean before = breaking;
+        breaking = true;
+        try {
+            return work.getAsInt();
+        } finally {
+            breaking = before;
+        }
     }
 
     /** Lowest priority: when a claim mod cancels the first block, the zone must not break either. */

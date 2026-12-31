@@ -51,6 +51,8 @@ import net.mew.repalamod.content.rune.RuneItem;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.content.job.Job;
 import net.mew.repalamod.content.job.Jobs;
+import net.mew.repalamod.content.mount.HornItem;
+import net.mew.repalamod.content.mount.MountGemItem;
 import net.mew.repalamod.content.pet.PetEggItem;
 import net.mew.repalamod.content.ring.RingItem;
 import net.mew.repalamod.content.ring.RingSize;
@@ -632,6 +634,13 @@ public final class ModItems {
     // --- Wither, pets and mobs -----------------------------------------------------------------------------------------
     public static final RegistryObject<Item> ENDIUM_NAMETAG = register("endium_nametag", () -> new NameTagItem(new Item.Properties().rarity(RARE)));
     public static final RegistryObject<Item> TUSK = item("tusk", RARE);
+    // figures of the horns: side of the hole and wear of Paladium, speed of the pickaxes
+    public static final RegistryObject<Item> AMETHYST_HORN = register("amethyst_horn", () -> new HornItem(new Item.Properties().durability(3999).rarity(UNCOMMON), "amethyst", 3, 8.5F, 1));
+    public static final RegistryObject<Item> TITANE_HORN = register("titane_horn", () -> new HornItem(new Item.Properties().durability(5999).rarity(UNCOMMON), "titane", 4, 9.5F, 1));
+    public static final RegistryObject<Item> PALADIUM_HORN = register("paladium_horn", () -> new HornItem(new Item.Properties().durability(9999).rarity(RARE), "paladium", 5, 13.5F, 4));
+    public static final RegistryObject<Item> MOUNT_GEMSTONE = register("mount_gemstone", () -> new MountGemItem(new Item.Properties().stacksTo(1).rarity(RARE)));
+    public static final RegistryObject<Item> BANDAGE = item("bandage", UNCOMMON);
+    public static final RegistryObject<Item> ELEPHANT_EGG = register("elephant_egg", () -> new ForgeSpawnEggItem(ModEntities.ELEPHANT, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     public static final RegistryObject<Item> SNAIL_SHELL = item("snail_shell", UNCOMMON);
     public static final RegistryObject<Item> WING = item("wing");
     public static final RegistryObject<Item> AMETHYST_SNAIL_SHELL = item("amethyst_snail_shell", RARE);

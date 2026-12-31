@@ -43,6 +43,18 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> DUNGEON_ROOM_MUSIC = sound("dungeon_room_music");
     public static final RegistryObject<SoundEvent> DUNGEON_HUB_MUSIC = sound("dungeon_hub_music");
 
+    // those of the mounts of Paladium
+    public static final RegistryObject<SoundEvent> MOUNT_SUMMON = sound("mount_summon");
+    public static final RegistryObject<SoundEvent> MOUNT_UNSUMMON = sound("mount_unsummon");
+    public static final RegistryObject<SoundEvent> RAVIROK_IDLE = sound("ravirok_idle");
+    public static final RegistryObject<SoundEvent> RAVIROK_FLAP = sound("ravirok_flap");
+    public static final RegistryObject<SoundEvent> TEDAROK_IDLE = sound("tedarok_idle");
+    public static final RegistryObject<SoundEvent> TEDAROK_WALK = sound("tedarok_walk");
+    public static final RegistryObject<SoundEvent> DANCAROK_IDLE = sound("dancarok_idle");
+    public static final RegistryObject<SoundEvent> DANCAROK_WALK = sound("dancarok_walk");
+    public static final RegistryObject<SoundEvent> DANCAROK_JUMP = sound("dancarok_jump");
+    public static final RegistryObject<SoundEvent> DANCAROK_DESTROY = sound("dancarok_destroy");
+
     private ModSounds() {}
 
     private static RegistryObject<SoundEvent> sound(String id) {

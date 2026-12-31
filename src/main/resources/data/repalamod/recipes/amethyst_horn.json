@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "i i",
+    "btb"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:amethyst_ingot"
+    },
+    "b": {
+      "item": "repalamod:amethyst_block"
+    },
+    "t": {
+      "item": "repalamod:tusk"
+    }
+  },
+  "result": {
+    "item": "repalamod:amethyst_horn",
+    "count": 1
+  }
+}

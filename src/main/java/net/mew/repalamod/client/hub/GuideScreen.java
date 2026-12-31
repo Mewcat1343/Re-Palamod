@@ -41,7 +41,7 @@ public class GuideScreen extends HubScreen {
             own("jobs", Toggle.JOBS, () -> Items.IRON_PICKAXE), own("quests", Toggle.QUESTS, () -> Items.WRITABLE_BOOK), own("pass", Toggle.SEASON_PASS, () -> Items.NETHER_STAR), own("factions", Toggle.FACTIONS, () -> Items.SHIELD), own("economy", Toggle.ECONOMY, () -> Items.EMERALD),
             jei("mining_world", Toggle.MINING_WORLD, ModBlocks.MINING_GATE), jei("corruption", Toggle.CORRUPTION, ModItems.CORRUPTION_IMMUNITY_POTION), jei("cauldron", Toggle.MACHINES, ModBlocks.CAULDRON_CORE), own("events", Toggle.WORLD_EVENTS, () -> Items.FIREWORK_ROCKET), jei("vault", null, ModBlocks.VAULT), jei("outpost", Toggle.OUTPOSTS, ModBlocks.OUTPOST_TOTEM), jei("guardians", Toggle.BOSSES, ModItems.MANELIOS_KEY),
             jei("expedition", Toggle.EXPEDITIONS, ModBlocks.EXPEDITION_GATE), jei("runes", Toggle.RUNES, ModItems.EPIC_RUNE), jei("contracts", Toggle.CONTRACTS, ModItems.SCROLL),
-            jei("pets", Toggle.PETS, ModItems.PET_SNACK), jei("god_pickaxe", Toggle.LEGENDARY_GEAR, ModItems.GOD_PICKAXE), jei("portals", Toggle.PORTALS, ModItems.PORTAL_KEY),
+            jei("pets", Toggle.PETS, ModItems.PET_SNACK), jei("mounts", Toggle.MOUNTS, ModBlocks.BARN_MANAGER), jei("god_pickaxe", Toggle.LEGENDARY_GEAR, ModItems.GOD_PICKAXE), jei("portals", Toggle.PORTALS, ModItems.PORTAL_KEY),
             jei("safes", null, ModBlocks.SAFE), jei("elevator", null, ModBlocks.ELEVATOR), own("travel", Toggle.TRAVEL, () -> Items.ENDER_PEARL), own("clicker", Toggle.CLICKER, ModBlocks.PALADIUM_ORE));
 
     private static String chosen = "start";

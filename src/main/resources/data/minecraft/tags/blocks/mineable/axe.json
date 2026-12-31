@@ -119,6 +119,10 @@
     "repalamod:talikus_planks_tiles",
     "repalamod:talikus_chiseled_planks_1",
     "repalamod:talikus_log",
-    "repalamod:talikus_mossy_log"
+    "repalamod:talikus_mossy_log",
+    "repalamod:barn_manager",
+    "repalamod:barn_fence",
+    "repalamod:barn_foundation",
+    "repalamod:barn_incubator"
   ]
 }

@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.gadget;
 
+import net.mew.repalamod.content.mount.MountEntity;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.minecraft.ChatFormatting;
@@ -47,6 +48,7 @@ public class CaptureStoneItem extends Item {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
+        if (target instanceof MountEntity mount && !holds(stack)) return mount.capture(player, stack);
         if (holds(stack) || !(target instanceof Mob mob) || !mob.isAlive() || !Profiles.of(player.level()).is(Toggle.GADGETS)) return InteractionResult.PASS;
         if (mob.getType().is(Tags.EntityTypes.BOSSES) || mob.isPassenger() || mob.isVehicle()) return InteractionResult.PASS;
         if (mob instanceof OwnableEntity pet && pet.getOwnerUUID() != null && !pet.getOwnerUUID().equals(player.getUUID())) return InteractionResult.PASS;

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "i i",
+    "btb"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:titane_ingot"
+    },
+    "b": {
+      "item": "repalamod:titane_block"
+    },
+    "t": {
+      "item": "repalamod:tusk"
+    }
+  },
+  "result": {
+    "item": "repalamod:titane_horn",
+    "count": 1
+  }
+}

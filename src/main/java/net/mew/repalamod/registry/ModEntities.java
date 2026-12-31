@@ -13,6 +13,9 @@ import net.mew.repalamod.content.boss.GuardianBossEntity;
 import net.mew.repalamod.content.explosive.DynamiteEntity;
 import net.mew.repalamod.content.explosive.ModTntEntity;
 import net.mew.repalamod.content.grapple.GrappleEntity;
+import net.mew.repalamod.content.mount.ElephantEntity;
+import net.mew.repalamod.content.mount.MountEntity;
+import net.mew.repalamod.content.mount.MountKind;
 import net.mew.repalamod.content.pet.PetEntity;
 import net.mew.repalamod.content.wood.ModBoatEntity;
 import net.mew.repalamod.content.wood.ModChestBoatEntity;
@@ -78,9 +81,18 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<CorruptedSlime>> CORRUPTED_SLIME = ENTITIES.register("corrupted_slime",
             () -> EntityType.Builder.<CorruptedSlime>of(CorruptedSlime::new, MobCategory.MONSTER).sized(2.04F, 2.04F).clientTrackingRange(10).build("corrupted_slime"));
 
+    /** The three mounts, and the elephant whose tusks make their horns. */
+    public static final Map<MountKind, RegistryObject<EntityType<MountEntity>>> MOUNTS = new EnumMap<>(MountKind.class);
+    public static final RegistryObject<EntityType<ElephantEntity>> ELEPHANT = ENTITIES.register("elephant",
+            () -> EntityType.Builder.<ElephantEntity>of(ElephantEntity::new, MobCategory.CREATURE).sized(2.2F, 3.2F).clientTrackingRange(10).build("elephant"));
     public static final Map<BossKind, RegistryObject<EntityType<GuardianBossEntity>>> BOSSES = new EnumMap<>(BossKind.class);
 
     static {
+        for (MountKind kind : MountKind.values()) {
+            float width = kind == MountKind.RAVIROK ? 1.85F : kind == MountKind.TEDAROK ? 1.4F : 2.2F;
+            MOUNTS.put(kind, ENTITIES.register(kind.id(), () -> EntityType.Builder.<MountEntity>of((type, level) -> new MountEntity(type, level, kind), MobCategory.CREATURE)
+                    .sized(width, kind == MountKind.DANCAROK ? 1.9F : 1.6F).clientTrackingRange(10).updateInterval(2).build(kind.id())));
+        }
         for (BossKind kind : BossKind.values()) {
             BOSSES.put(kind, ENTITIES.register(kind.id(), () -> {
                 EntityType.Builder<GuardianBossEntity> builder = EntityType.Builder.<GuardianBossEntity>of((type, level) -> new GuardianBossEntity(type, level, kind), MobCategory.MONSTER)
@@ -100,6 +112,8 @@ public final class ModEntities {
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {
         BOSSES.forEach((kind, type) -> event.put(type.get(), GuardianBossEntity.attributes(kind).build()));
+        MOUNTS.forEach((kind, type) -> event.put(type.get(), MountEntity.attributes(kind).build()));
+        event.put(ELEPHANT.get(), ElephantEntity.attributes().build());
         event.put(DUNGEON_MERCHANT.get(), Mob.createMobAttributes().build());
         event.put(SNAIL.get(), PetEntity.attributes(false).build());
         event.put(CORRUPTED_ZOMBIE.get(), CorruptedZombie.attributes().build());
@@ -113,6 +127,8 @@ public final class ModEntities {
         event.register(CORRUPTED_ZOMBIE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(CORRUPTED_SKELETON.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(CORRUPTED_SLIME.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CorruptedSlime::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        MOUNTS.values().forEach(type -> event.register(type.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MountEntity::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE));
+        event.register(ELEPHANT.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ElephantEntity::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(SNAIL.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PetEntity::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 }

@@ -27,7 +27,7 @@ import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint");
+    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -49,6 +49,7 @@ final class MorePhotos {
         }
         if (name.equals("trees")) trees(player);
         if (name.startsWith("l3_")) third(player, name.substring(3));
+        if (name.startsWith("mt_")) net.mew.repalamod.content.mount.MountPhotos.scene(player, name.substring(3));
         if (name.startsWith("dun_")) net.mew.repalamod.content.expedition.DungeonPhotos.scene(player, name.substring(4));
         if (name.startsWith("plan_")) plan(player, name.equals("plan_set"));
         if (name.equals("lucky_kinds")) {
@@ -135,6 +136,12 @@ final class MorePhotos {
         if (step == 22 && name.equals("curios")) button(minecraft, "curios");
         if (step == 4 && name.equals("trees")) minecraft.setScreen(null);
         if (name.startsWith("l3_") && step == 4 && !name.equals("l3_bridge")) minecraft.setScreen(null);
+        if ((name.equals("mt_dig") || name.equals("mt_fly")) && step == 5) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        if (name.equals("mt_fly") && step == 8) minecraft.options.keyJump.setDown(true);
+        if ((name.equals("mt_dig") || name.equals("mt_fly")) && step == 49) {
+            minecraft.options.keyJump.setDown(false);
+            minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
         if (name.equals("l3_cow") && step == 10) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
         if (name.equals("l3_cow") && step == 49) minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         if (step != 5) return;
@@ -146,6 +153,7 @@ final class MorePhotos {
             case "dun_gestures", "dun_powers", "dun_foes", "dun_jars" -> minecraft.setScreen(null);
             case "dun_chest" -> minecraft.setScreen(new net.mew.repalamod.client.expedition.ExpeditionResultScreen(new net.mew.repalamod.content.expedition.ExpeditionNetwork.Result(true, true, 0, 0, 0,
                     List.of(new net.mew.repalamod.content.expedition.ExpeditionNetwork.Card(net.mew.repalamod.content.expedition.Rarity.EPIC, new ItemStack(ModItems.DUNGEON_ROBUST_BACKPACK.get()))))));
+            case "mt_home" -> minecraft.setScreen(new net.mew.repalamod.client.mount.MountScreen());
             case "l3_radio" -> minecraft.setScreen(new net.mew.repalamod.client.gadget.AdminRadioScreen());
             case "l3_antique" -> minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player));
             case "details" -> minecraft.setScreen(new Tips());
