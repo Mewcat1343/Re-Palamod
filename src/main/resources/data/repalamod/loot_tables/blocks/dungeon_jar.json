@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "repalamod:blocks/dungeon_jar",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:dungeon_jar"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

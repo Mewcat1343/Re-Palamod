@@ -2,22 +2,25 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "apa",
-    "aka",
-    "aba"
+    " gi",
+    " sp",
+    "x  "
   ],
   "key": {
-    "a": {
-      "item": "minecraft:blaze_rod"
+    "g": {
+      "item": "repalamod:green_paladium_ingot"
+    },
+    "i": {
+      "item": "repalamod:invoker_stone"
+    },
+    "s": {
+      "item": "repalamod:paladium_stick"
     },
     "p": {
-      "item": "repalamod:compressed_paladium"
+      "item": "repalamod:paladium_ingot"
     },
-    "k": {
-      "item": "repalamod:paladium_key"
-    },
-    "b": {
-      "item": "minecraft:magma_cream"
+    "x": {
+      "item": "minecraft:rotten_flesh"
     }
   },
   "result": {

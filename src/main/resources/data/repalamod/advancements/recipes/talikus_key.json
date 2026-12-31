@@ -13,7 +13,7 @@
         "items": [
           {
             "items": [
-              "minecraft:moss_block"
+              "repalamod:green_paladium_ingot"
             ]
           }
         ]
@@ -25,7 +25,7 @@
         "items": [
           {
             "items": [
-              "repalamod:compressed_paladium"
+              "repalamod:invoker_stone"
             ]
           }
         ]
@@ -37,7 +37,7 @@
         "items": [
           {
             "items": [
-              "repalamod:paladium_key"
+              "repalamod:paladium_stick"
             ]
           }
         ]
@@ -49,7 +49,19 @@
         "items": [
           {
             "items": [
-              "minecraft:red_mushroom_block"
+              "repalamod:paladium_ingot"
+            ]
+          }
+        ]
+      }
+    },
+    "has_item_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:wheat"
             ]
           }
         ]
@@ -62,7 +74,8 @@
       "has_item_0",
       "has_item_1",
       "has_item_2",
-      "has_item_3"
+      "has_item_3",
+      "has_item_4"
     ]
   ],
   "rewards": {

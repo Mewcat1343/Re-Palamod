@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "ihi",
+    "lil"
+  ],
+  "key": {
+    "i": {
+      "item": "repalamod:invoker_stone"
+    },
+    "c": {
+      "item": "minecraft:chest"
+    },
+    "h": {
+      "item": "minecraft:hopper"
+    },
+    "l": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "item": "repalamod:dungeon_leather_backpack",
+    "count": 1
+  }
+}

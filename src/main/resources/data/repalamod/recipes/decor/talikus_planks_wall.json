@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:talikus_planks"
+  },
+  "result": "repalamod:talikus_planks_wall",
+  "count": 1
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "repalamod:blocks/talikus_planks_vegetal_lantern",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:talikus_planks_vegetal_lantern"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

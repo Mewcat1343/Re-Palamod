@@ -1,18 +1,78 @@
 {
   "variants": {
-    "facing=north": {
+    "dungeon=0,facing=north": {
       "model": "repalamod:block/expedition_gate"
     },
-    "facing=east": {
+    "dungeon=0,facing=east": {
       "model": "repalamod:block/expedition_gate",
       "y": 90
     },
-    "facing=south": {
+    "dungeon=0,facing=south": {
       "model": "repalamod:block/expedition_gate",
       "y": 180
     },
-    "facing=west": {
+    "dungeon=0,facing=west": {
       "model": "repalamod:block/expedition_gate",
+      "y": 270
+    },
+    "dungeon=1,facing=north": {
+      "model": "repalamod:block/expedition_gate_manelios"
+    },
+    "dungeon=1,facing=east": {
+      "model": "repalamod:block/expedition_gate_manelios",
+      "y": 90
+    },
+    "dungeon=1,facing=south": {
+      "model": "repalamod:block/expedition_gate_manelios",
+      "y": 180
+    },
+    "dungeon=1,facing=west": {
+      "model": "repalamod:block/expedition_gate_manelios",
+      "y": 270
+    },
+    "dungeon=2,facing=north": {
+      "model": "repalamod:block/expedition_gate_nimbria"
+    },
+    "dungeon=2,facing=east": {
+      "model": "repalamod:block/expedition_gate_nimbria",
+      "y": 90
+    },
+    "dungeon=2,facing=south": {
+      "model": "repalamod:block/expedition_gate_nimbria",
+      "y": 180
+    },
+    "dungeon=2,facing=west": {
+      "model": "repalamod:block/expedition_gate_nimbria",
+      "y": 270
+    },
+    "dungeon=3,facing=north": {
+      "model": "repalamod:block/expedition_gate_talikus"
+    },
+    "dungeon=3,facing=east": {
+      "model": "repalamod:block/expedition_gate_talikus",
+      "y": 90
+    },
+    "dungeon=3,facing=south": {
+      "model": "repalamod:block/expedition_gate_talikus",
+      "y": 180
+    },
+    "dungeon=3,facing=west": {
+      "model": "repalamod:block/expedition_gate_talikus",
+      "y": 270
+    },
+    "dungeon=4,facing=north": {
+      "model": "repalamod:block/expedition_gate_vitalys"
+    },
+    "dungeon=4,facing=east": {
+      "model": "repalamod:block/expedition_gate_vitalys",
+      "y": 90
+    },
+    "dungeon=4,facing=south": {
+      "model": "repalamod:block/expedition_gate_vitalys",
+      "y": 180
+    },
+    "dungeon=4,facing=west": {
+      "model": "repalamod:block/expedition_gate_vitalys",
       "y": 270
     }
   }

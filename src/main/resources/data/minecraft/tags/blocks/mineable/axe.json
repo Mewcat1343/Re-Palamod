@@ -109,6 +109,16 @@
     "repalamod:ornate_red_viking_panel",
     "repalamod:red_viking_panel",
     "repalamod:dark_viking_panel",
-    "repalamod:oak_viking_panel"
+    "repalamod:oak_viking_panel",
+    "repalamod:talikus_planks",
+    "repalamod:talikus_planks_slab",
+    "repalamod:talikus_planks_stairs",
+    "repalamod:talikus_planks_wall",
+    "repalamod:talikus_mossy_planks",
+    "repalamod:talikus_cracked_planks",
+    "repalamod:talikus_planks_tiles",
+    "repalamod:talikus_chiseled_planks_1",
+    "repalamod:talikus_log",
+    "repalamod:talikus_mossy_log"
   ]
 }

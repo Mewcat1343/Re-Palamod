@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "repalamod:block/decor/talikus_jungle_rock",
+    "top": "repalamod:block/decor/talikus_jungle_rock",
+    "side": "repalamod:block/decor/talikus_jungle_rock"
+  }
+}

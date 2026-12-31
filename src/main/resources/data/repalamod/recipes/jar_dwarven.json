@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "j",
+    "g"
+  ],
+  "key": {
+    "j": {
+      "item": "repalamod:dungeon_jar"
+    },
+    "g": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "item": "repalamod:jar_dwarven",
+    "count": 1
+  }
+}

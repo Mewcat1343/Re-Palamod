@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa",
+    "ama",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:mossy_cobblestone"
+    },
+    "m": {
+      "item": "minecraft:vine"
+    }
+  },
+  "result": {
+    "item": "repalamod:talikus_jungle_rock",
+    "count": 8
+  }
+}

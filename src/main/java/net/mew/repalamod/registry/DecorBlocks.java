@@ -5,6 +5,7 @@ import net.mew.repalamod.content.decor.FacingBlock;
 import net.mew.repalamod.content.decor.RugBlock;
 import net.mew.repalamod.content.decor.TileBlock;
 import net.mew.repalamod.content.decor.TileCarpetBlock;
+import net.mew.repalamod.content.dungeon.JarBlock;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CarpetBlock;
@@ -277,6 +278,43 @@ public final class DecorBlocks {
         rug("red_carpet");
         carpet("paladium_carpet");
         tilecarpet("big_paladium_carpet");
+        // the dungeon of Talikus
+        stoneSet("talikus_jungle_rock");
+        stone("talikus_mossy_jungle_rock");
+        stoneSet("talikus_jungle_rock_bricks");
+        stone("talikus_mossy_jungle_rock_bricks");
+        stone("talikus_chiseled_polished_jungle_rock");
+        stone("talikus_zigzag_polished_jungle_rock");
+        woodSet("talikus_planks");
+        wood("talikus_mossy_planks");
+        wood("talikus_cracked_planks");
+        wood("talikus_planks_tiles");
+        wood("talikus_chiseled_planks_1");
+        lamp("talikus_planks_vegetal_lantern");
+        lamp("talikus_bioluminescent_fruit");
+        wood("talikus_log");
+        wood("talikus_mossy_log");
+        soft("talikus_grassy_leaves_1");
+        soft("talikus_mossy_leaves_1");
+        soft("talikus_grass");
+        soft("talikus_mossy_grass");
+        soft("talikus_dirt");
+        soft("talikus_polished_dirt");
+        soft("talikus_dirt_bricks");
+        soft("talikus_partially_grassy_dirt");
+        soft("talikus_partially_mossy_dirt");
+        // the dungeon of Vitalys
+        stoneSet("vitalys_red_bricks");
+        stone("vitalys_red_tiles");
+        stoneSet("vitalys_blue_bricks");
+        stone("vitalys_blue_tiles");
+        stone("vitalys_mixed_tile_1");
+        stone("vitalys_mixed_tile_2");
+        stone("vitalys_scarlet_marble");
+        soft("vitalys_soil");
+        jar("dungeon_jar");
+        jar("jar_dwarven");
+        jar("jar_special");
         // end
     }
 
@@ -292,6 +330,10 @@ public final class DecorBlocks {
 
     public static Block get(String id) {
         return ALL.get(id).get();
+    }
+
+    private static void jar(String id) {
+        add(id, JarBlock::new);
     }
 
     private static void add(String id, Supplier<Block> factory) {

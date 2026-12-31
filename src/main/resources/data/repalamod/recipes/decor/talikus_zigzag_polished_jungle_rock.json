@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/talikus"
+  },
+  "result": "repalamod:talikus_zigzag_polished_jungle_rock",
+  "count": 1
+}

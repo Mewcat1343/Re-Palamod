@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#repalamod:dungeon_gear",
+    "repalamod:invoker_helmet",
+    "repalamod:invoker_chestplate",
+    "repalamod:invoker_leggings",
+    "repalamod:invoker_boots",
+    "repalamod:invoker_stone"
+  ]
+}

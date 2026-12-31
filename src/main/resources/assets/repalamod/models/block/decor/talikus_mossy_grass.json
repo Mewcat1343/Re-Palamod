@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "repalamod:block/decor/talikus_mossy_leaves_1",
+    "bottom": "repalamod:block/decor/talikus_dirt",
+    "side": "repalamod:block/decor/talikus_mossy_grass"
+  }
+}

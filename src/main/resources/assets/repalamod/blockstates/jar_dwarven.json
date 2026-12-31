@@ -1,0 +1,106 @@
+{
+ "variants": {
+  "shape=1": [
+   {
+    "model": "repalamod:block/decor/jar_dwarven_1"
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_1",
+    "y": 90
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_1",
+    "y": 180
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_1",
+    "y": 270
+   }
+  ],
+  "shape=2": [
+   {
+    "model": "repalamod:block/decor/jar_dwarven_2"
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_2",
+    "y": 90
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_2",
+    "y": 180
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_2",
+    "y": 270
+   }
+  ],
+  "shape=3": [
+   {
+    "model": "repalamod:block/decor/jar_dwarven_3"
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_3",
+    "y": 90
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_3",
+    "y": 180
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_3",
+    "y": 270
+   }
+  ],
+  "shape=4": [
+   {
+    "model": "repalamod:block/decor/jar_dwarven_4"
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_4",
+    "y": 90
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_4",
+    "y": 180
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_4",
+    "y": 270
+   }
+  ],
+  "shape=5": [
+   {
+    "model": "repalamod:block/decor/jar_dwarven_5"
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_5",
+    "y": 90
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_5",
+    "y": 180
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_5",
+    "y": 270
+   }
+  ],
+  "shape=6": [
+   {
+    "model": "repalamod:block/decor/jar_dwarven_6"
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_6",
+    "y": 90
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_6",
+    "y": 180
+   },
+   {
+    "model": "repalamod:block/decor/jar_dwarven_6",
+    "y": 270
+   }
+  ]
+ }
+}

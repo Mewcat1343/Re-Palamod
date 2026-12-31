@@ -15,6 +15,16 @@
     "repalamod:snowy_patchy_grass_block",
     "repalamod:trodden_snow",
     "repalamod:clear_ice",
-    "repalamod:fertile_soil"
+    "repalamod:fertile_soil",
+    "repalamod:talikus_grassy_leaves_1",
+    "repalamod:talikus_mossy_leaves_1",
+    "repalamod:talikus_grass",
+    "repalamod:talikus_mossy_grass",
+    "repalamod:talikus_dirt",
+    "repalamod:talikus_polished_dirt",
+    "repalamod:talikus_dirt_bricks",
+    "repalamod:talikus_partially_grassy_dirt",
+    "repalamod:talikus_partially_mossy_dirt",
+    "repalamod:vitalys_soil"
   ]
 }

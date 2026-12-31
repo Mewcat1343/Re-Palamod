@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/vitalys"
+  },
+  "result": "repalamod:vitalys_scarlet_marble",
+  "count": 1
+}

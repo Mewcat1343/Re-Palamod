@@ -29,6 +29,20 @@ public final class ModSounds {
 
     public static final RegistryObject<SoundEvent> ANTIQUE_ARMOR_EQUIP = sound("antique_armor_equip");
 
+    // those of the dungeons of Paladium
+    public static final RegistryObject<SoundEvent> DUNGEON_ERROR = sound("dungeon_error");
+    public static final RegistryObject<SoundEvent> DUNGEON_SUCCESS = sound("dungeon_success");
+    public static final RegistryObject<SoundEvent> DUNGEON_RESPAWN = sound("dungeon_respawn");
+    public static final RegistryObject<SoundEvent> JAR_BREAK = sound("jar_break");
+    public static final RegistryObject<SoundEvent> LOOT_SPAWN = sound("loot_spawn");
+    public static final RegistryObject<SoundEvent> LOOT_FLIP = sound("loot_flip");
+    public static final RegistryObject<SoundEvent> LOOT_COMMON = sound("loot_common");
+    public static final RegistryObject<SoundEvent> LOOT_RARE = sound("loot_rare");
+    public static final RegistryObject<SoundEvent> LOOT_EPIC = sound("loot_epic");
+    public static final RegistryObject<SoundEvent> LOOT_LEGENDARY = sound("loot_legendary");
+    public static final RegistryObject<SoundEvent> DUNGEON_ROOM_MUSIC = sound("dungeon_room_music");
+    public static final RegistryObject<SoundEvent> DUNGEON_HUB_MUSIC = sound("dungeon_hub_music");
+
     private ModSounds() {}
 
     private static RegistryObject<SoundEvent> sound(String id) {

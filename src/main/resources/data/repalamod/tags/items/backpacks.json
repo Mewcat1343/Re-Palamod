@@ -6,6 +6,9 @@
     "repalamod:green_paladium_backpack",
     "repalamod:amethyst_backpack",
     "repalamod:leather_backpack",
-    "repalamod:titane_backpack"
+    "repalamod:titane_backpack",
+    "repalamod:dungeon_leather_backpack",
+    "repalamod:dungeon_robust_backpack",
+    "repalamod:dungeon_expert_backpack"
   ]
 }

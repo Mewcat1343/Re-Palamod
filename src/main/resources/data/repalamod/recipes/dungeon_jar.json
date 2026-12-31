@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " t ",
+    "t t",
+    "ttt"
+  ],
+  "key": {
+    "t": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "result": {
+    "item": "repalamod:dungeon_jar",
+    "count": 2
+  }
+}

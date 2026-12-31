@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:vitalys_red_bricks"
+  },
+  "result": "repalamod:vitalys_red_bricks_wall",
+  "count": 1
+}

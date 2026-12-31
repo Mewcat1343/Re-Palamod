@@ -53,6 +53,11 @@
     "repalamod:brown_cobble_wall",
     "repalamod:carved_wood_1_wall",
     "repalamod:carved_wood_2_wall",
-    "repalamod:wood_wall_wall"
+    "repalamod:wood_wall_wall",
+    "repalamod:talikus_jungle_rock_wall",
+    "repalamod:talikus_jungle_rock_bricks_wall",
+    "repalamod:talikus_planks_wall",
+    "repalamod:vitalys_red_bricks_wall",
+    "repalamod:vitalys_blue_bricks_wall"
   ]
 }

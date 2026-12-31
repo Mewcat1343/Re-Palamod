@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "repalamod:decor/vitalys"
+  },
+  "result": "repalamod:vitalys_blue_bricks",
+  "count": 1
+}

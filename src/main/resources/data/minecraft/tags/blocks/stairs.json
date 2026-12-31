@@ -65,6 +65,11 @@
     "repalamod:brown_cobble_stairs",
     "repalamod:carved_wood_1_stairs",
     "repalamod:carved_wood_2_stairs",
-    "repalamod:wood_wall_stairs"
+    "repalamod:wood_wall_stairs",
+    "repalamod:talikus_jungle_rock_stairs",
+    "repalamod:talikus_jungle_rock_bricks_stairs",
+    "repalamod:talikus_planks_stairs",
+    "repalamod:vitalys_red_bricks_stairs",
+    "repalamod:vitalys_blue_bricks_stairs"
   ]
 }

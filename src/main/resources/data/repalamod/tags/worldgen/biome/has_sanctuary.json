@@ -12,6 +12,7 @@
     "minecraft:snowy_plains",
     "minecraft:meadow",
     "minecraft:swamp",
-    "minecraft:mangrove_swamp"
+    "minecraft:mangrove_swamp",
+    "#minecraft:is_nether"
   ]
 }

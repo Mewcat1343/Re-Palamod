@@ -430,6 +430,10 @@ public final class ModItems {
     public static final RegistryObject<Item> PALADIUM_BACKPACK = backpack("paladium_backpack", UNCOMMON, 54, 1, 0xFF8A1F);
     public static final RegistryObject<Item> GREEN_PALADIUM_BACKPACK = backpack("green_paladium_backpack", UNCOMMON, 72, 2, 0x37D45A);
     public static final RegistryObject<Item> ENDIUM_BACKPACK = backpack("endium_backpack", RARE, 81, 2, 0x7A5CFF);
+    /** The loot of the dungeons only goes in these; the two last ones are found there. */
+    public static final RegistryObject<Item> DUNGEON_LEATHER_BACKPACK = backpack("dungeon_leather_backpack", UNCOMMON, 27, 0, 0xA5622E);
+    public static final RegistryObject<Item> DUNGEON_ROBUST_BACKPACK = backpack("dungeon_robust_backpack", RARE, 54, 0, 0x5E7FA8);
+    public static final RegistryObject<Item> DUNGEON_EXPERT_BACKPACK = backpack("dungeon_expert_backpack", EPIC, 81, 0, 0x8A4FC4);
 
     // --- Builder wands -------------------------------------------------------------------------------------------------
     public static final RegistryObject<Item> AMETHYST_BUILDER_WAND = wand("amethyst_builder_wand", COMMON, 6, 0xE68FE6);

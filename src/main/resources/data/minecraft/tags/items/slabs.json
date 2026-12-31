@@ -65,6 +65,11 @@
     "repalamod:brown_cobble_slab",
     "repalamod:carved_wood_1_slab",
     "repalamod:carved_wood_2_slab",
-    "repalamod:wood_wall_slab"
+    "repalamod:wood_wall_slab",
+    "repalamod:talikus_jungle_rock_slab",
+    "repalamod:talikus_jungle_rock_bricks_slab",
+    "repalamod:talikus_planks_slab",
+    "repalamod:vitalys_red_bricks_slab",
+    "repalamod:vitalys_blue_bricks_slab"
   ]
 }

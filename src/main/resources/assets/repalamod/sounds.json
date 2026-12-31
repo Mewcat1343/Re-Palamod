@@ -132,5 +132,102 @@
         "stream": false
       }
     ]
+  },
+  "dungeon_error": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/error",
+        "stream": false
+      }
+    ]
+  },
+  "dungeon_success": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/success",
+        "stream": false
+      }
+    ]
+  },
+  "dungeon_respawn": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/respawn",
+        "stream": false
+      }
+    ]
+  },
+  "jar_break": {
+    "subtitle": "subtitles.repalamod.jar_break",
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/break",
+        "stream": false
+      }
+    ]
+  },
+  "loot_spawn": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/spawn",
+        "stream": false
+      }
+    ]
+  },
+  "loot_flip": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/flip",
+        "stream": false
+      }
+    ]
+  },
+  "loot_common": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/common",
+        "stream": false
+      }
+    ]
+  },
+  "loot_rare": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/rare",
+        "stream": false
+      }
+    ]
+  },
+  "loot_epic": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/epic",
+        "stream": false
+      }
+    ]
+  },
+  "loot_legendary": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/legendary",
+        "stream": false
+      }
+    ]
+  },
+  "dungeon_room_music": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/music_room",
+        "stream": true
+      }
+    ]
+  },
+  "dungeon_hub_music": {
+    "sounds": [
+      {
+        "name": "repalamod:dungeon/music_hub",
+        "stream": true
+      }
+    ]
   }
 }

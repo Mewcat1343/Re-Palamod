@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "repalamod:talikus_jungle_rock_bricks"
+  },
+  "result": "repalamod:talikus_jungle_rock_bricks_wall",
+  "count": 1
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa",
+    "ama",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:bricks"
+    },
+    "m": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+  "result": {
+    "item": "repalamod:vitalys_red_bricks",
+    "count": 8
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "repalamod:talikus_jungle_rock",
+    "repalamod:talikus_mossy_jungle_rock",
+    "repalamod:talikus_jungle_rock_bricks",
+    "repalamod:talikus_mossy_jungle_rock_bricks",
+    "repalamod:talikus_chiseled_polished_jungle_rock",
+    "repalamod:talikus_zigzag_polished_jungle_rock",
+    "repalamod:talikus_planks",
+    "repalamod:talikus_mossy_planks",
+    "repalamod:talikus_cracked_planks",
+    "repalamod:talikus_planks_tiles",
+    "repalamod:talikus_chiseled_planks_1",
+    "repalamod:talikus_planks_vegetal_lantern",
+    "repalamod:talikus_bioluminescent_fruit",
+    "repalamod:talikus_log",
+    "repalamod:talikus_mossy_log",
+    "repalamod:talikus_grassy_leaves_1",
+    "repalamod:talikus_mossy_leaves_1",
+    "repalamod:talikus_grass",
+    "repalamod:talikus_mossy_grass",
+    "repalamod:talikus_dirt",
+    "repalamod:talikus_polished_dirt",
+    "repalamod:talikus_dirt_bricks",
+    "repalamod:talikus_partially_grassy_dirt",
+    "repalamod:talikus_partially_mossy_dirt"
+  ]
+}
