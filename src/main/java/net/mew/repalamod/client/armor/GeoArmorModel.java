@@ -12,6 +12,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
@@ -52,7 +53,35 @@ public final class GeoArmorModel extends HumanoidModel<LivingEntity> {
                 model.frame = entity.tickCount / FRAME_TICKS % frames;
                 return model;
             }
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return frames > 1 ? AntiqueItemRenderer.instance() : IClientItemExtensions.super.getCustomRenderer();
+            }
         };
+    }
+
+    static GeoArmorModel antique(EquipmentSlot slot) {
+        return new GeoArmorModel(RepalamodMod.id("geo/antique_armor.json"), slot, 5);
+    }
+
+    void animate(long tick) {
+        frame = (int) (tick / FRAME_TICKS % frames);
+    }
+
+    /** The corners of the box that holds the piece, in blocks: least x, y, z, then greatest. */
+    float[] bounds() {
+        float[] box = {99, 99, 99, -99, -99, -99};
+        faces.forEach((part, list) -> {
+            for (float[] face : list) if (face[0] != 1) for (int i = 5; i < NUMBERS; i += 5) {
+                float[] at = {face[i] + part.x, face[i + 1] + part.y, face[i + 2] + part.z};
+                for (int axis = 0; axis < 3; axis++) {
+                    box[axis] = Math.min(box[axis], at[axis] / 16);
+                    box[axis + 3] = Math.max(box[axis + 3], at[axis] / 16);
+                }
+            }
+        });
+        return box;
     }
 
     private final Map<ModelPart, List<float[]>> faces = new HashMap<>();
