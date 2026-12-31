@@ -101,4 +101,10 @@ public final class DungeonPhotos {
         mob.yBodyRot = 0;
         level.addFreshEntity(mob);
     }
+
+    /** For the scenario of the two players. */
+    public static void leave(ServerPlayer player) {
+        ExpeditionRun run = Expeditions.of(player);
+        if (run != null) run.forget(player);
+    }
 }

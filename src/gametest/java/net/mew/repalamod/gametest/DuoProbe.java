@@ -55,7 +55,7 @@ import java.util.function.Supplier;
 @Mod.EventBusSubscriber(modid = "repalamod", value = Dist.CLIENT)
 public final class DuoProbe {
     private static final String ROLE = System.getProperty("repalamod.duo", "");
-    private static final int PORT = 25599;
+    private static final int PORT = 25741;
 
     private record Step(int ticks, String name, Runnable run) {}
 
@@ -262,24 +262,31 @@ public final class DuoProbe {
         step(40, "photo", () -> say.accept("photo event"));
         step(20, "event over", () -> run.accept("event stop"));
 
-        step(40, "gate", () -> {
+        // a hall as the world makes them: both walk in, the doors shut, both are let out
+        BlockPos hub = floor.offset(0, 1, -48);
+        String at = hub.getX() + " " + hub.getY() + " " + hub.getZ();
+        step(40, "hall", () -> {
+            new net.mew.repalamod.content.expedition.Hall(hub.below(), net.mew.repalamod.content.boss.BossKind.NIMBRIA, 1).build(level);
             host.setGameMode(GameType.CREATIVE);
-            level.setBlockAndUpdate(floor.offset(3, 0, 0), ModBlocks.EXPEDITION_GATE.get().defaultBlockState());
-            host.teleportTo(level, 10.5, 160, 10.5, 180, 0);
-            guest.teleportTo(level, 11.5, 160, 10.5, 180, 20);
+            host.teleportTo(level, hub.getX() - 0.5, hub.getY(), hub.getZ() + 3.5, 180, 10);
+            guest.teleportTo(level, hub.getX() + 1.5, hub.getY(), hub.getZ() + 3.5, 180, 10);
             host.getInventory().add(new ItemStack(ModItems.NIMBRIA_KEY.get(), 2));
-            net.mew.repalamod.content.expedition.ExpeditionLobbies.join(host, floor.offset(3, 0, 0));
         });
-        step(10, "lobby", () -> say.accept("use 11 160 8"));
+        step(40, "lobby", () -> net.mew.repalamod.content.expedition.ExpeditionLobbies.join(host, hub));
+        step(10, "lobby", () -> say.accept("use " + at));
         step(20, "lobby photo", () -> say.accept("photo lobby"));
-        step(5, "start", () -> guestless("start 11 160 8"));
-        check(60, "expedition", () -> Expeditions.of(host) + " " + (Expeditions.of(host) == Expeditions.of(guest)) + " in " + guest.level().dimension().location());
+        step(5, "start", () -> guestless("start " + at));
+        check(60, "expedition", () -> "running " + (Expeditions.of(host) != null) + ", together " + (Expeditions.of(host) == Expeditions.of(guest)));
         step(80, "expedition photo", () -> say.accept("photo expedition"));
-        step(10, "back", () -> {
+        step(10, "walk out", () -> guest.teleportTo(level, 8.5, 160, 12.5, 180, 0));
+        check(40, "guest outside", () -> "at " + guest.position() + ", still in it " + (Expeditions.of(guest) != null));
+        // the two players stay the same objects only as long as nobody dies: the end is closed by hand
+        step(1, "over", () -> {
+            for (ServerPlayer player : List.of(host, guest)) net.mew.repalamod.content.expedition.DungeonPhotos.leave(player);
             host.teleportTo(level, 10.5, 160, 10.5, 180, 0);
             guest.teleportTo(level, 8.5, 160, 12.5, 180, 0);
         });
-        check(60, "after leaving", () -> host.level().dimension().location() + " " + guest.level().dimension().location() + " " + Expeditions.of(guest));
+        check(60, "after leaving", () -> host.position() + " " + guest.position() + ", still in it " + (Expeditions.of(host) != null || Expeditions.of(guest) != null));
 
         step(1, "corrupted", () -> {
             guest.teleportTo(level, 5.5, 160, 10.5, 180, 20);
