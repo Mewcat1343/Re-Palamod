@@ -32,6 +32,11 @@ public final class HammerMiningZone {
 
     private HammerMiningZone() {}
 
+    /** Whether a tool of the mod is breaking the blocks around the one that was hit. */
+    public static boolean isBreaking() {
+        return breaking;
+    }
+
     /** Lowest priority: when a claim mod cancels the first block, the zone must not break either. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent event) {
