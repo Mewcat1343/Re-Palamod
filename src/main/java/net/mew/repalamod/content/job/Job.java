@@ -9,13 +9,13 @@ import java.util.function.Supplier;
 /** The four jobs. What gives experience, the curve and the bonuses are choices of this mod. */
 public enum Job {
     /** One more roll of the drops of an ore, now and then. */
-    MINER(ModItems.MINER_XP_BOTTLE, 0xFFE8A33C, 1),
+    MINER(ModItems.MINER_XP_BOTTLE, 0xFFEF3926, 1),
     /** The same for ripe crops. */
-    FARMER(ModItems.FARMER_XP_BOTTLE, 0xFF6CC24A, 2),
+    FARMER(ModItems.FARMER_XP_BOTTLE, 0xFFFFD101, 2),
     /** More damage to monsters. */
-    HUNTER(ModItems.HUNTER_XP_BOTTLE, 0xFFE0453A, 1),
+    HUNTER(ModItems.HUNTER_XP_BOTTLE, 0xFF3967FF, 1),
     /** Potions that last longer. */
-    ALCHEMIST(ModItems.ALCHEMIST_XP_BOTTLE, 0xFFA65BE8, 3);
+    ALCHEMIST(ModItems.ALCHEMIST_XP_BOTTLE, 0xFFE04BD0, 3);
 
     public static final int MAX_LEVEL = 20;
     private static final int[] TOTALS = new int[MAX_LEVEL + 1];

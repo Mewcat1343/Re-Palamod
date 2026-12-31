@@ -3,14 +3,13 @@ package net.mew.repalamod.client.job;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.PaladiumGui;
-import net.mew.repalamod.client.hub.HubScreen;
+import net.mew.repalamod.client.hub.MenuScreen;
 import net.mew.repalamod.content.job.Job;
 import net.mew.repalamod.content.job.Jobs;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -51,9 +50,7 @@ public final class JobsClient {
     public static void onKey(InputEvent.Key event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.screen != null || !KEY.consumeClick()) return;
-        Screen menu = HubScreen.first();
-        if (menu != null) minecraft.setScreen(menu);
-        else minecraft.player.displayClientMessage(Component.translatable("message.repalamod.disabled"), true);
+        minecraft.setScreen(new MenuScreen());
     }
 
     private static void renderGain(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {

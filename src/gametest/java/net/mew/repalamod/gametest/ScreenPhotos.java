@@ -76,7 +76,7 @@ public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
     private static final List<String> SCREENS = wanted("world", "panel_live", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
-            "hub_shop", "hub_market", "hub_alone", "hub_faction", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_theme1", "exp_theme2", "exp_theme3", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open");
+            "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_faction", "hub_relations", "hub_bank", "hub_members", "hub_land", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_theme1", "exp_theme2", "exp_theme3", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open");
     private static final List<String> PAGES = wanted("grinder_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "lucky", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
     private static final List<RegistryObject<Block>> LUCKY = List.of(ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK, ModBlocks.JUNE_LUCKY_BLOCK, ModBlocks.JULY_LUCKY_BLOCK,
@@ -124,11 +124,7 @@ public final class ScreenPhotos implements IModPlugin {
             if (step == WAIT - 12 && List.of("grapple", "web").contains(name)) minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
             if (step == 20 && name.equals("runes")) minecraft.setScreen(new Tooltips(false));
             if (step == 20 && name.equals("job_gain")) minecraft.setScreen(null);
-            if (step == 20 && name.startsWith("hub_")) minecraft.setScreen(name.equals("hub_shop") ? new ShopScreen() : name.equals("hub_market") ? new MarketScreen() : name.equals("hub_quests") ? new net.mew.repalamod.client.hub.QuestScreen() : name.equals("hub_pass") ? new net.mew.repalamod.client.hub.PassScreen() : name.equals("hub_ranking") ? new net.mew.repalamod.client.hub.RankingScreen() : name.equals("hub_clicker") ? new net.mew.repalamod.client.hub.ClickerScreen() : name.startsWith("hub_guide") ? new net.mew.repalamod.client.hub.GuideScreen() : new FactionScreen());
-            if (step == 30 && name.equals("hub_guide3")) minecraft.screen.mouseClicked(minecraft.getWindow().getGuiScaledWidth() / 2 - 165 + 13 + 60, minecraft.getWindow().getGuiScaledHeight() / 2 - 107 + 42 + 17 * 5 + 5, 0);
-            if (step == 30 && name.equals("hub_guide2")) minecraft.screen.mouseClicked(minecraft.getWindow().getGuiScaledWidth() / 2 - 165 + 13 + 60, minecraft.getWindow().getGuiScaledHeight() / 2 - 107 + 42 + 17 * 7 + 5, 0);
-            if (step >= 40 && step < 58 && step % 2 == 0 && name.equals("hub_clicker")) minecraft.screen.mouseClicked(minecraft.getWindow().getGuiScaledWidth() / 2 - 165 + 13 + 40 + step, minecraft.getWindow().getGuiScaledHeight() / 2 - 107 + 110 - step % 7, 0);
-            if (step == 32 && name.equals("hub_shop")) minecraft.screen.mouseClicked(minecraft.getWindow().getGuiScaledWidth() / 2 - 165 + 13 + 52 + 170 - 60, minecraft.getWindow().getGuiScaledHeight() / 2 - 107 + 50, 0);
+            if (name.startsWith("hub_")) window(minecraft, name, step);
             if (step == 20 && name.startsWith("exp_")) expedition(minecraft, name);
             if (step == 20 && name.equals("jobs")) minecraft.setScreen(new JobsScreen());
             if (step == 20 && name.equals("advancements")) {
@@ -146,6 +142,38 @@ public final class ScreenPhotos implements IModPlugin {
         } else {
             minecraft.stop();
         }
+    }
+
+    /** The windows of the menu. */
+    private static void window(Minecraft minecraft, String name, int step) {
+        if (step == 20) minecraft.setScreen(switch (name) {
+            case "hub_menu" -> new net.mew.repalamod.client.hub.MenuScreen();
+            case "hub_job" -> new JobsScreen();
+            case "hub_shop" -> new ShopScreen();
+            case "hub_market", "hub_sell" -> new MarketScreen();
+            case "hub_quests" -> new net.mew.repalamod.client.hub.QuestScreen();
+            case "hub_pass" -> new net.mew.repalamod.client.hub.PassScreen();
+            case "hub_ranking" -> new net.mew.repalamod.client.hub.RankingScreen();
+            case "hub_clicker" -> new net.mew.repalamod.client.hub.ClickerScreen();
+            case "hub_guide", "hub_guide2", "hub_guide3" -> new net.mew.repalamod.client.hub.GuideScreen();
+            default -> new FactionScreen();
+        });
+        if (step == 34) switch (name) {
+            case "hub_job" -> press(minecraft, 330, 214, 55, 80);
+            case "hub_shop" -> press(minecraft, 330, 214, 55, 100);
+            case "hub_sell" -> press(minecraft, 330, 214, 94, 52);
+            case "hub_guide2" -> press(minecraft, 330, 214, 73, 42 + 17 * 7 + 5);
+            case "hub_guide3" -> press(minecraft, 330, 214, 73, 42 + 17 * 5 + 5);
+            case "hub_relations", "hub_bank", "hub_members", "hub_land" -> press(minecraft, 330, 214, 40 + 54 * (List.of("hub_relations", "hub_bank", "hub_members", "hub_land").indexOf(name) + 1), 20);
+            default -> {}
+        }
+        if (step >= 36 && step < 47 && step % 2 == 0 && name.equals("hub_clicker")) press(minecraft, 400, 262, 60 + step, 200 - step);
+    }
+
+    /** A click at this place of a window of this size, which is made smaller when it does not fit. */
+    private static void press(Minecraft minecraft, int w, int h, int x, int y) {
+        float width = minecraft.screen.width, height = minecraft.screen.height, fit = Math.min(1, Math.min(width / (w + 6), height / (h + 4)));
+        minecraft.screen.mouseClicked((Math.round((width / fit - w) / 2) + x) * fit, (Math.max(0, Math.round((height / fit - h) / 2)) + y) * fit, 0);
     }
 
     /** The screens filled with what the server could send. */
@@ -220,7 +248,7 @@ public final class ScreenPhotos implements IModPlugin {
             player.getInventory().clearContent();
             player.getInventory().add(new ItemStack(Items.DIAMOND, 21));
         }
-        if (name.equals("hub_market")) {
+        if (List.of("hub_market", "hub_sell").contains(name)) {
             if (economy.listings(player, false, Economy.Order.RECENT).isEmpty()) {
                 int i = 0;
                 for (ItemStack stack : List.of(new ItemStack(ModItems.PALADIUM_SWORD.get()), new ItemStack(ModItems.ENDIUM_NUGGET.get(), 3), new ItemStack(Items.OBSIDIAN, 64), new ItemStack(ModItems.GOD_PICKAXE.get()), new ItemStack(Items.GOLDEN_APPLE, 12), new ItemStack(ModItems.EPIC_RUNE.get()))) {
@@ -231,7 +259,7 @@ public final class ScreenPhotos implements IModPlugin {
             }
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PALADIUM_INGOT.get(), 16));
         }
-        if (name.equals("hub_faction") && factions.of(player) == null) {
+        if (List.of("hub_faction", "hub_relations", "hub_bank", "hub_members", "hub_land").contains(name) && factions.of(player) == null) {
             Faction.Claim here = Faction.Claim.of(player.level(), player.blockPosition());
             ServerPlayer rival = other(player, "Herobrine"), friend = other(player, "Alex"), second = other(player, "Steve");
             factions.create(player, "Mewcats");

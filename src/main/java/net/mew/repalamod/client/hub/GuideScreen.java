@@ -105,10 +105,8 @@ public class GuideScreen extends HubScreen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
-        int way = -(int) Math.signum(amount);
-        if (mouseX < left() + TEXT_X - 4) scroll = Math.max(0, Math.min(topics().size() - ROWS, scroll + way));
+    protected void wheel(double mouseX, double mouseY, int way) {
+        if (mouseX < left() + TEXT_X - 4) scroll = Math.max(0, Math.min(Math.max(0, topics().size() - ROWS), scroll + way));
         else line = Math.max(0, Math.min(Math.max(0, lines().size() - LINES), line + 2 * way));
-        return true;
     }
 }

@@ -1,6 +1,7 @@
 package net.mew.repalamod.client.hub;
 
 import net.mew.repalamod.client.gui.PaladiumGui;
+import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.content.contract.Contract;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.hub.Hub;
@@ -42,6 +43,28 @@ public class QuestScreen extends HubScreen {
         ask(Action.SHOW, "", 0, 0);
     }
 
+    /** Asked by the pages that show the quests next to something else. */
+    public static void refresh() {
+        net.mew.repalamod.RepalamodMod.PACKET_HANDLER.sendToServer(new Hub.Ask(Hub.Page.QUESTS, Action.SHOW, "", 0, 0));
+    }
+
+    /** One quest in a small card. */
+    public static void card(GuiGraphics g, int i, int x, int y, int w, int h, int mouseX, int mouseY) {
+        PaladiumWidgets.row(g, x, y, w, h, PaladiumGui.inside(mouseX, mouseY, x, y, w, h));
+        if (i >= view.quests().size()) return;
+        Quest quest = view.quests().get(i);
+        g.renderItem(new ItemStack(icon(quest.kind())), x + 4, y + 5);
+        PaladiumWidgets.smallLines(g, Component.translatable("contract.repalamod." + quest.kind().id(), quest.goal()), x + 24, y + 5, w - 28, 0.65F, 3, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE);
+        PaladiumWidgets.bar(g, x + 5, y + h - 8, w - 10, 3, Math.min(quest.done(), quest.goal()) / (float) quest.goal());
+        PaladiumWidgets.small(g, Component.literal(Math.min(quest.done(), quest.goal()) + "/" + quest.goal()), x + 5, y + h - 16, 0.65F, quest.finished() ? PaladiumGui.GREEN : PaladiumGui.MUTED);
+        Component pay = Profiles.current().is(Toggle.ECONOMY) ? Economy.text(Quests.MONEY[i]) : Component.literal(Quests.JOB_XP[i] + " XP");
+        PaladiumWidgets.small(g, pay, x + w - 5 - net.minecraft.client.Minecraft.getInstance().font.width(pay) * 0.65F, y + h - 16, 0.65F, PaladiumGui.GREEN);
+    }
+
+    static Quests.View view() {
+        return view;
+    }
+
     static ItemLike icon(Contract kind) {
         return switch (kind) {
             case PALADIUM -> ModBlocks.PALADIUM_ORE.get();
@@ -76,7 +99,7 @@ public class QuestScreen extends HubScreen {
     protected void content(GuiGraphics g, int x, int y, int mouseX, int mouseY, float partialTick) {
         long left = Math.max(0, view.left() - (System.currentTimeMillis() - receivedAt) / 1000);
         Component wait = Component.translatable("quest.repalamod.next", String.format(Locale.ROOT, "%02d:%02d", left / 3600, left / 60 % 60));
-        g.drawString(font, wait, x + WIDTH - 36 - font.width(wait), y + 18, PaladiumGui.MUTED, false);
+        g.drawString(font, wait, x + WIDTH - 50 - font.width(wait), y + 18, PaladiumGui.MUTED, false);
         int w = WIDTH - 42;
         for (int i = 0; i < view.quests().size(); i++) {
             Quest quest = view.quests().get(i);

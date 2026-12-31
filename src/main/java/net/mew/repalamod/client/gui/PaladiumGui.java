@@ -17,7 +17,7 @@ public final class PaladiumGui {
     public static final int CLOSE_SIZE = 10;
     private static final Style TITLE = Style.EMPTY.withFont(RepalamodMod.id("title")), LABEL = Style.EMPTY.withFont(RepalamodMod.id("label"));
     /** Empty space the two fonts leave above their capitals. */
-    private static final float TITLE_TOP = 7.5F, LABEL_TOP = 2.25F;
+    private static final float TITLE_TOP = 7.5F, LABEL_TOP = 0.25F;
 
     private PaladiumGui() {}
 
@@ -45,6 +45,14 @@ public final class PaladiumGui {
 
     /** Red title in the font of the mockups, 15 pixels high, reduced when a language needs more than {@code maxWidth}. */
     public static void title(GuiGraphics g, Component text, float x, float y, int maxWidth) {
+        title(g, text, x, y, maxWidth, RED, DARK_RED);
+    }
+
+    public static void centeredTitle(GuiGraphics g, Component text, float centerX, float y, int maxWidth, int color, int shadow) {
+        title(g, text, centerX - Math.min(maxWidth, titleWidth(text)) / 2.0F, y, maxWidth, color, shadow);
+    }
+
+    public static void title(GuiGraphics g, Component text, float x, float y, int maxWidth, int color, int shadow) {
         var font = Minecraft.getInstance().font;
         Component styled = text.copy().withStyle(TITLE);
         float scale = Math.min(1.0F, maxWidth / (float) Math.max(1, font.width(styled)));
@@ -52,9 +60,9 @@ public final class PaladiumGui {
         g.pose().translate(x, y + 15.0F * (1.0F - scale) / 2.0F, 0.0F);
         g.pose().scale(scale, scale, 1.0F);
         g.pose().translate(0.0F, 1.0F - TITLE_TOP, 0.0F);
-        g.drawString(font, styled, 0, 0, DARK_RED, false);
+        g.drawString(font, styled, 0, 0, shadow, false);
         g.pose().translate(0.0F, -1.0F, 0.0F);
-        g.drawString(font, styled, 0, 0, RED, false);
+        g.drawString(font, styled, 0, 0, color, false);
         g.pose().popPose();
     }
 
@@ -99,6 +107,20 @@ public final class PaladiumGui {
     public static void sprite(GuiGraphics g, String name, int x, int y, int w, int h) {
         RenderSystem.enableBlend();
         g.blit(texture(name), x, y, w, h, 0.0F, 0.0F, 1, 1, 1, 1);
+    }
+
+    /** A white sprite in the given colour. */
+    public static void tinted(GuiGraphics g, String name, int x, int y, int w, int h, int color) {
+        g.setColor((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
+        sprite(g, name, x, y, w, h);
+        g.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    /** The lower part of a white sprite, in the given colour. */
+    public static void tintedUp(GuiGraphics g, String name, int x, int y, int w, int h, float part, int color) {
+        g.setColor((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
+        clipped(g, name, x, y, w, h, x, y + h - Math.round(h * Mth.clamp(part, 0.0F, 1.0F)), x + w, y + h);
+        g.setColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     /** The sprite {@code name_empty}, covered from the left by {@code name} as the work goes on. */
