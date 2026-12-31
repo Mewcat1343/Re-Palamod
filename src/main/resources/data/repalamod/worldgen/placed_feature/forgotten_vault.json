@@ -7,7 +7,7 @@
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 90
+      "chance": 300
     },
     {
       "type": "minecraft:height_range",
