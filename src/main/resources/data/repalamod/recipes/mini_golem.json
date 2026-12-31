@@ -1,0 +1,20 @@
+{
+  "type": "repalamod:golem_soul",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "repalamod:paladium_block"
+    },
+    "G": {
+      "item": "repalamod:guardian_stone"
+    }
+  },
+  "result": {
+    "item": "repalamod:mini_golem",
+    "count": 1
+  }
+}

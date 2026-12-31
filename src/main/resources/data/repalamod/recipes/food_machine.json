@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XYX",
+    "ZCZ",
+    "ONO"
+  ],
+  "key": {
+    "X": {
+      "item": "repalamod:pala_apple"
+    },
+    "Y": {
+      "item": "repalamod:findium"
+    },
+    "Z": {
+      "item": "minecraft:water_bucket"
+    },
+    "C": {
+      "item": "repalamod:compressed_paladium"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "repalamod:food_machine",
+    "count": 1
+  }
+}

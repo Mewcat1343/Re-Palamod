@@ -50,6 +50,8 @@ import net.mew.repalamod.content.expedition.DungeonBarsBlock;
 import net.mew.repalamod.content.expedition.DungeonChestBlock;
 import net.mew.repalamod.content.explosive.ModTntBlock;
 import net.mew.repalamod.content.furnace.PalafurnaceBlock;
+import net.mew.repalamod.content.golem.FoodMachineEntity;
+import net.mew.repalamod.content.golem.GolemBlocks;
 import net.mew.repalamod.content.grinder.GrinderBlock;
 import net.mew.repalamod.content.lucky.FakePaladiumBlock;
 import net.mew.repalamod.content.lucky.LuckyBlock;
@@ -268,7 +270,11 @@ public final class ModBlocks {
     public static final RegistryObject<Block> CORRUPTED_BLOCK = handBlock("corrupted_block", UNCOMMON, SoundType.SHROOMLIGHT, 1, 1);
     public static final RegistryObject<Block> ENDIUM_CAVE_BLOCK = block("endium_cave_block", RARE, SoundType.METAL, 5, 15);
     public static final RegistryObject<Block> GUARDIAN_BOX_FRAME = block("guardian_box_frame", COMMON, SoundType.NETHERRACK, 2, 6);
-    public static final RegistryObject<Block> GUARDIAN_BOX_BLOCK = register("guardian_box_block", COMMON, () -> new FacingBlock(solid(SoundType.NETHER_ORE, 2.25F, 6.5F)));
+    public static final RegistryObject<Block> GUARDIAN_BOX_BLOCK = register("guardian_box_block", UNCOMMON, () -> new GolemBlocks.Box(solid(SoundType.NETHER_ORE, 2.25F, 6.5F)));
+    /** The heart of the guardian golem, and what goes with it. */
+    public static final RegistryObject<Block> GUARDIAN_BLOCK = register("guardian_block", UNCOMMON, () -> new GolemBlocks.Heart(solid(SoundType.METAL, 5, 10)));
+    public static final RegistryObject<Block> GUARDIAN_KEEPER = register("guardian_keeper", RARE, () -> new GolemBlocks.Keeper(solid(SoundType.METAL, 5, 10)));
+    public static final RegistryObject<Block> FOOD_MACHINE = register("food_machine", UNCOMMON, () -> new MachineBlock(solid(SoundType.STONE, 3, 6).noOcclusion(), FoodMachineEntity::new));
 
     // --- Dungeons ------------------------------------------------------------------------------------------------------
     public static final RegistryObject<Block> VAULT = register("vault", RARE, () -> new VaultBlock(Properties.of().sound(SoundType.NETHERITE_BLOCK).strength(-1.0F, 3600000.0F).noLootTable()));

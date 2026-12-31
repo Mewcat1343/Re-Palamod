@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    "PSP",
+    " S "
+  ],
+  "key": {
+    "T": {
+      "item": "repalamod:titane_block"
+    },
+    "P": {
+      "item": "repalamod:paladium_block"
+    },
+    "S": {
+      "item": "repalamod:paladium_stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:wrench",
+    "count": 1
+  }
+}

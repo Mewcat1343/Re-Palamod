@@ -5,6 +5,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.PaladiumGui;
+import net.mew.repalamod.client.gui.PaladiumWidgets;
+import net.mew.repalamod.content.block.Multiblock;
 import net.mew.repalamod.content.grinder.GrinderBlock;
 import net.mew.repalamod.content.grinder.GrinderStructure;
 import net.minecraft.ChatFormatting;
@@ -22,7 +24,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -46,7 +47,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The ghost of a grinder in the world, for its player only. It follows the crosshair until a right click sets it down;
+ * The ghost of a machine of several blocks in the world, for its player only. It follows the crosshair until a right click sets it down;
  * the blocks then replace it one by one, and those that are not the right ones are shown in red.
  */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID, value = Dist.CLIENT)
@@ -55,6 +56,7 @@ public final class GrinderBlueprint {
     private static final int WIDTH = 124;
 
     private static boolean held;
+    private static Multiblock shape = GrinderStructure.SHAPE;
     private static BlockPos grinder;
     private static Direction front = Direction.NORTH;
     private static ResourceKey<Level> world;
@@ -74,22 +76,28 @@ public final class GrinderBlueprint {
         return List.of(Component.translatable("hud.repalamod.blueprint.set", Component.literal("[").append(minecraft.options.keyUse.getTranslatedKeyMessage()).append("]").withStyle(ChatFormatting.GREEN)), off);
     }
 
+    public static boolean shows(Multiblock wanted) {
+        return active() && shape == wanted;
+    }
+
     public static boolean active() {
         return held || grinder != null;
     }
 
     /** From the button with the eye: takes the ghost in hand, or puts it away. */
-    public static void toggle() {
-        boolean show = !active();
+    public static void toggle(Multiblock wanted) {
+        boolean show = !shows(wanted);
         clear();
+        shape = wanted;
         held = show;
         Minecraft minecraft = Minecraft.getInstance();
         minecraft.setScreen(null);
         if (minecraft.player != null && !show) minecraft.player.displayClientMessage(Component.translatable("message.repalamod.blueprint.off"), true);
     }
 
-    /** Around a grinder which is already there. */
-    public static void show(BlockPos pos, Direction side) {
+    /** Around a machine which is already there. */
+    public static void show(Multiblock wanted, BlockPos pos, Direction side) {
+        shape = wanted;
         held = false;
         set(pos, side);
     }
@@ -105,7 +113,7 @@ public final class GrinderBlueprint {
         world = Minecraft.getInstance().level.dimension();
     }
 
-    /** The grinder stands in the middle of the front, one block above the ground. */
+    /** The block of the machine stands in the middle of the front, one block above the ground. */
     private static BlockPos aimed(Minecraft minecraft) {
         if (!(minecraft.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return null;
         BlockPos base = minecraft.level.getBlockState(hit.getBlockPos()).canBeReplaced() ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
@@ -142,10 +150,10 @@ public final class GrinderBlueprint {
         }
         if (minecraft.level == null || minecraft.player == null) {
             clear();
-        } else if (grinder != null && minecraft.level.dimension() == world && minecraft.level.getBlockState(grinder).getBlock() instanceof GrinderBlock && GrinderStructure.isValid(minecraft.level, grinder)) {
+        } else if (grinder != null && minecraft.level.dimension() == world && minecraft.level.getBlockState(grinder).is(shape.machine().get()) && shape.isValid(minecraft.level, grinder)) {
             clear();
             minecraft.player.playSound(SoundEvents.PLAYER_LEVELUP, 0.6F, 1.2F);
-            minecraft.player.displayClientMessage(Component.translatable("message.repalamod.blueprint.done"), true);
+            minecraft.player.displayClientMessage(Component.translatable("message.repalamod.blueprint.done", shape.machine().get().getName()), true);
         }
     }
 
@@ -161,10 +169,10 @@ public final class GrinderBlueprint {
         float alpha = 0.6F + 0.12F * Mth.sin(net.minecraft.Util.getMillis() / 300.0F);
         PoseStack pose = event.getPoseStack();
         MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
-        GrinderStructure.parts(side).forEach((offset, state) -> {
+        shape.parts(side).forEach((offset, state) -> {
             BlockPos pos = corner.offset(offset);
             BlockState there = minecraft.level.getBlockState(pos);
-            if (GrinderStructure.isPart(there, state)) return;
+            if (Multiblock.isPart(there, state)) return;
             if (!there.canBeReplaced()) {
                 LevelRenderer.renderLineBox(pose, buffers.getBuffer(RenderType.lines()), new AABB(pos).inflate(0.004D).move(-eye.x, -eye.y, -eye.z), 1.0F, 0.15F, 0.1F, 1.0F);
                 return;
@@ -184,15 +192,15 @@ public final class GrinderBlueprint {
         if (grinder == null || minecraft.level == null || minecraft.level.dimension() != world || minecraft.options.hideGui || minecraft.options.renderDebug) return;
         Map<net.minecraft.world.item.Item, Integer> missing = new LinkedHashMap<>();
         int wrong = 0;
-        for (var part : GrinderStructure.parts(front).entrySet()) {
+        for (var part : shape.parts(front).entrySet()) {
             BlockState there = minecraft.level.getBlockState(grinder.offset(part.getKey()));
-            if (GrinderStructure.isPart(there, part.getValue())) continue;
+            if (Multiblock.isPart(there, part.getValue())) continue;
             if (!there.canBeReplaced()) wrong++;
-            missing.merge(part.getValue().getFluidState().isEmpty() ? part.getValue().getBlock().asItem() : Items.LAVA_BUCKET, 1, Integer::sum);
+            missing.merge(part.getValue().getFluidState().isEmpty() ? part.getValue().getBlock().asItem() : shape.bucket().get(), 1, Integer::sum);
         }
         int rows = missing.size() + (wrong > 0 ? 1 : 0), h = 32 + 18 * rows, x = width - WIDTH - 8, y = (height - h) / 2;
         PaladiumGui.frame(g, x, y, WIDTH, h);
-        PaladiumGui.label(g, Component.translatable("block.repalamod.grinder_block"), x + 10, y + 13, PaladiumGui.RED);
+        PaladiumWidgets.fitted(g, shape.machine().get().getName(), x + 11, y + 13, WIDTH - 24, PaladiumGui.RED);
         int row = y + 23;
         for (var entry : missing.entrySet()) {
             ItemStack stack = new ItemStack(entry.getKey());
@@ -221,7 +229,8 @@ public final class GrinderBlueprint {
 
         @SubscribeEvent
         public static void onSetup(FMLClientSetupEvent event) {
-            GrinderBlock.onIncomplete = (pos, player) -> show(pos, player.getDirection().getOpposite());
+            GrinderBlock.onIncomplete = (pos, player) -> show(GrinderStructure.SHAPE, pos, player.getDirection().getOpposite());
+            Multiblock.onIncomplete = GrinderBlueprint::show;
         }
     }
 }

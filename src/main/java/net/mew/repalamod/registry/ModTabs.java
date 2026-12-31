@@ -159,7 +159,11 @@ public final class ModTabs {
             ModBlocks.TITANE_SPIKE_OBSIDIAN, ModBlocks.PALADIUM_SPIKE_OBSIDIAN,
             // Traps
             ModBlocks.WOODEN_SPIKE, ModBlocks.IRON_SPIKE, ModBlocks.GOLDEN_SPIKE, ModBlocks.DIAMOND_SPIKE, ModBlocks.AMETHYST_SPIKE, ModBlocks.TITANE_SPIKE,
-            ModBlocks.PALADIUM_SPIKE, ModBlocks.SLIMEPAD, ModBlocks.DRAWBRIDGE, ModBlocks.GUARDIAN_BOX_FRAME, ModBlocks.GUARDIAN_BOX_BLOCK,
+            ModBlocks.PALADIUM_SPIKE, ModBlocks.SLIMEPAD, ModBlocks.DRAWBRIDGE,
+            // Guardian golem
+            ModItems.GUARDIAN_STONE, ModBlocks.GUARDIAN_BLOCK, ModBlocks.GUARDIAN_KEEPER, ModItems.GUARDIAN_WHITELIST, ModItems.GUARDIAN_RENAMER, ModItems.GUARDIAN_HAMMER, ModItems.WRENCH,
+            ModItems.MINI_GOLEM, ModBlocks.GUARDIAN_BOX_FRAME, ModBlocks.GUARDIAN_BOX_BLOCK, ModBlocks.FOOD_MACHINE, ModItems.GOLEM_FOOD,
+            ModItems.GOLEM_SKIN_DIRTY, ModItems.GOLEM_SKIN_FUTURIST, ModItems.GOLEM_SKIN_STEAMPUNK, ModItems.GOLEM_SKIN_CHRISTMAS, ModItems.GOLEM_PARTICLES_ENDER, ModItems.GOLEM_PARTICLES_FLAME, ModItems.GOLEM_HAT_FARMER, ModItems.GOLEM_HAT_LEPRECHAUN,
             ModItems.GOLEM_SPAWNER, ModItems.INFERNAL_KNOCKER,
             // Explosives
             ModBlocks.BIG_TNT, ModBlocks.SPONGE_TNT, ModBlocks.WITHER_TNT, ModBlocks.ENDIUM_TNT, ModItems.DYNAMITE, ModItems.BIG_DYNAMITE,

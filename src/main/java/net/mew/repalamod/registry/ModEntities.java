@@ -13,6 +13,7 @@ import net.mew.repalamod.content.expedition.DungeonMerchantEntity;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
 import net.mew.repalamod.content.explosive.DynamiteEntity;
 import net.mew.repalamod.content.explosive.ModTntEntity;
+import net.mew.repalamod.content.golem.GolemEntity;
 import net.mew.repalamod.content.grapple.GrappleEntity;
 import net.mew.repalamod.content.mount.ElephantEntity;
 import net.mew.repalamod.content.mount.MountEntity;
@@ -89,6 +90,8 @@ public final class ModEntities {
     public static final Map<MountKind, RegistryObject<EntityType<MountEntity>>> MOUNTS = new EnumMap<>(MountKind.class);
     public static final RegistryObject<EntityType<ElephantEntity>> ELEPHANT = ENTITIES.register("elephant",
             () -> EntityType.Builder.<ElephantEntity>of(ElephantEntity::new, MobCategory.CREATURE).sized(2.2F, 3.2F).clientTrackingRange(10).build("elephant"));
+    public static final RegistryObject<EntityType<GolemEntity>> GUARDIAN_GOLEM = ENTITIES.register("guardian_golem",
+            () -> EntityType.Builder.<GolemEntity>of(GolemEntity::new, MobCategory.MISC).sized(1.5F, 2.75F).clientTrackingRange(10).build("guardian_golem"));
     public static final Map<BossKind, RegistryObject<EntityType<GuardianBossEntity>>> BOSSES = new EnumMap<>(BossKind.class);
 
     static {
@@ -117,6 +120,7 @@ public final class ModEntities {
     public static void onAttributes(EntityAttributeCreationEvent event) {
         BOSSES.forEach((kind, type) -> event.put(type.get(), GuardianBossEntity.attributes(kind).build()));
         MOUNTS.forEach((kind, type) -> event.put(type.get(), MountEntity.attributes(kind).build()));
+        event.put(GUARDIAN_GOLEM.get(), GolemEntity.attributes().build());
         event.put(ELEPHANT.get(), ElephantEntity.attributes().build());
         event.put(DUNGEON_MERCHANT.get(), Mob.createMobAttributes().build());
         event.put(SNAIL.get(), PetEntity.attributes(false).build());

@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "fff",
-    "fef",
-    "fff"
+    "PPP",
+    "PFP",
+    "PPP"
   ],
   "key": {
-    "f": {
-      "item": "repalamod:guardian_box_frame"
+    "P": {
+      "item": "repalamod:paladium_ingot"
     },
-    "e": {
-      "item": "minecraft:ender_eye"
+    "F": {
+      "item": "repalamod:findium"
     }
   },
   "result": {

@@ -67,15 +67,15 @@ public abstract class PaladiumScreen<T extends AbstractContainerMenu> extends Ab
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {}
 
-    private int closeX() {
+    protected int closeX() {
         return leftPos + imageWidth - 27;
     }
 
-    private int closeY() {
+    protected int closeY() {
         return topPos + 17;
     }
 
-    private boolean overClose(double mouseX, double mouseY) {
+    protected boolean overClose(double mouseX, double mouseY) {
         return PaladiumGui.inside(mouseX, mouseY, closeX(), closeY(), PaladiumGui.CLOSE_SIZE, PaladiumGui.CLOSE_SIZE);
     }
 

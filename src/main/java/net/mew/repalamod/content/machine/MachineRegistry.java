@@ -13,6 +13,13 @@ import net.mew.repalamod.content.cave.CaveChestBlock;
 import net.mew.repalamod.content.cave.GeodeCrackerBlock;
 import net.mew.repalamod.content.expedition.DungeonChestBlock;
 import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
+import net.mew.repalamod.content.golem.FoodMachineEntity;
+import net.mew.repalamod.content.golem.FoodMachineMenu;
+import net.mew.repalamod.content.golem.GolemMenu;
+import net.mew.repalamod.content.golem.GuardianBoxEntity;
+import net.mew.repalamod.content.golem.GuardianBoxMenu;
+import net.mew.repalamod.content.golem.KeeperMenu;
+import net.mew.repalamod.content.golem.SoulRecipe;
 import net.mew.repalamod.content.mount.BarnBlock;
 import net.mew.repalamod.content.mount.MountMenu;
 import net.mew.repalamod.content.outpost.OutpostTotemEntity;
@@ -56,6 +63,10 @@ public final class MachineRegistry {
     public static final RegistryObject<BlockEntityType<CrusherBlockEntity>> CRUSHER = BLOCK_ENTITIES.register("crusher",
             () -> BlockEntityType.Builder.of(CrusherBlockEntity::new, ModBlocks.CRUSHER.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<GuardianBoxEntity>> GUARDIAN_BOX = BLOCK_ENTITIES.register("guardian_box",
+            () -> BlockEntityType.Builder.of(GuardianBoxEntity::new, ModBlocks.GUARDIAN_BOX_BLOCK.get()).build(null));
+    public static final RegistryObject<BlockEntityType<FoodMachineEntity>> FOOD_MACHINE = BLOCK_ENTITIES.register("food_machine",
+            () -> BlockEntityType.Builder.of(FoodMachineEntity::new, ModBlocks.FOOD_MACHINE.get()).build(null));
     public static final RegistryObject<BlockEntityType<MetalChestBlockEntity>> METAL_CHEST = BLOCK_ENTITIES.register("metal_chest",
             () -> BlockEntityType.Builder.of(MetalChestBlockEntity::new, ModBlocks.AMETHYST_CHEST.get(), ModBlocks.TITANE_CHEST.get(), ModBlocks.PALADIUM_CHEST.get(),
                     ModBlocks.GREEN_PALADIUM_CHEST.get(), ModBlocks.ENDIUM_CHEST.get()).build(null));
@@ -95,10 +106,15 @@ public final class MachineRegistry {
     public static final RegistryObject<MenuType<PalamachineMenu>> PALAMACHINE_MENU = MENUS.register("palamachine", () -> IForgeMenuType.create(PalamachineMenu::fromNetwork));
     public static final RegistryObject<MenuType<CrusherMenu>> CRUSHER_MENU = MENUS.register("crusher", () -> IForgeMenuType.create(CrusherMenu::fromNetwork));
     public static final RegistryObject<MenuType<MountMenu>> MOUNT_MENU = MENUS.register("mount", () -> IForgeMenuType.create(MountMenu::fromNetwork));
+    public static final RegistryObject<MenuType<GolemMenu>> GOLEM_MENU = MENUS.register("golem", () -> IForgeMenuType.create(GolemMenu::fromNetwork));
+    public static final RegistryObject<MenuType<GuardianBoxMenu>> GUARDIAN_BOX_MENU = MENUS.register("guardian_box", () -> IForgeMenuType.create(GuardianBoxMenu::fromNetwork));
+    public static final RegistryObject<MenuType<FoodMachineMenu>> FOOD_MACHINE_MENU = MENUS.register("food_machine", () -> IForgeMenuType.create(FoodMachineMenu::fromNetwork));
+    public static final RegistryObject<MenuType<KeeperMenu>> KEEPER_MENU = MENUS.register("guardian_keeper", () -> new MenuType<>(KeeperMenu::new, FeatureFlags.VANILLA_SET));
     public static final RegistryObject<MenuType<DrawbridgeMenu>> DRAWBRIDGE_MENU = MENUS.register("drawbridge", () -> IForgeMenuType.create(DrawbridgeMenu::fromNetwork));
 
     public static final RegistryObject<RecipeType<PalamachineRecipe>> PALAMACHINE_RECIPE = RECIPE_TYPES.register("palamachine", () -> RecipeType.simple(RepalamodMod.id("palamachine")));
     public static final RegistryObject<RecipeSerializer<PalamachineRecipe>> PALAMACHINE_SERIALIZER = RECIPE_SERIALIZERS.register("palamachine", PalamachineRecipe.Serializer::new);
+    public static final RegistryObject<RecipeSerializer<SoulRecipe>> SOUL_RECIPE = RECIPE_SERIALIZERS.register("golem_soul", SoulRecipe.Serializer::new);
 
     private MachineRegistry() {}
 }

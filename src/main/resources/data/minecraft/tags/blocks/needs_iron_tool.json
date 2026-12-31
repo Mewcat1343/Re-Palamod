@@ -27,6 +27,9 @@
     "repalamod:common_geode",
     "repalamod:rare_geode",
     "repalamod:epic_geode",
-    "repalamod:legendary_geode"
+    "repalamod:legendary_geode",
+    "repalamod:guardian_block",
+    "repalamod:guardian_keeper",
+    "repalamod:food_machine"
   ]
 }

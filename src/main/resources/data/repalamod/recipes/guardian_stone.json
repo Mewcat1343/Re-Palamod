@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "XYX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:stone"
+    },
+    "Y": {
+      "item": "repalamod:compressed_paladium"
+    }
+  },
+  "result": {
+    "item": "repalamod:guardian_stone",
+    "count": 1
+  }
+}

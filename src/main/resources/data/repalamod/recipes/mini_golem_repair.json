@@ -1,0 +1,24 @@
+{
+  "type": "repalamod:golem_soul",
+  "category": "misc",
+  "pattern": [
+    "W",
+    "M",
+    "P"
+  ],
+  "key": {
+    "W": {
+      "item": "repalamod:wrench"
+    },
+    "M": {
+      "item": "repalamod:mini_golem"
+    },
+    "P": {
+      "item": "repalamod:paladium_block"
+    }
+  },
+  "result": {
+    "item": "repalamod:mini_golem",
+    "count": 1
+  }
+}

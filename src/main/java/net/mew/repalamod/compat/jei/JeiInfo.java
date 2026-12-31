@@ -37,6 +37,10 @@ final class JeiInfo {
         add(registration, "discs", ModItems.FUZEIII_DISC, ModItems.FUZE_REINE_DES_NEIGES_DISC, ModItems.KUMIZ_DISC, ModItems.MII_CHALLENGE_DISC, ModItems.ROULETTE_PALADIUM_DISC,
                 ModItems.CHRISTMAS_DISC, ModItems.PALADIUM_GO_DISC, ModItems.PALADIUM_BEST_SONG_DISC, ModItems.HALLOWEEN_DISC, ModItems.REFUZAY_DISC, ModItems.NATIONS_GLORY_DISC);
         add(registration, "vault", ModBlocks.VAULT, ModItems.AMETHYST_KEY, ModItems.TITANE_KEY, ModItems.PALADIUM_KEY, ModItems.ENDIUM_KEY);
+        add(registration, "golem", ModItems.GUARDIAN_STONE, ModBlocks.GUARDIAN_BLOCK, ModBlocks.GUARDIAN_KEEPER, ModItems.GUARDIAN_WHITELIST, ModItems.GUARDIAN_RENAMER, ModItems.GUARDIAN_HAMMER, ModItems.WRENCH);
+        add(registration, "guardian_box", ModBlocks.GUARDIAN_BOX_BLOCK, ModBlocks.GUARDIAN_BOX_FRAME, ModItems.MINI_GOLEM, ModBlocks.FOOD_MACHINE, ModItems.GOLEM_FOOD);
+        add(registration, "golem_cosmetics", ModItems.GOLEM_SKIN_DIRTY, ModItems.GOLEM_SKIN_FUTURIST, ModItems.GOLEM_SKIN_STEAMPUNK, ModItems.GOLEM_SKIN_CHRISTMAS, ModItems.GOLEM_PARTICLES_ENDER, ModItems.GOLEM_PARTICLES_FLAME,
+                ModItems.GOLEM_HAT_FARMER, ModItems.GOLEM_HAT_LEPRECHAUN);
         add(registration, "guardians", ModItems.MANELIOS_KEY, ModItems.NIMBRIA_KEY, ModItems.TALIKUS_KEY, ModItems.VITALYS_KEY);
         add(registration, "expedition", ModBlocks.EXPEDITION_GATE);
         add(registration, "outpost", ModBlocks.OUTPOST_TOTEM);

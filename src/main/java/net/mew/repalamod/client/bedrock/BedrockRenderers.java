@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.client.golem.GolemRenderer;
 import net.mew.repalamod.client.mount.BarnRenderer;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.boss.BossPropEntity;
@@ -53,6 +54,7 @@ public final class BedrockRenderers {
         event.registerBlockEntityRenderer(MachineRegistry.GEODE_CRACKER.get(), ShownBlockRenderer::new);
         event.registerBlockEntityRenderer(MachineRegistry.BARN.get(), BarnRenderer::new);
         ModEntities.MOUNTS.values().forEach(type -> event.registerEntityRenderer(type.get(), MountRenderer::new));
+        event.registerEntityRenderer(ModEntities.GUARDIAN_GOLEM.get(), GolemRenderer::new);
         event.registerEntityRenderer(ModEntities.ELEPHANT.get(), ElephantRenderer::new);
         event.registerEntityRenderer(ModEntities.DUNGEON_MERCHANT.get(), Merchant::new);
     }

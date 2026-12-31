@@ -10,6 +10,7 @@ import net.mew.repalamod.content.grinder.GrinderRegistry;
 import net.mew.repalamod.content.armor.Jetpacks;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork;
 import net.mew.repalamod.content.gadget.Radios;
+import net.mew.repalamod.content.golem.Golems;
 import net.mew.repalamod.content.hub.Hub;
 import net.mew.repalamod.content.lucky.LuckyOpenings;
 import net.mew.repalamod.content.job.Jobs;
@@ -134,6 +135,7 @@ public class RepalamodMod {
         Profiles.registerPacket();
         Jobs.registerPacket();
         Mounts.register();
+        Golems.registerPacket();
         Jetpacks.registerPacket();
         ExpeditionNetwork.registerPackets();
         addNetworkMessage(Corruption.Shown.class, Corruption.Shown::write, Corruption.Shown::new, (message, sent) -> {

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "YYY",
+    "YXY",
+    "YYY"
+  ],
+  "key": {
+    "X": {
+      "item": "repalamod:guardian_stone"
+    },
+    "Y": {
+      "item": "repalamod:titane_ingot"
+    }
+  },
+  "result": {
+    "item": "repalamod:guardian_block",
+    "count": 1
+  }
+}

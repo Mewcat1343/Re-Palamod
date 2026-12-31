@@ -53,6 +53,8 @@ import net.mew.repalamod.content.modifier.ModifiableHammerItem;
 import net.mew.repalamod.content.corruption.Corruption;
 import net.mew.repalamod.content.contract.ContractItem;
 import net.mew.repalamod.content.gadget.Radios;
+import net.mew.repalamod.content.golem.GolemItems;
+import net.mew.repalamod.content.golem.GolemSheet;
 import net.mew.repalamod.content.rune.RuneItem;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.content.job.Job;
@@ -172,6 +174,23 @@ public final class ModItems {
     public static final RegistryObject<Item> ENDIUM_INGOT = item("endium_ingot", EPIC);
     public static final RegistryObject<Item> SYMBIOTIUM = item("symbiotium", UNCOMMON);
     public static final RegistryObject<Item> MIXED_ENDIUM_INGOT = item("mixed_endium_ingot", RARE);
+
+    // --- Guardian golem ------------------------------------------------------------------------------------------------
+    public static final RegistryObject<Item> GUARDIAN_STONE = register("guardian_stone", () -> new GolemItems.Stone(new Item.Properties().rarity(RARE).stacksTo(1)));
+    public static final RegistryObject<Item> MINI_GOLEM = register("mini_golem", () -> new GolemItems.Mini(new Item.Properties().rarity(RARE)));
+    public static final RegistryObject<Item> GOLEM_FOOD = item("golem_food");
+    public static final RegistryObject<Item> GUARDIAN_WHITELIST = register("guardian_whitelist", () -> new GolemItems.Whitelist(new Item.Properties()));
+    public static final RegistryObject<Item> GUARDIAN_RENAMER = register("guardian_renamer", () -> new GolemItems.Renamer(new Item.Properties()));
+    public static final RegistryObject<Item> GUARDIAN_HAMMER = register("guardian_hammer", () -> new Item(new Item.Properties().durability(3)));
+    public static final RegistryObject<Item> WRENCH = register("wrench", () -> new GolemItems.Wrench(new Item.Properties().rarity(UNCOMMON)));
+    public static final RegistryObject<Item> GOLEM_SKIN_DIRTY = register("golem_skin_dirty", () -> new GolemItems.Cosmetic(new Item.Properties().rarity(UNCOMMON), GolemSheet.SKIN, "dirty"));
+    public static final RegistryObject<Item> GOLEM_SKIN_FUTURIST = register("golem_skin_futurist", () -> new GolemItems.Cosmetic(new Item.Properties().rarity(RARE), GolemSheet.SKIN, "futurist"));
+    public static final RegistryObject<Item> GOLEM_SKIN_STEAMPUNK = register("golem_skin_steampunk", () -> new GolemItems.Cosmetic(new Item.Properties().rarity(RARE), GolemSheet.SKIN, "steampunk"));
+    public static final RegistryObject<Item> GOLEM_SKIN_CHRISTMAS = register("golem_skin_christmas", () -> new GolemItems.Cosmetic(new Item.Properties().rarity(RARE), GolemSheet.SKIN, "christmas"));
+    public static final RegistryObject<Item> GOLEM_PARTICLES_ENDER = register("golem_particles_ender", () -> new GolemItems.Cosmetic(new Item.Properties().rarity(RARE), GolemSheet.PARTICLES, "ender"));
+    public static final RegistryObject<Item> GOLEM_PARTICLES_FLAME = register("golem_particles_flame", () -> new GolemItems.Cosmetic(new Item.Properties().rarity(RARE), GolemSheet.PARTICLES, "flame"));
+    public static final RegistryObject<Item> GOLEM_HAT_FARMER = register("golem_hat_farmer", () -> new GolemItems.Cosmetic(new Item.Properties().rarity(UNCOMMON), GolemSheet.HAT, "hat_farmer"));
+    public static final RegistryObject<Item> GOLEM_HAT_LEPRECHAUN = register("golem_hat_leprechaun", () -> new GolemItems.Cosmetic(new Item.Properties().rarity(UNCOMMON), GolemSheet.HAT, "hat_leprechaun"));
 
     // --- Sticks --------------------------------------------------------------------------------------------------------
     public static final RegistryObject<Item> AMETHYST_STICK = item("amethyst_stick");

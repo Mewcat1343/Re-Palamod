@@ -14,8 +14,10 @@ import net.mew.repalamod.client.screens.GrinderScreen;
 import net.mew.repalamod.client.screens.PalafurnaceScreen;
 import net.mew.repalamod.client.screens.PalamachineScreen;
 import net.mew.repalamod.content.furnace.PalafurnaceLayout;
+import net.mew.repalamod.content.golem.GolemBlocks;
 import net.mew.repalamod.content.grinder.GrinderLayout;
 import net.mew.repalamod.content.grinder.GrinderRecipes;
+import net.mew.repalamod.content.grinder.GrinderStructure;
 import net.mew.repalamod.content.machine.CobblebreakerMenu;
 import net.mew.repalamod.content.machine.CrusherBlockEntity;
 import net.mew.repalamod.content.machine.CrusherMenu;
@@ -38,13 +40,14 @@ public class RePalamodJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new GrinderStructureCategory(gui), new GrinderCraftCategory(gui),
+        registration.addRecipeCategories(new StructureCategory(gui, StructureCategory.GRINDER, GrinderStructure.SHAPE), new StructureCategory(gui, StructureCategory.GUARDIAN_BOX, GolemBlocks.Box.SHAPE), new GrinderCraftCategory(gui),
                 new GrinderAssemblyCategory(gui), new CobblebreakerCategory(gui), new PalamachineCategory(gui), new CrusherCategory(gui), new LuckyCategory(gui));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        registration.addRecipes(GrinderStructureCategory.TYPE, List.of(new GrinderStructureRecipe()));
+        registration.addRecipes(StructureCategory.GRINDER, List.of(GrinderStructure.SHAPE));
+        registration.addRecipes(StructureCategory.GUARDIAN_BOX, List.of(GolemBlocks.Box.SHAPE));
         registration.addRecipes(CobblebreakerCategory.TYPE, List.of(new CobblebreakerCategory.Page()));
         registration.addRecipes(CrusherCategory.TYPE, List.of(CrusherBlockEntity.Line.values()));
         registration.addRecipes(LuckyCategory.TYPE, LuckyCategory.events());
@@ -58,8 +61,9 @@ public class RePalamodJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(JeiItems.grinder(), GrinderStructureCategory.TYPE, GrinderCraftCategory.TYPE,
+        registration.addRecipeCatalyst(JeiItems.grinder(), StructureCategory.GRINDER, GrinderCraftCategory.TYPE,
                 GrinderAssemblyCategory.TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.GUARDIAN_BOX_BLOCK.get()), StructureCategory.GUARDIAN_BOX);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.COBBLEBREAKER.get()), CobblebreakerCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.PALAMACHINE.get()), PalamachineCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.CRUSHER.get()), CrusherCategory.TYPE);
@@ -71,7 +75,7 @@ public class RePalamodJeiPlugin implements IModPlugin {
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(GrinderScreen.class, GrinderLayout.ARROW_X, GrinderLayout.OUT_Y, GrinderLayout.ARROW_W, GrinderLayout.ARROW_H,
-                GrinderCraftCategory.TYPE, GrinderAssemblyCategory.TYPE, GrinderStructureCategory.TYPE);
+                GrinderCraftCategory.TYPE, GrinderAssemblyCategory.TYPE, StructureCategory.GRINDER);
         registration.addRecipeClickArea(PalafurnaceScreen.class, PalafurnaceLayout.ARROW_X, PalafurnaceLayout.ARROW_Y, PalafurnaceLayout.ARROW_W, PalafurnaceLayout.ARROW_H, RecipeTypes.SMELTING);
         registration.addRecipeClickArea(CobblebreakerScreen.class, CobblebreakerMenu.INPUT_X - 1, 71, 18, 21, CobblebreakerCategory.TYPE);
         registration.addRecipeClickArea(PalamachineScreen.class, 21, 15, 130, 16, PalamachineCategory.TYPE);

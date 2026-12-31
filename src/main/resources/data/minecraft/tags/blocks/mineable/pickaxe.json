@@ -514,6 +514,9 @@
     "repalamod:epic_geode",
     "repalamod:legendary_geode",
     "repalamod:geode_cracker",
-    "repalamod:extractor"
+    "repalamod:extractor",
+    "repalamod:guardian_block",
+    "repalamod:guardian_keeper",
+    "repalamod:food_machine"
   ]
 }

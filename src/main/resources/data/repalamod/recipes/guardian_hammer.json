@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TPT",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "T": {
+      "item": "repalamod:titane_ingot"
+    },
+    "P": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "repalamod:guardian_hammer",
+    "count": 1
+  }
+}

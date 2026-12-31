@@ -2,23 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "nin",
-    "ioi",
-    "nin"
+    "TTT",
+    "TPA",
+    "AAA"
   ],
   "key": {
-    "n": {
-      "item": "minecraft:netherrack"
+    "T": {
+      "item": "repalamod:titane_ingot"
     },
-    "i": {
-      "item": "repalamod:paladium_nugget"
+    "P": {
+      "item": "repalamod:paladium_ingot"
     },
-    "o": {
-      "item": "minecraft:obsidian"
+    "A": {
+      "item": "repalamod:amethyst_ingot"
     }
   },
   "result": {
     "item": "repalamod:guardian_box_frame",
-    "count": 4
+    "count": 1
   }
 }

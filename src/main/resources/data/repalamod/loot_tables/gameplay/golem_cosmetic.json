@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:golem_skin_dirty",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:golem_hat_farmer",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:golem_hat_leprechaun",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:golem_particles_ender",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:golem_particles_flame",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:golem_skin_futurist",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:golem_skin_steampunk",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:golem_skin_christmas",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

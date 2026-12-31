@@ -1,0 +1,27 @@
+{
+  "parent": "repalamod:root",
+  "display": {
+    "icon": {
+      "item": "repalamod:guardian_stone"
+    },
+    "title": {
+      "translate": "advancements.repalamod.golem.title"
+    },
+    "description": {
+      "translate": "advancements.repalamod.golem.descr"
+    }
+  },
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

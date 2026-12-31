@@ -1,10 +1,10 @@
 package net.mew.repalamod.client.grinder;
 
+import net.mew.repalamod.content.block.Multiblock;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.mew.repalamod.content.grinder.GrinderStructure;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
@@ -16,19 +16,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.client.model.data.ModelData;
 import org.joml.Matrix4f;
 
-/** Draws the blocks of the grinder, turning in a window or half transparent in the world. */
+/** Draws the blocks of a machine, turning in a window or half transparent in the world. */
 public final class GrinderModel {
     private static final BlockPos CENTER = new BlockPos(0, 0, 1);
 
     private GrinderModel() {}
 
-    /** @param open from 0, the grinder as it is built, to 1, its three layers apart */
-    public static void turning(GuiGraphics g, float x, float y, float size, float yaw, float pitch, float open) {
+    /** @param open from 0, the machine as it is built, to 1, its three layers apart */
+    public static void turning(Multiblock shape, GuiGraphics g, float x, float y, float size, float yaw, float pitch, float open) {
         PoseStack pose = g.pose();
         g.flush();
         pose.pushPose();
@@ -38,7 +39,7 @@ public final class GrinderModel {
         pose.mulPose(Axis.YP.rotationDegrees(yaw));
         Lighting.setupFor3DItems();
         MultiBufferSource.BufferSource buffers = g.bufferSource();
-        GrinderStructure.parts(Direction.NORTH).forEach((at, state) -> {
+        shape.parts(Direction.NORTH).forEach((at, state) -> {
             BlockPos from = at.subtract(CENTER);
             pose.pushPose();
             pose.translate(from.getX() - 0.5D, from.getY() * (1 + open * 0.9D) - 0.5D, from.getZ() - 0.5D);
@@ -59,13 +60,14 @@ public final class GrinderModel {
     }
 
     private static void block(PoseStack pose, MultiBufferSource buffers, BlockState state, int light) {
-        if (state.is(Blocks.LAVA)) lava(pose, buffers.getBuffer(Sheets.solidBlockSheet()), light);
+        if (!state.getFluidState().isEmpty()) fluid(state.getFluidState().getType(), pose, buffers.getBuffer(Sheets.solidBlockSheet()), light);
         else Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, pose, buffers, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
     }
 
     /** A fluid has no model: six faces of its texture do. */
-    private static void lava(PoseStack pose, VertexConsumer buffer, int light) {
-        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(new net.minecraft.resources.ResourceLocation("block/lava_still"));
+    private static void fluid(Fluid fluid, PoseStack pose, VertexConsumer buffer, int light) {
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(IClientFluidTypeExtensions.of(fluid).getStillTexture());
+        int tint = IClientFluidTypeExtensions.of(fluid).getTintColor();
         for (Direction side : Direction.values()) {
             pose.pushPose();
             pose.translate(0.5D, 0.5D, 0.5D);
@@ -73,7 +75,7 @@ public final class GrinderModel {
             Matrix4f matrix = pose.last().pose();
             for (int i = 0; i < 4; i++) {
                 float x = i == 0 || i == 3 ? -0.5F : 0.5F, z = i < 2 ? 0.5F : -0.5F;
-                buffer.vertex(matrix, x, 0.44F, z).color(255, 255, 255, 255).uv(sprite.getU((x + 0.5F) * 16), sprite.getV((z + 0.5F) * 16))
+                buffer.vertex(matrix, x, 0.44F, z).color(tint >> 16 & 255, tint >> 8 & 255, tint & 255, 255).uv(sprite.getU((x + 0.5F) * 16), sprite.getV((z + 0.5F) * 16))
                         .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose.last().normal(), 0, 1, 0).endVertex();
             }
             pose.popPose();

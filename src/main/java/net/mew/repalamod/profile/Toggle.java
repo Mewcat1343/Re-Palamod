@@ -69,6 +69,8 @@ public enum Toggle {
     CAVE_HAZARDS(Group.WORLD),
     /** Ravirok, Tedarok, Dancarok, their stable, and the elephants. */
     MOUNTS(Group.ITEMS),
+    /** The guardian golem, its box and its kibbles. */
+    GOLEMS(Group.ITEMS),
     /** Endium hearts: more health, for good. */
     HEARTS(Group.COMBAT),
     /** Tickets carried by the monsters at some dates. */
