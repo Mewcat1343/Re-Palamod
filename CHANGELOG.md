@@ -7,6 +7,7 @@ Plus fidèle à Paladium, d'après le wiki et ses propres fichiers.
 - **Lucky Blocks** : les neuf Lucky Blocks mensuels ont la vraie forme de ceux de Paladium. Le paladium, l'endium, le findium et le noir ont leurs textures actuelles ; l'ancienne texture du paladium devient celle du Lucky Block « legacy ».
 - **Tiroirs retirés** : les 17 tiroirs et leurs améliorations quittent le mod, StorageDrawers s'en charge. **Videz vos tiroirs avant de mettre à jour : leur contenu disparaît avec eux.** Les Lucky Drawers restent : ce sont des boîtes à lots, pas du rangement.
 - **Lances** : elles quittent le mod. La lance en endium n'existe plus qu'avec **VanillaBackport** (1.2 ou plus) : elle se charge et frappe comme les siennes, un cran au-dessus de la netherite. La lance en fer est celle de VanillaBackport.
+- **Ornements** : les cinq couleurs sont un peu plus sombres.
 
 ## 0.19.2
 
