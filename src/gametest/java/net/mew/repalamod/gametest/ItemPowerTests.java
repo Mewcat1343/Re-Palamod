@@ -274,6 +274,38 @@ public class ItemPowerTests {
         });
     }
 
+    /** The gem waits in the receptacle, wakes up at the end of its time, and only while its player is near. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void aGemNeedsTimeInItsReceptacle(GameTestHelper helper) {
+        helper.setBlock(CENTER, ModBlocks.WITHER_RECEPTACLE.get());
+        var player = new net.minecraftforge.common.util.FakePlayer(helper.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "caller"));
+        helper.getLevel().addNewPlayer(player);
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        player.moveTo(helper.absolutePos(CENTER.north(2)).getCenter());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(ModItems.FUNNY_WITHER_GEM.get()));
+        BlockPos pos = helper.absolutePos(CENTER);
+        helper.getLevel().getBlockState(pos).use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(pos.getCenter(), net.minecraft.core.Direction.UP, pos, false));
+        var entity = (net.mew.repalamod.content.wither.WitherReceptacleBlock.Entity) helper.getLevel().getBlockEntity(pos);
+        check(entity.busy() && player.getMainHandItem().isEmpty(), "the gem did not go in");
+        helper.runAfterDelay(40, () -> {
+            check(entity.busy() && entity.left() < 80, "left " + entity.left());
+            player.moveTo(helper.absolutePos(CENTER).getCenter().add(0, 40, 0));
+        });
+        int[] left = new int[1];
+        helper.runAfterDelay(45, () -> left[0] = entity.left());
+        helper.runAfterDelay(65, () -> {
+            check(entity.left() == left[0], "it went on without its player");
+            player.moveTo(helper.absolutePos(CENTER.north(2)).getCenter());
+        });
+        helper.runAfterDelay(135, () -> {
+            var withers = helper.getLevel().getEntitiesOfClass(WitherBoss.class, new net.minecraft.world.phys.AABB(pos).inflate(4));
+            check(!entity.busy() && withers.size() == 1 && WitherKind.of(withers.get(0)) == WitherKind.FUNNY, "withers " + withers.size() + ", left " + entity.left());
+            withers.forEach(net.minecraft.world.entity.Entity::discard);
+            helper.getLevel().removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty")
     public static void witherKindsKeepTheirRules(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(CENTER);

@@ -3081,5 +3081,19 @@
   "choice.repalamod.interface.medium": "Medium",
   "choice.repalamod.interface.medium.info": "The windows of the mod keep the scale of the game.",
   "choice.repalamod.interface.large": "Large",
-  "choice.repalamod.interface.large.info": "As on Paladium: almost the whole screen, with the game visible around."
+  "choice.repalamod.interface.large.info": "As on Paladium: almost the whole screen, with the game visible around.",
+  "block.repalamod.compressed_quartz": "Compressed Quartz",
+  "block.repalamod.empowered_quartz": "Empowered Quartz",
+  "block.repalamod.empowered_quartz.info": "Used to craft the Wither receptacle.",
+  "block.repalamod.wither_receptacle": "Wither Receptacle",
+  "block.repalamod.wither_receptacle.info": "Right click with a Wither gem, then stay within 6 blocks until the end. Away for over a minute, the gem is lost.",
+  "message.repalamod.receptacle.needed": "This gem goes into a Wither receptacle",
+  "message.repalamod.receptacle.empty": "It waits for a Wither gem",
+  "message.repalamod.receptacle.busy": "A gem is already at work",
+  "message.repalamod.receptacle.room": "The Wither has no room to appear",
+  "message.repalamod.receptacle.away": "Come back within 6 blocks of the receptacle in 60 seconds, or the gem is lost.",
+  "message.repalamod.receptacle.lost": "The call is over: the gem is destroyed.",
+  "message.repalamod.receptacle.major": "%s is calling a major wither: %s",
+  "message.repalamod.receptacle.health": "%s / %s HP",
+  "tooltip.repalamod.wither_gem": "Call: %s, in a receptacle"
 }

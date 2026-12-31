@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " q ",
+    "qsq",
+    " p "
+  ],
+  "key": {
+    "q": {
+      "item": "repalamod:empowered_quartz"
+    },
+    "s": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "p": {
+      "item": "minecraft:oak_planks"
+    }
+  },
+  "result": {
+    "item": "repalamod:wither_receptacle",
+    "count": 1
+  }
+}

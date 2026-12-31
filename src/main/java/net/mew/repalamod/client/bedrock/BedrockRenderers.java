@@ -8,6 +8,7 @@ import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.boss.BossPropEntity;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
 import net.mew.repalamod.content.expedition.DungeonMerchantEntity;
+import net.mew.repalamod.content.machine.MachineRegistry;
 import net.mew.repalamod.registry.ModEntities;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -41,6 +42,7 @@ public final class BedrockRenderers {
         event.registerEntityRenderer(ModEntities.BOSSES.get(BossKind.TALIKUS).get(), context -> new Guardian(context, "boss_farmer"));
         event.registerEntityRenderer(ModEntities.BOSSES.get(BossKind.VITALYS).get(), context -> new Guardian(context, "boss_hunter"));
         event.registerEntityRenderer(ModEntities.BOSS_PROP.get(), Prop::new);
+        event.registerBlockEntityRenderer(MachineRegistry.WITHER_RECEPTACLE.get(), ShownBlockRenderer::new);
         event.registerEntityRenderer(ModEntities.DUNGEON_MERCHANT.get(), Merchant::new);
     }
 

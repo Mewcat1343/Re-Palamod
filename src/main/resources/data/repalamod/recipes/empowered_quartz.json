@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " q ",
+    "qwq",
+    " q "
+  ],
+  "key": {
+    "q": {
+      "item": "repalamod:compressed_quartz"
+    },
+    "w": {
+      "item": "repalamod:shiny_maple_wood"
+    }
+  },
+  "result": {
+    "item": "repalamod:empowered_quartz",
+    "count": 1
+  }
+}

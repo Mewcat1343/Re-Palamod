@@ -8,16 +8,19 @@ import java.util.Locale;
 
 /** Temper of a Wither called with a gem. Kept in the entity, whose type stays the vanilla one. */
 public enum WitherKind {
-    NORMAL(300, 1.0F), FUNNY(200, 0.5F), PASSIVE(300, 1.0F), THIRSTY(300, 1.0F), PREDATOR(350, 1.5F), SUPREME(600, 2.0F);
+    NORMAL(300, 1.0F, 10), FUNNY(200, 0.5F, 5), PASSIVE(300, 1.0F, 10), THIRSTY(300, 1.0F, 300), PREDATOR(350, 1.5F, 600), SUPREME(600, 2.0F, 1200);
 
     private static final String TAG = "repalamod_wither_kind";
 
     public final double health;
     public final float damage;
+    /** How long its gem stays in the receptacle, as on Paladium. */
+    public final int seconds;
 
-    WitherKind(double health, float damage) {
+    WitherKind(double health, float damage, int seconds) {
         this.health = health;
         this.damage = damage;
+        this.seconds = seconds;
     }
 
     public void mark(Entity wither) {

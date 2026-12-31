@@ -3081,5 +3081,19 @@
   "choice.repalamod.interface.medium": "Mittel",
   "choice.repalamod.interface.medium.info": "Die Fenster der Mod behalten die Skalierung des Spiels.",
   "choice.repalamod.interface.large": "Groß",
-  "choice.repalamod.interface.large.info": "Wie auf Paladium: fast der ganze Bildschirm, das Spiel bleibt am Rand sichtbar."
+  "choice.repalamod.interface.large.info": "Wie auf Paladium: fast der ganze Bildschirm, das Spiel bleibt am Rand sichtbar.",
+  "block.repalamod.compressed_quartz": "Komprimierter Quarz",
+  "block.repalamod.empowered_quartz": "Elektrisierter Quarz",
+  "block.repalamod.empowered_quartz.info": "Dient zum Herstellen des Wither-Behälters.",
+  "block.repalamod.wither_receptacle": "Wither-Behälter",
+  "block.repalamod.wither_receptacle.info": "Rechtsklick mit einem Wither-Edelstein, dann bis zum Ende höchstens 6 Blöcke entfernt bleiben. Nach einer Minute Abwesenheit ist der Stein verloren.",
+  "message.repalamod.receptacle.needed": "Dieser Edelstein gehört in einen Wither-Behälter",
+  "message.repalamod.receptacle.empty": "Er wartet auf einen Wither-Edelstein",
+  "message.repalamod.receptacle.busy": "Ein Edelstein wirkt bereits",
+  "message.repalamod.receptacle.room": "Der Wither hat keinen Platz zum Erscheinen",
+  "message.repalamod.receptacle.away": "Komm binnen 60 Sekunden auf 6 Blöcke an den Behälter zurück, sonst ist der Edelstein verloren.",
+  "message.repalamod.receptacle.lost": "Die Beschwörung ist abgebrochen: der Edelstein ist zerstört.",
+  "message.repalamod.receptacle.major": "%s beschwört einen großen Wither: %s",
+  "message.repalamod.receptacle.health": "%s / %s LP",
+  "tooltip.repalamod.wither_gem": "Beschwörung: %s, in einem Behälter"
 }

@@ -10,6 +10,7 @@ import net.mew.repalamod.content.event.EventBlock;
 import net.mew.repalamod.content.event.EventKind;
 import net.mew.repalamod.content.alchemy.CauldronBlock;
 import net.mew.repalamod.content.anvil.MetalAnvilBlock;
+import net.mew.repalamod.content.bedrock.ShownItem;
 import net.mew.repalamod.content.block.ElevatorBlock;
 import net.mew.repalamod.content.block.FertileSoilBlock;
 import net.mew.repalamod.content.finder.HomeFinderBlock;
@@ -52,6 +53,7 @@ import net.mew.repalamod.content.machine.DrawbridgeBlock;
 import net.mew.repalamod.content.machine.MachineBlock;
 import net.mew.repalamod.content.machine.PalamachineBlockEntity;
 import net.mew.repalamod.content.machine.TankBlock;
+import net.mew.repalamod.content.wither.WitherReceptacleBlock;
 import net.mew.repalamod.material.Joinery;
 import net.mew.repalamod.material.MetalSet;
 import net.mew.repalamod.material.WoodSet;
@@ -289,6 +291,9 @@ public final class ModBlocks {
     public static final RegistryObject<Block> MINING_GATE = register("mining_gate", RARE, () -> new GateBlock(solid(SoundType.DEEPSLATE_TILES, 5, 1200).lightLevel(state -> 9), () -> MiningWorld.GATE, ParticleTypes.PORTAL));
     public static final RegistryObject<Block> ELEVATOR = register("elevator", UNCOMMON, () -> new ElevatorBlock(solid(SoundType.METAL, 3, 8)));
     public static final RegistryObject<Block> FERTILE_SOIL = register("fertile_soil", COMMON, () -> new FertileSoilBlock(Properties.of().mapColor(MapColor.DIRT).sound(SoundType.GRAVEL).strength(0.6F).randomTicks().isViewBlocking((state, level, pos) -> true).isSuffocating((state, level, pos) -> true)));
+    public static final RegistryObject<Block> COMPRESSED_QUARTZ = block("compressed_quartz", COMMON, SoundType.STONE, 1.5F, 6);
+    public static final RegistryObject<Block> EMPOWERED_QUARTZ = block("empowered_quartz", UNCOMMON, SoundType.STONE, 2, 6);
+    public static final RegistryObject<Block> WITHER_RECEPTACLE = shown("wither_receptacle", RARE, () -> new WitherReceptacleBlock(solid(SoundType.STONE, 20, 1).noOcclusion()), "block/wither_receptacle_off", "block/wither_receptacle", 1);
     public static final RegistryObject<Block> HOME_FINDER = register("home_finder", RARE, () -> new HomeFinderBlock(solid(SoundType.STONE, 4, 10).lightLevel(state -> state.getValue(HomeFinderBlock.MODE) == HomeFinderBlock.Mode.OFF ? 0 : 7)));
     public static final RegistryObject<Block> AMETHYST_ANVIL = anvil("amethyst_anvil", COMMON, 75);
     public static final RegistryObject<Block> TITANE_ANVIL = anvil("titane_anvil", UNCOMMON, 50);
@@ -307,6 +312,13 @@ public final class ModBlocks {
     public static RegistryObject<Block> register(String id, Rarity rarity, Supplier<? extends Block> factory) {
         RegistryObject<Block> block = BLOCKS.register(id, factory);
         BLOCK_ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties().rarity(rarity)));
+        return block;
+    }
+
+    /** Drawn by its block entity, and by the same model in the inventory. */
+    private static RegistryObject<Block> shown(String id, Rarity rarity, Supplier<? extends Block> factory, String model, String texture, float scale) {
+        RegistryObject<Block> block = BLOCKS.register(id, factory);
+        BLOCK_ITEMS.register(id, () -> new ShownItem(block.get(), new Item.Properties().rarity(rarity), model, texture, scale));
         return block;
     }
 

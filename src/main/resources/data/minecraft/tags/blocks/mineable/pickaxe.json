@@ -504,6 +504,9 @@
     "repalamod:jar_dwarven",
     "repalamod:jar_special",
     "repalamod:fake_paladium_block",
-    "repalamod:fake_green_paladium_block"
+    "repalamod:fake_green_paladium_block",
+    "repalamod:wither_receptacle",
+    "repalamod:compressed_quartz",
+    "repalamod:empowered_quartz"
   ]
 }

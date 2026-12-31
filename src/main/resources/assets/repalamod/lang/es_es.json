@@ -3081,5 +3081,19 @@
   "choice.repalamod.interface.medium": "Medianas",
   "choice.repalamod.interface.medium.info": "Las ventanas del mod conservan la escala del juego.",
   "choice.repalamod.interface.large": "Grandes",
-  "choice.repalamod.interface.large.info": "Como en Paladium: casi toda la pantalla, con el juego visible alrededor."
+  "choice.repalamod.interface.large.info": "Como en Paladium: casi toda la pantalla, con el juego visible alrededor.",
+  "block.repalamod.compressed_quartz": "Cuarzo comprimido",
+  "block.repalamod.empowered_quartz": "Cuarzo electrificado",
+  "block.repalamod.empowered_quartz.info": "Sirve para fabricar el receptáculo de Wither.",
+  "block.repalamod.wither_receptacle": "Receptáculo de Wither",
+  "block.repalamod.wither_receptacle.info": "Clic derecho con una gema de Wither y quédate a menos de 6 bloques hasta el final. Si te alejas más de un minuto, la gema se pierde.",
+  "message.repalamod.receptacle.needed": "Esta gema va en un receptáculo de Wither",
+  "message.repalamod.receptacle.empty": "Espera una gema de Wither",
+  "message.repalamod.receptacle.busy": "Ya hay una gema actuando",
+  "message.repalamod.receptacle.room": "El Wither no tiene sitio para aparecer",
+  "message.repalamod.receptacle.away": "Vuelve a menos de 6 bloques del receptáculo en 60 segundos o perderás la gema.",
+  "message.repalamod.receptacle.lost": "La invocación se ha cancelado: la gema se destruye.",
+  "message.repalamod.receptacle.major": "%s invoca un wither mayor: %s",
+  "message.repalamod.receptacle.health": "%s / %s PV",
+  "tooltip.repalamod.wither_gem": "Invocación: %s, en un receptáculo"
 }

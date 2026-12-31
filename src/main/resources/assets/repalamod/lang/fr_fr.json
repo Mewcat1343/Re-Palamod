@@ -3081,5 +3081,19 @@
   "choice.repalamod.interface.medium": "Moyennes",
   "choice.repalamod.interface.medium.info": "Les fenêtres du mod gardent l'échelle du jeu.",
   "choice.repalamod.interface.large": "Grandes",
-  "choice.repalamod.interface.large.info": "Comme sur Paladium : presque tout l'écran, avec le jeu visible autour."
+  "choice.repalamod.interface.large.info": "Comme sur Paladium : presque tout l'écran, avec le jeu visible autour.",
+  "block.repalamod.compressed_quartz": "Quartz compressé",
+  "block.repalamod.empowered_quartz": "Quartz électrifié",
+  "block.repalamod.empowered_quartz.info": "Sert à fabriquer le réceptacle à Wither.",
+  "block.repalamod.wither_receptacle": "Réceptacle à Wither",
+  "block.repalamod.wither_receptacle.info": "Clic droit avec une gemme de Wither, puis restez à moins de 6 blocs jusqu'à la fin. Loin plus d'une minute, la gemme est perdue.",
+  "message.repalamod.receptacle.needed": "Cette gemme se pose dans un réceptacle à Wither",
+  "message.repalamod.receptacle.empty": "Il attend une gemme de Wither",
+  "message.repalamod.receptacle.busy": "Une gemme agit déjà",
+  "message.repalamod.receptacle.room": "Le Wither n'a pas la place d'apparaître",
+  "message.repalamod.receptacle.away": "Revenez à moins de 6 blocs du réceptacle dans les 60 secondes, ou la gemme est perdue.",
+  "message.repalamod.receptacle.lost": "L'invocation est annulée : la gemme est détruite.",
+  "message.repalamod.receptacle.major": "%s invoque un wither majeur : %s",
+  "message.repalamod.receptacle.health": "%s / %s PV",
+  "tooltip.repalamod.wither_gem": "Invocation : %s, dans un réceptacle"
 }
