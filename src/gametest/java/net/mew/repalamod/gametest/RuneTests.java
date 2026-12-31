@@ -1,12 +1,22 @@
 package net.mew.repalamod.gametest;
 
+import java.util.Map;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.AnvilUpdateEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.nbt.CompoundTag;
+import net.mew.repalamod.content.grinder.GrinderMetal;
+import net.mew.repalamod.content.grinder.GrinderBlockEntity;
+import net.mew.repalamod.content.rune.RuneItem;
+import net.mew.repalamod.content.rune.Rune;
 import com.mojang.authlib.GameProfile;
 import net.mew.repalamod.content.contract.Contract;
 import net.mew.repalamod.content.contract.ContractItem;
 import net.mew.repalamod.content.contract.Contracts;
 import net.mew.repalamod.content.dungeon.VaultBlock;
 import net.mew.repalamod.content.rune.RuneStat;
-import net.mew.repalamod.content.rune.Runes;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
@@ -16,11 +26,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.inventory.ClickAction;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -39,23 +46,63 @@ public class RuneTests {
     private static final BlockPos CENTER = new BlockPos(4, 2, 4);
 
     @GameTest(template = "empty")
-    public static void runesAreSetFromTheInventory(GameTestHelper helper) {
+    public static void runesAreDrawnAndRaised(GameTestHelper helper) {
         FakePlayer player = player(helper);
-        for (ItemStack gear : new ItemStack[] {new ItemStack(ModItems.PALADIUM_SWORD.get()), new ItemStack(ModItems.PALADIUM_CHESTPLATE.get()), new ItemStack(ModItems.PALADIUM_PICKAXE.get())}) {
-            Slot slot = new Slot(new SimpleContainer(gear), 0, 0, 0);
-            ItemStack runes = new ItemStack(ModItems.LEGENDARY_RUNE.get(), 5);
-            EquipmentSlot worn = RuneStat.Gear.of(gear).slot(gear);
-            for (int i = 1; i <= 4; i++) {
-                check(runes.overrideStackedOnOther(slot, ClickAction.SECONDARY, player), "click ignored on " + gear);
-                check(Runes.of(gear).size() == Math.min(i, Runes.MAX) && runes.getCount() == 5 - Math.min(i, Runes.MAX), gear + " has " + Runes.of(gear).size());
+        for (int tier = 1; tier <= Rune.TIERS; tier++) {
+            for (int i = 0; i < 50; i++) {
+                int found = Rune.draw(tier, helper.getLevel().random).stats().size();
+                check(found == 2 || tier == 1 && found == 1, found + " statistics on tier " + tier);
             }
-            long attributes = Runes.of(gear).stream().filter(rune -> rune.stat() != RuneStat.HASTE).count();
-            long found = gear.getAttributeModifiers(worn).values().stream().filter(modifier -> modifier.getName().equals("Rune")).count();
-            check(found == attributes, gear + ": " + found + " bonuses for " + attributes);
-            for (Runes.Rune rune : Runes.of(gear)) check(rune.stat().gear == RuneStat.Gear.of(gear) && rune.quality() == 3, "wrong rune " + rune);
         }
-        ItemStack rune = new ItemStack(ModItems.COMMON_RUNE.get());
-        check(!rune.overrideStackedOnOther(new Slot(new SimpleContainer(new ItemStack(Items.DIRT)), 0, 0, 0), ClickAction.SECONDARY, player), "a rune on dirt");
+        ItemStack fresh = new ItemStack(ModItems.EPIC_RUNE.get());
+        check(Rune.of(fresh) == null, "drawn too early");
+        fresh.inventoryTick(helper.getLevel(), player, 0, false);
+        check(Rune.of(fresh).tier() == 3, "not drawn");
+
+        ItemStack first = RuneItem.of(new Rune(1, Map.of(RuneStat.DAMAGE, 2, RuneStat.DODGE, 1))), second = RuneItem.of(new Rune(1, Map.of(RuneStat.DAMAGE, 1, RuneStat.CRITICAL, 2)));
+        AnvilUpdateEvent anvil = new AnvilUpdateEvent(first, second, "", 0, player);
+        MinecraftForge.EVENT_BUS.post(anvil);
+        check(anvil.getOutput().is(ModItems.RARE_RUNE.get()) && anvil.getCost() == 10 && Rune.of(anvil.getOutput()).stats().equals(Map.of(RuneStat.DAMAGE, 3, RuneStat.DODGE, 2)), "anvil: " + Rune.of(anvil.getOutput()) + " for " + anvil.getCost());
+        anvil = new AnvilUpdateEvent(first, fresh, "", 0, player);
+        MinecraftForge.EVENT_BUS.post(anvil);
+        check(anvil.getOutput().isEmpty() && new Rune(4, Map.of(RuneStat.DAMAGE, 9)).merge(new Rune(4, Map.of(RuneStat.DAMAGE, 9))) == null, "different tiers, or a fifth one");
+        helper.succeed();
+    }
+
+    /** Only dungeon equipment, once, for the paladium of the wiki. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void grinderMergesRunes(GameTestHelper helper) {
+        check(Rune.canTake(new ItemStack(ModItems.ANTIQUE_BOOTS.get())) && !Rune.canTake(new ItemStack(ModItems.ENDIUM_CHESTPLATE.get())) && !Rune.canTake(new ItemStack(ModItems.PALADIUM_SWORD.get())), "wrong equipment");
+        GrinderBlockEntity grinder = new GrinderBlockEntity(helper.absolutePos(CENTER), ModBlocks.GRINDER_BLOCK.get().defaultBlockState());
+        CompoundTag tag = new CompoundTag();
+        tag.put("Items", grinder.items.serializeNBT());
+        tag.putInt("Tank", 10);
+        tag.putInt("TankType", GrinderMetal.PALADIUM.index());
+        grinder.load(tag);
+        for (int round = 0; round < 2; round++) {
+            grinder.items.setStackInSlot(GrinderBlockEntity.TOOL, round == 0 ? new ItemStack(ModItems.ANTIQUE_CHESTPLATE.get()) : grinder.items.extractItem(GrinderBlockEntity.UPGRADE_OUT, 1, false));
+            grinder.items.setStackInSlot(GrinderBlockEntity.MODIFIER, RuneItem.of(new Rune(2, Map.of(RuneStat.MAX_HEALTH, 4))));
+            for (int i = 0; i < GrinderBlockEntity.UPGRADE_TICKS; i++) grinder.upgrade();
+            check(grinder.data.get(0) == 2 && grinder.items.getStackInSlot(GrinderBlockEntity.UPGRADE_OUT).isEmpty() == (round == 1), "round " + round + ": " + grinder.data.get(0) + " left");
+        }
+        ItemStack gear = grinder.items.getStackInSlot(GrinderBlockEntity.TOOL);
+        double health = gear.getAttributeModifiers(EquipmentSlot.CHEST).get(Attributes.MAX_HEALTH).stream().mapToDouble(AttributeModifier::getAmount).sum();
+        check(health == 4 && gear.getAttributeModifiers(EquipmentSlot.MAINHAND).isEmpty(), "health +" + health);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void wornRunesProtect(GameTestHelper helper) {
+        var zombie = EntityType.ZOMBIE.create(helper.getLevel());
+        for (boolean dungeon : new boolean[] {true, false}) {
+            FakePlayer player = player(helper);
+            ItemStack helmet = new ItemStack(dungeon ? ModItems.ANTIQUE_HELMET.get() : ModItems.ENDIUM_HELMET.get());
+            new Rune(4, Map.of(RuneStat.RESISTANCE, 20)).write(helmet);
+            player.setItemSlot(EquipmentSlot.HEAD, helmet);
+            LivingHurtEvent hurt = new LivingHurtEvent(player, helper.getLevel().damageSources().mobAttack(zombie), 10);
+            MinecraftForge.EVENT_BUS.post(hurt);
+            check(Math.abs(hurt.getAmount() - (dungeon ? 8 : 10)) < 0.001, helmet + ": " + hurt.getAmount());
+        }
         helper.succeed();
     }
 

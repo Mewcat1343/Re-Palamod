@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:rare_rune_fragment"
+    },
+    {
+      "item": "repalamod:rare_rune_fragment"
+    },
+    {
+      "item": "repalamod:rare_rune_fragment"
+    },
+    {
+      "item": "repalamod:rare_rune_fragment"
+    },
+    {
+      "item": "repalamod:rare_rune_fragment"
+    }
+  ],
+  "result": {
+    "item": "repalamod:rare_rune"
+  }
+}

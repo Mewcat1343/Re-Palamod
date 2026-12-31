@@ -123,5 +123,14 @@
         "stream": false
       }
     ]
+  },
+  "antique_armor_equip": {
+    "subtitle": "item.armor.equip_generic",
+    "sounds": [
+      {
+        "name": "repalamod:antique_armor_equip",
+        "stream": false
+      }
+    ]
   }
 }

@@ -1,117 +1,131 @@
 package net.mew.repalamod.content.rune;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.rune.RuneStat.Gear;
+import net.mew.repalamod.content.boss.GuardianBossEntity;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
-import net.mew.repalamod.registry.ModItems;
+import net.mew.repalamod.registry.ModTags;
 import net.minecraft.ChatFormatting;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.RandomSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Up to three runes on a weapon, an armour or a tool. What each brings is drawn when it is set. */
+/** What the runes of the dungeon equipment do for those who wear it. */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public final class Runes {
-    public static final int MAX = 3;
     static final ChatFormatting[] COLORS = {ChatFormatting.GREEN, ChatFormatting.BLUE, ChatFormatting.LIGHT_PURPLE, ChatFormatting.RED};
-    private static final String ROOT = "repalamod_runes";
-    private static final float COMMON_FRAGMENT_CHANCE = 0.02F, RARE_FRAGMENT_CHANCE = 0.005F;
-
-    public record Rune(RuneStat stat, int quality) {}
+    /** Levels asked by the anvil for the second, third and fourth tier. */
+    private static final int[] LEVELS = {10, 15, 20};
+    private static final int BEAT = 200;
+    private static final double MOST_AVOIDED = 0.6;
 
     private Runes() {}
 
-    public static List<Rune> of(ItemStack stack) {
-        if (!stack.hasTag() || !stack.getTag().contains(ROOT)) return List.of();
-        List<Rune> runes = new ArrayList<>();
-        for (Tag entry : stack.getTag().getList(ROOT, Tag.TAG_COMPOUND)) {
-            CompoundTag tag = (CompoundTag) entry;
-            for (RuneStat stat : RuneStat.values()) {
-                if (stat.id().equals(tag.getString("Stat"))) runes.add(new Rune(stat, tag.getInt("Quality")));
-            }
+    /** Points of all the armour worn. */
+    static int total(LivingEntity entity, RuneStat stat) {
+        if (!(entity instanceof Player) || !Profiles.of(entity.level()).is(Toggle.RUNES)) return 0;
+        int points = 0;
+        for (ItemStack stack : entity.getArmorSlots()) {
+            Rune rune = stack.is(ModTags.DUNGEON_GEAR) ? Rune.of(stack) : null;
+            if (rune != null) points += rune.stats().getOrDefault(stat, 0);
         }
-        return runes;
+        return points;
     }
 
-    public static boolean canAdd(ItemStack stack) {
-        return Gear.of(stack) != null && of(stack).size() < MAX;
+    static List<Component> lines(Rune rune) {
+        return rune.stats().entrySet().stream().<Component>map(entry -> Component.literal("+" + entry.getValue() + " ").append(Component.translatable("rune.repalamod." + entry.getKey().id()))
+                .withStyle(COLORS[rune.tier() - 1])).toList();
     }
 
-    public static RuneStat add(ItemStack stack, int quality, RandomSource random) {
-        List<RuneStat> choice = List.of(RuneStat.values()).stream().filter(stat -> stat.gear == Gear.of(stack)).toList();
-        RuneStat stat = choice.get(random.nextInt(choice.size()));
-        CompoundTag tag = new CompoundTag();
-        tag.putString("Stat", stat.id());
-        tag.putInt("Quality", quality);
-        ListTag list = stack.getOrCreateTag().getList(ROOT, Tag.TAG_COMPOUND);
-        list.add(tag);
-        stack.getOrCreateTag().put(ROOT, list);
-        return stat;
+    @SubscribeEvent
+    public static void onAnvil(AnvilUpdateEvent event) {
+        if (!(event.getLeft().getItem() instanceof RuneItem) || !(event.getRight().getItem() instanceof RuneItem)) return;
+        Rune first = Rune.of(event.getLeft()), second = Rune.of(event.getRight()), better = first == null || second == null ? null : first.merge(second);
+        if (better == null || !Profiles.of(event.getPlayer().level()).is(Toggle.RUNES)) return;
+        event.setOutput(RuneItem.of(better));
+        event.setCost(LEVELS[better.tier() - 2]);
+        event.setMaterialCost(1);
     }
 
     @SubscribeEvent
     public static void onAttributes(ItemAttributeModifierEvent event) {
-        List<Rune> runes = of(event.getItemStack());
-        if (runes.isEmpty() || Gear.of(event.getItemStack()) == null || Gear.of(event.getItemStack()).slot(event.getItemStack()) != event.getSlotType() || !Profiles.current().is(Toggle.RUNES)) return;
-        for (int i = 0; i < runes.size(); i++) {
-            Rune rune = runes.get(i);
-            if (rune.stat.attribute == null) continue;
-            UUID id = UUID.nameUUIDFromBytes((ROOT + event.getSlotType().getName() + i + rune.stat.id()).getBytes(StandardCharsets.UTF_8));
-            event.addModifier(rune.stat.attribute.get(), new AttributeModifier(id, "Rune", rune.stat.value(rune.quality), rune.stat.operation));
-        }
+        ItemStack stack = event.getItemStack();
+        if (!(stack.getItem() instanceof ArmorItem armor) || armor.getEquipmentSlot() != event.getSlotType() || !stack.is(ModTags.DUNGEON_GEAR)) return;
+        Rune rune = Rune.of(stack);
+        if (rune == null || !Profiles.current().is(Toggle.RUNES)) return;
+        rune.stats().forEach((stat, points) -> {
+            if (stat.attribute == null) return;
+            UUID id = UUID.nameUUIDFromBytes(("repalamod_rune" + event.getSlotType().getName() + stat.id()).getBytes(StandardCharsets.UTF_8));
+            event.addModifier(stat.attribute.get(), new AttributeModifier(id, "Rune", points * stat.worth, AttributeModifier.Operation.ADDITION));
+        });
     }
 
     @SubscribeEvent
-    public static void onMining(PlayerEvent.BreakSpeed event) {
-        ItemStack tool = event.getEntity().getMainHandItem();
-        List<Rune> runes = of(tool);
-        if (runes.isEmpty() || !Profiles.of(event.getEntity().level()).is(Toggle.RUNES)) return;
-        double bonus = runes.stream().filter(rune -> rune.stat == RuneStat.HASTE).mapToDouble(rune -> rune.stat.value(rune.quality)).sum();
-        event.setNewSpeed(event.getNewSpeed() * (float) (1.0D + bonus));
+    public static void onAttack(LivingAttackEvent event) {
+        LivingEntity target = event.getEntity();
+        if (target.level().isClientSide || event.getSource().getEntity() == null || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        int points = total(target, RuneStat.DODGE);
+        if (points == 0 || target.getRandom().nextDouble() >= Math.min(MOST_AVOIDED, points * RuneStat.DODGE.worth)) return;
+        event.setCanceled(true);
+        target.level().playSound(null, target, SoundEvents.PLAYER_ATTACK_NODAMAGE, SoundSource.PLAYERS, 0.8F, 1.6F);
+    }
+
+    @SubscribeEvent
+    public static void onHurt(LivingHurtEvent event) {
+        float amount = event.getAmount();
+        if (event.getSource().getEntity() instanceof Player attacker && attacker.getRandom().nextDouble() < total(attacker, RuneStat.CRITICAL) * RuneStat.CRITICAL.worth) {
+            amount *= 1.5F;
+            attacker.crit(event.getEntity());
+        }
+        if (!event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            double less = total(event.getEntity(), RuneStat.RESISTANCE) * RuneStat.RESISTANCE.worth;
+            RuneStat own = event.getSource().getEntity() instanceof GuardianBossEntity boss ? RuneStat.against(boss.kind()) : null;
+            if (own != null) less += total(event.getEntity(), own) * own.worth;
+            amount *= (float) (1 - Math.min(MOST_AVOIDED, less));
+        }
+        event.setAmount(amount);
+    }
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.PlayerTickEvent event) {
+        Player player = event.player;
+        if (event.phase != TickEvent.Phase.END || player.level().isClientSide || player.tickCount % 10 != 0 || !player.isAlive() || player.getHealth() >= player.getMaxHealth()) return;
+        int heal = total(player, RuneStat.HEALTH_REGENERATION), speed = total(player, RuneStat.HEALTH_REGENERATION_SPEED);
+        if (heal + speed == 0) return;
+        int every = Math.max(1, (int) Math.round(BEAT / 10.0 / (1 + speed * RuneStat.HEALTH_REGENERATION_SPEED.worth)));
+        if (player.tickCount / 10 % every == 0) player.heal((float) (Math.max(1, heal) * RuneStat.HEALTH_REGENERATION.worth));
     }
 
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
-        List<Rune> runes = of(event.getItemStack());
-        if (runes.isEmpty()) return;
-        int line = 1;
-        for (Rune rune : runes) {
-            Component name = Component.translatable("rune.repalamod." + rune.stat.id());
-            Component text = rune.stat != RuneStat.HASTE ? name : Component.translatable("rune.repalamod.haste.value", Math.round(rune.stat.value(rune.quality) * 100));
-            event.getToolTip().add(Math.min(line++, event.getToolTip().size()), Component.literal("\u25c6 ").append(text).withStyle(COLORS[Math.max(0, Math.min(COLORS.length - 1, rune.quality))]));
+        ItemStack stack = event.getItemStack();
+        if (!stack.is(ModTags.DUNGEON_GEAR)) return;
+        Rune rune = Rune.of(stack);
+        List<Component> lines = event.getToolTip();
+        int at = Math.min(1, lines.size());
+        if (rune == null) {
+            lines.add(at, Component.translatable("rune.repalamod.empty").withStyle(ChatFormatting.DARK_GRAY));
+            return;
         }
-        for (int i = runes.size(); i < MAX; i++) {
-            event.getToolTip().add(Math.min(line++, event.getToolTip().size()), Component.literal("\u25c7 ").append(Component.translatable("rune.repalamod.empty")).withStyle(ChatFormatting.DARK_GRAY));
-        }
-    }
-
-    @SubscribeEvent
-    public static void onDrops(LivingDropsEvent event) {
-        LivingEntity dead = event.getEntity();
-        if (!(dead instanceof Enemy) || !(event.getSource().getEntity() instanceof Player) || !Profiles.server().is(Toggle.RUNES)) return;
-        float drawn = dead.getRandom().nextFloat();
-        Item found = drawn < RARE_FRAGMENT_CHANCE ? ModItems.RARE_RUNE_FRAGMENT.get() : drawn < RARE_FRAGMENT_CHANCE + COMMON_FRAGMENT_CHANCE ? ModItems.COMMON_RUNE_FRAGMENT.get() : null;
-        if (found != null) event.getDrops().add(new ItemEntity(dead.level(), dead.getX(), dead.getY(), dead.getZ(), new ItemStack(found)));
+        lines.addAll(at, lines(rune));
+        lines.add(at, Component.translatable("rune.repalamod.merged", rune.tier()).withStyle(ChatFormatting.GRAY));
     }
 }

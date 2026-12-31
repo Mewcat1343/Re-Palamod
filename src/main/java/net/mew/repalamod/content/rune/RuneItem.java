@@ -1,13 +1,9 @@
 package net.mew.repalamod.content.rune;
 
-import net.mew.repalamod.profile.Profiles;
-import net.mew.repalamod.profile.Toggle;
+import net.mew.repalamod.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickAction;
-import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -17,40 +13,38 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** Taken with the mouse and set with a right click on an equipment of the inventory. */
+/** Made better at the anvil with another of its tier, and merged with a piece of dungeon equipment in the Grinder. */
 public class RuneItem extends Item {
-    private final int quality;
+    private final int tier;
 
-    public RuneItem(Properties properties, int quality) {
+    public RuneItem(Properties properties, int tier) {
         super(properties);
-        this.quality = quality;
+        this.tier = tier;
     }
 
-    /** Only the server draws: its answer replaces what the client shows. */
+    public static ItemStack of(Rune rune) {
+        ItemStack stack = new ItemStack(List.of(ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE).get(rune.tier() - 1).get());
+        rune.write(stack);
+        return stack;
+    }
+
+    /** Whether it was crafted, found or given, its statistics are drawn when a player holds it. */
     @Override
-    public boolean overrideStackedOnOther(ItemStack rune, Slot slot, ClickAction action, Player player) {
-        ItemStack gear = slot.getItem();
-        if (action != ClickAction.SECONDARY || RuneStat.Gear.of(gear) == null) return false;
-        if (!slot.mayPickup(player) || !slot.mayPlace(gear) || !Runes.canAdd(gear) || !Profiles.of(player.level()).is(Toggle.RUNES)) {
-            player.playSound(SoundEvents.VILLAGER_NO, 0.6F, 1.0F);
-            return true;
-        }
-        player.playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 0.8F, 1.4F);
-        if (player.level().isClientSide) return true;
-        Runes.add(gear, quality, player.getRandom());
-        rune.shrink(1);
-        slot.setChanged();
-        return true;
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!level.isClientSide && Rune.of(stack) == null) Rune.draw(tier, level.random).write(stack);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("tooltip.repalamod.rune").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("tooltip.repalamod.rune.random", Runes.MAX).withStyle(ChatFormatting.DARK_GRAY));
+        Rune rune = Rune.of(stack);
+        lines.add(Component.translatable("tooltip.repalamod.rune.tier", tier).withStyle(Runes.COLORS[tier - 1]));
+        if (rune != null) lines.addAll(Runes.lines(rune));
+        else lines.add(Component.translatable("tooltip.repalamod.rune.unknown").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("tooltip.repalamod.rune").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     @Override
     public Component getName(ItemStack stack) {
-        return super.getName(stack).copy().withStyle(Runes.COLORS[quality]);
+        return super.getName(stack).copy().withStyle(Runes.COLORS[tier - 1]);
     }
 }

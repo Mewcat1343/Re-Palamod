@@ -27,6 +27,8 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> REFUZAY = sound("refuzay");
     public static final RegistryObject<SoundEvent> HALLOWEEN = sound("halloween");
 
+    public static final RegistryObject<SoundEvent> ANTIQUE_ARMOR_EQUIP = sound("antique_armor_equip");
+
     private ModSounds() {}
 
     private static RegistryObject<SoundEvent> sound(String id) {

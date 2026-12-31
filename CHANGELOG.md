@@ -14,6 +14,8 @@ Plus fidèle à Paladium, d'après le wiki et ses propres fichiers.
 - **Voile du deltaplane** : personne n'en voit, sauf si le réglage « Voile du deltaplane » est activé (coupé par défaut). C'est alors la vraie voile de Paladium, dans le dos.
 - **Corruption** : ce n'est plus une dimension mais un **évènement**, que l'on active ou désactive dans le Config Panel, même en cours de partie (coupé par défaut). Il s'ouvre par l'alerte rouge de Paladium. Tant qu'il dure, l'air de la nuit corrompt ceux qui restent dehors, une partie des zombies, squelettes et slimes arrivent corrompus, et Voragos peut être invoqué.
 - Les Terres corrompues, leur portail, leur terre et leur pierre n'existent plus. Dans un ancien monde, ce qui y a été construit est perdu ; un joueur qui s'y était déconnecté se réveille dans le monde normal.
+- **Runes** refaites d'après le wiki : elles ne vont que sur l'**équipement de donjon**, une par pièce et pour toujours. Quatre tiers, une ou deux statistiques au hasard parmi celles du profil RPG. Elles se fabriquent dans la Palamachine (cinq fragments), s'améliorent à l'enclume avec une rune du même tier (10, 15, 20 niveaux) et se fusionnent dans le Grinder (casque 5, plastron 8, jambières 7, bottes 4 paladium). Les monstres ordinaires ne lâchent plus de fragments : ils se gagnent en expédition. Les runes déjà posées sur d'autres équipements n'ont plus d'effet.
+- Nouveau : l'**armure antique**, premier équipement de donjon, avec le modèle de Paladium : grise pièce par pièce, dorée quand le set est complet. Au bout de la dernière difficulté des expéditions, chaque gardien garde une pièce.
 
 ## 0.19.2
 

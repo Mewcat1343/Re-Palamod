@@ -1,5 +1,7 @@
 package net.mew.repalamod.content.expedition;
 
+import net.minecraft.world.item.Item;
+import net.mew.repalamod.content.armor.AntiqueArmorItem;
 import net.mew.repalamod.content.quest.SeasonPass;
 import net.mew.repalamod.content.milestone.Milestones;
 import net.mew.repalamod.RepalamodMod;
@@ -76,7 +78,12 @@ public final class ExpeditionRun {
     private static final UUID HEALTH = UUID.fromString("6d3c5c2e-6a0f-4a55-9d3b-0f7c1b7a1e01"), SPEED = UUID.fromString("6d3c5c2e-6a0f-4a55-9d3b-0f7c1b7a1e02");
     private static final int STRAGGLERS = 160, VOTE = 600, PATIENCE = 2400, END = 300, PUZZLE_LIMIT = 2400, BOOST_LIMIT = 800, PUNISHERS = 6;
 
+    private static final float ANTIQUE_CHANCE = 0.25F;
+
     final int slot, difficulty;
+    /** The one met in the last room. */
+    @Nullable
+    private BossKind guardian;
     final RoomTheme theme;
     private final ServerLevel level;
     private final RandomSource random;
@@ -437,6 +444,7 @@ public final class ExpeditionRun {
 
     private void guardian(int players) {
         BossKind kind = BossKind.GUARDIANS.get(random.nextInt(BossKind.GUARDIANS.size()));
+        guardian = kind;
         GuardianBossEntity boss = ModEntities.BOSSES.get(kind).get().create(level);
         if (boss == null) return;
         boss.moveTo(room.middle().x, room.middle().y, room.middle().z, 90.0F, 0.0F);
@@ -624,6 +632,9 @@ public final class ExpeditionRun {
             LootParams params = new LootParams.Builder(level).create(LootContextParamSets.EMPTY);
             for (ItemStack stack : level.getServer().getLootData().getLootTable(RepalamodMod.id("expedition/" + rarity.id())).getRandomItems(params)) cards.add(new Card(rarity, stack));
         }
+        // the antique armour is only at the end of the last difficulty, one piece for each guardian
+        Item antique = guardian == null || difficulty < DIFFICULTIES || random.nextFloat() >= ANTIQUE_CHANCE ? null : AntiqueArmorItem.keptBy(guardian);
+        if (antique != null) cards.add(new Card(Rarity.LEGENDARY, new ItemStack(antique)));
         return cards;
     }
 

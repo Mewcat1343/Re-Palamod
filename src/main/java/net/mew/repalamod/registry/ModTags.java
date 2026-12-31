@@ -25,6 +25,8 @@ public final class ModTags {
     public static final TagKey<Item> BUILDER_WANDS = ItemTags.create(RepalamodMod.id("builder_wands"));
     public static final TagKey<Item> BACKPACKS = ItemTags.create(RepalamodMod.id("backpacks"));
 
+    /** The equipment of the dungeons, the only one that takes a rune. */
+    public static final TagKey<Item> DUNGEON_GEAR = ItemTags.create(RepalamodMod.id("dungeon_gear"));
     /** What a keyring holds. */
     public static final TagKey<Item> KEYS = ItemTags.create(RepalamodMod.id("keys"));
     /** What the voidstones destroy when it is picked up. */

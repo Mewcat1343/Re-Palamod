@@ -157,7 +157,7 @@ public class MachineTests {
     @GameTest(template = "empty")
     public static void palamachineRecipesDoNotHideEachOther(GameTestHelper helper) {
         List<PalamachineRecipe> recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(MachineRegistry.PALAMACHINE_RECIPE.get());
-        check(recipes.size() == 47, recipes.size() + " recipes");
+        check(recipes.size() == 49, recipes.size() + " recipes");
         for (PalamachineRecipe recipe : recipes) {
             List<ItemStack> five = recipe.ingredients().stream().map(ingredient -> ingredient.getItems()[0].copy()).toList();
             if (recipe.repair()) five.get(0).setDamageValue(1);

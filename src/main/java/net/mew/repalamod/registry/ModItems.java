@@ -22,6 +22,7 @@ import net.mew.repalamod.content.gadget.ChronometerItem;
 import net.mew.repalamod.content.gadget.FieldGadgets;
 import net.mew.repalamod.content.gadget.GadgetItem;
 import net.mew.repalamod.content.gadget.Gadgets;
+import net.mew.repalamod.content.armor.AntiqueArmorItem;
 import net.mew.repalamod.content.armor.JetpackItem;
 import net.mew.repalamod.content.armor.LegendaryArmorItem;
 import net.mew.repalamod.content.compass.MetalCompassItem;
@@ -295,6 +296,10 @@ public final class ModItems {
     public static final RegistryObject<Item> SLIMY_HELMET = legendary("slimy_helmet", ArmorItem.Type.HELMET, 500, "slimy");
     public static final RegistryObject<Item> CAVE_HELMET = legendary("cave_helmet", ArmorItem.Type.HELMET, 700, "cave_helmet");
     public static final RegistryObject<Item> JUMP_CHEST = legendary("jump_chest", ArmorItem.Type.CHESTPLATE, 700, "jump_chest");
+    public static final RegistryObject<Item> ANTIQUE_HELMET = register("antique_helmet", () -> new AntiqueArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(EPIC)));
+    public static final RegistryObject<Item> ANTIQUE_CHESTPLATE = register("antique_chestplate", () -> new AntiqueArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(EPIC)));
+    public static final RegistryObject<Item> ANTIQUE_LEGGINGS = register("antique_leggings", () -> new AntiqueArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(EPIC)));
+    public static final RegistryObject<Item> ANTIQUE_BOOTS = register("antique_boots", () -> new AntiqueArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(EPIC)));
     public static final RegistryObject<Item> JETPACK = register("jetpack", () -> new JetpackItem(ModArmorMaterial.LEGENDARY, new Item.Properties().rarity(EPIC)));
     public static final RegistryObject<Item> TRAVEL_LEGGINGS = legendary("travel_leggings", ArmorItem.Type.LEGGINGS, 700, "travel_leggings",
             new LegendaryArmorItem.Bonus(() -> Attributes.MOVEMENT_SPEED, 0.15D, AttributeModifier.Operation.MULTIPLY_BASE));
@@ -635,10 +640,10 @@ public final class ModItems {
     // --- Runes, contracts and keyring --------------------------------------------------------------------------
     public static final RegistryObject<Item> COMMON_RUNE_FRAGMENT = item("common_rune_fragment", COMMON);
     public static final RegistryObject<Item> RARE_RUNE_FRAGMENT = item("rare_rune_fragment", UNCOMMON);
-    public static final RegistryObject<Item> COMMON_RUNE = rune("common_rune", 0);
-    public static final RegistryObject<Item> RARE_RUNE = rune("rare_rune", 1);
-    public static final RegistryObject<Item> EPIC_RUNE = rune("epic_rune", 2);
-    public static final RegistryObject<Item> LEGENDARY_RUNE = rune("legendary_rune", 3);
+    public static final RegistryObject<Item> COMMON_RUNE = rune("common_rune", 1);
+    public static final RegistryObject<Item> RARE_RUNE = rune("rare_rune", 2);
+    public static final RegistryObject<Item> EPIC_RUNE = rune("epic_rune", 3);
+    public static final RegistryObject<Item> LEGENDARY_RUNE = rune("legendary_rune", 4);
     public static final RegistryObject<Item> PARCHMENT = register("parchment", () -> new ContractItem.Parchment(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> SCROLL = register("scroll", () -> new ContractItem(new Item.Properties().stacksTo(1).rarity(UNCOMMON)));
     public static final RegistryObject<Item> KEYRING = register("keyring", () -> new KeyringItem(new Item.Properties().stacksTo(1).rarity(UNCOMMON)));
@@ -758,8 +763,8 @@ public final class ModItems {
         }));
     }
 
-    private static RegistryObject<Item> rune(String id, int quality) {
-        return register(id, () -> new RuneItem(new Item.Properties().stacksTo(16), quality));
+    private static RegistryObject<Item> rune(String id, int tier) {
+        return register(id, () -> new RuneItem(new Item.Properties().stacksTo(1), tier));
     }
 
     private static RegistryObject<Item> gadget(String id, Rarity rarity, int stackSize, int cooldownTicks, boolean consumed, GadgetItem.Action action) {

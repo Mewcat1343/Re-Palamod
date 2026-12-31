@@ -1,0 +1,23 @@
+{
+  "type": "repalamod:palamachine",
+  "ingredients": [
+    {
+      "item": "repalamod:common_rune_fragment"
+    },
+    {
+      "item": "repalamod:common_rune_fragment"
+    },
+    {
+      "item": "repalamod:common_rune_fragment"
+    },
+    {
+      "item": "repalamod:common_rune_fragment"
+    },
+    {
+      "item": "repalamod:common_rune_fragment"
+    }
+  ],
+  "result": {
+    "item": "repalamod:common_rune"
+  }
+}

@@ -25,6 +25,8 @@ public enum ModArmorMaterial implements ArmorMaterial {
     /** The whole set makes peace with the undead. */
     INVOKER("invoker", 36, new int[] {3, 6, 8, 3}, 22, SoundEvents.ARMOR_EQUIP_NETHERITE, 1.5F, 0.05F, () -> ModItems.INVOKER_STONE.get()),
     MIXED_ENDIUM("mixed_endium", 45, new int[] {3, 6, 8, 5}, 12, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.15F, () -> ModItems.MIXED_ENDIUM_INGOT.get()),
+    /** The prize of the last dungeons, better than endium. The wiki gives no figures. */
+    ANTIQUE("antique", 60, new int[] {6, 7, 9, 5}, 15, SoundEvents.EMPTY, 3.5F, 0.2F, () -> ModItems.ENDIUM_INGOT.get()),
     CHRISTMAS("christmas_armor", 12, new int[] {1, 4, 5, 2}, 20, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, () -> Items.RED_WOOL),
     /** Two teams with the same figures: those of a team do not wound each other. */
     TOURNAMENT_BLUE("tournament_blue", 20, new int[] {3, 6, 8, 3}, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F, () -> ModItems.AMETHYST_INGOT.get()),

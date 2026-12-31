@@ -1,5 +1,10 @@
 package net.mew.repalamod.content.grinder;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.ArmorItem;
+import net.mew.repalamod.registry.ModTags;
+import net.mew.repalamod.content.rune.RuneItem;
+import net.mew.repalamod.content.rune.Rune;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.content.modifier.Modifier;
@@ -40,8 +45,8 @@ public class GrinderBlockEntity extends BlockEntity implements MenuProvider {
                 }
                 case PATTERN -> level != null && (GrinderRecipes.isPattern(level, stack) || GrinderRecipes.isHead(level, stack));
                 case SOCKET -> stack.is(ModItems.SOCKET.get()) || level != null && GrinderRecipes.isHandle(level, stack);
-                case TOOL -> Modifiers.isTool(stack);
-                case MODIFIER -> Modifier.of(stack) != null;
+                case TOOL -> Modifiers.isTool(stack) || stack.is(ModTags.DUNGEON_GEAR);
+                case MODIFIER -> Modifier.of(stack) != null || stack.getItem() instanceof RuneItem;
                 default -> false;
             };
         }
@@ -180,8 +185,13 @@ public class GrinderBlockEntity extends BlockEntity implements MenuProvider {
         setChanged();
     }
 
-    private void upgrade() {
+    /** Open to the tests. */
+    public void upgrade() {
         ItemStack tool = items.getStackInSlot(TOOL);
+        if (items.getStackInSlot(MODIFIER).getItem() instanceof RuneItem) {
+            merge(tool, Rune.of(items.getStackInSlot(MODIFIER)));
+            return;
+        }
         Modifier modifier = Modifier.of(items.getStackInSlot(MODIFIER));
         if (!Profiles.server().is(Toggle.TOOL_MODIFIERS) || tool.isEmpty() || modifier == null || !Modifiers.canAdd(tool, modifier)
                 || !items.getStackInSlot(UPGRADE_OUT).isEmpty()) {
@@ -195,6 +205,32 @@ public class GrinderBlockEntity extends BlockEntity implements MenuProvider {
         items.extractItem(MODIFIER, 1, false);
         items.setStackInSlot(UPGRADE_OUT, result);
         setChanged();
+    }
+
+    /** A rune goes in a piece of dungeon equipment for good, in as much molten paladium as the piece is made of. */
+    private void merge(ItemStack gear, @Nullable Rune rune) {
+        int cost = gear.getItem() instanceof ArmorItem armor ? runeCost(armor.getType()) : 0;
+        if (!Profiles.server().is(Toggle.RUNES) || rune == null || cost == 0 || !Rune.canTake(gear) || tankType != GrinderMetal.PALADIUM.index() || tank < cost || !items.getStackInSlot(UPGRADE_OUT).isEmpty()) {
+            upgradeProgress = 0;
+            return;
+        }
+        if (++upgradeProgress < UPGRADE_TICKS) return;
+        upgradeProgress = 0;
+        spend(cost);
+        ItemStack result = items.extractItem(TOOL, 1, false);
+        rune.write(result);
+        items.extractItem(MODIFIER, 1, false);
+        items.setStackInSlot(UPGRADE_OUT, result);
+        setChanged();
+    }
+
+    public static int runeCost(ArmorItem.Type type) {
+        return switch (type) {
+            case HELMET -> 5;
+            case CHESTPLATE -> 8;
+            case LEGGINGS -> 7;
+            case BOOTS -> 4;
+        };
     }
 
     public void dropContents() {
