@@ -1,6 +1,7 @@
 package net.mew.repalamod.content.machine;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.bedrock.BedrockContent;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -67,7 +68,7 @@ public class CobblebreakerBlockEntity extends MachineBlockEntity {
         return switch (slot) {
             case INPUT -> stack.is(Tags.Items.COBBLESTONE);
             case UPGRADE -> CobblebreakerBlock.Upgrade.of(stack) != CobblebreakerBlock.Upgrade.NONE;
-            default -> stack.is(PARTICLES.get(slot - FIRST_OUTPUT).get());
+            default -> isOutput(slot, stack);
         };
     }
 
@@ -129,7 +130,14 @@ public class CobblebreakerBlockEntity extends MachineBlockEntity {
     }
 
     private static boolean hasOutput(ItemStack stack) {
-        return PARTICLES.stream().anyMatch(particle -> stack.is(particle.get()));
+        for (int slot = FIRST_OUTPUT; slot < SLOTS; slot++) if (isOutput(slot, stack)) return true;
+        return false;
+    }
+
+    /** Particles of the Java edition or nuggets of the other: what a world gave before a change of setting still fits. */
+    private static boolean isOutput(int slot, ItemStack stack) {
+        ItemStack particle = new ItemStack(PARTICLES.get(slot - FIRST_OUTPUT).get());
+        return stack.is(particle.getItem()) || stack.is(BedrockContent.of(particle).getItem());
     }
 
     /** Returns what did not fit. */

@@ -28,18 +28,18 @@ import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * What Paladium Bedrock has and Paladium Java has not. When the world does not want it, none of it generates, is crafted
- * or is found, and the particles of the Java edition take the place of the nuggets.
+ * or is found, and the particles of the Java edition take the place of the nuggets. When it does, the nuggets take the place
+ * of these particles.
  */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public final class BedrockContent {
-    /** Both would be crafted from one ingot. */
-    private static final Set<ResourceLocation> TWINS = Set.of(RepalamodMod.id("amethyst_particles"), RepalamodMod.id("titane_particles"), RepalamodMod.id("paladium_particles"));
     /** Each item, and what the world gives in its place: null for nothing. */
     private static final Map<Item, Item> ITEMS = new IdentityHashMap<>();
+    /** The other way round: what only the Java edition has. */
+    private static final Map<Item, Item> TWINS = new IdentityHashMap<>();
 
     private BedrockContent() {}
 
@@ -72,13 +72,28 @@ public final class BedrockContent {
 
     /** Whether the world shows and gives this item. */
     public static boolean allows(Profile profile, ItemLike item) {
-        return profile.is(Toggle.BEDROCK_CONTENT) || !has(item);
+        return !others(profile).containsKey(item.asItem());
     }
 
-    /** What the world gives for this stack: itself, its twin of the Java edition, or nothing. */
+    /** What the edition of this world does not have. */
+    private static Map<Item, Item> others(Profile profile) {
+        if (!profile.is(Toggle.BEDROCK_CONTENT)) return items();
+        if (TWINS.isEmpty()) {
+            TWINS.put(ModItems.AMETHYST_PARTICLES.get(), ModItems.AMETHYST_NUGGET.get());
+            TWINS.put(ModItems.TITANE_PARTICLES.get(), ModItems.TITANE_NUGGET.get());
+            TWINS.put(ModItems.PALADIUM_PARTICLES.get(), ModItems.PALADIUM_NUGGET.get());
+        }
+        return TWINS;
+    }
+
+    /** What the world gives for this stack: itself, its twin of the other edition, or nothing. */
     public static ItemStack of(ItemStack stack) {
-        if (allows(Profiles.server(), stack.getItem())) return stack;
-        Item instead = items().get(stack.getItem());
+        return of(Profiles.server(), stack);
+    }
+
+    public static ItemStack of(Profile profile, ItemStack stack) {
+        if (allows(profile, stack.getItem())) return stack;
+        Item instead = others(profile).get(stack.getItem());
         return instead == null ? ItemStack.EMPTY : new ItemStack(instead, stack.getCount());
     }
 
@@ -100,24 +115,22 @@ public final class BedrockContent {
     }
 
     public static List<Recipe<?>> edit(Iterable<Recipe<?>> recipes, Profile profile, RegistryAccess registries) {
-        boolean on = profile.is(Toggle.BEDROCK_CONTENT);
+        Map<Item, Item> others = others(profile);
         List<Recipe<?>> kept = new ArrayList<>();
-        for (Recipe<?> recipe : recipes) {
-            if (on ? !TWINS.contains(recipe.getId()) : !recipe.getId().getNamespace().equals(RepalamodMod.MODID) || adapt(recipe, registries)) kept.add(recipe);
-        }
+        for (Recipe<?> recipe : recipes) if (!recipe.getId().getNamespace().equals(RepalamodMod.MODID) || adapt(recipe, registries, others)) kept.add(recipe);
         return kept;
     }
 
     /** False when nothing is left of the recipe: it gives, melts or packs something that does not exist here. */
-    private static boolean adapt(Recipe<?> recipe, RegistryAccess registries) {
-        if (has(recipe.getResultItem(registries).getItem())) return false;
+    private static boolean adapt(Recipe<?> recipe, RegistryAccess registries, Map<Item, Item> others) {
+        if (others.containsKey(recipe.getResultItem(registries).getItem())) return false;
         NonNullList<Ingredient> ingredients = recipe.getIngredients();
-        boolean only = !ingredients.isEmpty() && ingredients.stream().allMatch(ingredient -> ingredient.isEmpty() || Arrays.stream(ingredient.getItems()).allMatch(stack -> has(stack.getItem())));
+        boolean only = !ingredients.isEmpty() && ingredients.stream().allMatch(ingredient -> ingredient.isEmpty() || Arrays.stream(ingredient.getItems()).allMatch(stack -> others.containsKey(stack.getItem())));
         if (only) return false;
         for (int i = 0; i < ingredients.size(); i++) {
             ItemStack[] accepted = ingredients.get(i).getItems();
-            if (Arrays.stream(accepted).noneMatch(stack -> has(stack.getItem()))) continue;
-            ItemStack[] now = Arrays.stream(accepted).map(stack -> has(stack.getItem()) && items().get(stack.getItem()) != null ? new ItemStack(items().get(stack.getItem())) : stack).filter(stack -> !has(stack.getItem())).toArray(ItemStack[]::new);
+            if (Arrays.stream(accepted).noneMatch(stack -> others.containsKey(stack.getItem()))) continue;
+            ItemStack[] now = Arrays.stream(accepted).map(stack -> others.get(stack.getItem()) != null ? new ItemStack(others.get(stack.getItem())) : stack).filter(stack -> !others.containsKey(stack.getItem())).toArray(ItemStack[]::new);
             if (now.length == 0) return false;
             ingredients.set(i, Ingredient.of(now));
         }
