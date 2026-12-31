@@ -4,59 +4,59 @@
   "entries": [
     {
       "item": "repalamod:paladium_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:findium_lucky_block",
-      "buy": 4000
+      "buy": 20000
     },
     {
       "item": "repalamod:endium_lucky_block",
-      "buy": 8000
+      "buy": 45000
     },
     {
       "item": "repalamod:black_lucky_block",
-      "buy": 5000
+      "buy": 25000
     },
     {
       "item": "repalamod:march_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:easter_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:may_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:june_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:july_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:august_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:september_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:halloween_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:november_lucky_block",
-      "buy": 2500
+      "buy": 15000
     },
     {
       "item": "repalamod:christmas_lucky_block",
-      "buy": 2500
+      "buy": 15000
     }
   ]
 }

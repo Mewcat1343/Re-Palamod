@@ -63,31 +63,39 @@
     },
     {
       "item": "repalamod:findium",
-      "sell": 40
+      "sell": 150
     },
     {
       "item": "repalamod:amethyst_ingot",
-      "sell": 50
+      "sell": 150
     },
     {
       "item": "repalamod:titane_ingot",
-      "sell": 100
+      "sell": 500
     },
     {
       "item": "repalamod:paladium_ingot",
-      "sell": 300
+      "sell": 1500
     },
     {
       "item": "repalamod:green_paladium_ingot",
-      "sell": 600
+      "sell": 4000
     },
     {
       "item": "repalamod:endium_nugget",
-      "sell": 300
+      "sell": 3000
     },
     {
       "item": "repalamod:trixium",
-      "sell": 30
+      "sell": 120
+    },
+    {
+      "item": "repalamod:endium_ingot",
+      "sell": 27000
+    },
+    {
+      "item": "repalamod:invoker_stone",
+      "sell": 800
     }
   ]
 }

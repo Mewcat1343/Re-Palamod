@@ -106,19 +106,39 @@
     },
     {
       "item": "repalamod:eggplant",
-      "sell": 10
+      "sell": 30
     },
     {
       "item": "repalamod:chervil",
-      "sell": 20
+      "sell": 60
     },
     {
       "item": "repalamod:kiwano",
-      "sell": 40
+      "sell": 120
     },
     {
       "item": "repalamod:orangeblue",
-      "sell": 80
+      "sell": 250
+    },
+    {
+      "item": "repalamod:mineral_flower",
+      "sell": 250
+    },
+    {
+      "item": "repalamod:paladium_flower",
+      "sell": 900
+    },
+    {
+      "item": "repalamod:endium_flower",
+      "sell": 6000
+    },
+    {
+      "item": "repalamod:harpagophytum",
+      "sell": 120
+    },
+    {
+      "item": "repalamod:mint_flower",
+      "sell": 120
     }
   ]
 }

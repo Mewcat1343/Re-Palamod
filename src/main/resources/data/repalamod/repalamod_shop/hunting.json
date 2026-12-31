@@ -120,6 +120,30 @@
       "item": "minecraft:pufferfish",
       "buy": 40,
       "sell": 10
+    },
+    {
+      "item": "repalamod:corrupted_powder",
+      "sell": 400
+    },
+    {
+      "item": "repalamod:corrupted_skull",
+      "sell": 2500
+    },
+    {
+      "item": "repalamod:common_rune",
+      "sell": 500
+    },
+    {
+      "item": "repalamod:epic_rune",
+      "sell": 3000
+    },
+    {
+      "item": "repalamod:legendary_rune",
+      "sell": 12000
+    },
+    {
+      "item": "repalamod:legendary_stone_random",
+      "sell": 20000
     }
   ]
 }
