@@ -41,7 +41,6 @@ final class JeiInfo {
         add(registration, "guardians", ModItems.MANELIOS_KEY, ModItems.NIMBRIA_KEY, ModItems.TALIKUS_KEY, ModItems.VITALYS_KEY);
         add(registration, "expedition", ModBlocks.EXPEDITION_GATE);
         add(registration, "outpost", ModBlocks.OUTPOST_TOTEM);
-        add(registration, "drawers", Stream.concat(ModBlocks.DRAWERS.stream(), Stream.of(ModItems.AMETHYST_DRAWER_UPGRADE, ModItems.TITANE_DRAWER_UPGRADE, ModItems.PALADIUM_DRAWER_UPGRADE, ModItems.GREEN_PALADIUM_DRAWER_UPGRADE, ModItems.ENDIUM_DRAWER_UPGRADE)).toArray(Supplier[]::new));
         add(registration, "elevator", ModBlocks.ELEVATOR);
         add(registration, "cauldron", ModBlocks.CAULDRON_CORE, ModBlocks.CAULDRON_CASING);
         add(registration, "corrupted_land", ModBlocks.CORRUPTED_GATE, ModItems.VORAGOS_KEY, ModItems.CORRUPTION_IMMUNITY_POTION, ModBlocks.CORRUPTED_SOIL, ModBlocks.CORRUPTED_STONE);

@@ -58,8 +58,8 @@ public final class ModTabs {
             ModBlocks.LEGACY_PALADIUM_LUCKY_BLOCK, ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK, ModBlocks.JUNE_LUCKY_BLOCK, ModBlocks.JULY_LUCKY_BLOCK,
             ModBlocks.AUGUST_LUCKY_BLOCK, ModBlocks.SEPTEMBER_LUCKY_BLOCK, ModBlocks.HALLOWEEN_LUCKY_BLOCK, ModBlocks.NOVEMBER_LUCKY_BLOCK, ModBlocks.CHRISTMAS_LUCKY_BLOCK,
             ModBlocks.COBBLEBREAKER, ModBlocks.PALAMACHINE, ModBlocks.CRUSHER, ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST,
-            ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST, ModBlocks.AMETHYST_ANVIL, ModBlocks.TITANE_ANVIL, ModBlocks.PALADIUM_ANVIL, ModBlocks.OUTPOST_TOTEM, ModBlocks.CAULDRON_CORE, ModBlocks.CAULDRON_CASING, ModBlocks.MINING_GATE, ModBlocks.CORRUPTED_GATE, ModBlocks.CORRUPTED_SOIL, ModBlocks.CORRUPTED_STONE, ModBlocks.ELEVATOR, ModBlocks.FERTILE_SOIL, ModBlocks.HOME_FINDER, ModItems.AMETHYST_DRAWER_UPGRADE,
-            ModItems.TITANE_DRAWER_UPGRADE, ModItems.PALADIUM_DRAWER_UPGRADE, ModItems.GREEN_PALADIUM_DRAWER_UPGRADE, ModItems.ENDIUM_DRAWER_UPGRADE, ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE,
+            ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST, ModBlocks.AMETHYST_ANVIL, ModBlocks.TITANE_ANVIL, ModBlocks.PALADIUM_ANVIL, ModBlocks.OUTPOST_TOTEM, ModBlocks.CAULDRON_CORE, ModBlocks.CAULDRON_CASING, ModBlocks.MINING_GATE, ModBlocks.CORRUPTED_GATE, ModBlocks.CORRUPTED_SOIL, ModBlocks.CORRUPTED_STONE, ModBlocks.ELEVATOR, ModBlocks.FERTILE_SOIL, ModBlocks.HOME_FINDER,
+            ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE,
             ModBlocks.EXPEDITION_GATE, ModBlocks.PALADIUM_HOPPER, ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK,
             ModBlocks.ENDIUM_PORTAL_ANGLE, ModBlocks.ENDIUM_PORTAL_HEART, ModItems.PORTAL_KEY, ModItems.AMETHYST_COMPASS, ModItems.TITANE_COMPASS, ModItems.PALADIUM_COMPASS, ModItems.ENDIUM_COMPASS, ModBlocks.REDSTONE_OBSIDIAN, ModBlocks.UNSTABLE_ORE, ModBlocks.DEEPSLATE_FINDIUM_ORE,
             ModBlocks.WOODEN_SPIKE, ModBlocks.IRON_SPIKE, ModBlocks.GOLDEN_SPIKE, ModBlocks.DIAMOND_SPIKE, ModBlocks.AMETHYST_SPIKE,
@@ -196,7 +196,6 @@ public final class ModTabs {
             .displayItems((parameters, output) -> {
                 ModBlocks.JOINERY.forEach(wood -> Stream.of(wood.door(), wood.trapdoor(), wood.sign(), wood.boat()).forEach(entry -> output.accept(entry.get())));
                 CONTENT.forEach(entry -> output.accept(entry.get()));
-                ModBlocks.DRAWERS.forEach(entry -> output.accept(entry.get()));
             })
             .withSearchBar()
             .build());

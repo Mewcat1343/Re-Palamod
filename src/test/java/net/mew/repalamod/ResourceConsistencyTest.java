@@ -79,8 +79,6 @@ class ResourceConsistencyTest {
             BLOCKS.add(line.group(2));
             if (line.group(1) != null) for (String shape : List.of("slab", "stairs", "wall")) BLOCKS.add(line.group(2) + "_" + shape);
         });
-        var drawers = Pattern.compile("DRAWERS = Stream\\.of\\(([^)]*)\\)").matcher(blockSource);
-        if (drawers.find()) Pattern.compile("\"(\\w+)\"").matcher(drawers.group(1)).results().forEach(wood -> BLOCKS.add(wood.group(1) + "_drawer"));
         ITEMS.addAll(BLOCKS);
         // the pots are named after the constants of their plants and have no item
         var pots = Pattern.compile("POTTED = pots\\(([^)]*)\\)").matcher(blockSource);

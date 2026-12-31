@@ -8,7 +8,6 @@ import net.mew.repalamod.content.chest.MetalChestBlockEntity;
 import net.mew.repalamod.content.chest.MetalChestMenu;
 import net.mew.repalamod.content.safe.SafeBlockEntity;
 import net.mew.repalamod.content.anvil.MetalAnvilBlock;
-import net.mew.repalamod.content.drawer.DrawerEntity;
 import net.mew.repalamod.content.outpost.OutpostTotemEntity;
 import net.mew.repalamod.content.wood.ModSigns;
 import net.minecraft.world.flag.FeatureFlags;
@@ -62,8 +61,6 @@ public final class MachineRegistry {
     public static final RegistryObject<BlockEntityType<ModSigns.Entity>> SIGN = BLOCK_ENTITIES.register("sign",
             () -> BlockEntityType.Builder.of(ModSigns.Entity::new, ModBlocks.JOINERY.stream().flatMap(wood -> Stream.of(wood.sign(), wood.wallSign())).map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
-    public static final RegistryObject<BlockEntityType<DrawerEntity>> DRAWER = BLOCK_ENTITIES.register("drawer",
-            () -> BlockEntityType.Builder.of(DrawerEntity::new, ModBlocks.DRAWERS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
     public static final RegistryObject<BlockEntityType<EventEntity>> EVENT = BLOCK_ENTITIES.register("event",
             () -> BlockEntityType.Builder.of(EventEntity::new, ModBlocks.EVENT_BLOCK.get()).build(null));
     public static final RegistryObject<BlockEntityType<CauldronEntity>> CAULDRON = BLOCK_ENTITIES.register("cauldron",

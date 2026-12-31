@@ -75,7 +75,7 @@ import java.util.stream.Stream;
 public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
-    private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_go", "corrupt_wait", "corrupt_land", "corrupt_view", "corrupt_mobs", "corrupt_ruin", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "drawers", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
+    private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_go", "corrupt_wait", "corrupt_land", "corrupt_view", "corrupt_mobs", "corrupt_ruin", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
             "hub_shop", "hub_market", "hub_alone", "hub_faction", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_theme1", "exp_theme2", "exp_theme3");
     private static final List<String> PAGES = wanted("grinder_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
@@ -464,18 +464,11 @@ public final class ScreenPhotos implements IModPlugin {
             player.teleportTo(level, at.getX() + 0.5, at.getY() + 1.6, at.getZ() - 4.5, 0, 20);
             return;
         }
-        if (name.equals("drawers")) {
+        if (name.equals("utility")) {
             player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
             BlockPos at = ground.offset(-20, 0, 52);
             for (BlockPos pos : BlockPos.betweenClosed(at.offset(-6, -1, -5), at.offset(6, 5, 4))) level.setBlock(pos, (pos.getY() < at.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState(), 2);
-            List<net.minecraft.world.item.Item> items = List.of(Items.COBBLESTONE, Items.DIAMOND, ModItems.PALADIUM_INGOT.get(), ModItems.AMETHYST_INGOT.get(), Items.WHEAT, Items.OAK_LOG, ModItems.ENDIUM_NUGGET.get(), Items.REDSTONE, Items.BONE, Items.ENDER_PEARL, ModBlocks.PALADIUM_ORE.get().asItem(), Items.CARROT);
-            for (int i = 0; i < 18; i++) {
-                BlockPos pos = at.offset(4 - i % 6, i / 6, 1);
-                if (i == 17) level.setBlock(pos, ModBlocks.HOME_FINDER.get().defaultBlockState().setValue(net.mew.repalamod.content.finder.HomeFinderBlock.MODE, net.mew.repalamod.content.finder.HomeFinderBlock.Mode.SEARCHING), 2);
-                else level.setBlock(pos, ModBlocks.DRAWERS.get(i).get().defaultBlockState(), 2);
-                if (i < 12 && level.getBlockEntity(pos) instanceof net.mew.repalamod.content.drawer.DrawerEntity drawer) for (int k = 0; k <= i * i / 5; k++) drawer.put(new ItemStack(items.get(i), Math.min(items.get(i).getMaxStackSize(), 64 - i)), false);
-            }
-            level.setBlock(at.offset(-2, 0, 1), ModBlocks.ELEVATOR.get().defaultBlockState(), 2);
+            level.setBlock(at.offset(-1, 0, 0), ModBlocks.ELEVATOR.get().defaultBlockState(), 2);
             level.setBlock(at.offset(-3, 0, 0), ModBlocks.HOME_FINDER.get().defaultBlockState(), 2);
             level.setBlock(at.offset(-4, 0, 0), ModBlocks.HOME_FINDER.get().defaultBlockState().setValue(net.mew.repalamod.content.finder.HomeFinderBlock.MODE, net.mew.repalamod.content.finder.HomeFinderBlock.Mode.PROTECTION), 2);
             for (int x = 3; x <= 5; x++) { level.setBlock(at.offset(x, -1, -1), ModBlocks.FERTILE_SOIL.get().defaultBlockState(), 2); if (x > 3) level.setBlock(at.offset(x, 0, -1), Blocks.WHEAT.defaultBlockState().setValue(net.minecraft.world.level.block.CropBlock.AGE, 3 * x - 8), 2); }

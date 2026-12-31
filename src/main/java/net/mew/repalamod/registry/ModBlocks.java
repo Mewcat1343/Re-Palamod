@@ -12,7 +12,6 @@ import net.mew.repalamod.content.alchemy.CauldronBlock;
 import net.mew.repalamod.content.anvil.MetalAnvilBlock;
 import net.mew.repalamod.content.block.ElevatorBlock;
 import net.mew.repalamod.content.block.FertileSoilBlock;
-import net.mew.repalamod.content.drawer.DrawerBlock;
 import net.mew.repalamod.content.finder.HomeFinderBlock;
 import net.mew.repalamod.content.corruption.CorruptedLand;
 import net.mew.repalamod.content.mining.MiningWorld;
@@ -294,10 +293,6 @@ public final class ModBlocks {
     public static final RegistryObject<Block> ELEVATOR = register("elevator", UNCOMMON, () -> new ElevatorBlock(solid(SoundType.METAL, 3, 8)));
     public static final RegistryObject<Block> FERTILE_SOIL = register("fertile_soil", COMMON, () -> new FertileSoilBlock(Properties.of().mapColor(MapColor.DIRT).sound(SoundType.GRAVEL).strength(0.6F).randomTicks().isViewBlocking((state, level, pos) -> true).isSuffocating((state, level, pos) -> true)));
     public static final RegistryObject<Block> HOME_FINDER = register("home_finder", RARE, () -> new HomeFinderBlock(solid(SoundType.STONE, 4, 10).lightLevel(state -> state.getValue(HomeFinderBlock.MODE) == HomeFinderBlock.Mode.OFF ? 0 : 7)));
-    /** One for each wood, vanilla or ours. */
-    public static final List<RegistryObject<Block>> DRAWERS = Stream.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped",
-            "maple", "jacaranda", "judeecercis", "ostrya", "dead", "water_birch").map(wood -> register(wood + "_drawer", COMMON,
-            () -> new DrawerBlock(Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2.5F, 6)))).toList();
     public static final RegistryObject<Block> AMETHYST_ANVIL = anvil("amethyst_anvil", COMMON, 75);
     public static final RegistryObject<Block> TITANE_ANVIL = anvil("titane_anvil", UNCOMMON, 50);
     public static final RegistryObject<Block> PALADIUM_ANVIL = anvil("paladium_anvil", RARE, 25);

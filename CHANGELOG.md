@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.3 (en préparation)
+
+Plus fidèle à Paladium, d'après le wiki et ses propres fichiers.
+
+- **Lucky Blocks** : les neuf Lucky Blocks mensuels ont la vraie forme de ceux de Paladium. Le paladium, l'endium, le findium et le noir ont leurs textures actuelles ; l'ancienne texture du paladium devient celle du Lucky Block « legacy ».
+- **Tiroirs retirés** : les 17 tiroirs et leurs améliorations quittent le mod, StorageDrawers s'en charge. **Videz vos tiroirs avant de mettre à jour : leur contenu disparaît avec eux.** Les Lucky Drawers restent : ce sont des boîtes à lots, pas du rangement.
+
 ## 0.19.2
 
 Aucun identifiant ne change : les mondes de la 0.19.1 restent compatibles.

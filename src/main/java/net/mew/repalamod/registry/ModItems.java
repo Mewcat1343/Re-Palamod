@@ -6,7 +6,6 @@ import static net.minecraft.world.item.Rarity.RARE;
 import static net.minecraft.world.item.Rarity.UNCOMMON;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.drawer.DrawerUpgradeItem;
 import net.mew.repalamod.content.amulet.AmuletItem;
 import net.mew.repalamod.content.arrow.ModArrowEntity;
 import net.mew.repalamod.content.arrow.ModArrowItem;
@@ -586,11 +585,6 @@ public final class ModItems {
     public static final RegistryObject<Item> ORANGE_UNCLAIM_FINDER = unclaimFinder("orange_unclaim_finder", UNCOMMON, 1);
     public static final RegistryObject<Item> RED_UNCLAIM_FINDER = unclaimFinder("red_unclaim_finder", UNCOMMON, 2);
     public static final RegistryObject<Item> BLUE_UNCLAIM_FINDER = unclaimFinder("blue_unclaim_finder", RARE, 3);
-    public static final RegistryObject<Item> AMETHYST_DRAWER_UPGRADE = register("amethyst_drawer_upgrade", () -> new DrawerUpgradeItem(new Item.Properties().rarity(COMMON).stacksTo(16), 32));
-    public static final RegistryObject<Item> TITANE_DRAWER_UPGRADE = register("titane_drawer_upgrade", () -> new DrawerUpgradeItem(new Item.Properties().rarity(UNCOMMON).stacksTo(16), 64));
-    public static final RegistryObject<Item> PALADIUM_DRAWER_UPGRADE = register("paladium_drawer_upgrade", () -> new DrawerUpgradeItem(new Item.Properties().rarity(RARE).stacksTo(16), 128));
-    public static final RegistryObject<Item> GREEN_PALADIUM_DRAWER_UPGRADE = register("green_paladium_drawer_upgrade", () -> new DrawerUpgradeItem(new Item.Properties().rarity(RARE).stacksTo(16), 192));
-    public static final RegistryObject<Item> ENDIUM_DRAWER_UPGRADE = register("endium_drawer_upgrade", () -> new DrawerUpgradeItem(new Item.Properties().rarity(EPIC).stacksTo(16), 512));
     public static final RegistryObject<Item> AMETHYST_COBBLEBREAKER_UPGRADE = item("amethyst_cobblebreaker_upgrade", UNCOMMON, 1);
     public static final RegistryObject<Item> TITANE_COBBLEBREAKER_UPGRADE = item("titane_cobblebreaker_upgrade", UNCOMMON, 1);
     public static final RegistryObject<Item> PALADIUM_COBBLEBREAKER_UPGRADE = item("paladium_cobblebreaker_upgrade", RARE, 1);
