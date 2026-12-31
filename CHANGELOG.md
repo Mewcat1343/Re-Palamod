@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.1
+
+- Les six bateaux ont de nouvelles icônes, dans le style des bateaux du jeu.
+- **Bateaux avec coffre** pour les six bois : jacaranda, judeecercis, érable, ostrya, bois mort et bouleau d'eau. Ils se fabriquent avec un coffre et le bateau.
+
 ## 0.20.0
 
 Les donjons de Paladium, les Lucky Blocks et des fenêtres séparées, faits avec ses propres fichiers.
