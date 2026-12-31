@@ -1,5 +1,5 @@
 {
-  "parent": "repalamod:sp",
+  "parent": "repalamod:root",
   "display": {
     "icon": {
       "item": "repalamod:common_rune"

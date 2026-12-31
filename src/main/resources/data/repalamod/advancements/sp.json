@@ -1,6 +1,6 @@
 {
+  "parent": "repalamod:root",
   "display": {
-    "background": "minecraft:textures/block/deepslate_tiles.png",
     "icon": {
       "item": "repalamod:diamond_particles"
     },

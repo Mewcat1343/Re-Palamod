@@ -79,5 +79,5 @@
   "rewards": {
     "experience": 12
   },
-  "parent": "repalamod:sp"
+  "parent": "repalamod:root"
 }
