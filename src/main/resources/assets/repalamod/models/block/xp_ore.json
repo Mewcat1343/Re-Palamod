@@ -1,13 +1,6 @@
 {
-  "parent": "block/cube",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "down": "repalamod:block/xp_ore",
-    "up": "repalamod:block/xp_ore",
-    "north": "repalamod:block/xp_ore",
-    "east": "repalamod:block/xp_ore",
-    "south": "repalamod:block/xp_ore",
-    "west": "repalamod:block/xp_ore",
-    "particle": "repalamod:block/xp_ore"
-  },
-  "render_type": "solid"
+    "all": "repalamod:block/xp_ore"
+  }
 }

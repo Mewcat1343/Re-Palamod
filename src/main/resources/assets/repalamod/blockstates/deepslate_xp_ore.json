@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "stage=0": {
       "model": "repalamod:block/deepslate_xp_ore"
+    },
+    "stage=1": {
+      "model": "repalamod:block/deepslate_xp_ore_1"
+    },
+    "stage=2": {
+      "model": "repalamod:block/deepslate_xp_ore_2"
     }
   }
 }

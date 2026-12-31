@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "repalamod:block/deepslate_xp_ore_1"
+  }
+}

@@ -1,4 +1,26 @@
 {
   "type": "minecraft:block",
-  "random_sequence": "repalamod:blocks/xp_ore"
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "repalamod:xp_ore",
+          "properties": {
+            "stage": "2"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cobblestone"
+        }
+      ]
+    }
+  ]
 }
