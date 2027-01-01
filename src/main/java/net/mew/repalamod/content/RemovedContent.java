@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public final class RemovedContent {
     private static final Map<String, Supplier<Block>> BLOCKS = Map.of("diamond_tank", ModBlocks.AMETHYST_TANK, "emerald_tank", ModBlocks.GOLDEN_TANK, "green_paladium_tank", ModBlocks.PALADIUM_TANK,
-            "endium_tank", ModBlocks.PALADIUM_TANK, "pave", () -> Blocks.COBBLESTONE);
+            "endium_tank", ModBlocks.PALADIUM_TANK, "pave", () -> Blocks.COBBLESTONE, "outpost_totem", () -> Blocks.CHISELED_STONE_BRICKS);
 
     private static final Map<String, Supplier<Item>> ITEMS = Map.of("endium_spear", ModItems.ENDIUM_SWORD, "endium_stick", ModItems.IRON_STICK, "green_paladium_stick", ModItems.IRON_STICK, "golem_spawner", ModItems.GUARDIAN_STONE, "voragos_key", ModItems.MANELIOS_KEY);
 
@@ -32,6 +32,7 @@ public final class RemovedContent {
             Supplier<Block> now = BLOCKS.get(missing.getKey().getPath());
             if (now != null) missing.remap(now.get());
         }
+        for (var missing : event.getMappings(ForgeRegistries.Keys.ENTITY_TYPES, RepalamodMod.MODID)) if (missing.getKey().getPath().equals("voragos")) missing.ignore();
         for (var missing : event.getMappings(ForgeRegistries.Keys.FLUIDS, RepalamodMod.MODID)) if (missing.getKey().getPath().equals("water_birch_sap")) missing.remap(Fluids.WATER);
         for (var missing : event.getMappings(ForgeRegistries.Keys.FLUID_TYPES, RepalamodMod.MODID)) if (missing.getKey().getPath().equals("water_birch_sap")) missing.remap(ForgeMod.WATER_TYPE.get());
         for (var missing : event.getMappings(ForgeRegistries.Keys.ITEMS, RepalamodMod.MODID)) {
