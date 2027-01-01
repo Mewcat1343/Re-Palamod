@@ -94,7 +94,8 @@ public final class WorldEvents extends SavedData {
 
     private void second(ServerLevel level) {
         long now = level.getGameTime();
-        double pace = Profiles.server().is(Toggle.WORLD_EVENTS) ? Profiles.server().get(Rate.WORLD_EVENTS) : 0;
+        // Paladium has none of them: they only remain to end well in the worlds where one was going on
+        double pace = 0;
         if (nextAt < 0) calm(level);
         if (kind != null) {
             if (!started && now >= startsAt) begin(level);
@@ -279,7 +280,6 @@ public final class WorldEvents extends SavedData {
 
     // --- /event ----------------------------------------------------------------------------------------------------------
 
-    @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("event").executes(context -> {
             WorldEvents events = of(context.getSource().getServer());

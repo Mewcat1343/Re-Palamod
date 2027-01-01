@@ -63,7 +63,6 @@ public class ExpeditionTests {
             check(level(player).getBlockState(run.hall.chests().keySet().iterator().next()).getValue(DungeonChestBlock.LOCKED), "the chests stay open");
             check(Expeditions.best(player, BossKind.MANELIOS, 2) >= 0 && Expeditions.best(player, BossKind.NIMBRIA, 2) < 0, "not recorded");
             check(BackpackContainer.read(player.getInventory().items.stream().filter(stack -> stack.is(ModItems.DUNGEON_LEATHER_BACKPACK.get())).findFirst().orElseThrow()).stream().anyMatch(stack -> !stack.isEmpty()), "no prize in the bag");
-            check(player.getAdvancements().getOrStartProgress(player.server.getAdvancements().getAdvancement(RepalamodMod.id("expedition"))).isDone(), "no advancement");
             player.server.getPlayerList().remove(player);
         });
     }

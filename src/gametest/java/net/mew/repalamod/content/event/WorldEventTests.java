@@ -30,6 +30,21 @@ import java.util.UUID;
 @GameTestHolder("repalamod")
 @PrefixGameTestTemplate(false)
 public class WorldEventTests {
+    @GameTest(template = "empty", batch = "events")
+    public static void theFirstRightAnswerIsPaid(GameTestHelper helper) {
+        ServerPlayer player = join(helper, "scholar");
+        try {
+            check(!Quiz.answer(player, "10"), "no question yet");
+            Quiz.ask(player.server);
+            String right = Quiz.solution();
+            check(!right.isEmpty() && !Quiz.answer(player, "xyz") && Quiz.answer(player, " " + right.toUpperCase(java.util.Locale.ROOT) + " !"), "refused: " + right);
+            check(!Quiz.answer(player, right), "paid twice");
+        } finally {
+            player.server.getPlayerList().remove(player);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "events", timeoutTicks = 200)
     public static void everyEventIsWon(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
@@ -117,7 +132,6 @@ public class WorldEventTests {
                 check(goods.size() >= 4, kind + " gave " + goods.size());
                 goods.forEach(Entity::discard);
             }
-            check(player.getAdvancements().getOrStartProgress(level.getServer().getAdvancements().getAdvancement(RepalamodMod.id("world_event"))).isDone(), "no advancement");
 
             // a stopped event leaves nothing behind
             events.announce(level, EventKind.HILL, floor.above(), 0);

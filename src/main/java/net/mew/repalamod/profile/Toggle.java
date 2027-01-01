@@ -24,8 +24,8 @@ public enum Toggle {
     GRADUAL_DUNGEONS(Group.WORLD),
     /** Without dungeon gear or an Invoker Stone, one blow is enough in a dungeon. */
     DUNGEON_GEAR(Group.WORLD),
-    /** Crates, meteorites, hills, totems and eggs, announced to everybody. */
-    WORLD_EVENTS(Group.WORLD),
+    /** On a server only: a question in the chat from time to time, and money for the first right answer. */
+    WORLD_EVENTS(Group.WORLD, false),
     /** The corrupted land that spreads from a block, in the far corners of the overworld. */
     CORRUPTION(Group.WORLD, false),
     /** What only exists on Paladium Bedrock: raw ores, nuggets, the experience, random and unstable ores, the prototype gear. */
