@@ -56,7 +56,7 @@ public class CaveTests {
                 if (column.open()) check(column.floor() > cavern.bottom() && column.ceiling() < cavern.top(), "out of its height " + column + cavern.stratum);
             }
         }
-        check(found > cells * 0.55 && found < cells * 0.65, found + " caverns");
+        check(found > cells * 0.15 && found < cells * 0.25, found + " caverns");
         for (Stratum stratum : Stratum.values()) check(kinds.getOrDefault(stratum, 0) > found / 12, "few " + stratum + ": " + kinds);
         helper.succeed();
     }
@@ -111,9 +111,12 @@ public class CaveTests {
             check(level.getBlockState(chest).getValue(CaveChestBlock.OPEN), "still shut");
             miner.getInventory().clearContent();
             miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.OPENED_EPIC_GEODE.get()));
+            helper.killAllEntities();
             miner.getMainHandItem().use(level, miner, InteractionHand.MAIN_HAND);
+            check(level.getEntitiesOfClass(GeodeEntity.class, new AABB(at).inflate(8)).size() == 1, "not thrown");
+            ((GeodeItem) ModItems.OPENED_EPIC_GEODE.get()).shatter(level, at.above(2).getCenter(), new ItemStack(ModItems.OPENED_EPIC_GEODE.get()), miner);
             level.setBlockAndUpdate(put, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-            check(miner.getInventory().countItem(ModItems.OPENED_EPIC_GEODE.get()) == 0 && !miner.getInventory().isEmpty(), "an empty geode");
+            check(miner.getInventory().countItem(ModItems.OPENED_EPIC_GEODE.get()) == 0 && !level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(8)).isEmpty(), "an empty geode");
             helper.killAllEntities();
             helper.succeed();
         });

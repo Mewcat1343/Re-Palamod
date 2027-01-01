@@ -1,6 +1,7 @@
 {
  "parent": "repalamod:block/opened_geode",
  "textures": {
-  "all": "repalamod:block/opened_legendary_geode"
+  "all": "repalamod:block/opened_legendary_geode",
+  "crystal": "repalamod:block/opened_legendary_geode_crystal"
  }
 }

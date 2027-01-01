@@ -26,6 +26,7 @@ public class DynamiteClientRenderers {
             return vanilla::render;
         });
         event.registerEntityRenderer(ModEntities.GLUEBALL.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.GEODE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.VOLLEY_BALL.get(), context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.6F, false));
         event.registerEntityRenderer(ModEntities.TNT.get(), ModTntRenderer::new);
         event.registerEntityRenderer(ModEntities.GRAPPLE.get(), GrappleRenderer::new);

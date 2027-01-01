@@ -53,6 +53,9 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<GlueballEntity>> GLUEBALL = ENTITIES.register("glueball",
             () -> EntityType.Builder.<GlueballEntity>of(GlueballEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("glueball"));
 
+    public static final RegistryObject<EntityType<net.mew.repalamod.content.cave.GeodeEntity>> GEODE = ENTITIES.register("geode",
+            () -> EntityType.Builder.<net.mew.repalamod.content.cave.GeodeEntity>of(net.mew.repalamod.content.cave.GeodeEntity::new, MobCategory.MISC).sized(0.3F, 0.3F).clientTrackingRange(4).updateInterval(10).build("geode"));
+
     public static final RegistryObject<EntityType<ModTntEntity>> TNT = ENTITIES.register("tnt",
             () -> EntityType.Builder.<ModTntEntity>of(ModTntEntity::new, MobCategory.MISC).fireImmune().sized(0.98F, 0.98F)
                     .clientTrackingRange(10).updateInterval(10).build("tnt"));
