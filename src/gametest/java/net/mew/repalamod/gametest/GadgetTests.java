@@ -42,14 +42,18 @@ public class GadgetTests {
         ServerPlayer player = player(helper);
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, CENTER);
         pig.setHealth(3.0F);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CAPTURE_STONE.get()));
-        player.interactOn(pig, InteractionHand.MAIN_HAND);
-        ItemStack full = player.getMainHandItem();
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.CAPTURE_SWORD.get()));
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(ModItems.CAPTURE_STONE.get()));
+        pig.setCustomName(net.minecraft.network.chat.Component.literal("Rosette"));
+        pig.hurt(player.damageSources().playerAttack(player), 100.0F);
+        ItemStack full = player.getOffhandItem();
+        player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        player.setItemInHand(InteractionHand.MAIN_HAND, full);
         check(pig.isRemoved() && full.is(ModItems.CAPTURE_STONE.get()) && full.hasTag(), "not captured: " + full);
         BlockPos ground = helper.absolutePos(CENTER.below());
         full.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(ground), Direction.UP, ground, false)));
         var pigs = helper.getLevel().getEntitiesOfClass(Pig.class, new AABB(ground.above()).inflate(1));
-        check(pigs.size() == 1 && pigs.get(0).getHealth() == 3.0F && player.getMainHandItem().isEmpty(), pigs.size() + " pigs freed");
+        check(pigs.size() == 1 && pigs.get(0).getHealth() == pigs.get(0).getMaxHealth() && pigs.get(0).hasCustomName() && player.getMainHandItem().isEmpty(), pigs.size() + " pigs freed");
         done(helper);
     }
 

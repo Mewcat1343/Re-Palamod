@@ -40,15 +40,15 @@ import net.minecraft.world.item.ThrowablePotionItem;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -65,12 +65,7 @@ public final class FieldGadgets {
 
     /** Counts the containers and the spawners of the chunk, from top to bottom. */
     public static boolean analyseChunk(ServerPlayer player, ItemStack stack) {
-        int containers = 0, spawners = 0;
-        for (BlockEntity entity : player.serverLevel().getChunkAt(player.blockPosition()).getBlockEntities().values()) {
-            if (entity instanceof SpawnerBlockEntity) spawners++;
-            else if (entity.getCapability(ForgeCapabilities.ITEM_HANDLER).isPresent()) containers++;
-        }
-        player.displayClientMessage(Component.translatable("message.repalamod.chunk_analyser", containers, spawners), true);
+        ChunkAnalysis.show(player);
         return true;
     }
 
@@ -213,13 +208,21 @@ public final class FieldGadgets {
         LivingEntity dead = event.getEntity();
         if (!(event.getSource().getEntity() instanceof ServerPlayer killer) || dead instanceof Player || !Profiles.server().is(Toggle.GADGETS)) return;
         if (event.getSource().getDirectEntity() == killer && killer.getMainHandItem().is(ModItems.CAPTURE_SWORD.get()) && !dead.getType().is(Tags.EntityTypes.BOSSES)
-                && killer.getRandom().nextFloat() < EGG_CHANCE + EGG_CHANCE_PER_LOOTING * event.getLootingLevel()) {
+                && !killer.getOffhandItem().is(ModItems.CAPTURE_STONE.get()) && killer.getRandom().nextFloat() < EGG_CHANCE + EGG_CHANCE_PER_LOOTING * event.getLootingLevel()) {
             SpawnEggItem egg = ForgeSpawnEggItem.fromEntityType(dead.getType());
             if (egg != null) drop(event, new ItemStack(egg));
         }
         if (dead instanceof Enemy && killer.getInventory().contains(new ItemStack(ModItems.MONEY_STONE.get())) && killer.getRandom().nextFloat() < MONEY_CHANCE) {
             drop(event, new ItemStack(Items.EMERALD));
         }
+    }
+
+    /** The last blow of the capture sword sends the creature into the capture stone of the other hand, with all it is. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onKill(LivingDeathEvent event) {
+        if (!(event.getSource().getDirectEntity() instanceof ServerPlayer killer) || !(event.getEntity() instanceof Mob mob) || !Profiles.server().is(Toggle.GADGETS)) return;
+        if (!killer.getMainHandItem().is(ModItems.CAPTURE_SWORD.get()) || !killer.getOffhandItem().is(ModItems.CAPTURE_STONE.get())) return;
+        if (CaptureStoneItem.take(killer.getOffhandItem(), killer, mob)) event.setCanceled(true);
     }
 
     private static void drop(LivingDropsEvent event, ItemStack stack) {

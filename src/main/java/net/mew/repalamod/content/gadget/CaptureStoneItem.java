@@ -1,8 +1,6 @@
 package net.mew.repalamod.content.gadget;
 
 import net.mew.repalamod.content.mount.MountEntity;
-import net.mew.repalamod.profile.Profiles;
-import net.mew.repalamod.profile.Toggle;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -29,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** Takes one creature away and puts it down elsewhere, then breaks. Refuses bosses, players, the pets of others and riders. */
+/** Held in the other hand when the capture sword kills, it keeps the creature, puts it down elsewhere, then breaks. Refuses bosses, players, the pets of others and riders. */
 public class CaptureStoneItem extends Item {
     private static final String CAPTIVE = "Captive";
 
@@ -48,25 +46,28 @@ public class CaptureStoneItem extends Item {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-        if (target instanceof MountEntity mount && !holds(stack)) return mount.capture(player, stack);
-        if (holds(stack) || !(target instanceof Mob mob) || !mob.isAlive() || !Profiles.of(player.level()).is(Toggle.GADGETS)) return InteractionResult.PASS;
-        if (mob.getType().is(Tags.EntityTypes.BOSSES) || mob.isPassenger() || mob.isVehicle()) return InteractionResult.PASS;
-        if (mob instanceof OwnableEntity pet && pet.getOwnerUUID() != null && !pet.getOwnerUUID().equals(player.getUUID())) return InteractionResult.PASS;
-        if (player.level().isClientSide) return InteractionResult.SUCCESS;
+        return target instanceof MountEntity mount && !holds(stack) ? mount.capture(player, stack) : InteractionResult.PASS;
+    }
+
+    /** Puts a creature that was just beaten in the stone of the other hand. False if it cannot be taken. */
+    static boolean take(ItemStack stack, Player player, Mob mob) {
+        if (holds(stack) || mob instanceof MountEntity || mob.getType().is(Tags.EntityTypes.BOSSES) || mob.isPassenger() || mob.isVehicle()) return false;
+        if (mob instanceof OwnableEntity pet && pet.getOwnerUUID() != null && !pet.getOwnerUUID().equals(player.getUUID())) return false;
         mob.dropLeash(true, true);
+        // it comes back alive and whole
+        mob.setHealth(mob.getMaxHealth());
+        mob.clearFire();
         CompoundTag captive = new CompoundTag();
-        if (!mob.save(captive)) return InteractionResult.PASS;
+        if (!mob.save(captive)) return false;
         captive.remove(Entity.UUID_TAG);
         mob.discard();
-        if (stack.getCount() == 1) {
-            stack.addTagElement(CAPTIVE, captive); // same stack: the game empties the hand of a stack used up here
-        } else {
-            ItemStack full = stack.split(1);
-            full.addTagElement(CAPTIVE, captive);
-            if (!player.getInventory().add(full)) player.drop(full, false);
-        }
+        ItemStack full = stack.copyWithCount(1);
+        full.addTagElement(CAPTIVE, captive);
+        stack.shrink(1);
+        if (stack.isEmpty()) player.setItemInHand(InteractionHand.OFF_HAND, full);
+        else if (!player.getInventory().add(full)) player.drop(full, false);
         player.level().playSound(null, player.blockPosition(), SoundEvents.ENDER_EYE_DEATH, SoundSource.PLAYERS, 1.0F, 0.8F);
-        return InteractionResult.CONSUME;
+        return true;
     }
 
     @Override

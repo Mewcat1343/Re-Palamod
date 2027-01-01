@@ -148,6 +148,7 @@ public class RepalamodMod {
             sent.get().setPacketHandled(true);
         });
         Radios.registerPackets();
+        net.mew.repalamod.content.gadget.ChunkAnalysis.registerPackets();
         Hub.registerPackets();
         LuckyOpenings.registerPackets();
 
