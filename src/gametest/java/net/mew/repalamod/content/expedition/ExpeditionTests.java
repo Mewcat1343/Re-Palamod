@@ -386,9 +386,16 @@ public class ExpeditionTests {
         ExpeditionRun run = Expeditions.start(List.of(player), level, site, 2);
         Site whole = site;
         java.util.Set<Integer> visited = new java.util.TreeSet<>();
+        int[] walked = {0};
         helper.onEachTick(() -> {
             for (int i = 0; i < 6 && !run.isOver() && run.phase() != ExpeditionRun.Phase.END; i++) {
                 visited.add(run.hall.index());
+                // walks on as soon as the bars rise, long before the end of the patience
+                for (Way way : whole.ways()) if (run.phase() == ExpeditionRun.Phase.ENTER && way.from().index() == run.hall.index() && level.getBlockState(way.from().floor().relative(way.side(), way.from().wall()).above()).isAir()) {
+                    Vec3 to = way.to().entrance();
+                    player.teleportTo(level, to.x, to.y, to.z, 0, 0);
+                    walked[0]++;
+                }
                 run.tick();
                 act(run, player);
             }
@@ -398,7 +405,7 @@ public class ExpeditionTests {
             }
         });
         helper.succeedWhen(() -> {
-            check(run.isOver() && visited.size() == 3 && run.looted() == whole.last().chests().size(), "visited " + visited + ", " + run.phase() + " " + run.rooms());
+            check(run.isOver() && visited.size() == 3 && walked[0] == 2 && run.looted() == whole.last().chests().size(), "visited " + visited + ", walked " + walked[0] + ", " + run.phase() + " " + run.rooms());
             player.server.getPlayerList().remove(player);
         });
     }
