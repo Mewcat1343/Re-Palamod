@@ -13,6 +13,7 @@ import net.mew.repalamod.content.expedition.DungeonMerchantEntity;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
 import net.mew.repalamod.content.explosive.DynamiteEntity;
 import net.mew.repalamod.content.explosive.ModTntEntity;
+import net.mew.repalamod.content.finder.HomeGuardEntity;
 import net.mew.repalamod.content.golem.GolemEntity;
 import net.mew.repalamod.content.grapple.GrappleEntity;
 import net.mew.repalamod.content.mount.ElephantEntity;
@@ -114,6 +115,9 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<DungeonMerchantEntity>> DUNGEON_MERCHANT = ENTITIES.register("dungeon_merchant",
             () -> EntityType.Builder.<DungeonMerchantEntity>of(DungeonMerchantEntity::new, MobCategory.MISC).sized(0.8F, 2.1F).fireImmune().clientTrackingRange(8).build("dungeon_merchant"));
 
+    public static final RegistryObject<EntityType<HomeGuardEntity>> HOME_GUARD = ENTITIES.register("home_guard",
+            () -> EntityType.Builder.<HomeGuardEntity>of(HomeGuardEntity::new, MobCategory.MONSTER).sized(0.6F, 1.8F).noSave().noSummon().clientTrackingRange(10).build("home_guard"));
+
     private ModEntities() {}
 
     @SubscribeEvent
@@ -122,6 +126,7 @@ public final class ModEntities {
         MOUNTS.forEach((kind, type) -> event.put(type.get(), MountEntity.attributes(kind).build()));
         event.put(GUARDIAN_GOLEM.get(), GolemEntity.attributes().build());
         event.put(ELEPHANT.get(), ElephantEntity.attributes().build());
+        event.put(HOME_GUARD.get(), HomeGuardEntity.attributes().build());
         event.put(DUNGEON_MERCHANT.get(), Mob.createMobAttributes().build());
         event.put(SNAIL.get(), PetEntity.attributes(false).build());
         event.put(CORRUPTED_ZOMBIE.get(), CorruptedZombie.attributes().build());

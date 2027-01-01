@@ -645,6 +645,7 @@ public final class ModItems {
     });
     public static final RegistryObject<Item> BIONIC_SNOWBALL = gadget("bionic_snowball", RARE, 16, 10, true, FieldGadgets::throwBionicSnowball);
     public static final RegistryObject<Item> BLAZE_AND_STEEL = register("blaze_and_steel", () -> new FlintAndSteelItem(new Item.Properties().durability(512).rarity(UNCOMMON).fireResistant()));
+    public static final RegistryObject<Item> HOUSING_STONE = item("housing_stone", RARE, 1);
     public static final RegistryObject<Item> CHUNK_ANALYSER = gadget("chunk_analyser", RARE, 1, 100, false, FieldGadgets::analyseChunk);
     public static final RegistryObject<Item> DOLPHIN_NOISE_BOX = gadget("dolphin_noise_box", RARE, 1, 1800, false, FieldGadgets::callDolphins);
     public static final RegistryObject<Item> DRUM = gadget("drum", RARE, 1, 1200, false, FieldGadgets::beatDrum);

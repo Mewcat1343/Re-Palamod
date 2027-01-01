@@ -53,6 +53,7 @@ final class JeiInfo {
         add(registration, "fertility_totem", ModBlocks.FERTILITY_TOTEM, ModBlocks.FERTILE_SOIL);
         add(registration, "mining_world", ModBlocks.MINING_GATE);
         add(registration, "portals", ModItems.PORTAL_KEY, ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_ANGLE, ModBlocks.ENDIUM_PORTAL_HEART);
+        add(registration, "home_finder", ModBlocks.HOME_FINDER, ModItems.HOUSING_STONE, ModBlocks.EMPOWERED_QUARTZ);
         add(registration, "safes", ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE);
         add(registration, "runes", ModItems.COMMON_RUNE_FRAGMENT, ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE);
         add(registration, "contracts", ModItems.SCROLL);

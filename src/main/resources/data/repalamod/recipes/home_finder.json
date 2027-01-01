@@ -2,22 +2,25 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "tpt",
-    "pcp",
-    "tet"
+    "XYX",
+    "ZWZ",
+    "UUU"
   ],
   "key": {
-    "t": {
-      "item": "repalamod:titane_ingot"
+    "X": {
+      "item": "minecraft:nether_star"
     },
-    "p": {
-      "item": "repalamod:paladium_ingot"
+    "Y": {
+      "item": "repalamod:green_glueball"
     },
-    "c": {
-      "item": "minecraft:compass"
+    "Z": {
+      "item": "minecraft:iron_bars"
     },
-    "e": {
-      "item": "minecraft:ender_eye"
+    "W": {
+      "item": "minecraft:creeper_head"
+    },
+    "U": {
+      "item": "repalamod:compressed_paladium"
     }
   },
   "result": {

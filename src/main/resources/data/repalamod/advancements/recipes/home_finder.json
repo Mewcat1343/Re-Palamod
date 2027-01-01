@@ -13,7 +13,7 @@
         "items": [
           {
             "items": [
-              "repalamod:titane_ingot"
+              "minecraft:nether_star"
             ]
           }
         ]
@@ -25,7 +25,7 @@
         "items": [
           {
             "items": [
-              "repalamod:paladium_ingot"
+              "repalamod:green_glueball"
             ]
           }
         ]
@@ -37,7 +37,7 @@
         "items": [
           {
             "items": [
-              "minecraft:compass"
+              "minecraft:iron_bars"
             ]
           }
         ]
@@ -49,7 +49,19 @@
         "items": [
           {
             "items": [
-              "minecraft:ender_eye"
+              "minecraft:creeper_head"
+            ]
+          }
+        ]
+      }
+    },
+    "has_item_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "repalamod:compressed_paladium"
             ]
           }
         ]
@@ -62,7 +74,8 @@
       "has_item_0",
       "has_item_1",
       "has_item_2",
-      "has_item_3"
+      "has_item_3",
+      "has_item_4"
     ]
   ],
   "rewards": {

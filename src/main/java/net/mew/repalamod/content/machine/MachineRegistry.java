@@ -18,6 +18,7 @@ import net.mew.repalamod.content.corruption.PurificationEntity;
 import net.mew.repalamod.content.corruption.PurificationMenu;
 import net.mew.repalamod.content.expedition.DungeonChestBlock;
 import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
+import net.mew.repalamod.content.finder.HomeFinderEntity;
 import net.mew.repalamod.content.golem.FoodMachineEntity;
 import net.mew.repalamod.content.golem.FoodMachineMenu;
 import net.mew.repalamod.content.golem.GolemMenu;
@@ -60,6 +61,8 @@ public final class MachineRegistry {
             () -> BlockEntityType.Builder.of(MetalSpawnerBlock.Entity::new, ModBlocks.AMETHYST_SPAWNER.get(), ModBlocks.TITANE_SPAWNER.get(),
                     ModBlocks.PALADIUM_SPAWNER.get(), ModBlocks.ENDIUM_SPAWNER.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<HomeFinderEntity>> HOME_FINDER = BLOCK_ENTITIES.register("home_finder",
+            () -> BlockEntityType.Builder.of(HomeFinderEntity::new, ModBlocks.HOME_FINDER.get()).build(null));
     public static final RegistryObject<BlockEntityType<DrawbridgeBlockEntity>> DRAWBRIDGE = BLOCK_ENTITIES.register("drawbridge",
             () -> BlockEntityType.Builder.of(DrawbridgeBlockEntity::new, ModBlocks.DRAWBRIDGE.get()).build(null));
 

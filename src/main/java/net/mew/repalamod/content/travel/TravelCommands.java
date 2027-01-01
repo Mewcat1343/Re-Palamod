@@ -7,6 +7,7 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.expedition.Expeditions;
+import net.mew.repalamod.content.finder.HomeShields;
 import net.mew.repalamod.content.mining.MiningWorld;
 import net.mew.repalamod.content.travel.Travel.Place;
 import net.mew.repalamod.profile.Profiles;
@@ -23,7 +24,6 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -42,7 +42,7 @@ import java.util.UUID;
 public final class TravelCommands {
     public static final int MAX_HOMES = 3;
     private static final int ASK_SECONDS = 60;
-    private static final String HOMES = "repalamodHomes", DEFAULT = "home";
+    private static final String DEFAULT = "home";
 
     /** {@code here}: the one who is asked travels. */
     private record Request(boolean here, long until) {}
@@ -97,20 +97,22 @@ public final class TravelCommands {
 
     // --- Homes ---------------------------------------------------------------------------------------------------------
 
-    private static CompoundTag homes(Player player) {
-        return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(HOMES);
+    private static CompoundTag homes(ServerPlayer player) {
+        return Homes.of(player.server).get(player);
     }
 
-    private static void save(Player player, CompoundTag homes) {
-        CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        kept.put(HOMES, homes);
-        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+    private static void save(ServerPlayer player, CompoundTag homes) {
+        Homes.of(player.server).set(player, homes);
     }
 
     static boolean setHome(ServerPlayer player, String name) {
         // the mining world may be made anew, the doors of a dungeon close
         if (Expeditions.of(player) != null || MiningWorld.is(player.level())) {
             Travel.say(player, false, "travel.repalamod.not_here");
+            return false;
+        }
+        if (HomeShields.of(player.serverLevel()).refuses(player)) {
+            Travel.say(player, false, "travel.repalamod.home_refused");
             return false;
         }
         CompoundTag homes = homes(player);

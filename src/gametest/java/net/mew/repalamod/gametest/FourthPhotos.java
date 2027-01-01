@@ -82,6 +82,20 @@ final class FourthPhotos {
                 }
                 look(player, 0.5, 0.6, -4.5, 4);
             }
+            case "finder", "guard" -> {
+                BlockPos top = ground.offset(0, 4, 60);
+                if (name.equals("finder")) {
+                    for (int floor = 1; floor <= 3; floor++) for (BlockPos pos : BlockPos.betweenClosed(top.offset(-floor, -floor, -floor), top.offset(floor, -floor, floor))) level.setBlock(pos, net.mew.repalamod.registry.ModBlocks.EMPOWERED_QUARTZ.get().defaultBlockState(), 2);
+                    for (BlockPos pos : BlockPos.betweenClosed(top.offset(-12, -4, -14), top.offset(12, -4, 12))) level.setBlock(pos, net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                    level.setBlock(top, net.mew.repalamod.registry.ModBlocks.HOME_FINDER.get().defaultBlockState().setValue(net.mew.repalamod.content.finder.HomeFinderBlock.MODE, net.mew.repalamod.content.finder.HomeFinderBlock.Mode.SEARCHING), 2);
+                    net.mew.repalamod.content.finder.HomeGuardEntity.show(level, top.offset(-3, -3, -7), "FuzeIII");
+                }
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.mew.repalamod.registry.ModItems.HOUSING_STONE.get()));
+                if (name.equals("finder")) player.teleportTo(level, top.getX() + 0.5, top.getY() + 1, top.getZ() - 11.5, 0, 18);
+                else player.teleportTo(level, top.getX() - 2.5, top.getY() - 3, top.getZ() - 10.5, 0, 5);
+            }
             case "hall", "way" -> {
                 var site = net.mew.repalamod.content.expedition.Site.of(ground.offset(0, 0, 150), net.mew.repalamod.content.boss.BossKind.MANELIOS, 2, 3);
                 if (name.equals("hall")) site.build(level);
