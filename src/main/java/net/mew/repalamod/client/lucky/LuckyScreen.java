@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.lucky;
 
+import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumGui;
@@ -54,11 +55,12 @@ public class LuckyScreen extends Screen implements InterfaceSize.Sized {
         LuckyBlock block = block();
         if (block == null || !drawn.pos().equals(pos) || event != null) return;
         LuckyPool pool = block.pool();
+        List<LuckyEvent> among = pool.happening(Profiles.current());
         event = pool.events().get(Mth.clamp(drawn.event(), 0, pool.events().size() - 1));
         reels.clear();
         for (int reel = 0; reel < 3; reel++) {
             List<LuckyEvent> strip = new ArrayList<>();
-            for (int i = 0; i < 26 + reel * 9; i++) strip.add(pool.events().get(random.nextInt(pool.events().size())));
+            for (int i = 0; i < 26 + reel * 9; i++) strip.add(among.get(random.nextInt(among.size())));
             strip.set(strip.size() - 3, event);
             reels.add(strip);
         }

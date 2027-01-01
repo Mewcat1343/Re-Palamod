@@ -458,6 +458,7 @@ final class LuckyEvents {
         add(NOVEMBER, "parasite_corrompu", "corrupted_parasite", 300, GOOD, give("corrupted_parasite*2", "corrupted_skull"));
         add(NOVEMBER, "purifite_divine", "divine_purifite", 2000, GOOD, give("divine_purifite"));
         add(NOVEMBER, "lucky_drawer_corrompu", "corrupted_lucky_drawer", 600, GOOD, give("corrupted_lucky_drawer"));
-        add(NOVEMBER, "horde_corrompue", "corrupted_steel_plate", 150, BAD, spawn("repalamod:corrupted_zombie", 3).and(spawn("repalamod:corrupted_skeleton", 2)));
+        // the only one of them left when the corruption sleeps: see LuckyEvent.happens
+        add(NOVEMBER, LuckyEvent.CORRUPTION, "corrupted_block", 120, NEUTRAL, corruption());
     }
 }

@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
+import net.mew.repalamod.content.bedrock.BedrockContent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -29,7 +30,8 @@ public class AddItemModifier extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-        loot.add(new ItemStack(item));
+        ItemStack stack = BedrockContent.of(new ItemStack(item));
+        if (!stack.isEmpty()) loot.add(stack);
         return loot;
     }
 

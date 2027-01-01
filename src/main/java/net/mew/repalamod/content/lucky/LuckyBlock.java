@@ -63,7 +63,7 @@ public class LuckyBlock extends Block {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> lines, TooltipFlag flag) {
-        long count = pool.events().stream().filter(event -> !onlyGood || event.tone() == LuckyEvent.Tone.GOOD).count();
+        long count = pool.happening(Profiles.current()).stream().filter(event -> !onlyGood || event.tone() == LuckyEvent.Tone.GOOD).count();
         lines.add(Details.line(onlyGood ? "tooltip.repalamod.lucky_block.good" : "tooltip.repalamod.lucky_block", count));
     }
 

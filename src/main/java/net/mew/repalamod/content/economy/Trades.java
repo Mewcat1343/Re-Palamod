@@ -1,6 +1,8 @@
 package net.mew.repalamod.content.economy;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.profile.Profiles;
+import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -39,7 +41,7 @@ public final class Trades {
             event.getTrades().get(3).add(buys(ModItems.CHERVIL.get(), 10, 1, 15));
             event.getTrades().get(4).add(buys(ModItems.KIWANO.get(), 6, 1, 20));
         } else if (job == VillagerProfession.CLERIC) {
-            event.getTrades().get(5).add(sells(8, ModItems.CORRUPTION_IMMUNITY_POTION.get(), 1, 30));
+            event.getTrades().get(5).add((trader, random) -> Profiles.server().is(Toggle.CORRUPTION) ? sells(8, ModItems.CORRUPTION_IMMUNITY_POTION.get(), 1, 30).getOffer(trader, random) : null);
         }
     }
 

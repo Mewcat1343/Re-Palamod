@@ -97,7 +97,8 @@ public class EconomyTests {
             if (offer.getBaseCostA().is(Items.EMERALD)) check(worth <= emerald, offer.getResult() + " sells for " + worth);
             else check(offer.getResult().getCount() * entry(Items.EMERALD).sellNow() <= Math.max(1, paid.getOrDefault(offer.getBaseCostA().getItem(), 0L)) * offer.getBaseCostA().getCount(), offer.getBaseCostA() + " pays more than the shop");
         }
-        check(own == 3 * 3 + 3 + 1 + 9, "trades: " + own);
+        // without the potion of the cleric, which needs the corruption
+        check(own == 3 * 3 + 3 + 9, "trades: " + own);
         helper.succeed();
     }
 

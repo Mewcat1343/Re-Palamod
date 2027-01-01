@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.lucky;
 
+import net.mew.repalamod.profile.Profiles;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.mew.repalamod.RepalamodMod;
@@ -116,8 +117,8 @@ public class LuckyStatsScreen extends Screen implements InterfaceSize.Sized {
     }
 
     private void events(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-        List<LuckyEvent> events = pool.events();
-        int seen = view == null ? 0 : view.seen().size();
+        List<LuckyEvent> events = pool.happening(Profiles.current());
+        int seen = view == null ? 0 : view.count();
         g.renderItem(block(pool), x + 20, y + 38);
         PaladiumWidgets.fitted(g, block(pool).getHoverName(), x + 41, y + 38, 130, PaladiumGui.WHITE);
         PaladiumWidgets.bar(g, x + 41, y + 48, 130, 5, seen / (float) events.size());
@@ -133,7 +134,7 @@ public class LuckyStatsScreen extends Screen implements InterfaceSize.Sized {
         }
         for (int i = first * COLUMNS; i < Math.min(events.size(), (first + ROWS) * COLUMNS); i++) {
             LuckyEvent event = events.get(i);
-            boolean met = view != null && view.seen().contains(i);
+            boolean met = view != null && view.seen().contains(pool.events().indexOf(event));
             int at = x + 18 + i % COLUMNS * 145, row = y + 76 + (i / COLUMNS - first) * (ROW + 2);
             PaladiumWidgets.row(g, at, row, 142, ROW, false);
             // those that were never met stay grey
@@ -149,7 +150,7 @@ public class LuckyStatsScreen extends Screen implements InterfaceSize.Sized {
     }
 
     private int rows() {
-        return pool == null ? 0 : (pool.events().size() + COLUMNS - 1) / COLUMNS;
+        return pool == null ? 0 : (pool.happening(Profiles.current()).size() + COLUMNS - 1) / COLUMNS;
     }
 
     private boolean over(double mouseX, double mouseY, int x, int y, int w, int h) {

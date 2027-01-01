@@ -31,10 +31,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.level.material.FogType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.TickEvent;
@@ -44,13 +46,17 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 import org.jetbrains.annotations.Nullable;
 
-/** The alert that opens the event, the roots that grow from the corners of the screen, and the monsters. */
+/** The alert that opens the event, the mist of the land, the roots that grow from the corners of the screen, and the monsters. */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID, value = Dist.CLIENT)
 public final class CorruptionClient {
     private static final int WIDTH = 220, HEIGHT = 126, ALERT = 100;
     private static int level;
     /** Follows the level smoothly. */
     private static float shown;
+    /** How deep one is in the mist of the corrupted biome, from 0 to 1, now and a tick before. */
+    private static float mist, lastMist;
+    private static final float[] MIST = {0.31F, 0.08F, 0.47F};
+    private static final float MIST_NEAR = 2, MIST_FAR = 76;
     /** Ticks the alert has been on screen, or -1. */
     private static int alert = -1;
     private static boolean active;
@@ -74,6 +80,42 @@ public final class CorruptionClient {
             if (player.isInvisible() || !STAINED.contains(player.getUUID())) return;
             getParentModel().renderToBuffer(pose, buffers.getBuffer(STAINS), light, LivingEntityRenderer.getOverlayCoords(player, 0), 1, 1, 1, 1);
         }
+    }
+
+    private static float mist(double partialTick) {
+        return Mth.lerp((float) partialTick, lastMist, mist);
+    }
+
+    /** The purple mist that closes in as soon as one enters the land. Blindness, water and lava keep theirs. */
+    @SubscribeEvent
+    public static void onFog(ViewportEvent.RenderFog event) {
+        float part = mist(event.getPartialTick());
+        if (part <= 0 || event.getType() != FogType.NONE) return;
+        event.setNearPlaneDistance(Mth.lerp(part, event.getNearPlaneDistance(), Math.min(MIST_NEAR, event.getNearPlaneDistance())));
+        event.setFarPlaneDistance(Mth.lerp(part, event.getFarPlaneDistance(), Math.min(MIST_FAR, event.getFarPlaneDistance())));
+        event.setCanceled(true);
+    }
+
+    /** Darker at night, but never black. */
+    @SubscribeEvent
+    public static void onFogColor(ViewportEvent.ComputeFogColor event) {
+        float part = mist(event.getPartialTick());
+        if (part <= 0 || event.getCamera().getFluidInCamera() != FogType.NONE || world == null) return;
+        float light = 0.45F + 0.55F * Mth.clamp(world.getSkyDarken((float) event.getPartialTick()), 0, 1);
+        event.setRed(Mth.lerp(part * 0.9F, event.getRed(), MIST[0] * light));
+        event.setGreen(Mth.lerp(part * 0.9F, event.getGreen(), MIST[1] * light));
+        event.setBlue(Mth.lerp(part * 0.9F, event.getBlue(), MIST[2] * light));
+    }
+
+    /** The whole view turns purple, under everything else. */
+    private static void renderTint(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
+        int alpha = Math.round(mist(partialTick) * 52);
+        if (alpha <= 0) return;
+        RenderSystem.disableDepthTest();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        g.fill(0, 0, width, height, alpha << 24 | 0x7A1FC0);
+        RenderSystem.enableDepthTest();
     }
 
     private static void render(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
@@ -127,6 +169,9 @@ public final class CorruptionClient {
         active = now;
         world = minecraft.level;
         if (alert >= 0 && ++alert >= ALERT) alert = -1;
+        lastMist = mist;
+        boolean there = minecraft.level.getBiome(minecraft.gameRenderer.getMainCamera().getBlockPosition()).is(Corruption.BIOME);
+        mist = Mth.clamp(mist + (there ? 0.035F : -0.05F), 0, 1);
     }
 
     private static void corner(GuiGraphics g, String name, int x, int y, int w, int h) {
@@ -136,7 +181,7 @@ public final class CorruptionClient {
     @SubscribeEvent
     public static void onLeave(ClientPlayerNetworkEvent.LoggingOut event) {
         level = 0;
-        shown = 0;
+        shown = mist = lastMist = 0;
         alert = -1;
         world = null;
         STAINED.clear();
@@ -161,7 +206,8 @@ public final class CorruptionClient {
 
         @SubscribeEvent
         public static void onOverlays(RegisterGuiOverlaysEvent event) {
-            event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "corruption", CorruptionClient::render);
+            event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "corruption_tint", CorruptionClient::renderTint);
+            event.registerAbove(RepalamodMod.id("corruption_tint"), "corruption", CorruptionClient::render);
             event.registerAboveAll("corruption_alert", CorruptionClient::renderAlert);
         }
 

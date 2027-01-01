@@ -2,6 +2,7 @@ package net.mew.repalamod.content.corruption;
 
 import net.mew.repalamod.content.machine.MachineBlockEntity;
 import net.mew.repalamod.content.machine.MachineRegistry;
+import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,7 +16,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+
+import org.jetbrains.annotations.Nullable;
 
 /** The purification table: the purifite put in it goes, one by one, against the nearest corrupted land. */
 public class PurificationEntity extends MachineBlockEntity {
@@ -55,7 +59,7 @@ public class PurificationEntity extends MachineBlockEntity {
     @Override
     protected void serverTick(ServerLevel level) {
         if (level.getGameTime() % PACE != 0) return;
-        CorruptedZones.Zone zone = Corruption.active(level) ? CorruptedZones.of(level).near(worldPosition.getX(), worldPosition.getZ(), REACH) : null;
+        CorruptedZones.Zone zone = level.dimension() == Level.OVERWORLD ? land(level) : null;
         data.set(RADIUS, zone == null ? -1 : zone.radius());
         if (zone == null) return;
         data.set(PURITY, zone.purity());
@@ -72,6 +76,15 @@ public class PurificationEntity extends MachineBlockEntity {
             level.sendParticles(ParticleTypes.END_ROD, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5, 6, 0.2, 0.3, 0.2, 0.05);
             return;
         }
+    }
+
+    /** The nearest land. A corrupted block right under the table is one too, even if nothing made it spread yet. */
+    @Nullable
+    private CorruptedZones.Zone land(ServerLevel level) {
+        CorruptedZones zones = CorruptedZones.of(level);
+        BlockPos below = worldPosition.below();
+        if (level.getBlockState(below).is(ModBlocks.CORRUPTED_BLOCK.get())) zones.sow(below);
+        return zones.near(worldPosition.getX() + 0.5, worldPosition.getZ() + 0.5, REACH);
     }
 
     @Override

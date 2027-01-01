@@ -2,6 +2,7 @@ package net.mew.repalamod.content.lucky;
 
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.bedrock.BedrockContent;
+import net.mew.repalamod.content.corruption.CorruptedContent;
 import net.mew.repalamod.content.economy.Economy;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -81,6 +82,11 @@ public interface LuckyEffects {
             if (!allowed.isEmpty() && !player.getInventory().add(allowed)) player.drop(allowed, false);
         }
 
+        /** Even what the world does not have. */
+        void bring(ItemStack stack) {
+            if (!player.getInventory().add(stack)) player.drop(stack, false);
+        }
+
         BlockPos feet() {
             return player.blockPosition();
         }
@@ -127,6 +133,11 @@ public interface LuckyEffects {
         return scene -> {
             for (String each : stacks) scene.give(stack(each));
         };
+    }
+
+    /** Anything of the corruption, its block included, even in a world where the event sleeps. */
+    static LuckyEffects corruption() {
+        return scene -> scene.bring(CorruptedContent.prize(scene.random()));
     }
 
     static LuckyEffects oneOf(String... stacks) {

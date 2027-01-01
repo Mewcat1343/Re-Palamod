@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -23,7 +22,7 @@ import java.util.Map;
 
 /** Where the corruption comes from, and what it makes of the land. It remembers the block it took, to give it back. */
 public class CorruptedBlock extends Block {
-    /** What can be taken: the land and its trees, never what the players build with something else. */
+    /** The most common blocks, which the state alone remembers. All the others are kept by {@link CorruptedMemory}. */
     public enum Origin implements StringRepresentable {
         NONE(Blocks.AIR), GRASS(Blocks.GRASS_BLOCK), DIRT(Blocks.DIRT), COARSE_DIRT(Blocks.COARSE_DIRT), PODZOL(Blocks.PODZOL), MYCELIUM(Blocks.MYCELIUM), MUD(Blocks.MUD), CLAY(Blocks.CLAY), MOSS(Blocks.MOSS_BLOCK),
         STONE(Blocks.STONE), DEEPSLATE(Blocks.DEEPSLATE), GRANITE(Blocks.GRANITE), DIORITE(Blocks.DIORITE), ANDESITE(Blocks.ANDESITE), TUFF(Blocks.TUFF), CALCITE(Blocks.CALCITE),
@@ -43,15 +42,10 @@ public class CorruptedBlock extends Block {
             this.block = block;
         }
 
-        /** Null for what is left alone: built walls, ores, water, logs laid by hand. */
-        @Nullable
+        /** NONE for what this list does not give back exactly as it was. */
         static Origin of(BlockState state) {
-            if (state.hasProperty(RotatedPillarBlock.AXIS) && state.getValue(RotatedPillarBlock.AXIS) != net.minecraft.core.Direction.Axis.Y) return null;
-            return BY_BLOCK.get(state.getBlock());
-        }
-
-        boolean isTree() {
-            return this != NONE && compareTo(OAK_LOG) >= 0;
+            Origin origin = BY_BLOCK.getOrDefault(state.getBlock(), NONE);
+            return origin.healed() == state ? origin : NONE;
         }
 
         BlockState healed() {
@@ -77,9 +71,17 @@ public class CorruptedBlock extends Block {
         builder.add(ORIGIN);
     }
 
-    /** One block is enough to begin. */
+    /** One block is enough to begin, and even to wake the event up if it is left there. */
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
-        if (level instanceof ServerLevel server && placer instanceof Player && Corruption.active(server)) CorruptedZones.of(server).start(pos);
+        if (level instanceof ServerLevel server && placer instanceof Player && server.dimension() == Level.OVERWORLD) CorruptedZones.of(server).sow(pos);
+    }
+
+    /** Broken by someone, and not healed: what it was is lost. */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState now, boolean moved) {
+        if (!moved && !now.is(this) && level instanceof ServerLevel server) CorruptedMemory.of(server.getChunkAt(pos)).take(pos);
+        super.onRemove(state, level, pos, now, moved);
     }
 }

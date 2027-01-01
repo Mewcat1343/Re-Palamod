@@ -3,6 +3,7 @@ package net.mew.repalamod.profile;
 import com.google.gson.JsonParseException;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.bedrock.BedrockContent;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.FriendlyByteBuf;
@@ -108,6 +109,7 @@ public final class Profiles {
         server = server.draft().put(toggle, on).build();
         write(minecraft.getWorldPath(LevelResource.ROOT).resolve(WORLD_FILE), server);
         RepalamodMod.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), new Sync(server.toJson()));
+        if (toggle == Toggle.CORRUPTION) BedrockContent.onCorruption(minecraft);
         // the recipes are read again, and edited on the way
         if (toggle == Toggle.BEDROCK_CONTENT) minecraft.reloadResources(minecraft.getPackRepository().getSelectedIds());
     }

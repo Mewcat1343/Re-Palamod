@@ -271,7 +271,7 @@ public final class ModBlocks {
     public static final RegistryObject<Block> TRIXIUM_BLOCK = block("trixium_block", UNCOMMON, SoundType.COPPER, 7, 30);
     public static final RegistryObject<Block> CAVEBLOCK = register("caveblock", UNCOMMON, () -> new CaveBlock(Properties.of().sound(SoundType.METAL).strength(5.0F, 15.0F)));
     public static final RegistryObject<Block> MYSTICAL_BOOKSHELF = register("mystical_bookshelf", UNCOMMON, () -> new MysticalBookshelfBlock(Properties.of().sound(SoundType.WOOD).strength(2, 3)));
-    public static final RegistryObject<Block> CORRUPTED_BLOCK = register("corrupted_block", UNCOMMON, () -> new CorruptedBlock(Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.SHROOMLIGHT).strength(1)));
+    public static final RegistryObject<Block> CORRUPTED_BLOCK = register("corrupted_block", UNCOMMON, () -> new CorruptedBlock(Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.SHROOMLIGHT).strength(1).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final RegistryObject<Block> FERTILITY_TOTEM = register("fertility_totem", RARE, () -> new FertilityTotemBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(4, 8).noOcclusion()));
     public static final RegistryObject<Block> PURIFICATION_TABLE = register("purification_table", RARE, () -> new MachineBlock(solid(SoundType.AMETHYST, 3, 6).noOcclusion().lightLevel(state -> 9), PurificationEntity::new));
     public static final RegistryObject<Block> ENDIUM_CAVE_BLOCK = block("endium_cave_block", RARE, SoundType.METAL, 5, 15);

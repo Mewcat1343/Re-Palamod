@@ -6,6 +6,7 @@ import net.mew.repalamod.content.travel.GateWorld;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
 import net.mew.repalamod.profile.Toggle;
+import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModEntities;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.ChatFormatting;
@@ -20,6 +21,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -35,6 +37,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -49,6 +52,8 @@ import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.PacketDistributor;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.UUID;
@@ -67,8 +72,10 @@ public final class Corruption {
     public static final float FULL = 100;
     /** Points each second, for the edges of the screen: they close in ten seconds. */
     private static final float RISE = 10, FALL = 5;
-    private static final int MOST_MONSTERS = 10, BORDER = 12;
+    private static final int MOST_MONSTERS = 10;
     private static final String LEVEL = "repalamodCorruption", SENT = "repalamodCorruptionSent", IMMUNE = "repalamodCorruptionImmune", OLD_LAND = "repalamodCorruptedBack", STAINED = "repalamodStained";
+    /** What its land becomes: see {@link CorruptedZones}. */
+    public static final ResourceKey<Biome> BIOME = ResourceKey.create(Registries.BIOME, RepalamodMod.id("corrupted_land"));
     public static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, RepalamodMod.id("corruption"));
 
     /** Sets the edges of the screen, and who is stained. Given by the client. */
@@ -105,8 +112,13 @@ public final class Corruption {
 
     /** On the corrupted ground, or in the air above it. Deep caves are safe. */
     public static boolean onCorruptedLand(ServerPlayer player) {
-        return active(player.level()) && CorruptedZones.of(player.serverLevel()).inside(player.getX(), player.getZ())
-                && player.getEyeY() >= player.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.getBlockX(), player.getBlockZ()) - 10;
+        return active(player.level()) && land(player.serverLevel(), player.getX(), player.getEyeY(), player.getZ());
+    }
+
+    private static boolean land(ServerLevel level, double x, double y, double z) {
+        if (!CorruptedZones.of(level).inside(x, z)) return false;
+        LevelChunk chunk = level.getChunkSource().getChunkNow(Mth.floor(x) >> 4, Mth.floor(z) >> 4);
+        return chunk != null && y >= CorruptedZones.bottom(chunk);
     }
 
     public static float of(Player player) {
@@ -170,27 +182,40 @@ public final class Corruption {
         }
     }
 
-    private static boolean land(ServerLevel level, double x, double z) {
-        return CorruptedZones.of(level).near(x, z, BORDER) != null;
-    }
-
-    /** Monsters come by day too, on that land and along its borders. */
+    /** Monsters come by day too, on that land and nowhere else. */
     private static void breed(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         if (level.getDifficulty() == Difficulty.PEACEFUL || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) return;
         if (level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(48), monster -> monster instanceof CorruptedMonster).size() >= MOST_MONSTERS) return;
         for (int i = 0; i < 4; i++) {
             double angle = level.random.nextDouble() * Math.PI * 2, far = 14 + level.random.nextInt(18);
-            BlockPos at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(player.getX() + Math.cos(angle) * far, 0, player.getZ() + Math.sin(angle) * far));
-            if (!land(level, at.getX(), at.getZ()) || !level.isLoaded(at) || Math.abs(at.getY() - player.getY()) > 20 || !level.getFluidState(at).isEmpty()) continue;
+            BlockPos at = ground(level, BlockPos.containing(player.getX() + Math.cos(angle) * far, 0, player.getZ() + Math.sin(angle) * far));
+            if (at == null || Math.abs(at.getY() - player.getY()) > 20) continue;
             List.of(ModEntities.CORRUPTED_ZOMBIE, ModEntities.CORRUPTED_ZOMBIE, ModEntities.CORRUPTED_SKELETON, ModEntities.CORRUPTED_SLIME).get(level.random.nextInt(4)).get().spawn(level, at, MobSpawnType.EVENT);
         }
+    }
+
+    /** The lowest corrupted block of the column with room above it, or null: under the trees, not on them. */
+    @Nullable
+    private static BlockPos ground(ServerLevel level, BlockPos column) {
+        if (!level.isLoaded(column) || !CorruptedZones.of(level).inside(column.getX() + 0.5, column.getZ() + 0.5)) return null;
+        BlockPos found = null;
+        int low = Math.max(level.getMinBuildHeight() + 1, CorruptedZones.bottom(level.getChunkAt(column)));
+        for (BlockPos at = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column); at.getY() >= low; at = at.below()) {
+            if (level.getBlockState(at.below()).is(ModBlocks.CORRUPTED_BLOCK.get()) && level.isEmptyBlock(at) && level.isEmptyBlock(at.above())) found = at;
+        }
+        return found;
     }
 
     /** Only the monsters the night brings by itself: spawners and eggs give what they promise. */
     @SubscribeEvent
     public static void onSpawn(MobSpawnEvent.FinalizeSpawn event) {
-        if (event.getSpawnType() != MobSpawnType.NATURAL || !(event.getLevel() instanceof ServerLevel level) || !active(level) || !land(level, event.getX(), event.getZ())) return;
+        if (event.getSpawnType() != MobSpawnType.NATURAL || !(event.getLevel() instanceof ServerLevel level)) return;
+        if (!active(level) || !land(level, event.getX(), event.getY(), event.getZ())) {
+            // the edge of a biome is never sharp: those that would come beside the land do not
+            if (event.getEntity() instanceof CorruptedMonster) event.setSpawnCancelled(true);
+            return;
+        }
         EntityType<?> usual = event.getEntity().getType();
         EntityType<? extends Mob> turned = usual == EntityType.ZOMBIE ? ModEntities.CORRUPTED_ZOMBIE.get() : usual == EntityType.SKELETON ? ModEntities.CORRUPTED_SKELETON.get() : usual == EntityType.SLIME ? ModEntities.CORRUPTED_SLIME.get() : null;
         if (turned == null) return;

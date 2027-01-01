@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.lucky;
 
+import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.bedrock.BedrockContent;
 import net.mew.repalamod.content.milestone.Milestones;
@@ -52,6 +53,11 @@ public final class LuckyStats extends SavedData {
             this(buffer.readEnum(LuckyPool.class), buffer.readList(FriendlyByteBuf::readVarInt), buffer.readVarInt());
         }
 
+        /** Of those that can happen in this world. */
+        public int count() {
+            return (int) seen.stream().filter(i -> i < pool.events().size() && pool.events().get(i).happens(Profiles.current())).count();
+        }
+
         void write(FriendlyByteBuf buffer) {
             buffer.writeEnum(pool);
             buffer.writeCollection(seen, FriendlyByteBuf::writeVarInt);
@@ -85,7 +91,7 @@ public final class LuckyStats extends SavedData {
 
     /** From 0 to 3: enough events for a quarter, a half, three quarters, all. */
     public static boolean reached(LuckyPool pool, int seen, int tier) {
-        return seen * TIERS >= pool.events().size() * (tier + 1);
+        return seen * TIERS >= pool.happening(Profiles.current()).size() * (tier + 1);
     }
 
     /** As on the wiki, without the trophies and the items that the mod does not have. */
@@ -113,7 +119,7 @@ public final class LuckyStats extends SavedData {
 
     public boolean claim(ServerPlayer player, LuckyPool pool, int tier) {
         Progress progress = progress(player.getUUID(), pool);
-        if (tier < 0 || tier >= TIERS || (progress.claimed >> tier & 1) != 0 || !reached(pool, view(player, pool).seen.size(), tier)) return false;
+        if (tier < 0 || tier >= TIERS || (progress.claimed >> tier & 1) != 0 || !reached(pool, view(player, pool).count(), tier)) return false;
         progress.claimed |= 1 << tier;
         setDirty();
         for (ItemStack stack : rewards(pool, tier)) if (!player.getInventory().add(stack)) player.drop(stack, false);

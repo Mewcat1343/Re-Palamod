@@ -40,6 +40,7 @@ public class ProfileRatePlacement extends PlacementModifier {
     @Override
     public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
         if (bedrock && !Profiles.server().is(Toggle.BEDROCK_CONTENT)) return Stream.empty();
+        if (rate == Rate.CORRUPTED_ORE && !Profiles.server().is(Toggle.CORRUPTION)) return Stream.empty();
         if ((rate == Rate.TREES || rate == Rate.SHINY_TREES) && !Profiles.server().is(Toggle.NATURAL_TREES)) return Stream.empty();
         double value = Profiles.server().get(rate) * MiningWorld.richness(context.getLevel().getLevel(), rate);
         int count = (int) value;

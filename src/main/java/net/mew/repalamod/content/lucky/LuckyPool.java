@@ -1,5 +1,7 @@
 package net.mew.repalamod.content.lucky;
 
+import net.mew.repalamod.profile.Profile;
+import net.mew.repalamod.profile.Profiles;
 import net.minecraft.util.RandomSource;
 
 import java.util.ArrayList;
@@ -25,12 +27,17 @@ public enum LuckyPool {
         return Collections.unmodifiableList(events);
     }
 
+    /** Those that can come in such a world. */
+    public List<LuckyEvent> happening(Profile profile) {
+        return events.stream().filter(event -> event.happens(profile)).toList();
+    }
+
     public String id() {
         return name().toLowerCase(Locale.ROOT);
     }
 
     public LuckyEvent draw(RandomSource random, boolean onlyGood) {
-        List<LuckyEvent> among = onlyGood ? events.stream().filter(event -> event.tone() == LuckyEvent.Tone.GOOD).toList() : events;
+        List<LuckyEvent> among = happening(Profiles.server()).stream().filter(event -> !onlyGood || event.tone() == LuckyEvent.Tone.GOOD).toList();
         double left = random.nextDouble() * among.stream().mapToDouble(LuckyEvent::weight).sum();
         for (LuckyEvent event : among) {
             left -= event.weight();
