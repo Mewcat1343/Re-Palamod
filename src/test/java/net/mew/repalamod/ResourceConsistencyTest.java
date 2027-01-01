@@ -48,7 +48,7 @@ class ResourceConsistencyTest {
     /** Fluid blocks are never dropped, so they need no loot table. */
     private static final Set<String> FLUIDS = Set.of("angelic_water", "sulfuric_water");
     /** Never dropped either, or with more than a table can say. */
-    private static final Set<String> UNBREAKABLE = Set.of("vault", "metal_portal", "event_block", "outpost_totem", "glue", "extractor");
+    private static final Set<String> UNBREAKABLE = Set.of("vault", "metal_portal", "event_block", "glue", "extractor");
     private static final Set<String> BLOCKS = new TreeSet<>();
     private static final Set<String> ITEMS = new TreeSet<>();
 

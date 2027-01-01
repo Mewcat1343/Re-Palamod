@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "repalamod:item/epic_geode"
-  }
+ "parent": "repalamod:block/epic_geode"
 }

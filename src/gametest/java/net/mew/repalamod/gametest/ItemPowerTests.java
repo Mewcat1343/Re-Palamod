@@ -1,6 +1,7 @@
 package net.mew.repalamod.gametest;
 
 import net.mew.repalamod.content.explosive.ModTntEntity;
+import net.mew.repalamod.content.gadget.FinderItem;
 import net.mew.repalamod.content.gadget.Gadgets;
 import net.mew.repalamod.content.gadget.SwitchableItem;
 import net.mew.repalamod.content.lucky.LuckyBlock;
@@ -242,7 +243,12 @@ public class ItemPowerTests {
         String saved = helper.getBlockEntity(CENTER).saveWithFullMetadata().toString();
         check(saved.contains("minecraft:pig") && saved.contains("repalamod:metal_spawner") && saved.contains("MinSpawnDelay:80s"), saved);
         check(player.getMainHandItem().getCount() == 1, "egg not used");
-        check(Gadgets.nearestSpawner(helper.getLevel(), pos) != null, "spawner not found");
+        check(((FinderItem) ModItems.SPAWNER_FINDER.get()).count(helper.getLevel(), new net.minecraft.world.level.ChunkPos(pos)) > 0, "spawner not found");
+        FinderItem green = (FinderItem) ModItems.GREEN_UNCLAIM_FINDER.get();
+        var chunk = new net.minecraft.world.level.ChunkPos(pos);
+        int before = green.count(helper.getLevel(), chunk);
+        helper.setBlock(CENTER, Blocks.CHEST);
+        check(green.count(helper.getLevel(), chunk) == before + 1, "chest not counted");
         helper.setBlock(CENTER, Blocks.AIR);
         helper.succeed();
     }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "mpm",
+    "qcq",
+    "qqq"
+  ],
+  "key": {
+    "m": {
+      "item": "repalamod:medium_purifite"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "q": {
+      "item": "minecraft:quartz_block"
+    },
+    "c": {
+      "item": "repalamod:corrupted_powder"
+    }
+  },
+  "result": {
+    "item": "repalamod:purification_table",
+    "count": 1
+  }
+}

@@ -2,6 +2,7 @@ package net.mew.repalamod.content.gadget;
 
 import net.mew.repalamod.content.faction.FactionEvents;
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.corruption.Corruption;
 import net.mew.repalamod.material.ModArmorMaterial;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
@@ -70,20 +71,6 @@ public final class FieldGadgets {
             else if (entity.getCapability(ForgeCapabilities.ITEM_HANDLER).isPresent()) containers++;
         }
         player.displayClientMessage(Component.translatable("message.repalamod.chunk_analyser", containers, spawners), true);
-        return true;
-    }
-
-    /** A golem that never turns against players, in front of the one who calls it. */
-    public static boolean raiseGolem(ServerPlayer player, ItemStack stack) {
-        ServerLevel level = player.serverLevel();
-        BlockPos place = player.blockPosition().relative(player.getDirection(), 2);
-        IronGolem golem = EntityType.IRON_GOLEM.create(level);
-        if (golem == null) return false;
-        golem.moveTo(place.getX() + 0.5D, place.getY(), place.getZ() + 0.5D, player.getYRot() + 180.0F, 0.0F);
-        if (!level.noCollision(golem) || !FactionEvents.mayBuild(player, level, place)) return false;
-        golem.setPlayerCreated(true);
-        level.addFreshEntity(golem);
-        level.playSound(null, place, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1.0F, 0.8F);
         return true;
     }
 
@@ -211,7 +198,8 @@ public final class FieldGadgets {
         return (player, stack) -> {
             List<MobEffect> bad = player.getActiveEffects().stream().filter(effect -> effect.getEffect().getCategory() == MobEffectCategory.HARMFUL)
                     .sorted((a, b) -> Integer.compare(b.getDuration(), a.getDuration())).limit(count).map(MobEffectInstance::getEffect).toList();
-            if (bad.isEmpty() && !heals) return false;
+            boolean stained = Corruption.clean(player);
+            if (bad.isEmpty() && !heals && !stained) return false;
             bad.forEach(player::removeEffect);
             if (heals) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
             play(player, SoundEvents.AMETHYST_BLOCK_CHIME, 1.2F);

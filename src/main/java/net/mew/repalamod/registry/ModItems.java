@@ -34,6 +34,7 @@ import net.mew.repalamod.content.cave.CaveArmorItem;
 import net.mew.repalamod.content.cave.GeodeItem;
 import net.mew.repalamod.content.compass.MetalCompassItem;
 import net.mew.repalamod.content.consumable.CandyItem;
+import net.mew.repalamod.content.consumable.XpBerryItem;
 import net.mew.repalamod.content.gadget.HangGliderItem;
 import net.mew.repalamod.content.portal.PortalKeyItem;
 import net.mew.repalamod.content.stone.InfiniteGauntletItem;
@@ -46,7 +47,7 @@ import net.mew.repalamod.content.legendary.GodPickaxeItem;
 import net.mew.repalamod.content.legendary.GauntletItem;
 import net.mew.repalamod.content.gadget.MagnetItem;
 import net.mew.repalamod.content.gadget.SwitchableItem;
-import net.mew.repalamod.content.gadget.UnclaimFinderItem;
+import net.mew.repalamod.content.gadget.FinderItem;
 import net.mew.repalamod.content.misc.NationsGloryDiscItem;
 import net.mew.repalamod.content.modifier.ModifiableExcavatorItem;
 import net.mew.repalamod.content.modifier.ModifiableHammerItem;
@@ -196,8 +197,6 @@ public final class ModItems {
     public static final RegistryObject<Item> AMETHYST_STICK = item("amethyst_stick");
     public static final RegistryObject<Item> TITANE_STICK = item("titane_stick");
     public static final RegistryObject<Item> PALADIUM_STICK = item("paladium_stick");
-    public static final RegistryObject<Item> GREEN_PALADIUM_STICK = item("green_paladium_stick", UNCOMMON);
-    public static final RegistryObject<Item> ENDIUM_STICK = item("endium_stick", RARE);
     public static final RegistryObject<Item> IRON_STICK = item("iron_stick");
     public static final RegistryObject<Item> COPPER_STICK = item("copper_stick");
     public static final RegistryObject<Item> GOLDEN_STICK = item("golden_stick");
@@ -372,7 +371,6 @@ public final class ModItems {
     public static final RegistryObject<Item> INFINITE_GAUNTLET = register("infinite_gauntlet", () -> new InfiniteGauntletItem(new Item.Properties().durability(6000).rarity(EPIC).fireResistant(), 11.0D));
     public static final RegistryObject<Item> GRAPPLE = register("grapple", () -> new GrappleItem(new Item.Properties().durability(300).rarity(UNCOMMON), false));
     public static final RegistryObject<Item> SPIDER_GLOVE = register("spider_glove", () -> new GrappleItem(new Item.Properties().durability(600).rarity(RARE), true));
-    public static final RegistryObject<Item> GOLEM_SPAWNER = gadget("golem_spawner", RARE, 16, 40, true, FieldGadgets::raiseGolem);
     public static final RegistryObject<Item> WITHER_SKULL_FRAGMENT = item("wither_skull_fragment", UNCOMMON);
     public static final RegistryObject<Item> SPACE_BURGER = register("space_burger", () -> new Item(new Item.Properties().rarity(UNCOMMON).food(new FoodProperties.Builder().nutrition(14).saturationMod(0.9F)
             .effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 600), 1.0F).effect(() -> new MobEffectInstance(MobEffects.JUMP, 600, 2), 1.0F).alwaysEat().build())));
@@ -400,24 +398,6 @@ public final class ModItems {
     public static final RegistryObject<Item> FORTUNE_MODIFIER = item("fortune_modifier", UNCOMMON, 16);
     public static final RegistryObject<Item> DAMAGE_MODIFIER = item("damage_modifier", UNCOMMON, 16);
     public static final RegistryObject<Item> MORE_UPGRADE_MODIFIER = item("more_upgrade_modifier", RARE, 16);
-    public static final RegistryObject<Item> AMETHYST_SWORD_HEAD = item("amethyst_sword_head", COMMON, 1);
-    public static final RegistryObject<Item> AMETHYST_BROADSWORD_HEAD = item("amethyst_broadsword_head", COMMON, 1);
-    public static final RegistryObject<Item> AMETHYST_FASTSWORD_HEAD = item("amethyst_fastsword_head", COMMON, 1);
-    public static final RegistryObject<Item> AMETHYST_PICKAXE_HEAD = item("amethyst_pickaxe_head", COMMON, 1);
-    public static final RegistryObject<Item> AMETHYST_AXE_HEAD = item("amethyst_axe_head", COMMON, 1);
-    public static final RegistryObject<Item> AMETHYST_SHOVEL_HEAD = item("amethyst_shovel_head", COMMON, 1);
-    public static final RegistryObject<Item> AMETHYST_HOE_HEAD = item("amethyst_hoe_head", COMMON, 1);
-    public static final RegistryObject<Item> AMETHYST_HAMMER_HEAD = item("amethyst_hammer_head", COMMON, 1);
-    public static final RegistryObject<Item> AMETHYST_EXCAVATOR_HEAD = item("amethyst_excavator_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_SWORD_HEAD = item("titane_sword_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_BROADSWORD_HEAD = item("titane_broadsword_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_FASTSWORD_HEAD = item("titane_fastsword_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_PICKAXE_HEAD = item("titane_pickaxe_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_AXE_HEAD = item("titane_axe_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_SHOVEL_HEAD = item("titane_shovel_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_HOE_HEAD = item("titane_hoe_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_HAMMER_HEAD = item("titane_hammer_head", COMMON, 1);
-    public static final RegistryObject<Item> TITANE_EXCAVATOR_HEAD = item("titane_excavator_head", COMMON, 1);
     public static final RegistryObject<Item> PALADIUM_EXCAVATOR_HEAD = item("paladium_excavator_head", COMMON, 1);
     public static final RegistryObject<Item> GREEN_PALADIUM_EXCAVATOR_HEAD = item("green_paladium_excavator_head", UNCOMMON, 1);
     public static final RegistryObject<Item> PALADIUM_SWORD_HEAD = item("paladium_sword_head", COMMON, 1);
@@ -517,8 +497,8 @@ public final class ModItems {
     public static final RegistryObject<Item> PALA_APPLE = register("pala_apple", () -> new Item(new Item.Properties().rarity(UNCOMMON).food(new FoodProperties.Builder()
             .nutrition(9).saturationMod(1.2F).alwaysEat().effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 1), 1)
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1), 1).effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2400, 1), 1).build())));
-    public static final RegistryObject<Item> XP_BERRY = snack("xp_berry", UNCOMMON, 2, () -> new MobEffectInstance(MobEffects.LUCK, 600));
-    public static final RegistryObject<Item> FLASK_BOTTLE = register("flask_bottle", () -> new FlaskItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> XP_BERRY = register("xp_berry", () -> new XpBerryItem(new Item.Properties().rarity(UNCOMMON)));
+    public static final RegistryObject<Item> FLASK_BOTTLE = register("flask_bottle", () -> new FlaskItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> EXTRACTOR = register("extractor", () -> new BlockItem(ModBlocks.EXTRACTOR.get(), new Item.Properties().rarity(UNCOMMON).durability(ExtractorBlock.USES)));
     public static final RegistryObject<Item> GLUEBALL_PATTERN = item("glueball_pattern");
     public static final RegistryObject<Item> GREEN_GLUEBALL = glueball("green_glueball", Glueball.GREEN);
@@ -598,11 +578,10 @@ public final class ModItems {
     public static final RegistryObject<Item> ENDIUM_KEY = item("endium_key", RARE);
     public static final RegistryObject<Item> CORRUPTED_TICKET = item("corrupted_ticket", RARE);
     public static final RegistryObject<Item> GIFT = gadget("gift", RARE, 16, 10, true, Gadgets::openGift);
-    public static final RegistryObject<Item> MANELIOS_KEY = register("manelios_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16), BossKind.MANELIOS));
-    public static final RegistryObject<Item> NIMBRIA_KEY = register("nimbria_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16), BossKind.NIMBRIA));
-    public static final RegistryObject<Item> TALIKUS_KEY = register("talikus_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16), BossKind.TALIKUS));
-    public static final RegistryObject<Item> VITALYS_KEY = register("vitalys_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16), BossKind.VITALYS));
-    public static final RegistryObject<Item> VORAGOS_KEY = register("voragos_key", () -> new BossKeyItem(new Item.Properties().rarity(EPIC).stacksTo(16), BossKind.VORAGOS));
+    public static final RegistryObject<Item> MANELIOS_KEY = register("manelios_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16)));
+    public static final RegistryObject<Item> NIMBRIA_KEY = register("nimbria_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16)));
+    public static final RegistryObject<Item> TALIKUS_KEY = register("talikus_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16)));
+    public static final RegistryObject<Item> VITALYS_KEY = register("vitalys_key", () -> new BossKeyItem(new Item.Properties().rarity(RARE).stacksTo(16)));
     public static final RegistryObject<Item> MARCH_TICKET = item("march_ticket", RARE);
     public static final RegistryObject<Item> MAY_TICKET = item("may_ticket", RARE);
     public static final RegistryObject<Item> SEPTEMBER_TICKET = item("september_ticket", RARE);
@@ -647,10 +626,10 @@ public final class ModItems {
     public static final RegistryObject<Item> CORRUPTED_CHRONOMETER = register("corrupted_chronometer", () -> new ChronometerItem(new Item.Properties().rarity(EPIC).stacksTo(1)));
     public static final RegistryObject<Item> MAGICAL_TOOL = register("magical_tool", () -> new MagicalToolItem(new Item.Properties().rarity(UNCOMMON).stacksTo(1)));
     public static final RegistryObject<Item> MAGNET = register("magnet", () -> new MagnetItem(new Item.Properties()));
-    public static final RegistryObject<Item> GREEN_UNCLAIM_FINDER = unclaimFinder("green_unclaim_finder", UNCOMMON, 0);
-    public static final RegistryObject<Item> ORANGE_UNCLAIM_FINDER = unclaimFinder("orange_unclaim_finder", UNCOMMON, 1);
-    public static final RegistryObject<Item> RED_UNCLAIM_FINDER = unclaimFinder("red_unclaim_finder", UNCOMMON, 2);
-    public static final RegistryObject<Item> BLUE_UNCLAIM_FINDER = unclaimFinder("blue_unclaim_finder", RARE, 3);
+    public static final RegistryObject<Item> GREEN_UNCLAIM_FINDER = finder("green_unclaim_finder", UNCOMMON, 1, 0x4BE066);
+    public static final RegistryObject<Item> ORANGE_UNCLAIM_FINDER = finder("orange_unclaim_finder", UNCOMMON, 5, 0xFF9A2E);
+    public static final RegistryObject<Item> RED_UNCLAIM_FINDER = finder("red_unclaim_finder", UNCOMMON, 10, 0xFF4B3A);
+    public static final RegistryObject<Item> BLUE_UNCLAIM_FINDER = finder("blue_unclaim_finder", RARE, 15, 0x4FA3FF);
     public static final RegistryObject<Item> AMETHYST_COBBLEBREAKER_UPGRADE = item("amethyst_cobblebreaker_upgrade", UNCOMMON, 1);
     public static final RegistryObject<Item> TITANE_COBBLEBREAKER_UPGRADE = item("titane_cobblebreaker_upgrade", UNCOMMON, 1);
     public static final RegistryObject<Item> PALADIUM_COBBLEBREAKER_UPGRADE = item("paladium_cobblebreaker_upgrade", RARE, 1);
@@ -668,7 +647,7 @@ public final class ModItems {
     public static final RegistryObject<Item> DOLPHIN_NOISE_BOX = gadget("dolphin_noise_box", RARE, 1, 1800, false, FieldGadgets::callDolphins);
     public static final RegistryObject<Item> DRUM = gadget("drum", RARE, 1, 1200, false, FieldGadgets::beatDrum);
     public static final RegistryObject<Item> INFERNAL_KNOCKER = gadget("infernal_knocker", UNCOMMON, 1, 300, false, FieldGadgets::knock);
-    public static final RegistryObject<Item> SPAWNER_FINDER = gadget("spawner_finder", RARE, 1, 100, false, Gadgets::findSpawner);
+    public static final RegistryObject<Item> SPAWNER_FINDER = finder("spawner_finder", RARE, 3, 0);
     public static final RegistryObject<Item> POCKET_ENDER_CHEST = gadget("pocket_ender_chest", EPIC, 1, 20, false, Gadgets::openEnderChest);
 
     // --- Wither, pets and mobs -----------------------------------------------------------------------------------------
@@ -687,6 +666,10 @@ public final class ModItems {
     public static final RegistryObject<Item> FILTER = item("filter");
     public static final RegistryObject<Item> OXYGEN_BOTTLE = item("oxygen_bottle", UNCOMMON);
     public static final RegistryObject<Item> COOLANT_CELL = item("coolant_cell", UNCOMMON);
+    /** What the crusher of geodes can hold: faster, more room, more loot. */
+    public static final RegistryObject<Item> PRODUCTION_MODULE = item("production_module", UNCOMMON, 1);
+    public static final RegistryObject<Item> STORAGE_MODULE = item("storage_module", UNCOMMON, 1);
+    public static final RegistryObject<Item> LOOT_MODULE = item("loot_module", UNCOMMON, 1);
     public static final RegistryObject<Item> COMMON_GEODE = register("common_geode", () -> new GeodeItem(GeodeItem.Rarity.COMMON, false));
     public static final RegistryObject<Item> RARE_GEODE = register("rare_geode", () -> new GeodeItem(GeodeItem.Rarity.RARE, false));
     public static final RegistryObject<Item> EPIC_GEODE = register("epic_geode", () -> new GeodeItem(GeodeItem.Rarity.EPIC, false));
@@ -897,8 +880,8 @@ public final class ModItems {
     }
 
     /** Looks for what is stored in a square of chunks, {@code radius} on each side of the player. */
-    private static RegistryObject<Item> unclaimFinder(String id, Rarity rarity, int radius) {
-        return register(id, () -> new UnclaimFinderItem(new Item.Properties().rarity(rarity), radius));
+    private static RegistryObject<Item> finder(String id, Rarity rarity, int side, int color) {
+        return register(id, () -> new FinderItem(new Item.Properties().rarity(rarity), side, color));
     }
 
     private static RegistryObject<Item> powerStick(String id, Rarity rarity, int uses, PowerStickItem.Power power) {

@@ -83,10 +83,12 @@ public class CauldronBlock extends Block implements EntityBlock {
         int filled = 0;
         if (bottles.getItem() instanceof FlaskItem) {
             // a flask takes all the bottles at once
-            for (ItemStack elixir = cauldron.elixir(); !elixir.isEmpty() && FlaskItem.pour(bottles, elixir); elixir = cauldron.elixir()) {
+            ItemStack flask = bottles.copyWithCount(1);
+            for (ItemStack elixir = cauldron.elixir(); !elixir.isEmpty() && FlaskItem.pour(flask, elixir); elixir = cauldron.elixir()) {
                 cauldron.fill();
                 filled++;
             }
+            if (filled > 0) player.setItemInHand(InteractionHand.MAIN_HAND, FlaskItem.exchange(player, bottles, flask));
         } else {
             ItemStack elixir = cauldron.fill();
             if (!elixir.isEmpty()) {

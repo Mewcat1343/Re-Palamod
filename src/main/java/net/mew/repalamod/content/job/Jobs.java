@@ -29,6 +29,7 @@ import java.util.stream.Stream;
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public final class Jobs {
     private static final String DATA = "repalamod_jobs", CURVE = "curve";
+    private static final int VERSION = 3;
     /** The experience of the player of this client, from the last message. */
     private static int[] known = new int[Job.values().length];
     /** Set by the client: a dedicated server never loads its screens. */
@@ -111,15 +112,19 @@ public final class Jobs {
     private static void write(Player player, Job job, int experience) {
         CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG), data = kept.getCompound(DATA);
         data.putInt(job.id(), experience);
-        data.putInt(CURVE, 2);
+        data.putInt(CURVE, VERSION);
         kept.put(DATA, data);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
     }
 
-    /** The first curve asked for sixteen times less: a player who comes back keeps the levels won with it. */
+    /** The curves of the former versions asked for less: a player who comes back keeps the levels won with them. */
     private static void convert(ServerPlayer player) {
         CompoundTag data = data(player);
-        if (data.isEmpty() || data.getInt(CURVE) == 2) return;
+        if (data.isEmpty() || data.getInt(CURVE) == VERSION) return;
+        if (data.getInt(CURVE) == 2) {
+            for (Job job : Job.values()) if (data.getInt(job.id()) > 0) write(player, job, Math.max(1, (int) Math.ceil(data.getInt(job.id()) * Job.BASE / Job.FORMER_BASE)));
+            return;
+        }
         for (Job job : Job.values()) {
             int old = data.getInt(job.id()), level = 1, total = 0;
             while (level < Job.STEPS && old >= total + firstCurve(level)) total += firstCurve(level++);

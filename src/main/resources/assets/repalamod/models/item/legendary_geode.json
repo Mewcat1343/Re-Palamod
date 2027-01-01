@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "repalamod:item/legendary_geode"
-  }
+ "parent": "repalamod:block/legendary_geode"
 }

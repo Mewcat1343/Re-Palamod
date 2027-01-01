@@ -57,6 +57,7 @@ public final class ModSounds {
 
     // those of the caves of Paladium
     public static final RegistryObject<SoundEvent> GEODE_CRACKER = sound("geode_cracker");
+    public static final RegistryObject<SoundEvent> GEODE_CRUSHER = sound("geode_crusher");
     public static final RegistryObject<SoundEvent> GEODE_COMMON = sound("geode_common");
     public static final RegistryObject<SoundEvent> GEODE_RARE = sound("geode_rare");
     public static final RegistryObject<SoundEvent> GEODE_EPIC = sound("geode_epic");

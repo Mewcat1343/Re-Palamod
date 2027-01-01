@@ -53,7 +53,6 @@ public final class ExpeditionLobbies {
             case NIMBRIA -> ModItems.NIMBRIA_KEY.get();
             case TALIKUS -> ModItems.TALIKUS_KEY.get();
             case VITALYS -> ModItems.VITALYS_KEY.get();
-            case VORAGOS -> ModItems.VORAGOS_KEY.get();
         };
     }
 

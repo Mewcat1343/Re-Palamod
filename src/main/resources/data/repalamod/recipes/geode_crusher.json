@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aga",
+    "pfp",
+    "ttt"
+  ],
+  "key": {
+    "a": {
+      "item": "repalamod:compressed_amethyst"
+    },
+    "g": {
+      "item": "repalamod:geode_cracker"
+    },
+    "p": {
+      "item": "minecraft:piston"
+    },
+    "f": {
+      "item": "repalamod:paladium_furnace"
+    },
+    "t": {
+      "item": "repalamod:compressed_titane"
+    }
+  },
+  "result": {
+    "item": "repalamod:geode_crusher",
+    "count": 1
+  }
+}

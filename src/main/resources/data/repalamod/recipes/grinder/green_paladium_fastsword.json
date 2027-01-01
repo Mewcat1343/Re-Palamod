@@ -3,14 +3,9 @@
   "head": {
     "item": "repalamod:green_paladium_fastsword_head"
   },
-  "handle": [
-    {
-      "item": "repalamod:paladium_stick"
-    },
-    {
-      "item": "minecraft:stick"
-    }
-  ],
+  "handle": {
+    "item": "repalamod:iron_stick"
+  },
   "result": {
     "item": "repalamod:green_paladium_fastsword"
   }

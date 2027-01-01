@@ -68,7 +68,7 @@ public final class JobTable {
                     "paladium_chest kiwano_seeds",
                     "paladium_backpack",
                     "paladium_radius_hoe paladium_axe",
-                    "",
+                    "fertility_totem",
                     "green_paladium_chest",
                     "fertile_soil orangeblue_seeds",
                     "green_paladium_radius_hoe green_paladium_axe",

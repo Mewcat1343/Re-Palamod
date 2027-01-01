@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "repalamod:block/purification_table"
+    },
+    "facing=east": {
+      "model": "repalamod:block/purification_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "repalamod:block/purification_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "repalamod:block/purification_table",
+      "y": 270
+    }
+  }
+}

@@ -150,18 +150,6 @@ public class LegendaryToolTests {
         });
     }
 
-    @GameTest(template = "empty")
-    public static void pocketGolemIsPeaceful(GameTestHelper helper) {
-        FakePlayer player = player(helper);
-        ItemStack golem = new ItemStack(ModItems.GOLEM_SPAWNER.get(), 2);
-        player.setItemInHand(InteractionHand.MAIN_HAND, golem);
-        golem.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        var golems = helper.getLevel().getEntitiesOfClass(IronGolem.class, new AABB(helper.absolutePos(CENTER)).inflate(5));
-        check(golems.size() == 1 && golems.get(0).isPlayerCreated() && golem.getCount() == 1, "golems " + golems.size());
-        golems.get(0).discard();
-        helper.succeed();
-    }
-
     private static FakePlayer player(GameTestHelper helper) {
         FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "tools"));
         player.setGameMode(GameType.SURVIVAL);

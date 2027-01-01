@@ -86,7 +86,7 @@ public final class WorldProbe {
                         if (!ours(state)) continue;
                         String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
                         if (state.is(ModBlocks.EXPEDITION_GATE.get())) RepalamodMod.LOGGER.info("PROBE gate {} {} {}", place, corner.offset(pos).toShortString(), state.getValues());
-                        if (found.merge(id, 1, Integer::sum) == 1 || state.is(ModBlocks.VAULT.get()) || state.is(ModBlocks.OUTPOST_TOTEM.get())) view(level, state, corner.offset(pos));
+                        if (found.merge(id, 1, Integer::sum) == 1 || state.is(ModBlocks.VAULT.get())) view(level, state, corner.offset(pos));
                     }
                 }
             }
@@ -101,10 +101,7 @@ public final class WorldProbe {
     private static void view(ServerLevel level, BlockState state, BlockPos pos) {
         Vec3 at = Vec3.atCenterOf(pos);
         String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        if (state.is(ModBlocks.OUTPOST_TOTEM.get())) {
-            int number = (int) VIEWS.stream().filter(view -> view.name.startsWith("outpost")).count();
-            if (number < 4) add("outpost-" + number, at.add(17, 14, 19), at);
-        } else if (state.is(ModBlocks.VAULT.get())) {
+        if (state.is(ModBlocks.VAULT.get())) {
             boolean tower = level.getBlockState(pos.below()).is(Blocks.DARK_PRISMARINE);
             add(tower ? "tower-bottom" : "vault", at.add(-3.5, 2, -3.5), at);
             if (!tower) return;

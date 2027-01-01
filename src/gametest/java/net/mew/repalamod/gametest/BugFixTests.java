@@ -194,7 +194,7 @@ public class BugFixTests {
         for (GrindingRecipe recipe : recipes) {
             check(!recipe.result().isEmpty() && !recipe.pattern().isEmpty(), "incomplete recipe " + recipe.id());
             if (!recipe.id().getPath().endsWith("_head")) continue;
-            check(!GrinderRecipes.assemble(helper.getLevel(), recipe.result(), new ItemStack(Items.STICK)).isEmpty(),
+            check(!GrinderRecipes.assemble(helper.getLevel(), recipe.result(), stack(ModItems.IRON_STICK)).isEmpty() && GrinderRecipes.assemble(helper.getLevel(), recipe.result(), new ItemStack(Items.STICK)).isEmpty(),
                     recipe.result() + " cannot be assembled");
         }
         helper.succeed();
@@ -237,7 +237,7 @@ public class BugFixTests {
             check(checked >= 6, metal + ": only " + checked);
             for (GrindingRecipe recipe : GrinderRecipes.grinding(level)) {
                 if (recipe.metal() != metal || !recipe.id().getPath().endsWith("_head")) continue;
-                int back = metal.meltsInto(GrinderRecipes.assemble(level, recipe.result(), new ItemStack(Items.STICK)));
+                int back = metal.meltsInto(GrinderRecipes.assemble(level, recipe.result(), stack(ModItems.IRON_STICK)));
                 check(back > 0 && back <= recipe.cost() + GrinderBlockEntity.ASSEMBLY_COST, recipe.id() + " gives back " + back);
             }
         }
@@ -286,7 +286,7 @@ public class BugFixTests {
             check(grinder.data.get(0) == 1, "metal left: " + grinder.data.get(0));
             grinder.items.setStackInSlot(GrinderBlockEntity.OUTPUT, ItemStack.EMPTY);
             grinder.items.setStackInSlot(GrinderBlockEntity.PATTERN, head.copy());
-            grinder.items.setStackInSlot(GrinderBlockEntity.SOCKET, new ItemStack(Items.STICK));
+            grinder.items.setStackInSlot(GrinderBlockEntity.SOCKET, stack(ModItems.IRON_STICK));
         });
         helper.runAfterDelay(melted + 2 * forged + GrinderBlockEntity.ASSEMBLE_TICKS + 10, () -> {
             check(grinder.items.getStackInSlot(GrinderBlockEntity.OUTPUT).is(ModItems.PALADIUM_SWORD.get()), "assembled: " + grinder.items.getStackInSlot(GrinderBlockEntity.OUTPUT));

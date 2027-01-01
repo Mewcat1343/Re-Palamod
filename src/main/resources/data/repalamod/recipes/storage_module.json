@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tct",
+    "chc",
+    "tct"
+  ],
+  "key": {
+    "t": {
+      "item": "repalamod:titane_ingot"
+    },
+    "c": {
+      "item": "minecraft:chest"
+    },
+    "h": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "item": "repalamod:storage_module",
+    "count": 1
+  }
+}

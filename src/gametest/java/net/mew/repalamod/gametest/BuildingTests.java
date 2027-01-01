@@ -12,6 +12,7 @@ import net.mew.repalamod.content.portal.PortalFrame;
 import net.mew.repalamod.content.portal.PortalMetal;
 import net.mew.repalamod.content.safe.SafeBlock;
 import net.mew.repalamod.content.safe.SafeBlockEntity;
+import net.mew.repalamod.content.totem.FertilityTotemEntity;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -28,6 +29,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -143,12 +145,35 @@ public class BuildingTests {
     }
 
     @GameTest(template = "empty")
+    public static void totemFeedsTheFieldWithPaladium(GameTestHelper helper) {
+        FakePlayer player = player(helper, "Farmer");
+        helper.setBlock(CENTER, ModBlocks.FERTILITY_TOTEM.get());
+        BlockPos wheat = CENTER.east(2), eggplant = CENTER.west(2);
+        helper.setBlock(wheat.below(), Blocks.FARMLAND);
+        helper.setBlock(wheat, Blocks.WHEAT);
+        helper.setBlock(eggplant.below(), ModBlocks.FERTILE_SOIL.get());
+        helper.setBlock(eggplant, ModBlocks.EGGPLANT_CROP.get());
+        FertilityTotemEntity totem = (FertilityTotemEntity) helper.getBlockEntity(CENTER);
+        totem.grow(helper.getLevel());
+        check(helper.getBlockState(wheat).getValue(CropBlock.AGE) == 0, "grows without paladium");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PALADIUM_INGOT.get(), 3));
+        helper.useBlock(CENTER, player);
+        check(totem.fuel() == 1 && player.getMainHandItem().getCount() == 2, "fuel " + totem.fuel());
+        totem.grow(helper.getLevel());
+        int grain = helper.getBlockState(wheat).getValue(CropBlock.AGE), modded = helper.getBlockState(eggplant).getValue(CropBlock.AGE);
+        check(grain >= 1 && grain <= 2 && (modded == 2 || modded == 4), grain + " and " + modded);
+        for (int i = 0; i < 8; i++) totem.grow(helper.getLevel());
+        check(helper.getBlockState(wheat).getValue(CropBlock.AGE) == 7 && totem.fuel() == 1, "not ripe");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void bushAndObsidianAnswerAClick(GameTestHelper helper) {
         FakePlayer player = player(helper, "Gardener");
-        helper.setBlock(CENTER, ModBlocks.XP_BUSH.get().defaultBlockState().setValue(XpBushBlock.RIPE, true));
+        helper.setBlock(CENTER, ModBlocks.XP_BUSH.get().defaultBlockState().setValue(XpBushBlock.AGE, 3));
         helper.useBlock(CENTER, player);
-        check(!helper.getBlockState(CENTER).getValue(XpBushBlock.RIPE), "still ripe");
-        helper.assertEntityPresent(EntityType.EXPERIENCE_ORB);
+        check(helper.getBlockState(CENTER).getValue(XpBushBlock.AGE) == 2, "still ripe");
+        helper.assertItemEntityPresent(net.mew.repalamod.registry.ModItems.XP_BERRY.get(), CENTER, 3);
         BlockPos stone = CENTER.east(2);
         helper.setBlock(stone, ModBlocks.REDSTONE_OBSIDIAN.get());
         helper.setBlock(stone.above(), Blocks.REDSTONE_LAMP);

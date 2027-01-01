@@ -35,7 +35,6 @@ import net.mew.repalamod.content.cave.CavernFeature;
 import net.mew.repalamod.content.dungeon.ForgottenVaultFeature;
 import net.mew.repalamod.content.dungeon.DungeonFeature;
 import net.mew.repalamod.content.dungeon.TideTowerFeature;
-import net.mew.repalamod.content.outpost.OutpostFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import com.mojang.serialization.Codec;
@@ -53,7 +52,6 @@ public class StructureFeature extends Feature<StructureFeatureConfiguration> {
 
 	public static final RegistryObject<Feature<?>> SANCTUARY = FEATURES.register("sanctuary", () -> new DungeonFeature(NoneFeatureConfiguration.CODEC));
 
-	public static final RegistryObject<Feature<?>> OUTPOST = FEATURES.register("outpost", () -> new OutpostFeature(NoneFeatureConfiguration.CODEC));
 
 
 	public static final RegistryObject<Feature<?>> CAVERN = FEATURES.register("cavern", () -> new CavernFeature(NoneFeatureConfiguration.CODEC));

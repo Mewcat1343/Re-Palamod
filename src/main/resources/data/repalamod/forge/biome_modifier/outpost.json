@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#repalamod:has_outpost",
-  "features": "repalamod:outpost",
-  "step": "surface_structures"
-}

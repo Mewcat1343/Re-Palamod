@@ -19,7 +19,6 @@ import net.mew.repalamod.content.block.FertileSoilBlock;
 import net.mew.repalamod.content.finder.HomeFinderBlock;
 import net.mew.repalamod.content.mining.MiningWorld;
 import net.mew.repalamod.content.travel.GateBlock;
-import net.mew.repalamod.content.outpost.OutpostTotemBlock;
 import net.mew.repalamod.content.block.RedstoneObsidianBlock;
 import net.mew.repalamod.content.block.UnstableOreBlock;
 import net.mew.repalamod.content.block.XpBushBlock;
@@ -42,9 +41,13 @@ import net.mew.repalamod.content.block.SpikeBlock;
 import net.mew.repalamod.content.block.TrapObsidianBlock;
 import net.mew.repalamod.content.cave.CaveChestBlock;
 import net.mew.repalamod.content.cave.GeodeBlock;
-import net.mew.repalamod.content.cave.GeodeCrackerBlock;
+import net.mew.repalamod.content.cave.GeodeCrackerEntity;
+import net.mew.repalamod.content.cave.GeodeCrusherEntity;
+import net.mew.repalamod.content.cave.GeodeMachineBlock;
 import net.mew.repalamod.content.chest.MetalChestBlock;
 import net.mew.repalamod.content.chest.MetalChestItem;
+import net.mew.repalamod.content.corruption.CorruptedBlock;
+import net.mew.repalamod.content.corruption.PurificationEntity;
 import net.mew.repalamod.content.dungeon.VaultBlock;
 import net.mew.repalamod.content.expedition.DungeonBarsBlock;
 import net.mew.repalamod.content.expedition.DungeonChestBlock;
@@ -64,6 +67,7 @@ import net.mew.repalamod.content.machine.MachineBlock;
 import net.mew.repalamod.content.machine.PalamachineBlockEntity;
 import net.mew.repalamod.content.machine.TankBlock;
 import net.mew.repalamod.content.mount.BarnBlock;
+import net.mew.repalamod.content.totem.FertilityTotemBlock;
 import net.mew.repalamod.content.wither.WitherReceptacleBlock;
 import net.mew.repalamod.material.Joinery;
 import net.mew.repalamod.material.MetalSet;
@@ -267,7 +271,9 @@ public final class ModBlocks {
     public static final RegistryObject<Block> TRIXIUM_BLOCK = block("trixium_block", UNCOMMON, SoundType.COPPER, 7, 30);
     public static final RegistryObject<Block> CAVEBLOCK = register("caveblock", UNCOMMON, () -> new CaveBlock(Properties.of().sound(SoundType.METAL).strength(5.0F, 15.0F)));
     public static final RegistryObject<Block> MYSTICAL_BOOKSHELF = register("mystical_bookshelf", UNCOMMON, () -> new MysticalBookshelfBlock(Properties.of().sound(SoundType.WOOD).strength(2, 3)));
-    public static final RegistryObject<Block> CORRUPTED_BLOCK = handBlock("corrupted_block", UNCOMMON, SoundType.SHROOMLIGHT, 1, 1);
+    public static final RegistryObject<Block> CORRUPTED_BLOCK = register("corrupted_block", UNCOMMON, () -> new CorruptedBlock(Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.SHROOMLIGHT).strength(1)));
+    public static final RegistryObject<Block> FERTILITY_TOTEM = register("fertility_totem", RARE, () -> new FertilityTotemBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(4, 8).noOcclusion()));
+    public static final RegistryObject<Block> PURIFICATION_TABLE = register("purification_table", RARE, () -> new MachineBlock(solid(SoundType.AMETHYST, 3, 6).noOcclusion().lightLevel(state -> 9), PurificationEntity::new));
     public static final RegistryObject<Block> ENDIUM_CAVE_BLOCK = block("endium_cave_block", RARE, SoundType.METAL, 5, 15);
     public static final RegistryObject<Block> GUARDIAN_BOX_FRAME = block("guardian_box_frame", COMMON, SoundType.NETHERRACK, 2, 6);
     public static final RegistryObject<Block> GUARDIAN_BOX_BLOCK = register("guardian_box_block", UNCOMMON, () -> new GolemBlocks.Box(solid(SoundType.NETHER_ORE, 2.25F, 6.5F)));
@@ -301,8 +307,6 @@ public final class ModBlocks {
 
     /** No item: an event sets it, and takes it back. */
     public static final RegistryObject<Block> EVENT_BLOCK = BLOCKS.register("event_block", () -> new EventBlock(Properties.of().strength(-1, 3600000).noOcclusion().noLootTable().sound(SoundType.METAL).lightLevel(state -> state.getValue(EventBlock.KIND) == EventKind.METEOR ? 12 : 7).pushReaction(PushReaction.BLOCK)));
-    /** Never broken: it belongs to its outpost. */
-    public static final RegistryObject<Block> OUTPOST_TOTEM = register("outpost_totem", EPIC, () -> new OutpostTotemBlock(Properties.of().strength(-1, 3600000).noOcclusion().noLootTable().sound(SoundType.WOOD).lightLevel(state -> state.getValue(OutpostTotemBlock.HELD) ? 12 : 4).pushReaction(PushReaction.BLOCK)));
     public static final RegistryObject<Block> CAULDRON_CORE = register("cauldron_core", RARE, () -> new CauldronBlock(solid(SoundType.METAL, 4, 8).lightLevel(state -> 6)));
     public static final RegistryObject<Block> EXTRACTOR = BLOCKS.register("extractor", () -> new ExtractorBlock(solid(SoundType.METAL, 2, 3).noOcclusion().noLootTable()));
     /** A log under a tap. It has no item: broken, it is dead wood. */
@@ -320,17 +324,18 @@ public final class ModBlocks {
     public static final RegistryObject<Block> BARN_FENCE = register("barn_fence", UNCOMMON, () -> new FenceBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8)));
     public static final RegistryObject<Block> BARN_FOUNDATION = register("barn_foundation", UNCOMMON, () -> new Block(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8)));
     public static final RegistryObject<Block> BARN_INCUBATOR = register("barn_incubator", RARE, () -> new Block(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8).lightLevel(state -> 7)));
-    /** The caves of Fallendor: what a geode drops is an item of the same name, which cannot be placed again. */
+    /** The caves of Fallendor: what a geode drops is an item of the same name, which puts it back. */
     public static final RegistryObject<Block> COMMON_GEODE = BLOCKS.register("common_geode", () -> new GeodeBlock(solid(SoundType.TUFF, 3, 5).noOcclusion()));
     public static final RegistryObject<Block> RARE_GEODE = BLOCKS.register("rare_geode", () -> new GeodeBlock(solid(SoundType.TUFF, 3, 5).noOcclusion()));
     public static final RegistryObject<Block> EPIC_GEODE = BLOCKS.register("epic_geode", () -> new GeodeBlock(solid(SoundType.TUFF, 3, 5).noOcclusion()));
     public static final RegistryObject<Block> LEGENDARY_GEODE = BLOCKS.register("legendary_geode", () -> new GeodeBlock(solid(SoundType.TUFF, 3, 5).noOcclusion()));
-    public static final RegistryObject<Block> GEODE_CRACKER = shown("geode_cracker", UNCOMMON, () -> new GeodeCrackerBlock(solid(SoundType.METAL, 3.5F, 6).noOcclusion()), "cave/geode_cracker", "cave/geode_cracker", 0.45F);
+    public static final RegistryObject<Block> GEODE_CRACKER = shown("geode_cracker", UNCOMMON, () -> new GeodeMachineBlock(solid(SoundType.METAL, 3.5F, 6).noOcclusion(), GeodeCrackerEntity::new), "cave/geode_cracker", "cave/geode_cracker", 0.45F);
+    public static final RegistryObject<Block> GEODE_CRUSHER = shown("geode_crusher", RARE, () -> new GeodeMachineBlock(solid(SoundType.METAL, 3.5F, 6).noOcclusion(), GeodeCrusherEntity::new), "cave/geode_crusher", "cave/geode_crusher", 0.45F);
     public static final RegistryObject<Block> CAVE_CHEST = shown("cave_chest", RARE, () -> new CaveChestBlock(solid(SoundType.WOOD, 2.5F, 6).noOcclusion()), "cave/chest", "cave/chest", 0.9F);
     public static final RegistryObject<Block> HOME_FINDER = register("home_finder", RARE, () -> new HomeFinderBlock(solid(SoundType.STONE, 4, 10).lightLevel(state -> state.getValue(HomeFinderBlock.MODE) == HomeFinderBlock.Mode.OFF ? 0 : 7)));
-    public static final RegistryObject<Block> AMETHYST_ANVIL = anvil("amethyst_anvil", COMMON, 75);
-    public static final RegistryObject<Block> TITANE_ANVIL = anvil("titane_anvil", UNCOMMON, 50);
-    public static final RegistryObject<Block> PALADIUM_ANVIL = anvil("paladium_anvil", RARE, 25);
+    public static final RegistryObject<Block> AMETHYST_ANVIL = anvil("amethyst_anvil", COMMON, 75, 60);
+    public static final RegistryObject<Block> TITANE_ANVIL = anvil("titane_anvil", UNCOMMON, 50, 120);
+    public static final RegistryObject<Block> PALADIUM_ANVIL = anvil("paladium_anvil", RARE, 25, 0);
 
     /** Each plant, and the pot that holds it. */
     public static final Map<RegistryObject<Block>, RegistryObject<Block>> POTTED = pots(ABSINTHE, HARPAGOPHYTUM, ACTAEAPACHYPODA, CLATHRUSARCHERI, HUNTER_FLOWER, MINT_FLOWER, ORTIE, SAUGE, MINERAL_FLOWER, LUCKY_FLOWER, PALADIUM_FLOWER, ENDIUM_FLOWER, CLOVER, OSTRYA_SAPLING, MAPLE_SAPLING, JACARANDA_SAPLING, JUDEECERCIS_SAPLING, WATER_BIRCH_SAPLING);
@@ -368,8 +373,8 @@ public final class ModBlocks {
         return register(id, UNCOMMON, () -> new ModSaplingBlock(new WoodTreeGrower(tree, shiny), plant(SoundType.GRASS).randomTicks()));
     }
 
-    private static RegistryObject<Block> anvil(String id, Rarity rarity, int keptCost) {
-        return register(id, rarity, () -> new MetalAnvilBlock(solid(SoundType.ANVIL, 5, 1200), keptCost));
+    private static RegistryObject<Block> anvil(String id, Rarity rarity, int keptCost, int uses) {
+        return register(id, rarity, () -> new MetalAnvilBlock(solid(SoundType.ANVIL, 5, uses == 0 ? 3600000 : 1200), keptCost, uses));
     }
 
     private static RegistryObject<Block> safe(String id, Rarity rarity, int slots) {

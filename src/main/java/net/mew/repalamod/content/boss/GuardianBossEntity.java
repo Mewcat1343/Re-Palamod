@@ -65,7 +65,6 @@ public class GuardianBossEntity extends Monster {
     private static final EntityDataAccessor<Boolean> DARK = SynchedEntityData.defineId(GuardianBossEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final BossKind kind;
-    private final ServerBossEvent bar;
     private int rest = REST_TICKS, cast;
     private boolean secondPower;
     private Vec3 aim = Vec3.ZERO;
@@ -76,7 +75,6 @@ public class GuardianBossEntity extends Monster {
     public GuardianBossEntity(EntityType<? extends GuardianBossEntity> type, Level level, BossKind kind) {
         super(type, level);
         this.kind = kind;
-        this.bar = new ServerBossEvent(getDisplayName(), kind.bar, BossEvent.BossBarOverlay.NOTCHED_10);
         this.xpReward = 400;
         setPersistenceRequired();
     }
@@ -192,7 +190,6 @@ public class GuardianBossEntity extends Monster {
             case NIMBRIA -> ParticleTypes.ELECTRIC_SPARK;
             case TALIKUS -> ParticleTypes.SPORE_BLOSSOM_AIR;
             case VITALYS -> ParticleTypes.CRIT;
-            case VORAGOS -> ParticleTypes.WITCH;
         };
     }
 
@@ -200,7 +197,6 @@ public class GuardianBossEntity extends Monster {
     public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel level)) return;
-        bar.setProgress(getHealth() / getMaxHealth());
         int rising = entityData.get(RISING);
         if (rising <= 0) return;
         entityData.set(RISING, rising - 1);
@@ -233,7 +229,7 @@ public class GuardianBossEntity extends Monster {
 
     /** Shows where the blow will land, long enough to step aside. */
     private void warn() {
-        boolean around = kind == BossKind.VITALYS || kind == BossKind.MANELIOS || kind == BossKind.VORAGOS;
+        boolean around = kind == BossKind.VITALYS || kind == BossKind.MANELIOS;
         Vec3 place = around && !secondPower ? position() : aim;
         double radius = radius();
         for (int i = 0; i < 12; i++) {
@@ -248,7 +244,6 @@ public class GuardianBossEntity extends Monster {
             case NIMBRIA -> secondPower ? 1.0D : 3.0D;
             case TALIKUS -> secondPower ? 1.0D : 3.0D;
             case VITALYS -> secondPower ? 1.0D : 3.0D;
-            case VORAGOS -> secondPower ? 1.0D : 8.0D;
         };
     }
 
@@ -269,10 +264,6 @@ public class GuardianBossEntity extends Monster {
             case VITALYS -> {
                 if (secondPower) arrows(level);
                 else callHelpers(level);
-            }
-            case VORAGOS -> {
-                if (secondPower) callCorrupted(level);
-                else devour(level);
             }
         }
     }
@@ -393,42 +384,12 @@ public class GuardianBossEntity extends Monster {
         return entity.getPersistentData().getBoolean(HELPER);
     }
 
-    /** Fills whoever stands near with corruption, and feeds on it. */
-    private void devour(ServerLevel level) {
-        for (LivingEntity target : victims(position(), radius())) {
-            if (target instanceof CorruptedMonster || !target.hurt(damageSources().indirectMagic(this, this), 7.0F)) continue;
-            target.addEffect(new MobEffectInstance(MobEffects.WITHER, 80), this);
-            if (target instanceof Player player && !Corruption.immune(player)) Corruption.add(player, 20);
-            heal(4.0F);
-        }
-        level.sendParticles(ParticleTypes.PORTAL, getX(), getY() + 1.0D, getZ(), 300, 4.0D, 0.8D, 4.0D, 0.2D);
-        playSound(SoundEvents.WITHER_SHOOT, 2.0F, 0.5F);
-    }
-
-    /** Three of its creatures, as long as the last ones are not in the way. */
-    private void callCorrupted(ServerLevel level) {
-        long present = level.getEntitiesOfClass(Monster.class, getBoundingBox().inflate(32.0D), monster -> monster.getPersistentData().getBoolean(HELPER)).size();
-        for (int i = 0; i < 3 && present + i < MAX_HELPERS; i++) {
-            Monster helper = i == 2 ? ModEntities.CORRUPTED_SKELETON.get().create(level) : ModEntities.CORRUPTED_ZOMBIE.get().create(level);
-            if (helper == null) return;
-            BlockPos place = blockPosition().offset(random.nextInt(7) - 3, 0, random.nextInt(7) - 3);
-            helper.moveTo(place, random.nextFloat() * 360.0F, 0.0F);
-            if (!level.noCollision(helper)) helper.moveTo(position());
-            helper.finalizeSpawn(level, level.getCurrentDifficultyAt(place), MobSpawnType.MOB_SUMMONED, null, null);
-            helper.getPersistentData().putBoolean(HELPER, true);
-            helper.setTarget(getTarget());
-            level.addFreshEntityWithPassengers(helper);
-        }
-        playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 2.0F, 0.6F);
-    }
-
     private SoundEvent castSound() {
         return switch (kind) {
             case MANELIOS -> SoundEvents.ELDER_GUARDIAN_AMBIENT;
             case NIMBRIA -> SoundEvents.PISTON_EXTEND;
             case TALIKUS -> SoundEvents.RAVAGER_ROAR;
             case VITALYS -> SoundEvents.CROSSBOW_LOADING_START;
-            case VORAGOS -> SoundEvents.WARDEN_ROAR;
         };
     }
 
@@ -466,24 +427,6 @@ public class GuardianBossEntity extends Monster {
     }
 
     @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        bar.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        bar.removePlayer(player);
-    }
-
-    @Override
-    public void setCustomName(Component name) {
-        super.setCustomName(name);
-        bar.setName(getDisplayName());
-    }
-
-    @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Rising", entityData.get(RISING));
@@ -495,7 +438,6 @@ public class GuardianBossEntity extends Monster {
         super.readAdditionalSaveData(tag);
         entityData.set(RISING, tag.getInt("Rising"));
         entityData.set(DARK, tag.getBoolean("Dark"));
-        if (hasCustomName()) bar.setName(getDisplayName());
     }
 
     @Override

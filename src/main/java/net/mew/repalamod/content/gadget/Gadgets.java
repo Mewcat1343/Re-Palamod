@@ -30,7 +30,6 @@ import net.minecraft.world.phys.Vec3;
 
 /** What the {@link GadgetItem}s do. */
 public final class Gadgets {
-    private static final int FINDER_CHUNKS = 3;
     private static final double THROW_RANGE = 24.0D;
 
     private Gadgets() {}
@@ -39,29 +38,6 @@ public final class Gadgets {
         player.openMenu(new SimpleMenuProvider((id, inventory, owner) -> ChestMenu.threeRows(id, inventory, owner.getEnderChestInventory()), stack.getHoverName()));
         player.level().playSound(null, player.blockPosition(), SoundEvents.ENDER_CHEST_OPEN, SoundSource.PLAYERS, 0.5F, 1.0F);
         return true;
-    }
-
-    /** Looks in the loaded chunks around, and only tells how far and how deep the nearest spawner is. */
-    public static boolean findSpawner(ServerPlayer player, ItemStack stack) {
-        BlockPos nearest = nearestSpawner(player.serverLevel(), player.blockPosition());
-        player.displayClientMessage(nearest == null ? Component.translatable("message.repalamod.spawner_finder.none")
-                : Component.translatable("message.repalamod.spawner_finder", (int) Math.sqrt(nearest.distSqr(player.blockPosition())), nearest.getY()), true);
-        return true;
-    }
-
-    public static BlockPos nearestSpawner(ServerLevel level, BlockPos from) {
-        BlockPos nearest = null;
-        for (int x = -FINDER_CHUNKS; x <= FINDER_CHUNKS; x++) {
-            for (int z = -FINDER_CHUNKS; z <= FINDER_CHUNKS; z++) {
-                LevelChunk chunk = level.getChunkSource().getChunkNow((from.getX() >> 4) + x, (from.getZ() >> 4) + z);
-                if (chunk == null) continue;
-                for (BlockEntity entity : chunk.getBlockEntities().values()) {
-                    if (!(entity instanceof SpawnerBlockEntity)) continue;
-                    if (nearest == null || entity.getBlockPos().distSqr(from) < nearest.distSqr(from)) nearest = entity.getBlockPos();
-                }
-            }
-        }
-        return nearest;
     }
 
     public static boolean openGift(ServerPlayer player, ItemStack stack) {

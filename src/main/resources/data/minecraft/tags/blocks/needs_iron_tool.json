@@ -30,6 +30,8 @@
     "repalamod:legendary_geode",
     "repalamod:guardian_block",
     "repalamod:guardian_keeper",
-    "repalamod:food_machine"
+    "repalamod:food_machine",
+    "repalamod:purification_table",
+    "repalamod:geode_crusher"
   ]
 }

@@ -65,7 +65,7 @@ public class TankBlock extends SeeThroughBlock implements EntityBlock {
             // a flask that holds a little gives it, instead of taking more
             boolean gives = player.getItemInHand(hand).getItem() instanceof FlaskItem && !FlaskItem.fluid(player.getItemInHand(hand)).isEmpty();
             FluidActionResult given = gives && !level.isClientSide ? FluidUtil.tryEmptyContainer(player.getItemInHand(hand), tank.tank(), FlaskItem.CAPACITY, player, true) : FluidActionResult.FAILURE;
-            if (given.isSuccess()) player.setItemInHand(hand, given.getResult());
+            if (given.isSuccess()) player.setItemInHand(hand, FlaskItem.exchange(player, player.getItemInHand(hand), given.getResult()));
             else if (!level.isClientSide) FluidUtil.interactWithFluidHandler(player, hand, tank.tank());
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

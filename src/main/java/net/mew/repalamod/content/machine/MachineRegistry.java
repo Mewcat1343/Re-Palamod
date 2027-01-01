@@ -10,7 +10,12 @@ import net.mew.repalamod.content.chest.MetalChestMenu;
 import net.mew.repalamod.content.safe.SafeBlockEntity;
 import net.mew.repalamod.content.anvil.MetalAnvilBlock;
 import net.mew.repalamod.content.cave.CaveChestBlock;
-import net.mew.repalamod.content.cave.GeodeCrackerBlock;
+import net.mew.repalamod.content.cave.GeodeCrackerEntity;
+import net.mew.repalamod.content.cave.GeodeCrackerMenu;
+import net.mew.repalamod.content.cave.GeodeCrusherEntity;
+import net.mew.repalamod.content.cave.GeodeCrusherMenu;
+import net.mew.repalamod.content.corruption.PurificationEntity;
+import net.mew.repalamod.content.corruption.PurificationMenu;
 import net.mew.repalamod.content.expedition.DungeonChestBlock;
 import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
 import net.mew.repalamod.content.golem.FoodMachineEntity;
@@ -22,7 +27,7 @@ import net.mew.repalamod.content.golem.KeeperMenu;
 import net.mew.repalamod.content.golem.SoulRecipe;
 import net.mew.repalamod.content.mount.BarnBlock;
 import net.mew.repalamod.content.mount.MountMenu;
-import net.mew.repalamod.content.outpost.OutpostTotemEntity;
+import net.mew.repalamod.content.totem.FertilityTotemEntity;
 import net.mew.repalamod.content.wither.WitherReceptacleBlock;
 import net.mew.repalamod.content.wood.ModSigns;
 import net.minecraft.world.flag.FeatureFlags;
@@ -67,6 +72,10 @@ public final class MachineRegistry {
             () -> BlockEntityType.Builder.of(GuardianBoxEntity::new, ModBlocks.GUARDIAN_BOX_BLOCK.get()).build(null));
     public static final RegistryObject<BlockEntityType<FoodMachineEntity>> FOOD_MACHINE = BLOCK_ENTITIES.register("food_machine",
             () -> BlockEntityType.Builder.of(FoodMachineEntity::new, ModBlocks.FOOD_MACHINE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<FertilityTotemEntity>> FERTILITY_TOTEM = BLOCK_ENTITIES.register("fertility_totem",
+            () -> BlockEntityType.Builder.of(FertilityTotemEntity::new, ModBlocks.FERTILITY_TOTEM.get()).build(null));
+    public static final RegistryObject<BlockEntityType<PurificationEntity>> PURIFICATION_TABLE = BLOCK_ENTITIES.register("purification_table",
+            () -> BlockEntityType.Builder.of(PurificationEntity::new, ModBlocks.PURIFICATION_TABLE.get()).build(null));
     public static final RegistryObject<BlockEntityType<MetalChestBlockEntity>> METAL_CHEST = BLOCK_ENTITIES.register("metal_chest",
             () -> BlockEntityType.Builder.of(MetalChestBlockEntity::new, ModBlocks.AMETHYST_CHEST.get(), ModBlocks.TITANE_CHEST.get(), ModBlocks.PALADIUM_CHEST.get(),
                     ModBlocks.GREEN_PALADIUM_CHEST.get(), ModBlocks.ENDIUM_CHEST.get()).build(null));
@@ -91,14 +100,14 @@ public final class MachineRegistry {
             () -> BlockEntityType.Builder.of(DungeonChestBlock.Entity::new, ModBlocks.DUNGEON_CHEST.get()).build(null));
     public static final RegistryObject<BlockEntityType<CaveChestBlock.Entity>> CAVE_CHEST = BLOCK_ENTITIES.register("cave_chest",
             () -> BlockEntityType.Builder.of(CaveChestBlock.Entity::new, ModBlocks.CAVE_CHEST.get()).build(null));
-    public static final RegistryObject<BlockEntityType<GeodeCrackerBlock.Entity>> GEODE_CRACKER = BLOCK_ENTITIES.register("geode_cracker",
-            () -> BlockEntityType.Builder.of(GeodeCrackerBlock.Entity::new, ModBlocks.GEODE_CRACKER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<GeodeCrackerEntity>> GEODE_CRACKER = BLOCK_ENTITIES.register("geode_cracker",
+            () -> BlockEntityType.Builder.of(GeodeCrackerEntity::new, ModBlocks.GEODE_CRACKER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<GeodeCrusherEntity>> GEODE_CRUSHER = BLOCK_ENTITIES.register("geode_crusher",
+            () -> BlockEntityType.Builder.of(GeodeCrusherEntity::new, ModBlocks.GEODE_CRUSHER.get()).build(null));
     public static final RegistryObject<BlockEntityType<BarnBlock.Entity>> BARN = BLOCK_ENTITIES.register("barn_manager",
             () -> BlockEntityType.Builder.of(BarnBlock.Entity::new, ModBlocks.BARN_MANAGER.get()).build(null));
     public static final RegistryObject<BlockEntityType<WitherReceptacleBlock.Entity>> WITHER_RECEPTACLE = BLOCK_ENTITIES.register("wither_receptacle",
             () -> BlockEntityType.Builder.of(WitherReceptacleBlock.Entity::new, ModBlocks.WITHER_RECEPTACLE.get()).build(null));
-    public static final RegistryObject<BlockEntityType<OutpostTotemEntity>> OUTPOST_TOTEM = BLOCK_ENTITIES.register("outpost_totem",
-            () -> BlockEntityType.Builder.of(OutpostTotemEntity::new, ModBlocks.OUTPOST_TOTEM.get()).build(null));
 
     public static final RegistryObject<MenuType<MetalAnvilBlock.Menu>> METAL_ANVIL_MENU = MENUS.register("metal_anvil", () -> new MenuType<>(MetalAnvilBlock.Menu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final RegistryObject<MenuType<MetalChestMenu>> METAL_CHEST_MENU = MENUS.register("metal_chest", () -> IForgeMenuType.create(MetalChestMenu::fromNetwork));
@@ -109,6 +118,9 @@ public final class MachineRegistry {
     public static final RegistryObject<MenuType<GolemMenu>> GOLEM_MENU = MENUS.register("golem", () -> IForgeMenuType.create(GolemMenu::fromNetwork));
     public static final RegistryObject<MenuType<GuardianBoxMenu>> GUARDIAN_BOX_MENU = MENUS.register("guardian_box", () -> IForgeMenuType.create(GuardianBoxMenu::fromNetwork));
     public static final RegistryObject<MenuType<FoodMachineMenu>> FOOD_MACHINE_MENU = MENUS.register("food_machine", () -> IForgeMenuType.create(FoodMachineMenu::fromNetwork));
+    public static final RegistryObject<MenuType<PurificationMenu>> PURIFICATION_MENU = MENUS.register("purification_table", () -> IForgeMenuType.create(PurificationMenu::fromNetwork));
+    public static final RegistryObject<MenuType<GeodeCrackerMenu>> GEODE_CRACKER_MENU = MENUS.register("geode_cracker", () -> IForgeMenuType.create(GeodeCrackerMenu::fromNetwork));
+    public static final RegistryObject<MenuType<GeodeCrusherMenu>> GEODE_CRUSHER_MENU = MENUS.register("geode_crusher", () -> IForgeMenuType.create(GeodeCrusherMenu::fromNetwork));
     public static final RegistryObject<MenuType<KeeperMenu>> KEEPER_MENU = MENUS.register("guardian_keeper", () -> new MenuType<>(KeeperMenu::new, FeatureFlags.VANILLA_SET));
     public static final RegistryObject<MenuType<DrawbridgeMenu>> DRAWBRIDGE_MENU = MENUS.register("drawbridge", () -> IForgeMenuType.create(DrawbridgeMenu::fromNetwork));
 

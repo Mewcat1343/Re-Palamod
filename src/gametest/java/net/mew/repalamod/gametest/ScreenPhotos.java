@@ -75,7 +75,7 @@ import java.util.stream.Stream;
 public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
-    private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "jobs_job", "jobs_levels", "jobs_sources", "large_jobs", "large_palamachine", "large_crusher", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
+    private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "jobs_job", "jobs_levels", "jobs_sources", "large_jobs", "large_palamachine", "large_crusher", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
             "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_faction", "hub_relations", "hub_bank", "hub_members", "hub_land", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_win", "exp_theme1", "exp_theme2", "exp_theme3", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
     private static final List<String> PAGES = wanted("grinder_structure", "guardian_box_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "lucky", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
@@ -128,7 +128,7 @@ public final class ScreenPhotos implements IModPlugin {
             if (MorePhotos.NAMES.contains(name)) MorePhotos.client(minecraft, name, step);
             if (step == 1 && List.of("glider", "web").contains(name)) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
             if (step == WAIT - 1 && List.of("glider", "web").contains(name)) minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
-            if (step == 20 && List.of("blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "outpost", "outpost_war", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "grapple", "web", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys").contains(name)) minecraft.setScreen(null);
+            if (step == 20 && List.of("blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "grapple", "web", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys").contains(name)) minecraft.setScreen(null);
             if (step == 20 && name.equals("legend")) minecraft.setScreen(new Tooltips(true));
             if (step == WAIT - 12 && List.of("grapple", "web").contains(name)) minecraft.gameMode.useItem(minecraft.player, InteractionHand.MAIN_HAND);
             if (step == 20 && name.equals("runes")) minecraft.setScreen(new Tooltips(false));
@@ -410,7 +410,7 @@ public final class ScreenPhotos implements IModPlugin {
             level.setBlock(corner.offset(-2, 1, 0), ModBlocks.REDSTONE_OBSIDIAN.get().defaultBlockState().setValue(net.mew.repalamod.content.block.RedstoneObsidianBlock.POWERED, true), 2);
             var plants = List.of(ModBlocks.MAPLE_SAPLING, ModBlocks.JACARANDA_SAPLING, ModBlocks.JUDEECERCIS_SAPLING, ModBlocks.WATER_BIRCH_SAPLING, ModBlocks.CLOVER, ModBlocks.XP_BUSH);
             for (int i = 0; i < plants.size(); i++) level.setBlock(corner.offset(6 - 2 * i, 0, -3), plants.get(i).get().defaultBlockState(), 2);
-            level.setBlock(corner.offset(-6, 0, -3), ModBlocks.XP_BUSH.get().defaultBlockState().setValue(net.mew.repalamod.content.block.XpBushBlock.RIPE, true), 2);
+            level.setBlock(corner.offset(-6, 0, -3), ModBlocks.XP_BUSH.get().defaultBlockState().setValue(net.mew.repalamod.content.block.XpBushBlock.AGE, 3), 2);
             player.getInventory().clearContent();
             var held = List.of(ModItems.AMETHYST_COMPASS, ModItems.TITANE_COMPASS, ModItems.PALADIUM_COMPASS, ModItems.ENDIUM_COMPASS, ModItems.PORTAL_KEY);
             for (int i = 0; i < held.size(); i++) player.getInventory().setItem(i, new ItemStack(held.get(i).get()));
@@ -445,22 +445,6 @@ public final class ScreenPhotos implements IModPlugin {
             player.getAbilities().flying = true;
             player.onUpdateAbilities();
             player.teleportTo(mine, player.getX() + 1.5, player.getY() + 2.5, player.getZ() - 7.5, 12, 25);
-            return;
-        }
-        if (name.startsWith("outpost")) {
-            BlockPos floor = ground.offset(90, 0, 0);
-            if (name.equals("outpost")) {
-                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-30, -2, -30), floor.offset(30, -1, 30))) level.setBlock(pos, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
-                for (BlockPos pos : BlockPos.betweenClosed(floor.offset(-26, 0, -26), floor.offset(26, 22, 26))) if (!level.isEmptyBlock(pos)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-                net.mew.repalamod.content.outpost.OutpostFeature.build(level, net.minecraft.util.RandomSource.create(3), floor.below());
-                player.teleportTo(level, floor.getX() + 0.5, floor.getY() + 11, floor.getZ() - 21, 0, 30);
-                player.getAbilities().flying = true;
-                player.onUpdateAbilities();
-            } else {
-                player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 1200, 4, false, false));
-                player.teleportTo(level, floor.getX() + 0.5, floor.getY(), floor.getZ() - 6.5, 0, 0);
-            }
             return;
         }
         if (name.equals("anvils")) {
@@ -849,7 +833,7 @@ public final class ScreenPhotos implements IModPlugin {
                     net.mew.repalamod.content.legendary.GodPickaxeItem.setMined(step, net.mew.repalamod.content.legendary.GodPickaxeItem.needed(i + 1));
                     g.renderItem(step, 10 + 20 * i, 8);
                 }
-                List<RegistryObject<Item>> all = List.of(ModItems.GOD_SMELT_UPGRADE, ModItems.GOD_WIDE_UPGRADE, ModItems.OBSIDIAN_PICKAXE, ModItems.LUCKY_SWORD, ModItems.ENDIUM_GAUNTLET, ModItems.INFINITE_GAUNTLET, ModItems.GRAPPLE, ModItems.SPIDER_GLOVE, ModItems.GOLEM_SPAWNER, ModItems.WITHER_SKULL_FRAGMENT, ModItems.SPACE_BURGER, ModItems.LUCKY_BEANS);
+                List<RegistryObject<Item>> all = List.of(ModItems.GOD_SMELT_UPGRADE, ModItems.GOD_WIDE_UPGRADE, ModItems.OBSIDIAN_PICKAXE, ModItems.LUCKY_SWORD, ModItems.ENDIUM_GAUNTLET, ModItems.INFINITE_GAUNTLET, ModItems.GRAPPLE, ModItems.SPIDER_GLOVE, ModItems.WITHER_SKULL_FRAGMENT, ModItems.SPACE_BURGER, ModItems.LUCKY_BEANS);
                 for (int i = 0; i < all.size(); i++) g.renderItem(of(all.get(i), 1), 10 + 24 * i, 30);
                 for (int i = 0; i < 4; i++) {
                     ItemStack step = of(ModItems.LUCKY_SWORD, 1);

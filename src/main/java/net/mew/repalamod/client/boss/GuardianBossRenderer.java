@@ -47,7 +47,7 @@ public class GuardianBossRenderer extends MobRenderer<GuardianBossEntity, Guardi
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // the three others have a body of Paladium Bedrock
-        for (BossKind kind : List.of(BossKind.MANELIOS, BossKind.VORAGOS)) event.registerEntityRenderer(ModEntities.BOSSES.get(kind).get(), context -> new GuardianBossRenderer(context, kind));
+        event.registerEntityRenderer(ModEntities.BOSSES.get(BossKind.MANELIOS).get(), context -> new GuardianBossRenderer(context, BossKind.MANELIOS));
     }
 
     /** Comes out of the ground when it is called. */

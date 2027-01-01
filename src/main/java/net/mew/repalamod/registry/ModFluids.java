@@ -52,6 +52,7 @@ public final class ModFluids {
 
     static {
         for (Sap sap : Sap.values()) {
+            if (sap == Sap.WATER_BIRCH) continue;
             String id = sap.getSerializedName() + "_sap";
             RegistryObject<FluidType> type = FLUID_TYPES.register(id, () -> new ModFluidType(sap.color));
             SAPS.put(sap, FLUIDS.register(id, () -> new ForgeFlowingFluid.Source(new ForgeFlowingFluid.Properties(type, sap::fluid, sap::fluid))));

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sgs",
+    "gpg",
+    "sgs"
+  ],
+  "key": {
+    "s": {
+      "item": "repalamod:speed_modifier"
+    },
+    "g": {
+      "item": "minecraft:gold_block"
+    },
+    "p": {
+      "item": "repalamod:compressed_paladium"
+    }
+  },
+  "result": {
+    "item": "repalamod:production_module",
+    "count": 1
+  }
+}

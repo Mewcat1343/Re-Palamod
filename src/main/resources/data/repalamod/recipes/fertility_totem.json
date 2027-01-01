@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lpl",
+    "wcw",
+    "lhl"
+  ],
+  "key": {
+    "l": {
+      "tag": "minecraft:logs"
+    },
+    "p": {
+      "item": "repalamod:paladium_ingot"
+    },
+    "w": {
+      "item": "minecraft:hay_block"
+    },
+    "c": {
+      "item": "minecraft:carved_pumpkin"
+    },
+    "h": {
+      "item": "repalamod:fertile_soil"
+    }
+  },
+  "result": {
+    "item": "repalamod:fertility_totem",
+    "count": 1
+  }
+}

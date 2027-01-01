@@ -307,59 +307,6 @@ public final class DuoProbe {
             host.setHealth(20);
         });
 
-        step(80, "outpost", () -> {
-            level.setBlockAndUpdate(floor, net.mew.repalamod.registry.ModBlocks.OUTPOST_TOTEM.get().defaultBlockState());
-            host.teleportTo(level, 8.5, 160, 40.5, 180, 0);
-            guest.teleportTo(level, 8.5, 160, 12.5, 180, 0);
-        });
-        check(100, "alone", () -> totem(level).progress() + ", guards " + totem(level).guards().size());
-        step(1, "rival", () -> host.teleportTo(level, 11.5, 160, 11.5, 135, 0));
-        step(40, "photo", () -> say.accept("photo outpost"));
-        check(60, "disputed", () -> totem(level).progress() + ", guards " + totem(level).guards().size());
-        step(1, "last second", () -> {
-            host.teleportTo(level, 8.5, 160, 40.5, 180, 0);
-            guest.setHealth(20);
-            guest.teleportTo(level, 8.5, 160, 11.5, 180, 0);
-            for (java.util.UUID id : totem(level).guards()) if (level.getEntity(id) != null) level.getEntity(id).discard();
-            var tag = totem(level).saveWithoutMetadata();
-            tag.putInt("Progress", net.mew.repalamod.content.outpost.OutpostTotemEntity.CONQUEST - 2);
-            tag.putInt("Waves", 3);
-            totem(level).load(tag);
-        });
-        check(70, "conquered", () -> "owner " + totem(level).ownerName() + ", goods " + totem(level).goods() + ", progress " + totem(level).progress() + ", guards " + totem(level).guards().size() + ", guest at " + guest.position() + " health " + guest.getHealth() + ", host at " + host.position());
-        step(1, "stranger", () -> guestless("use 8 160 8"));
-        step(1, "stranger near", () -> host.teleportTo(level, 8.5, 160, 10.5, 180, 20));
-        step(20, "stranger", () -> guestless("use 8 160 8"));
-        check(15, "after a stranger's click", () -> "goods " + totem(level).goods());
-        step(1, "winner", () -> guest.teleportTo(level, 8.5, 160, 11.5, 180, 20));
-        step(20, "winner", () -> say.accept("use 8 160 8"));
-        check(15, "after the winner's click", () -> "goods " + totem(level).goods());
-        step(1, "clean", () -> {
-            level.removeBlock(floor, false);
-            guest.getInventory().clearContent();
-            run.accept("f create Blues");
-            run.accept("f claim");
-            run.accept("f sethome");
-            level.setBlockAndUpdate(floor.offset(0, 0, 12), net.mew.repalamod.registry.ModBlocks.HOME_FINDER.get().defaultBlockState());
-            guest.setItemInHand(InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.mew.repalamod.registry.ModItems.ENDIUM_COMPASS.get()));
-        });
-        check(30, "compass", () -> "points to " + net.mew.repalamod.content.compass.MetalCompassItem.target(guest.getMainHandItem()) + ", prey at " + host.blockPosition());
-        step(1, "sees the needle", () -> say.accept("needle"));
-        step(5, "finder", () -> {
-            guest.getInventory().clearContent();
-            guest.teleportTo(level, 8.5, 160, 22.5, 180, 20);
-        });
-        step(20, "finder", () -> say.accept("use 8 160 20"));
-        check(20, "finder", () -> "guest at " + guest.position() + ", " + level.getBlockState(floor.offset(0, 0, 12)));
-        step(1, "clean", () -> {
-            level.removeBlock(floor.offset(0, 0, 12), false);
-            run.accept("f disband");
-            guest.teleportTo(level, 8.5, 160, 11.5, 180, 0);
-            host.teleportTo(level, 8.5, 160, 9.5, 0, 0);
-            host.setHealth(20);
-            guest.setHealth(20);
-        });
-
         step(80, "fight", () -> say.accept("attack " + name));
         check(15, "fight", () -> "host " + host.getHealth() + ", in combat: " + Combat.fights(host) + " " + Combat.fights(guest));
         step(1, "flee", () -> say.accept("command spawn"));
@@ -379,10 +326,6 @@ public final class DuoProbe {
             log("END");
             Minecraft.getInstance().execute(() -> Minecraft.getInstance().stop());
         });
-    }
-
-    private static net.mew.repalamod.content.outpost.OutpostTotemEntity totem(ServerLevel level) {
-        return (net.mew.repalamod.content.outpost.OutpostTotemEntity) level.getBlockEntity(floor);
     }
 
     private static void look(ServerPlayer from, ServerPlayer at, Vec3 offset) {

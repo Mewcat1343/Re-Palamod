@@ -142,6 +142,10 @@ public class RepalamodMod {
             if (sent.get().getDirection().getReceptionSide().isClient()) sent.get().enqueueWork(() -> Corruption.onLevel.accept(message.level()));
             sent.get().setPacketHandled(true);
         });
+        addNetworkMessage(Corruption.Stain.class, Corruption.Stain::write, Corruption.Stain::new, (message, sent) -> {
+            if (sent.get().getDirection().getReceptionSide().isClient()) sent.get().enqueueWork(() -> Corruption.onStain.accept(message.player(), message.on()));
+            sent.get().setPacketHandled(true);
+        });
         Radios.registerPackets();
         Hub.registerPackets();
         LuckyOpenings.registerPackets();

@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.hub;
 
+import net.mew.repalamod.client.gui.Heads;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
 import net.mew.repalamod.content.hub.Hub;
@@ -64,7 +65,7 @@ public class RankingScreen extends HubScreen {
         for (int i = 0; i < boards.size(); i++) PaladiumWidgets.tab(g, name(boards.get(i)), x + 9 + i * tab, y, tab - 2, BAR + 2, boards.get(i) == board, mouseX, mouseY);
         int left = x + 14, w = windowWidth - 28;
         PaladiumWidgets.small(g, Component.translatable("screen.repalamod.ranking.place"), left + 6, y + TOP - 11, 0.8F, PaladiumGui.MUTED);
-        PaladiumWidgets.small(g, Component.translatable("screen.repalamod.ranking.player"), left + 40, y + TOP - 11, 0.8F, PaladiumGui.MUTED);
+        PaladiumWidgets.small(g, Component.translatable("screen.repalamod.ranking.player"), left + 54, y + TOP - 11, 0.8F, PaladiumGui.MUTED);
         Component score = name(board);
         PaladiumWidgets.small(g, score, left + w - 6 - font.width(score) * 0.8F, y + TOP - 11, 0.8F, PaladiumGui.MUTED);
         boolean here = view.board() == board.ordinal();
@@ -78,14 +79,15 @@ public class RankingScreen extends HubScreen {
         g.fill(left, own, left + w, own + 20, 0xFF40404D);
         g.fill(left + 6, own - 4, left + 34, own + 5, 0xFF323232);
         PaladiumWidgets.small(g, Component.translatable("ranking.repalamod.you"), left + 10, own - 2, 0.7F, PaladiumGui.SLOT_EDGE);
-        if (here && view.own() > 0) line(g, view.own(), new Line(minecraft.player.getGameProfile().getName(), view.ownValue()), left, own + 8, w, true);
+        if (here && view.own() > 0) line(g, view.own(), new Line(minecraft.player.getGameProfile().getName(), minecraft.player.getGameProfile().getName(), view.ownValue()), left, own + 8, w, true);
     }
 
     private void line(GuiGraphics g, int place, Line line, int x, int y, int w, boolean own) {
         int color = place <= METALS.length ? METALS[place - 1] : own ? PaladiumGui.WHITE : PaladiumGui.SLOT_EDGE;
         g.drawString(font, "#" + place, x + 6, y, color, false);
+        Heads.draw(g, line.head(), x + 40, y - 1, 9);
         int width = font.width(line.value());
-        g.drawString(font, font.plainSubstrByWidth(line.name(), w - 54 - width), x + 40, y, own ? PaladiumGui.ORANGE : PaladiumGui.WHITE, false);
+        g.drawString(font, font.plainSubstrByWidth(line.name(), w - 68 - width), x + 54, y, own ? PaladiumGui.ORANGE : PaladiumGui.WHITE, false);
         g.drawString(font, line.value(), x + w - 6 - width, y, color, false);
     }
 

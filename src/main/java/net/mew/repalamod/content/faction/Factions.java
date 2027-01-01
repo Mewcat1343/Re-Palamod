@@ -2,7 +2,6 @@ package net.mew.repalamod.content.faction;
 
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.mining.MiningWorld;
-import net.mew.repalamod.content.outpost.OutpostTotemEntity;
 import net.mew.repalamod.content.milestone.Milestones;
 import net.mew.repalamod.content.faction.Faction.Claim;
 import net.mew.repalamod.content.faction.Faction.Rank;
@@ -322,7 +321,6 @@ public final class Factions extends SavedData {
         Faction owner = at(claim);
         if (owner == faction) return no("already_ours");
         if (claim.dimension() == MiningWorld.KEY) return no("mining");
-        if (OutpostTotemEntity.near(player.level(), player.blockPosition(), 24)) return no("outpost");
         if (faction.claims.size() + 1 > power(faction)) return no("too_little_power", faction.claims.size(), (int) power(faction));
         boolean first = faction.claims.stream().noneMatch(own -> own.dimension() == claim.dimension());
         if (!first && !touches(claim, faction)) return no("not_connected");

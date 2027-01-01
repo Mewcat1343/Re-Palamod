@@ -6,12 +6,13 @@ import net.mew.repalamod.registry.ModFluids;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
-/** The violet sap of the trees of Paladium, a little different from one to the next. Dead wood has none left. */
+/** The violet sap of the trees of Paladium, a little different from one to the next. The water birch only holds water, dead wood has none left. */
 public enum Sap implements StringRepresentable {
     OSTRYA("ostrya", () -> ModBlocks.OSTRYA, 0x55C434),
     MAPLE("maple", () -> ModBlocks.MAPLE, 0xC43A50),
@@ -38,7 +39,7 @@ public enum Sap implements StringRepresentable {
     }
 
     public Fluid fluid() {
-        return ModFluids.SAPS.get(this).get();
+        return this == WATER_BIRCH ? Fluids.WATER : ModFluids.SAPS.get(this).get();
     }
 
     /** What a tap would draw from this block. */
@@ -51,7 +52,7 @@ public enum Sap implements StringRepresentable {
 
     @Nullable
     public static Sap of(Fluid fluid) {
-        for (Sap sap : values()) if (fluid.isSame(sap.fluid())) return sap;
+        for (Sap sap : values()) if (sap != WATER_BIRCH && fluid.isSame(sap.fluid())) return sap;
         return null;
     }
 

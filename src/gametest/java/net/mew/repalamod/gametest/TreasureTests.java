@@ -28,6 +28,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FurnaceBlock;
@@ -68,6 +69,31 @@ public class TreasureTests {
         helper.succeed();
     }
 
+    /** One flask of a stack is filled at the source, in creative mode too, and given back to the world. */
+    @GameTest(template = "empty")
+    public static void flasksWorkAsBuckets(GameTestHelper helper) {
+        FakePlayer player = player(helper);
+        for (var block : java.util.List.of(Blocks.WATER, Blocks.LAVA, ModBlocks.ANGELIC_WATER.get())) for (GameType mode : new GameType[] {GameType.SURVIVAL, GameType.CREATIVE}) {
+            player.getInventory().clearContent();
+            player.setGameMode(mode);
+            helper.setBlock(CENTER.below(), Blocks.STONE);
+            helper.setBlock(CENTER, block);
+            player.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(CENTER.above(2))));
+            player.setXRot(90);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.FLASK_BOTTLE.get(), 16));
+            player.setItemInHand(InteractionHand.MAIN_HAND, player.getMainHandItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND).getObject());
+            check(player.getMainHandItem().getCount() == 15 && helper.getBlockState(CENTER).isAir(), mode + " left " + player.getMainHandItem() + " and " + helper.getBlockState(CENTER));
+            ItemStack full = player.getInventory().items.stream().filter(stack -> FlaskItem.fluid(stack).getAmount() == FlaskItem.CAPACITY).findFirst().orElse(ItemStack.EMPTY);
+            check(!full.isEmpty() && full.getCount() == 1, "no full flask of " + block);
+            player.setItemInHand(InteractionHand.MAIN_HAND, full.copy());
+            player.setItemInHand(InteractionHand.MAIN_HAND, player.getMainHandItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND).getObject());
+            check(helper.getBlockState(CENTER).is(block), "not poured: " + helper.getBlockState(CENTER));
+            check(mode == GameType.CREATIVE || ItemStack.isSameItemSameTags(player.getMainHandItem(), new ItemStack(ModItems.FLASK_BOTTLE.get())), "not as new: " + player.getMainHandItem().getTag());
+            helper.setBlock(CENTER, Blocks.AIR);
+        }
+        helper.succeed();
+    }
+
     /** One log is worth six flasks, then it is dead; the seventh flask stays empty. */
     @GameTest(template = "empty", timeoutTicks = 600)
     public static void sapLeavesTheLogForTheFlask(GameTestHelper helper) {
@@ -89,7 +115,7 @@ public class TreasureTests {
         });
         helper.runAtTickTime(100, () -> check(helper.getBlockState(log).is(ModBlocks.TAPPED_LOG.get()) && helper.getBlockState(log).getValue(TappedLogBlock.WOOD) == Sap.MAPLE, "log " + helper.getBlockState(log)));
         helper.runAtTickTime(480, () -> {
-            check(full[0] == 6 && entity.damage() == TappedLogBlock.UNITS, full[0] + " flasks, damage " + entity.damage());
+            check(full[0] == 6 && entity.damage() == TappedLogBlock.UNITS, full[0] + " flasks, damage " + entity.damage() + ", hung " + entity.flask() + entity.flask().getTag() + " removed " + entity.isRemoved() + " log " + helper.getBlockState(log) + " tap " + helper.getBlockState(tap));
             check(helper.getBlockState(log) == ModBlocks.DEAD.log().get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), "end " + helper.getBlockState(log));
             check(FlaskItem.fluid(entity.flask()).isEmpty() && !helper.getBlockState(tap).getValue(ExtractorBlock.RUNNING), "dead wood gives sap");
             helper.succeed();

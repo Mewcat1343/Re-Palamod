@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "repalamod:item/opened_rare_geode"
-  }
+ "parent": "repalamod:block/opened_geode",
+ "textures": {
+  "all": "repalamod:block/opened_rare_geode"
+ }
 }

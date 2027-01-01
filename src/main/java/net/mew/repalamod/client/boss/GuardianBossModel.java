@@ -56,16 +56,6 @@ public class GuardianBossModel extends HierarchicalModel<GuardianBossEntity> {
                 head.addOrReplaceChild("fin_left", spike, PartPose.offsetAndRotation(4, -4, 1, -0.9F, 0, 0.9F));
                 head.addOrReplaceChild("crest", spike, PartPose.offsetAndRotation(0, -7, 1, -0.6F, 0, 0));
             }
-            // branches of a dead tree, one longer than the other
-            case VORAGOS -> {
-                for (int side = -1; side <= 1; side += 2) {
-                    PartDefinition branch = head.addOrReplaceChild("branch" + side, spike, PartPose.offsetAndRotation(3 * side, -7, 1, -0.3F, 0, 0.7F * side));
-                    PartDefinition bend = branch.addOrReplaceChild("bend", spike, PartPose.offsetAndRotation(0, -4.5F, 0, 0.2F, 0, -0.5F * side));
-                    bend.addOrReplaceChild("twig", spike, PartPose.offsetAndRotation(0, -2, 0, 0.3F, 0, 1.0F * side));
-                    if (side > 0) bend.addOrReplaceChild("end", spike, PartPose.offsetAndRotation(0, -4.5F, 0, -0.4F, 0, -0.4F));
-                }
-                head.addOrReplaceChild("thorn", spike, PartPose.offsetAndRotation(0, -7, -2, 0.3F, 0, 0));
-            }
             // the others have their own bodies, in BedrockRenderers
             default -> {}
         }

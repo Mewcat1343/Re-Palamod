@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,10 +33,10 @@ import java.util.List;
 
 @Mod.EventBusSubscriber(modid = "repalamod", value = Dist.CLIENT)
 public final class EndiumCaveblockHighlight {
-    private static final int RANGE = 32;
-    private static final int REFRESH_TICKS = 10;
-    private static final int MAX_OUTLINES = 256;
-    private static final float RED = 0x7A / 255F, GREEN = 0x5C / 255F, BLUE = 1F;
+    private static final int RANGE = 48;
+    private static final int REFRESH_TICKS = 5;
+    private static final int MAX_OUTLINES = 1024;
+    private static final float RED = 0.18F, GREEN = 0.52F, BLUE = 1F;
 
     private static final List<AABB> OUTLINES = new ArrayList<>();
     private static int ticks;
@@ -81,24 +81,21 @@ public final class EndiumCaveblockHighlight {
                 || be.getCapability(ForgeCapabilities.ITEM_HANDLER).isPresent();
     }
 
+    /** Whether the way from the eye to one of its corners, or its middle, goes through a caveblock that is in sight. What is behind the caveblock hides nothing. */
     private static boolean seenThroughCaveblock(ClientLevel level, Vec3 eye, BlockPos target) {
-        Vec3 delta = Vec3.atCenterOf(target).subtract(eye);
-        int steps = Math.max(1, (int) Math.ceil(delta.length() / 0.25D));
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        boolean throughCaveblock = false;
-        for (int i = 0; i <= steps; i++) {
-            Vec3 p = eye.add(delta.scale(i / (double) steps));
-            cursor.set(p.x, p.y, p.z);
-            if (cursor.equals(target)) continue;
-            BlockState state = level.getBlockState(cursor);
-            if (state.isAir()) continue;
-            if (state.is(ModTags.ENDIUM_CAVE_BLOCK)) {
-                throughCaveblock = true;
-            } else if (state.canOcclude()) {
-                return false;
-            }
+        for (int i = 0; i < 9; i++) {
+            Vec3 point = i == 8 ? Vec3.atCenterOf(target) : new Vec3(target.getX() + ((i & 1) == 0 ? 0.05 : 0.95), target.getY() + ((i & 2) == 0 ? 0.05 : 0.95), target.getZ() + ((i & 4) == 0 ? 0.05 : 0.95));
+            if (firstBlock(level, eye, point, target)) return true;
         }
-        return throughCaveblock;
+        return false;
+    }
+
+    private static boolean firstBlock(ClientLevel level, Vec3 eye, Vec3 point, BlockPos target) {
+        return BlockGetter.traverseBlocks(eye, point, level, (world, pos) -> {
+            if (pos.equals(target)) return false;
+            BlockState state = world.getBlockState(pos);
+            return state.is(ModTags.ENDIUM_CAVE_BLOCK) ? Boolean.TRUE : state.canOcclude() && state.isSolidRender(world, pos) ? Boolean.FALSE : null;
+        }, world -> false);
     }
 
     @SubscribeEvent
@@ -111,9 +108,19 @@ public final class EndiumCaveblockHighlight {
         RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        RenderSystem.lineWidth(2.5F);
+        RenderSystem.disableCull();
 
+        // a pale blue glow, then the edges
         BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        buffer.begin(VertexFormat.Mode.TRIANGLE_STRIP, DefaultVertexFormat.POSITION_COLOR);
+        for (AABB box : OUTLINES) {
+            AABB at = box.move(-cam.x, -cam.y, -cam.z);
+            LevelRenderer.addChainedFilledBoxVertices(pose, buffer, at.minX, at.minY, at.minZ, at.maxX, at.maxY, at.maxZ, RED, GREEN, BLUE, 0.22F);
+        }
+        Tesselator.getInstance().end();
+        RenderSystem.setShader(GameRenderer::getRendertypeLinesShader);
+        RenderSystem.lineWidth(3F);
         buffer.begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL);
         for (AABB box : OUTLINES) {
             LevelRenderer.renderLineBox(pose, buffer, box.move(-cam.x, -cam.y, -cam.z), RED, GREEN, BLUE, 1F);
@@ -121,6 +128,7 @@ public final class EndiumCaveblockHighlight {
         Tesselator.getInstance().end();
 
         RenderSystem.lineWidth(1F);
+        RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
         RenderSystem.disableBlend();
     }

@@ -42,7 +42,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Thirty steps to climb each month with what one does: quests, contracts, expeditions, events and outposts. The gifts are
+ * Thirty steps to climb each month with what one does: quests, contracts, expeditions and events. The gifts are
  * in {@code data/repalamod/repalamod_pass/season.json}, so that a data pack can change them.
  */
 public final class SeasonPass extends SavedData {

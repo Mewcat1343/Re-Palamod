@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "fdf",
+    "dpd",
+    "fdf"
+  ],
+  "key": {
+    "f": {
+      "item": "repalamod:fortune_modifier"
+    },
+    "d": {
+      "item": "minecraft:diamond_block"
+    },
+    "p": {
+      "item": "repalamod:compressed_paladium"
+    }
+  },
+  "result": {
+    "item": "repalamod:loot_module",
+    "count": 1
+  }
+}

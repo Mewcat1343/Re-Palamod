@@ -1,6 +1,6 @@
 {
-  "parent": "repalamod:block/geode",
-  "textures": {
-    "all": "repalamod:block/rare_geode"
-  }
+ "parent": "repalamod:block/geode",
+ "textures": {
+  "all": "repalamod:block/rare_geode"
+ }
 }

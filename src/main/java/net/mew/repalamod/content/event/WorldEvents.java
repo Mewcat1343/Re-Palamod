@@ -5,7 +5,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.faction.Faction;
 import net.mew.repalamod.content.faction.Factions;
-import net.mew.repalamod.content.outpost.OutpostTotemEntity;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
 import net.mew.repalamod.profile.Toggle;
@@ -53,7 +52,7 @@ import java.util.UUID;
 
 /**
  * One event at a time in the overworld, announced a minute before. A place is only chosen on natural ground, already in
- * memory, away from claimed land and outposts.
+ * memory, away from claimed land.
  */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID)
 public final class WorldEvents extends SavedData {
@@ -200,7 +199,7 @@ public final class WorldEvents extends SavedData {
     /** Flat, dry, and only natural ground for eight blocks around: nobody built there. */
     static boolean suits(ServerLevel level, int x, int z) {
         BlockPos middle = surface(level, x, z);
-        if (middle.getY() < level.getSeaLevel() || !level.getWorldBorder().isWithinBounds(middle) || OutpostTotemEntity.near(level, middle, 40)) return false;
+        if (middle.getY() < level.getSeaLevel() || !level.getWorldBorder().isWithinBounds(middle)) return false;
         for (int dx = -8; dx <= 8; dx += 2) {
             for (int dz = -8; dz <= 8; dz += 2) {
                 if (!level.isLoaded(middle.offset(dx, 0, dz))) return false;

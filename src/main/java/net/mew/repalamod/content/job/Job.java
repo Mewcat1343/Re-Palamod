@@ -25,6 +25,8 @@ public enum Job {
 
     public static final int STEPS = 20;
     private static final int HUNDRED = 100, ENDLESS = 9999;
+    /** The pace of the curve: four times slower than before the version 0.21.2. */
+    static final double BASE = 154, FORMER_BASE = 38.5D;
     /** Totals of experience by level, the first one needs none. */
     private static final int[] SHORT = curve(STEPS), LONG = curve(HUNDRED);
     public final Supplier<Item> icon;
@@ -41,7 +43,7 @@ public enum Job {
         int[] totals = new int[levels + 1];
         for (int level = 2; level <= levels; level++) {
             double step = 1 + (level - 1) * (STEPS - 1.0D) / (levels - 1);
-            totals[level] = (int) Math.round(38.5D * (levels == STEPS ? 1 : 2) * (Math.pow(step - 0.5D, 2.6D) - Math.pow(0.5D, 2.6D)) / 10) * 10;
+            totals[level] = (int) Math.round(BASE * (levels == STEPS ? 1 : 2) * (Math.pow(step - 0.5D, 2.6D) - Math.pow(0.5D, 2.6D)) / 10) * 10;
         }
         return totals;
     }

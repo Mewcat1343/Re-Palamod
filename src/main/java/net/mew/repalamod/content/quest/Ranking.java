@@ -51,16 +51,17 @@ public final class Ranking extends SavedData {
         }
     }
 
-    public record Line(String name, Component value) {}
+    /** {@code head}: the player whose face stands next to the name. */
+    public record Line(String name, String head, Component value) {}
 
     /** {@code own}: the place of the player, or of their faction, from 1; 0 without one. */
     public record View(int board, List<Line> lines, int own, Component ownValue) {
         public View(FriendlyByteBuf buffer) {
-            this(buffer.readVarInt(), buffer.readList(b -> new Line(b.readUtf(), b.readComponent())), buffer.readVarInt(), buffer.readComponent());
+            this(buffer.readVarInt(), buffer.readList(b -> new Line(b.readUtf(), b.readUtf(), b.readComponent())), buffer.readVarInt(), buffer.readComponent());
         }
 
         public void write(FriendlyByteBuf buffer) {
-            buffer.writeVarInt(board).writeCollection(lines, (b, line) -> b.writeUtf(line.name).writeComponent(line.value));
+            buffer.writeVarInt(board).writeCollection(lines, (b, line) -> b.writeUtf(line.name).writeUtf(line.head).writeComponent(line.value));
             buffer.writeVarInt(own).writeComponent(ownValue);
         }
     }
@@ -133,7 +134,7 @@ public final class Ranking extends SavedData {
         List<Score> sorted = scores.values().stream().filter(score -> order.applyAsLong(score) > 0).sorted(Comparator.comparingLong(order).reversed()).toList();
         Score own = scores.get(player.getUUID());
         int place = own == null ? 0 : sorted.indexOf(own) + 1;
-        return new View(board.ordinal(), sorted.stream().limit(LINES).map(score -> new Line(score.name, text.apply(score))).toList(), place, place == 0 ? Component.empty() : text.apply(own));
+        return new View(board.ordinal(), sorted.stream().limit(LINES).map(score -> new Line(score.name, score.name, text.apply(score))).toList(), place, place == 0 ? Component.empty() : text.apply(own));
     }
 
     private static View money(ServerPlayer player, Board board) {
@@ -142,14 +143,14 @@ public final class Ranking extends SavedData {
         String name = player.getGameProfile().getName();
         int place = 0;
         for (int i = 0; i < all.size() && place == 0; i++) if (all.get(i).getKey().equals(name)) place = i + 1;
-        return new View(board.ordinal(), all.stream().limit(LINES).map(entry -> new Line(entry.getKey(), Economy.text(entry.getValue()))).toList(), place, Economy.text(economy.money(player)));
+        return new View(board.ordinal(), all.stream().limit(LINES).map(entry -> new Line(entry.getKey(), entry.getKey(), Economy.text(entry.getValue()))).toList(), place, Economy.text(economy.money(player)));
     }
 
     private static View bounties(ServerPlayer player, Board board) {
         Bounties bounties = Bounties.of(player.server);
         long own = bounties.price(player);
         int place = own == 0 ? 0 : 1 + (int) bounties.all().stream().filter(head -> head.price() > own).count();
-        return new View(board.ordinal(), bounties.all().stream().limit(LINES).map(head -> new Line(head.name(), Economy.text(head.price()))).toList(), place, Economy.text(own));
+        return new View(board.ordinal(), bounties.all().stream().limit(LINES).map(head -> new Line(head.name(), head.name(), Economy.text(head.price()))).toList(), place, Economy.text(own));
     }
 
     private static View factions(ServerPlayer player, Board board) {
@@ -157,7 +158,7 @@ public final class Ranking extends SavedData {
         List<Faction> all = factions.strongest();
         Faction own = factions.of(player);
         int place = own == null ? 0 : all.indexOf(own) + 1;
-        return new View(board.ordinal(), all.stream().limit(LINES).map(faction -> new Line(faction.name(), power(factions, faction))).toList(), place, own == null ? Component.empty() : power(factions, own));
+        return new View(board.ordinal(), all.stream().limit(LINES).map(faction -> new Line(faction.name(), factions.name(faction.leader()), power(factions, faction))).toList(), place, own == null ? Component.empty() : power(factions, own));
     }
 
     private static Component power(Factions factions, Faction faction) {

@@ -504,5 +504,10 @@
         "volume": 0.6
       }
     ]
+  },
+  "geode_crusher": {
+    "sounds": [
+      "repalamod:cave/geode_crusher"
+    ]
   }
 }

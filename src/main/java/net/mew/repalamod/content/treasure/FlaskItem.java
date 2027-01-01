@@ -121,10 +121,11 @@ public class FlaskItem extends Item {
             flask.removeTagKey("StoredXp");
             return InteractionResultHolder.sidedSuccess(flask, level.isClientSide);
         }
-        if (pour(flask, bottle)) {
+        ItemStack one = flask.copyWithCount(1);
+        if (pour(one, bottle)) {
             player.playSound(SoundEvents.BOTTLE_EMPTY, 0.8F, 1.0F);
             if (!player.getAbilities().instabuild) player.setItemInHand(otherHand, new ItemStack(Items.GLASS_BOTTLE));
-            return InteractionResultHolder.sidedSuccess(flask, level.isClientSide);
+            return InteractionResultHolder.sidedSuccess(exchange(player, flask, one), level.isClientSide);
         }
         if (doses(flask) > 0) {
             player.startUsingItem(hand);
@@ -138,13 +139,24 @@ public class FlaskItem extends Item {
         FluidActionResult result = held.isEmpty() ? FluidUtil.tryPickUpFluid(flask, player, level, pos, hit.getDirection())
                 : held.getAmount() < CAPACITY ? FluidActionResult.FAILURE : FluidUtil.tryPlaceFluid(player, level, hand, pos, flask, held);
         if (!result.isSuccess()) return InteractionResultHolder.pass(flask);
-        return InteractionResultHolder.sidedSuccess(player.getAbilities().instabuild ? flask : result.getResult(), level.isClientSide);
+        player.awardStat(Stats.ITEM_USED.get(this));
+        // like a bucket, a full flask stays full in creative mode
+        return InteractionResultHolder.sidedSuccess(!held.isEmpty() && player.getAbilities().instabuild ? flask : exchange(player, flask, result.getResult()), level.isClientSide);
+    }
+
+    /** One flask of the stack became another: what the hand holds now. */
+    public static ItemStack exchange(Player player, ItemStack flasks, ItemStack one) {
+        if (flasks.getCount() == 1) return one;
+        flasks.shrink(1);
+        if (!player.getInventory().add(one)) player.drop(one, false);
+        return flasks;
     }
 
     /** In the inventory, a right click with a potion pours it in. */
     @Override
     public boolean overrideOtherStackedOnMe(ItemStack flask, ItemStack bottle, Slot slot, ClickAction action, Player player, SlotAccess cursor) {
-        if (action != ClickAction.SECONDARY || !slot.allowModification(player) || !pour(flask, bottle)) return false;
+        // a stack has to be split first
+        if (action != ClickAction.SECONDARY || flask.getCount() > 1 || !slot.allowModification(player) || !pour(flask, bottle)) return false;
         player.playSound(SoundEvents.BOTTLE_EMPTY, 0.8F, 1.0F);
         bottle.shrink(1);
         ItemStack empty = new ItemStack(Items.GLASS_BOTTLE);
@@ -163,8 +175,13 @@ public class FlaskItem extends Item {
             else drinker.addEffect(new MobEffectInstance(effect));
         }
         if (player != null) player.awardStat(Stats.ITEM_USED.get(this));
-        if (player == null || !player.getAbilities().instabuild) drank(flask);
         drinker.gameEvent(GameEvent.DRINK);
+        if (player != null && player.getAbilities().instabuild) return flask;
+        ItemStack one = flask.copyWithCount(1);
+        drank(one);
+        if (player != null) return exchange(player, flask, one);
+        if (flask.getCount() == 1) return one;
+        flask.shrink(1);
         return flask;
     }
 

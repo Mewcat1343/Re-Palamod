@@ -1,9 +1,15 @@
 {
   "variants": {
-    "ripe=false": {
+    "age=0": {
+      "model": "repalamod:block/xp_bush_small"
+    },
+    "age=1": {
+      "model": "repalamod:block/xp_bush_medium"
+    },
+    "age=2": {
       "model": "repalamod:block/xp_bush"
     },
-    "ripe=true": {
+    "age=3": {
       "model": "repalamod:block/xp_bush_ripe"
     }
   }
