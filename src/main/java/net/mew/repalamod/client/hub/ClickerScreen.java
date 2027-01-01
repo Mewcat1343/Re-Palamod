@@ -101,7 +101,7 @@ public class ClickerScreen extends HubScreen {
 
     @Override
     protected void frame(GuiGraphics g, int x, int y) {
-        g.fill(x, y, x + W, y + H, 0xB0101014);
+        g.fill(x, y, x + W, y + H, 0xFF17171C);
         panel(g, x, y + PANEL_Y, PANELS[Mth.clamp(view.color(), 0, PANELS.length - 1)]);
         panel(g, x + RIGHT, y + PANEL_Y, 0xFF661F1F);
     }
@@ -374,16 +374,21 @@ public class ClickerScreen extends HubScreen {
         ask(Action.BUY, "", what, kind);
     }
 
+    /** Any button of the mouse gathers nuggets. */
+    @Override
+    protected boolean other(int x, int y, double mouseX, double mouseY) {
+        if (!PaladiumGui.inside(mouseX, mouseY, x + SIDE / 2 - CLICK / 2, y + CLICK_Y, CLICK, CLICK)) return false;
+        waiting++;
+        pressed = System.currentTimeMillis();
+        if (sparks.size() < 40) sparks.add(new Spark((float) mouseX - 6 + minecraft.level.random.nextInt(12), (float) mouseY - 8, pressed, "+" + text(view.perClick())));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ITEM_PICKUP, 2.0F, 0.1F));
+        return true;
+    }
+
     @Override
     protected boolean press(int x, int y, double mouseX, double mouseY) {
         int middle = x + SIDE / 2;
-        if (PaladiumGui.inside(mouseX, mouseY, middle - CLICK / 2, y + CLICK_Y, CLICK, CLICK)) {
-            waiting++;
-            pressed = System.currentTimeMillis();
-            if (sparks.size() < 40) sparks.add(new Spark((float) mouseX - 6 + minecraft.level.random.nextInt(12), (float) mouseY - 8, pressed, "+" + text(view.perClick())));
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ITEM_PICKUP, 2.0F, 0.1F));
-            return false;
-        }
+        if (other(x, y, mouseX, mouseY)) return false;
         int row = y + 193;
         if (PaladiumGui.inside(mouseX, mouseY, x + 4, row - 3, SIDE - 8, 13) && skins().size() > 1) {
             List<Integer> skins = skins();

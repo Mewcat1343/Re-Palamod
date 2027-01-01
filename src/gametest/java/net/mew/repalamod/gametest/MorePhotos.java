@@ -34,7 +34,7 @@ import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "n4_sets", "n4_finder", "n4_overlay", "n4_stains", "n4_guard", "n4_hall", "n4_way", "n4_halls", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
+    static final List<String> NAMES = List.of("v5_items", "v5_chunk", "n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "n4_sets", "n4_finder", "n4_overlay", "n4_stains", "n4_guard", "n4_hall", "n4_way", "n4_halls", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -57,6 +57,28 @@ final class MorePhotos {
         if (name.equals("trees")) trees(player);
         if (name.startsWith("sap_")) saps(player, name.equals("sap_tank"));
         if (name.startsWith("l3_")) third(player, name.substring(3));
+        if (name.equals("v5_items")) {
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            player.getInventory().clearContent();
+            var access = level.registryAccess();
+            var pattern = access.registryOrThrow(net.minecraft.core.registries.Registries.TRIM_PATTERN).holders().findFirst().orElseThrow();
+            var armor = List.of(ModItems.PALADIUM_HELMET, ModItems.PALADIUM_CHESTPLATE, ModItems.PALADIUM_LEGGINGS, ModItems.PALADIUM_BOOTS);
+            access.registryOrThrow(net.minecraft.core.registries.Registries.TRIM_MATERIAL).holders().forEach(material -> {
+                int slot = player.getInventory().getFreeSlot();
+                if (slot < 0) return;
+                ItemStack piece = new ItemStack(armor.get(slot % 4).get());
+                net.minecraft.world.item.armortrim.ArmorTrim.setTrim(access, piece, new net.minecraft.world.item.armortrim.ArmorTrim(material, pattern));
+                player.getInventory().setItem(slot, piece);
+            });
+            for (String id : List.of("common_geode", "rare_geode", "epic_geode", "legendary_geode", "opened_common_geode", "opened_rare_geode", "opened_epic_geode", "opened_legendary_geode")) {
+                player.getInventory().add(new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(net.mew.repalamod.RepalamodMod.id(id))));
+            }
+            player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.STONE));
+        }
+        if (name.equals("v5_chunk")) {
+            level.setBlockAndUpdate(player.blockPosition().above(5), net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+            net.mew.repalamod.content.gadget.FieldGadgets.analyseChunk(player, ItemStack.EMPTY);
+        }
         if (name.startsWith("mt_")) net.mew.repalamod.content.mount.MountPhotos.scene(player, name.substring(3));
         if (name.startsWith("n4_")) FourthPhotos.scene(player, name.substring(3));
         if (name.startsWith("gg_")) net.mew.repalamod.content.golem.GolemPhotos.scene(player, name.substring(3));
@@ -136,7 +158,7 @@ final class MorePhotos {
     static void client(Minecraft minecraft, String name, int step) {
         if (name.startsWith("gg_")) net.mew.repalamod.content.golem.GolemPhotos.client(minecraft, name.substring(3), step);
         if (step == 12 && (name.startsWith("tabs_") || name.startsWith("bedrock_"))) minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(minecraft.player, minecraft.player.connection.enabledFeatures(), true));
-        if (step == 12 && name.equals("curios")) minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player));
+        if (step == 12 && (name.equals("curios") || name.equals("v5_items"))) minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player));
         if (step == 20 && !name.equals("tabs_1") && (name.startsWith("tabs_") || name.startsWith("bedrock_"))) button(minecraft, ">");
         if (step == 24 && (name.equals("tabs_2") || name.startsWith("bedrock_"))) {
             // the last tab of the mod, or the first one

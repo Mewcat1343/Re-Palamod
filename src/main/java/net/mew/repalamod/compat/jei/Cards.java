@@ -29,14 +29,14 @@ import java.util.Locale;
 
 /** The pages of the cauldron, the portals, the anvils and the palafurnace. */
 final class Cards {
-    static final RecipeType<Card> CAULDRON = Card.Category.type("cauldron"), PORTAL = Card.Category.type("portal"), ANVIL = Card.Category.type("metal_anvil"), FURNACE = Card.Category.type("palafurnace");
+    static final RecipeType<Card> CAULDRON = Card.Category.type("cauldron"), PORTAL = Card.Category.type("portal"), ANVIL = Card.Category.type("metal_anvil"), FURNACE = Card.Category.type("palafurnace"), FINDER = Card.Category.type("home_finder");
     private static final int GREY = PaladiumCategory.GREY, RED = PaladiumCategory.RED, GREEN = PaladiumCategory.GREEN;
 
     private Cards() {}
 
     static void categories(IRecipeCategoryRegistration registration, IGuiHelper gui) {
         registration.addRecipeCategories(new Card.Category(gui, CAULDRON, ModBlocks.CAULDRON_CORE, 168, 76), new Card.Category(gui, PORTAL, ModBlocks.PALADIUM_PORTAL_BLOCK, 176, 90),
-                new Card.Category(gui, ANVIL, ModBlocks.PALADIUM_ANVIL, 150, 58), new Card.Category(gui, FURNACE, ModBlocks.PALADIUM_FURNACE, 150, 62));
+                new Card.Category(gui, ANVIL, ModBlocks.PALADIUM_ANVIL, 150, 58), new Card.Category(gui, FURNACE, ModBlocks.PALADIUM_FURNACE, 150, 62), new Card.Category(gui, FINDER, ModBlocks.HOME_FINDER, 176, 96));
     }
 
     static void recipes(IRecipeRegistration registration) {
@@ -44,6 +44,7 @@ final class Cards {
         registration.addRecipes(PORTAL, portals());
         registration.addRecipes(ANVIL, List.of(anvil(ModBlocks.AMETHYST_ANVIL, 25, 60), anvil(ModBlocks.TITANE_ANVIL, 50, 120), anvil(ModBlocks.PALADIUM_ANVIL, 75, 0)));
         registration.addRecipes(FURNACE, furnace());
+        registration.addRecipes(FINDER, List.of(finder()));
     }
 
     static void catalysts(IRecipeCatalystRegistration registration) {
@@ -51,6 +52,7 @@ final class Cards {
         for (var block : List.of(ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK)) registration.addRecipeCatalyst(new ItemStack(block.get()), PORTAL);
         for (var block : List.of(ModBlocks.AMETHYST_ANVIL, ModBlocks.TITANE_ANVIL, ModBlocks.PALADIUM_ANVIL)) registration.addRecipeCatalyst(new ItemStack(block.get()), ANVIL, RecipeTypes.ANVIL);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.PALADIUM_FURNACE.get()), FURNACE, RecipeTypes.FUELING);
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.HOME_FINDER.get()), FINDER);
     }
 
     private static ItemStack flask(Sap sap) {
@@ -116,6 +118,14 @@ final class Cards {
         mended.setDamageValue(worn.getMaxDamage() / 2);
         Card card = new Card().in(6, 4, worn).in(36, 4, ModItems.PALADIUM_INGOT.get()).arrow(62, 4).out(96, 4, mended).block(124, 4, anvil.get()).text(0, 28, 150, GREEN, "metal_anvil.saved", saved);
         return uses == 0 ? card.text(0, 42, 150, GREEN, "metal_anvil.unbreakable") : card.text(0, 42, 150, RED, "metal_anvil.uses", uses);
+    }
+
+    /** The pyramid seen from the front, on three of its five floors, then what finishes it and what feeds it. */
+    private static Card finder() {
+        Card card = new Card().block(50, 2, ModBlocks.HOME_FINDER.get());
+        for (int floor = 1; floor <= 3; floor++) for (int i = -floor; i <= floor; i++) card.block(50 + i * 16, 2 + floor * 16, ModBlocks.EMPOWERED_QUARTZ.get());
+        card.in(118, 2, new ItemStack(ModItems.TITANE_FASTSWORD.get())).in(118, 24, new ItemStack(ModItems.FINDIUM.get(), 16));
+        return card.text(138, 7, 38, GREY, "home_finder.sword").text(138, 29, 38, GREY, "home_finder.findium").text(0, 70, 176, GREY, "home_finder.floors").text(0, 82, 176, GREEN, "home_finder.reach");
     }
 
     private static List<Card> furnace() {

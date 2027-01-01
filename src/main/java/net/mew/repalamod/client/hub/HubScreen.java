@@ -133,11 +133,16 @@ public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
         PaladiumWidgets.button(g, text, x, y, w, h, mouseX, mouseY, active);
     }
 
+    /** A click of the right button or of the wheel. */
+    protected boolean other(int x, int y, double mouseX, double mouseY) {
+        return false;
+    }
+
     @Override
     public final boolean mouseClicked(double screenX, double screenY, int button) {
         double mouseX = screenX / fit(), mouseY = screenY / fit();
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
         int x = left(), y = top();
+        if (button != 0) return other(x, y, mouseX, mouseY) || super.mouseClicked(mouseX, mouseY, button);
         if (over(x, y, closeX(), mouseX, mouseY)) {
             click();
             onClose();
