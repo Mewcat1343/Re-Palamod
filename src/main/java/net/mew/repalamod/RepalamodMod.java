@@ -8,6 +8,7 @@ import net.mew.repalamod.content.backpack.BackpackMenuTypes;
 import net.mew.repalamod.content.furnace.PalafurnaceRegistry;
 import net.mew.repalamod.content.grinder.GrinderRegistry;
 import net.mew.repalamod.content.armor.Jetpacks;
+import net.mew.repalamod.content.dungeon.DungeonStructure;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork;
 import net.mew.repalamod.content.gadget.Radios;
 import net.mew.repalamod.content.golem.Golems;
@@ -124,7 +125,7 @@ public class RepalamodMod {
 
         DecorBlocks.load();
         for (DeferredRegister<?> register : List.of(ModSounds.SOUNDS, ModEffects.EFFECTS, ModBlocks.BLOCKS, ModBlocks.BLOCK_ITEMS, ModItems.ITEMS,
-                ModTabs.TABS, ModFluids.FLUID_TYPES, ModFluids.FLUIDS, ModEntities.ENTITIES, StructureFeature.FEATURES, ProfileRatePlacement.TYPES, Treasure.TYPES,
+                ModTabs.TABS, ModFluids.FLUID_TYPES, ModFluids.FLUIDS, ModEntities.ENTITIES, StructureFeature.FEATURES, DungeonStructure.TYPES, DungeonStructure.PIECES, ProfileRatePlacement.TYPES, Treasure.TYPES,
                 BackpackMenuTypes.MENUS, PalafurnaceRegistry.BLOCK_ENTITIES, PalafurnaceRegistry.MENUS,
                 MachineRegistry.BLOCK_ENTITIES, MachineRegistry.MENUS, MachineRegistry.RECIPE_TYPES, MachineRegistry.RECIPE_SERIALIZERS,
                 GrinderRegistry.BLOCK_ENTITIES, GrinderRegistry.MENUS, GrinderRegistry.RECIPE_TYPES, GrinderRegistry.RECIPE_SERIALIZERS,

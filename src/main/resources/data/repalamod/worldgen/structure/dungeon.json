@@ -1,0 +1,7 @@
+{
+  "type": "repalamod:dungeon",
+  "biomes": "#repalamod:has_sanctuary",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

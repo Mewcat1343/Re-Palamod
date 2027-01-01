@@ -36,6 +36,8 @@ import org.jetbrains.annotations.Nullable;
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID, value = Dist.CLIENT)
 public final class ExpeditionClient {
     private static final int WIDTH = 132, WIDE = 184, NODE = 18;
+    /** The music starts on the steps. */
+    private static final double NEAR = 8;
     private static State state = State.NONE;
     /** Of the dungeons, instead of the one of the game. */
     @Nullable
@@ -84,7 +86,7 @@ public final class ExpeditionClient {
         if (wanted == null) return;
         minecraft.getMusicManager().stopPlaying();
         if (music != null) return;
-        music = new SimpleSoundInstance(wanted.getLocation(), SoundSource.MUSIC, 0.5F, 1.0F, SoundInstance.createUnseededRandom(), true, 0, SoundInstance.Attenuation.NONE, 0.0D, 0.0D, 0.0D, true);
+        music = new SimpleSoundInstance(wanted.getLocation(), SoundSource.MUSIC, 0.9F, 1.0F, SoundInstance.createUnseededRandom(), true, 0, SoundInstance.Attenuation.NONE, 0.0D, 0.0D, 0.0D, true);
         minecraft.getSoundManager().play(music);
     }
 
@@ -149,9 +151,9 @@ public final class ExpeditionClient {
         @SubscribeEvent
         public static void onSetup(FMLClientSetupEvent event) {
             ExpeditionNetwork.onState = message -> state = message;
-            ExpeditionNetwork.onHall = hall -> {
+            ExpeditionNetwork.onSite = site -> {
                 Player player = Minecraft.getInstance().player;
-                if (player != null && hall.inside().contains(player.position())) since = 0;
+                if (player != null && (site.first().inside().inflate(NEAR).contains(player.position()) || site.inside(player.position()))) since = 0;
             };
             ExpeditionNetwork.onLobby = ExpeditionLobbyScreen::receive;
             ExpeditionNetwork.onOffer = message -> Minecraft.getInstance().setScreen(new ExpeditionCardsScreen(message));

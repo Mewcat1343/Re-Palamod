@@ -82,6 +82,16 @@ final class FourthPhotos {
                 }
                 look(player, 0.5, 0.6, -4.5, 4);
             }
+            case "hall", "way" -> {
+                var site = net.mew.repalamod.content.expedition.Site.of(ground.offset(0, 0, 150), net.mew.repalamod.content.boss.BossKind.MANELIOS, 2, 3);
+                if (name.equals("hall")) site.build(level);
+                var way = site.ways().get(0);
+                var eye = way.from().floor().relative(way.side(), way.from().half() - 1).getCenter();
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+                if (name.equals("way")) player.teleportTo(level, eye.x, eye.y + 0.6, eye.z, way.side().toYRot(), 12);
+                else player.teleportTo(level, site.first().floor().getX() + 34, site.first().floor().getY() + 42, site.first().floor().getZ() + 34, 135, 42);
+            }
             case "stable" -> {
                 put(player, ground.offset(0, 0, 1), ModBlocks.BARN_MANAGER.get());
                 look(player, 0.5, 0.3, -0.6, 40);

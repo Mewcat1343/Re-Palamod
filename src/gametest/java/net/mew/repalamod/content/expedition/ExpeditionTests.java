@@ -337,6 +337,76 @@ public class ExpeditionTests {
         helper.succeed();
     }
 
+    /** Halls and corridors never cross, the doors face each other, and a player can walk from the first to the last. */
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public static void hallsFollowOneAnother(GameTestHelper helper) {
+        int[] found = new int[Site.MOST_HALLS + 1];
+        for (int i = 0; i < 400; i++) {
+            int size = 1 + i % 4, count = 1 + i % 5;
+            Site site = Site.of(new BlockPos(977 * i, 70, -1031 * i), BossKind.GUARDIANS.get(i % 4), size, count);
+            found[site.halls().size()]++;
+            check(site.halls().size() <= Math.min(count, ExpeditionRun.rooms(size)) && site.ways().size() == site.halls().size() - 1, "halls " + site.halls().size());
+            check(site.equals(Site.of(site.first().floor(), site.first().kind(), size, count)), "another plan for the same place");
+            for (Hall one : site.halls()) for (Hall other : site.halls()) check(one == other || !one.around().intersects(other.around()), "two halls in the same place");
+            check(site.last().chests().size() >= 2 && (site.halls().size() == 1 || site.first().chests().isEmpty()), "chests");
+        }
+        check(found[2] > 50 && found[3] > 50 && found[4] > 10 && found[5] > 5, "halls found: " + java.util.Arrays.toString(found));
+
+        Site site = null;
+        for (int i = 0; site == null || site.halls().size() < 3; i++) site = Site.of(new BlockPos(3000 + i, 100, 4000), BossKind.TALIKUS, 2, 3);
+        ServerLevel level = helper.getLevel();
+        for (Hall hall : site.halls()) force(level, hall.floor());
+        site.build(level);
+        for (Way way : site.ways()) {
+            // from the middle of a hall to the middle of the next, one free block after another
+            java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+            java.util.ArrayDeque<BlockPos> next = new java.util.ArrayDeque<>(List.of(way.from().floor().relative(way.side(), 2).above()));
+            BlockPos goal = way.to().floor().relative(way.side(), -2).above();
+            while (!next.isEmpty() && !seen.contains(goal)) {
+                BlockPos at = next.poll();
+                if (!seen.add(at) || !site.inside(Vec3.atBottomCenterOf(at)) || !level.getBlockState(at).getCollisionShape(level, at).isEmpty() || !level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty()) {
+                    seen.remove(goal);
+                    continue;
+                }
+                for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL) if (!seen.contains(at.relative(side))) next.add(at.relative(side));
+            }
+            check(seen.contains(goal), "no way from hall " + way.from().index() + " to the next");
+        }
+        int barrels = 0;
+        for (Hall hall : site.halls()) for (int turn : new int[] {-1, 1}) {
+            BlockPos pos = hall.floor().offset(turn * hall.half(), 1, turn * hall.half() / 2);
+            if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity barrel && barrel.saveWithoutMetadata().getString("LootTable").equals("repalamod:chests/dungeon_barrel/talikus")) barrels++;
+        }
+        check(barrels == 6, "barrels " + barrels);
+
+        ServerPlayer player = join(helper);
+        player.getInventory().add(new ItemStack(ModItems.DUNGEON_LEATHER_BACKPACK.get()));
+        Vec3 in = site.first().entrance();
+        player.teleportTo(level, in.x, in.y, in.z, 0, 0);
+        ExpeditionRun run = Expeditions.start(List.of(player), level, site, 2);
+        Site whole = site;
+        java.util.Set<Integer> visited = new java.util.TreeSet<>();
+        helper.onEachTick(() -> {
+            for (int i = 0; i < 6 && !run.isOver() && run.phase() != ExpeditionRun.Phase.END; i++) {
+                visited.add(run.hall.index());
+                run.tick();
+                act(run, player);
+            }
+            if (run.phase() == ExpeditionRun.Phase.END && !run.isOver()) {
+                whole.last().chests().keySet().forEach(chest -> run.click(player, chest));
+                run.tick();
+            }
+        });
+        helper.succeedWhen(() -> {
+            check(run.isOver() && visited.size() == 3 && run.looted() == whole.last().chests().size(), "visited " + visited + ", " + run.phase() + " " + run.rooms());
+            player.server.getPlayerList().remove(player);
+        });
+    }
+
+    private static void force(ServerLevel level, BlockPos floor) {
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) level.setChunkForced((floor.getX() >> 4) + x, (floor.getZ() >> 4) + z, true);
+    }
+
     /** Each test has its own hall, high above the others. */
     private static Hall hall(GameTestHelper helper, BossKind kind, int size) {
         Hall hall = new Hall(new BlockPos(3000 + 64 * halls++, 100, 3000), kind, size);
@@ -352,7 +422,7 @@ public class ExpeditionTests {
         Hall hall = hall(helper, kind, size);
         Vec3 in = hall.entrance();
         player.teleportTo(helper.getLevel(), in.x, in.y, in.z, 0, 0);
-        return Expeditions.start(List.of(player), helper.getLevel(), hall, size);
+        return Expeditions.start(List.of(player), helper.getLevel(), Site.of(hall.floor(), kind, size, 1), size);
     }
 
     /** A player the server really knows: the one of the test helper has no channel. */

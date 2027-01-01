@@ -78,15 +78,15 @@ public final class Expeditions {
     /** The dungeon under way around a place. */
     @Nullable
     static ExpeditionRun at(LevelAccessor level, BlockPos pos) {
-        for (ExpeditionRun run : RUNS) if (!run.isOver() && run.level == level && run.hall.holds(pos)) return run;
+        for (ExpeditionRun run : RUNS) if (!run.isOver() && run.level == level && run.site.holds(pos)) return run;
         return null;
     }
 
     /** The doors will close on the team. */
-    public static ExpeditionRun start(List<ServerPlayer> team, ServerLevel level, Hall hall, int difficulty) {
-        for (Monster wild : level.getEntitiesOfClass(Monster.class, hall.inside(), foe -> !foe.isPersistenceRequired())) wild.discard();
+    public static ExpeditionRun start(List<ServerPlayer> team, ServerLevel level, Site site, int difficulty) {
+        for (Hall hall : site.halls()) for (Monster wild : level.getEntitiesOfClass(Monster.class, hall.inside(), foe -> !foe.isPersistenceRequired())) wild.discard();
         for (ServerPlayer player : team) if (of(player) != null) of(player).forget(player);
-        ExpeditionRun run = new ExpeditionRun(level, hall, difficulty, team, RandomSource.create().nextLong());
+        ExpeditionRun run = new ExpeditionRun(level, site, difficulty, team, RandomSource.create().nextLong());
         RUNS.add(run);
         for (ServerPlayer player : team) {
             player.closeContainer();
@@ -96,10 +96,10 @@ public final class Expeditions {
     }
 
     /** Doors open, chests in chains, nobody left of the last fight. */
-    static void release(ServerLevel level, Hall hall) {
-        hall.openAll(level);
-        hall.lock(level, true);
-        for (Entity left : level.getEntities((Entity) null, hall.inside().inflate(3), entity -> entity.getTags().contains(ExpeditionRun.FOE))) left.discard();
+    static void release(ServerLevel level, Site site) {
+        site.openAll(level);
+        site.last().lock(level, true);
+        for (Hall hall : site.halls()) for (Entity left : level.getEntities((Entity) null, hall.inside().inflate(3), entity -> entity.getTags().contains(ExpeditionRun.FOE))) left.discard();
     }
 
     // --- What a player keeps -----------------------------------------------------------------------------------------
@@ -294,7 +294,7 @@ public final class Expeditions {
     public static void onTeleport(EntityTeleportEvent event) {
         if (event instanceof EntityTeleportEvent.TeleportCommand || event instanceof EntityTeleportEvent.SpreadPlayersCommand) return;
         ExpeditionRun from = of(event.getEntity()), to = at(event.getEntity().level(), BlockPos.containing(event.getTarget()));
-        if (from == null || from.phase() == ExpeditionRun.Phase.END ? to != null && to != from : !from.hall.inside().contains(event.getTarget())) event.setCanceled(true);
+        if (from == null || from.phase() == ExpeditionRun.Phase.END ? to != null && to != from : !from.site.inside(event.getTarget())) event.setCanceled(true);
     }
 
     @SubscribeEvent

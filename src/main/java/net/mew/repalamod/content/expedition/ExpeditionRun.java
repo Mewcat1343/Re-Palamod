@@ -7,7 +7,7 @@ import net.mew.repalamod.content.milestone.Milestones;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
-import net.mew.repalamod.content.dungeon.DungeonFeature;
+import net.mew.repalamod.content.dungeon.DungeonStructure;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.Card;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.OfferKind;
 import net.mew.repalamod.content.job.Jobs;
@@ -84,13 +84,15 @@ public final class ExpeditionRun {
     }
 
     private static final UUID HEALTH = UUID.fromString("6d3c5c2e-6a0f-4a55-9d3b-0f7c1b7a1e01"), SPEED = UUID.fromString("6d3c5c2e-6a0f-4a55-9d3b-0f7c1b7a1e02");
-    private static final int FIRST = 60, BREATH = 40, BAR = 4, AWAY = 60, VOTE = 600, PATIENCE = 2400, LOOTING = 2400, DEFEAT = 100, PUZZLE_LIMIT = 2400, BOOST_LIMIT = 800, PUNISHERS = 6;
+    private static final int FIRST = 60, BREATH = 40, BAR = 4, AWAY = 60, VOTE = 600, PATIENCE = 2400, LOOTING = 2400, DEFEAT = 100, PUZZLE_LIMIT = 2400, WALK = 900, BOOST_LIMIT = 800, PUNISHERS = 6;
     /** On its monsters: those of a server that stopped meanwhile are taken away. */
     static final String FOE = "repalamod_dungeon";
 
     private static final float ANTIQUE_CHANCE = 0.25F;
 
-    final Hall hall;
+    final Site site;
+    /** Where the team is. */
+    Hall hall;
     final int difficulty;
     final BossKind dungeon;
     final int total;
@@ -115,17 +117,19 @@ public final class ExpeditionRun {
     private double score = 100;
     private boolean won, over;
 
-    ExpeditionRun(ServerLevel level, Hall hall, int difficulty, Collection<ServerPlayer> team, long seed) {
+    ExpeditionRun(ServerLevel level, Site site, int difficulty, Collection<ServerPlayer> team, long seed) {
         this.level = level;
-        this.hall = hall;
+        this.site = site;
+        this.hall = site.first();
         this.dungeon = hall.kind();
         this.difficulty = difficulty;
         this.total = ROOMS[difficulty - 1];
         this.random = RandomSource.create(seed);
         this.lives = 2 + team.size();
         team.forEach(player -> members.add(player.getUUID()));
-        hall.mend(level);
-        hall.lock(level, true);
+        site.mend(level);
+        site.last().lock(level, true);
+        for (Way way : site.ways()) Site.gate(level, way, false, true);
         announce(RoomKind.CLASSIC);
     }
 
@@ -220,7 +224,7 @@ public final class ExpeditionRun {
 
     private void place(ServerPlayer player) {
         Vec3 up = hall.entrance();
-        player.teleportTo(level, up.x, up.y, up.z, 180.0F, 0.0F);
+        player.teleportTo(level, up.x, up.y, up.z, hall.turn(), 0.0F);
         player.resetFallDistance();
     }
 
@@ -249,9 +253,14 @@ public final class ExpeditionRun {
 
     private void announce(RoomKind kind) {
         rooms.add(kind);
-        if (kind == RoomKind.CLASSIC || kind == RoomKind.MINIBOSS) hall.jars(level, random);
+        if (kind == RoomKind.CLASSIC || kind == RoomKind.MINIBOSS) target().jars(level, random);
         phase = Phase.ENTER;
         phaseTicks = 0;
+    }
+
+    /** The hall of the present trial, which the team may still have to reach. */
+    private Hall target() {
+        return site.of(rooms.size() - 1, total);
     }
 
     void tick() {
@@ -282,18 +291,22 @@ public final class ExpeditionRun {
         for (UUID id : List.copyOf(members)) {
             ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
             if (player == null) continue;
-            if (player.level() == level && hall.holds(player.blockPosition())) away.remove(id);
+            if (player.level() == level && site.holds(player.blockPosition())) away.remove(id);
             else if (away.merge(id, 20, Integer::sum) >= AWAY) forget(player);
         }
         for (ServerPlayer player : List.copyOf(level.players())) {
-            if (team.contains(player) || Expeditions.free(player) || !hall.inside().contains(player.position())) continue;
-            Vec3 out = hall.outside(level);
+            if (team.contains(player) || Expeditions.free(player) || !site.inside(player.position())) continue;
+            Vec3 out = site.first().outside(level);
             player.teleportTo(level, out.x, out.y, out.z, 0.0F, 0.0F);
         }
     }
 
     /** The bars fall from the top while the team gathers; then a short rest between two trials. */
     private void enter(List<ServerPlayer> team) {
+        if (target() != hall) {
+            walk(team);
+            return;
+        }
         boolean first = rooms.size() == 1;
         if (first) {
             int fallen = phaseTicks - FIRST / 3;
@@ -306,6 +319,18 @@ public final class ExpeditionRun {
         phaseTicks = 0;
         par += Math.round(kind().par * (0.85F + 0.15F * difficulty));
         start(team);
+    }
+
+    /** The bars of the corridor rise, and fall again behind the last of the team. */
+    private void walk(List<ServerPlayer> team) {
+        Way way = site.ways().get(hall.index());
+        if (phaseTicks == 1) Site.gate(level, way, false, false);
+        boolean late = phaseTicks >= WALK;
+        if (team.isEmpty() || !late && !team.stream().allMatch(player -> way.to().inside().contains(player.position()))) return;
+        hall = site.halls().get(hall.index() + 1);
+        Site.gate(level, way, true, true);
+        for (ServerPlayer player : team) if (!hall.inside().contains(player.position())) place(player);
+        phaseTicks = 0;
     }
 
     private void start(List<ServerPlayer> team) {
@@ -601,7 +626,7 @@ public final class ExpeditionRun {
         done.add(player.getUUID());
         List<Card> cards = draw(player, PRIZES[difficulty - 1], difficulty * 2 - 2);
         // and some of what the place itself has kept
-        List<ItemStack> kept = new ArrayList<>(level.getServer().getLootData().getLootTable(DungeonFeature.chest(dungeon)).getRandomItems(new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, chest.getCenter()).create(LootContextParamSets.CHEST)));
+        List<ItemStack> kept = new ArrayList<>(level.getServer().getLootData().getLootTable(DungeonStructure.chest(dungeon)).getRandomItems(new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, chest.getCenter()).create(LootContextParamSets.CHEST)));
         for (int i = 0; i < 2 && !kept.isEmpty(); i++) cards.add(new Card(Rarity.COMMON, kept.remove(random.nextInt(kept.size()))));
         for (Card card : cards) DungeonGear.give(player, card.stack().copy());
         level.blockEvent(chest, level.getBlockState(chest).getBlock(), 1, 1);
@@ -610,7 +635,7 @@ public final class ExpeditionRun {
     }
 
     private boolean emptied(List<ServerPlayer> team) {
-        return won && looted.size() == hall.chests().size() && looted.values().stream().allMatch(done -> team.stream().allMatch(player -> done.contains(player.getUUID())));
+        return won && looted.size() == site.last().chests().size() && looted.values().stream().allMatch(done -> team.stream().allMatch(player -> done.contains(player.getUUID())));
     }
 
     // --- The cards ---------------------------------------------------------------------------------------------------
@@ -678,7 +703,7 @@ public final class ExpeditionRun {
 
     /** A click on a block. True when it was for the expedition. */
     boolean click(ServerPlayer player, BlockPos pos) {
-        if (hall.chests().containsKey(pos)) {
+        if (site.last().chests().containsKey(pos)) {
             open(player, pos);
             return true;
         }
@@ -746,15 +771,15 @@ public final class ExpeditionRun {
         }
         sound(victory ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.WITHER_SPAWN, victory ? 1.0F : 0.6F);
         for (UUID id : mobs) if (level.getEntity(id) instanceof Mob mob) mob.discard();
-        hall.openAll(level);
+        site.openAll(level);
         if (victory) {
-            hall.lock(level, false);
-            for (BlockPos chest : hall.chests().keySet()) {
+            site.last().lock(level, false);
+            for (BlockPos chest : site.last().chests().keySet()) {
                 level.sendParticles(ParticleTypes.END_ROD, chest.getX() + 0.5D, chest.getY() + 1.0D, chest.getZ() + 0.5D, 25, 0.4D, 0.4D, 0.4D, 0.03D);
                 level.playSound(null, chest, ModSounds.LOOT_SPAWN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
         } else {
-            Vec3 out = hall.outside(level);
+            Vec3 out = site.first().outside(level);
             for (ServerPlayer player : team()) player.teleportTo(level, out.x, out.y, out.z, 0.0F, 0.0F);
         }
     }
@@ -787,17 +812,17 @@ public final class ExpeditionRun {
         if (over) return;
         over = true;
         if (puzzle != null) puzzle.clear();
-        Expeditions.release(level, hall);
+        Expeditions.release(level, site);
     }
 
     private void sync(List<ServerPlayer> team) {
         String goal = switch (phase) {
-            case ENTER -> "ready";
+            case ENTER -> target() == hall ? "ready" : "walk";
             case PLAY -> kind() == RoomKind.PUZZLE && puzzle != null ? puzzle.id() : kind().id();
             case CHOICE -> kind() == RoomKind.MERCHANT && phaseTicks < 200 ? "merchant" : "choice";
             case END -> won ? "won" : "lost";
         };
-        int count = phase == Phase.PLAY ? mobs.size() : phase == Phase.END ? ((won ? LOOTING : DEFEAT) - phaseTicks) / 20 : phase == Phase.ENTER ? ((rooms.size() == 1 ? FIRST : BREATH) - phaseTicks + 19) / 20 : 0;
+        int count = phase == Phase.PLAY ? mobs.size() : phase == Phase.END ? ((won ? LOOTING : DEFEAT) - phaseTicks) / 20 : phase == Phase.ENTER ? target() != hall ? (WALK - phaseTicks) / 20 : ((rooms.size() == 1 ? FIRST : BREATH) - phaseTicks + 19) / 20 : 0;
         ExpeditionNetwork.State state = new ExpeditionNetwork.State(rooms.stream().mapToInt(Enum::ordinal).toArray(), total, lives, shards, spent / 20, (int) score(), phase == Phase.PLAY, goal, count, BossKind.GUARDIANS.indexOf(dungeon), difficulty);
         for (ServerPlayer player : team) ExpeditionNetwork.send(player, state);
     }

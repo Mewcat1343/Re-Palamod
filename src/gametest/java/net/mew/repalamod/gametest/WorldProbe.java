@@ -58,9 +58,36 @@ public final class WorldProbe {
         if (nether != null) count(nether, "nether", BlockPos.ZERO);
         ServerLevel mine = event.getServer().getLevel(net.mew.repalamod.content.mining.MiningWorld.KEY);
         if (mine != null) count(mine, "mining", spawn);
+        for (ServerLevel land : nether == null ? List.of(level) : List.of(level, nether)) dungeons(land, spawn);
         RepalamodMod.LOGGER.info("PROBE {} places for events around the spawn: {} of 1000", Profiles.server().preset(), net.mew.repalamod.content.event.EventPhotos.places(level, spawn, RADIUS * 16 - 16));
         level.setDayTime(6000);
         counted = true;
+    }
+
+    /** The closest dungeons to a few places, with their halls. */
+    private static void dungeons(ServerLevel level, BlockPos spawn) {
+        var registry = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        var wanted = net.minecraft.core.HolderSet.direct(registry.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, RepalamodMod.id("dungeon"))));
+        for (int i = 0; i < 5; i++) {
+            BlockPos from = spawn.offset(1500 * i, 0, i % 2 * 1500);
+            long start = System.currentTimeMillis();
+            var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, wanted, from, 40, false);
+            if (found == null) {
+                RepalamodMod.LOGGER.info("PROBE dungeon {} from {}: none", level.dimension().location(), from.toShortString());
+                continue;
+            }
+            BlockPos at = found.getFirst();
+            long searched = System.currentTimeMillis() - start;
+            var structure = wanted.get(0).value();
+            var pieces = level.getChunk(at.getX() >> 4, at.getZ() >> 4).getStartForStructure(structure).getPieces();
+            for (var piece : pieces) for (int x = piece.getBoundingBox().minX() >> 4; x <= piece.getBoundingBox().maxX() >> 4; x++) for (int z = piece.getBoundingBox().minZ() >> 4; z <= piece.getBoundingBox().maxZ() >> 4; z++) level.getChunk(x, z);
+            {
+                BlockPos pos = pieces.get(0).getBoundingBox().getCenter().atY(pieces.get(0).getBoundingBox().minY());
+                RepalamodMod.LOGGER.info("PROBE dungeon {} {} found in {} ms, built in {} ms, {} blocks from {}: {} pieces {}", level.dimension().location(), pos.toShortString(), searched, System.currentTimeMillis() - start - searched, (int) Math.sqrt(pos.distSqr(from)), from.toShortString(), pieces.size(), level.getBlockState(pos.above()).getValues());
+                Vec3 middle = Vec3.atCenterOf(pos);
+                add("dungeon-" + level.dimension().location().getPath() + "-" + i, middle.add(45, level.dimensionType().hasCeiling() ? 9 : 55, 45), middle);
+            }
+        }
     }
 
     private static void count(ServerLevel level, String place, BlockPos center) {
@@ -142,6 +169,6 @@ public final class WorldProbe {
         player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 100000, 0, false, false));
         Vec3 line = view.target.subtract(view.eye);
         float yaw = (float) Math.toDegrees(Math.atan2(-line.x, line.z)), pitch = (float) -Math.toDegrees(Math.atan2(line.y, line.horizontalDistance()));
-        player.teleportTo(player.serverLevel(), view.eye.x, view.eye.y - player.getEyeHeight(), view.eye.z, yaw, pitch);
+        player.teleportTo(view.name.contains("nether") ? player.server.getLevel(net.minecraft.world.level.Level.NETHER) : player.server.overworld(), view.eye.x, view.eye.y - player.getEyeHeight(), view.eye.z, yaw, pitch);
     }
 }

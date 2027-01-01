@@ -1,7 +1,7 @@
 package net.mew.repalamod.gametest;
 
 import net.mew.repalamod.content.boss.BossKind;
-import net.mew.repalamod.content.dungeon.DungeonFeature;
+import net.mew.repalamod.content.dungeon.DungeonStructure;
 import net.mew.repalamod.content.expedition.Hall;
 import net.mew.repalamod.content.expedition.ExpeditionGateBlock;
 import net.mew.repalamod.content.dungeon.TideTowerFeature;
@@ -126,7 +126,7 @@ public class DungeonTests {
                 BlockState state = level.getBlockState(hall.hub());
                 check(state.getBlock() == ModBlocks.EXPEDITION_GATE.get() && state.getValue(ExpeditionGateBlock.SIZE) == size && state.getValue(ExpeditionGateBlock.DUNGEON) == BossKind.GUARDIANS.indexOf(kind) + 1, name + ": no pedestal");
                 check(state.getDestroyProgress(helper.makeMockSurvivalPlayer(), level, hall.hub()) == 0, name + ": the pedestal breaks");
-                check(hall.chests().size() == (size < 3 ? 2 : 3) && level.getServer().getLootData().getLootTable(DungeonFeature.chest(kind)) != LootTable.EMPTY, name + ": chests");
+                check(hall.chests().size() == (size < 3 ? 2 : 3) && level.getServer().getLootData().getLootTable(DungeonStructure.chest(kind)) != LootTable.EMPTY, name + ": chests");
                 hall.chests().forEach((pos, look) -> {
                     check(level.getBlockState(pos).is(ModBlocks.DUNGEON_CHEST.get()), name + ": no chest");
                     check(level.isEmptyBlock(pos.relative(look)) && level.isEmptyBlock(pos.above()), name + ": a chest cannot be reached");

@@ -23,7 +23,7 @@ public final class ExpeditionNetwork {
     public static Consumer<Offer> onOffer = message -> {};
     public static Consumer<Result> onResult = message -> {};
     /** The hall of each pedestal the client sees, every second. */
-    public static Consumer<Hall> onHall = hall -> {};
+    public static Consumer<Site> onSite = site -> {};
 
     private ExpeditionNetwork() {}
 

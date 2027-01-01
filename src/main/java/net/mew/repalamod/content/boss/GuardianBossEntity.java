@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.boss;
 
+import org.jetbrains.annotations.Nullable;
 import net.mew.repalamod.content.corruption.CorruptedMonster;
 import net.mew.repalamod.content.corruption.Corruption;
 import net.mew.repalamod.profile.Profiles;
@@ -65,7 +66,9 @@ public class GuardianBossEntity extends Monster {
     private static final EntityDataAccessor<Boolean> DARK = SynchedEntityData.defineId(GuardianBossEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final BossKind kind;
-    private int rest = REST_TICKS, cast;
+    /** The charge of Nimbria, with the times of Paladium: two seconds to step aside, then three in a straight line. */
+    private static final int CHARGE = 105, CHARGE_READY = 65, CHARGE_FROM = 8;
+    private int rest = REST_TICKS, cast, charge;
     private boolean secondPower;
     private Vec3 aim = Vec3.ZERO;
     private int arrows;
@@ -208,6 +211,10 @@ public class GuardianBossEntity extends Monster {
     protected void customServerAiStep() {
         super.customServerAiStep();
         LivingEntity target = getTarget();
+        if (charge > 0) {
+            charge(target);
+            return;
+        }
         if (cast > 0) {
             getNavigation().stop();
             warn();
@@ -220,11 +227,46 @@ public class GuardianBossEntity extends Monster {
             return;
         }
         if (target == null || !target.isAlive() || --rest > 0 || distanceToSqr(target) > 24 * 24 || !hasLineOfSight(target)) return;
-        cast = CAST_TICKS;
         aim = target.position();
         entityData.set(CASTING, true);
+        if (kind == BossKind.NIMBRIA && distanceToSqr(target) >= CHARGE_FROM * CHARGE_FROM) {
+            charge = CHARGE;
+            playSound(SoundEvents.RAVAGER_ROAR, 1.5F, 0.7F);
+            return;
+        }
+        cast = CAST_TICKS;
         level().broadcastEntityEvent(this, secondPower ? (byte) (SECOND_POWER + (kind == BossKind.VITALYS ? arrows : 0)) : FIRST_POWER);
         playSound(castSound(), 1.5F, 0.8F);
+    }
+
+    private void charge(@Nullable LivingEntity target) {
+        getNavigation().stop();
+        ServerLevel level = (ServerLevel) level();
+        if (--charge >= CHARGE_READY) {
+            // turns with its target until the last moment
+            if (target != null && charge > CHARGE_READY + 8) aim = target.position();
+            Vec3 way = aim.subtract(position());
+            setYRot((float) Math.toDegrees(Math.atan2(-way.x, way.z)));
+            yBodyRot = yHeadRot = getYRot();
+            for (int i = 1; i < 12; i += 2) {
+                Vec3 at = position().add(Vec3.directionFromRotation(0.0F, getYRot()).scale(i));
+                level.sendParticles(particle(), at.x, at.y + 0.2D, at.z, 1, 0.1D, 0.0D, 0.1D, 0.0D);
+            }
+            return;
+        }
+        yBodyRot = yHeadRot = getYRot();
+        Vec3 way = Vec3.directionFromRotation(0.0F, getYRot()).scale(getAttributeValue(Attributes.MOVEMENT_SPEED) * 2.0D);
+        setDeltaMovement(way.x, getDeltaMovement().y, way.z);
+        hasImpulse = true;
+        level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.2D, getZ(), 2, 0.4D, 0.1D, 0.4D, 0.0D);
+        for (LivingEntity hit : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.4D), each -> each != this && !isHelper(each) && !(each instanceof Player player && (player.isCreative() || player.isSpectator())))) {
+            if (hit.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE))) hit.knockback(1.4D, -way.x, -way.z);
+        }
+        if (charge > 0 && !(horizontalCollision && charge < CHARGE_READY - 5)) return;
+        if (horizontalCollision) playSound(SoundEvents.ANVIL_LAND, 1.2F, 0.6F);
+        charge = 0;
+        entityData.set(CASTING, false);
+        rest = getHealth() < getMaxHealth() / 2 ? ANGRY_REST_TICKS : REST_TICKS;
     }
 
     /** Shows where the blow will land, long enough to step aside. */

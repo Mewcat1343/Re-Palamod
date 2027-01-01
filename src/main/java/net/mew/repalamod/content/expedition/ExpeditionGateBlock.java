@@ -36,28 +36,28 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class ExpeditionGateBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     /** The guardians, in the order of {@link BossKind#GUARDIANS}, and the sizes. 0 for a pedestal without a dungeon. */
-    public static final IntegerProperty DUNGEON = IntegerProperty.create("dungeon", 0, 4), SIZE = IntegerProperty.create("size", 0, 4);
+    public static final IntegerProperty DUNGEON = IntegerProperty.create("dungeon", 0, 4), SIZE = IntegerProperty.create("size", 0, 4), HALLS = IntegerProperty.create("halls", 1, Site.MOST_HALLS);
     private static final VoxelShape SHAPE = box(0, 0, 0, 16, 16, 16);
 
     public ExpeditionGateBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.SOUTH).setValue(DUNGEON, 0).setValue(SIZE, 0));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.SOUTH).setValue(DUNGEON, 0).setValue(SIZE, 0).setValue(HALLS, 1));
     }
 
-    public static BlockState of(BossKind dungeon, int size) {
-        return ModBlocks.EXPEDITION_GATE.get().defaultBlockState().setValue(DUNGEON, BossKind.GUARDIANS.indexOf(dungeon) + 1).setValue(SIZE, size);
+    public static BlockState of(BossKind dungeon, int size, int halls) {
+        return ModBlocks.EXPEDITION_GATE.get().defaultBlockState().setValue(DUNGEON, BossKind.GUARDIANS.indexOf(dungeon) + 1).setValue(SIZE, size).setValue(HALLS, halls);
     }
 
-    /** The building around a pedestal, null for one that has none. */
+    /** The dungeon around a pedestal, null for one that has none. */
     @Nullable
-    static Hall hall(BlockState state, BlockPos pos) {
+    static Site site(BlockState state, BlockPos pos) {
         if (!state.is(ModBlocks.EXPEDITION_GATE.get()) || state.getValue(DUNGEON) == 0 || state.getValue(SIZE) == 0) return null;
-        return new Hall(pos.below(), BossKind.GUARDIANS.get(state.getValue(DUNGEON) - 1), state.getValue(SIZE));
+        return Site.of(pos.below(), BossKind.GUARDIANS.get(state.getValue(DUNGEON) - 1), state.getValue(SIZE), state.getValue(HALLS));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, DUNGEON, SIZE);
+        builder.add(FACING, DUNGEON, SIZE, HALLS);
     }
 
     @Override
@@ -107,16 +107,19 @@ public class ExpeditionGateBlock extends BaseEntityBlock {
     }
 
     public static class Entity extends ShownEntity {
+        @Nullable
+        private Site site;
+
         public Entity(BlockPos pos, BlockState state) {
             super(MachineRegistry.EXPEDITION_GATE.get(), pos, state);
         }
 
         private void tick(Level level, BlockPos pos, BlockState state) {
             if (level.getGameTime() % 20 != 0) return;
-            Hall hall = hall(state, pos);
-            if (hall == null) return;
-            if (level.isClientSide) ExpeditionNetwork.onHall.accept(hall);
-            else if (hall.isShut(level) && Expeditions.at(level, pos) == null) Expeditions.release((ServerLevel) level, hall);
+            if (site == null) site = site(state, pos);
+            if (site == null) return;
+            if (level.isClientSide) ExpeditionNetwork.onSite.accept(site);
+            else if (site.first().isShut(level) && Expeditions.at(level, pos) == null) Expeditions.release((ServerLevel) level, site);
         }
 
         @Override

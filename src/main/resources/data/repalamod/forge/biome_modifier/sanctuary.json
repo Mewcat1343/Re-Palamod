@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#repalamod:has_sanctuary",
-  "features": "repalamod:sanctuary",
-  "step": "surface_structures"
-}

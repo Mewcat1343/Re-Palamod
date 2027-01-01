@@ -66,6 +66,27 @@ public class BossTests {
         });
     }
 
+    /** Nimbria runs at those who stay away, and hits what stands in its way. */
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "nimbria")
+    public static void nimbriaCharges(GameTestHelper helper) {
+        BlockPos from = helper.absolutePos(GROUND);
+        for (int x = -3; x <= 16; x++) for (int z = -3; z <= 3; z++) helper.getLevel().setBlockAndUpdate(from.offset(x, 0, z), Blocks.STONE.defaultBlockState());
+        GuardianBossEntity boss = ModEntities.BOSSES.get(BossKind.NIMBRIA).get().create(helper.getLevel());
+        boss.moveTo(Vec3.atBottomCenterOf(from.above()));
+        helper.getLevel().addFreshEntity(boss);
+        LivingEntity victim = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, GROUND.offset(12, 1, 0));
+        helper.onEachTick(() -> {
+            boss.setTarget(victim);
+            // held back, so that only the charge brings it there
+            if (victim.getHealth() == victim.getMaxHealth() && helper.getTick() < 60) boss.getNavigation().stop();
+        });
+        helper.succeedWhen(() -> {
+            check(victim.getHealth() < victim.getMaxHealth() && boss.distanceTo(victim) < 9, "not hit, " + boss.distanceTo(victim) + " blocks away");
+            boss.discard();
+            victim.discard();
+        });
+    }
+
     /** Both powers of each guardian, against a creature that cannot move. */
     @GameTest(template = "empty", timeoutTicks = 1400, batch = "guardians")
     public static void guardiansUseTheirPowers(GameTestHelper helper) {

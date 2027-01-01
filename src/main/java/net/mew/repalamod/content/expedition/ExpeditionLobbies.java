@@ -1,7 +1,7 @@
 package net.mew.repalamod.content.expedition;
 
 import net.mew.repalamod.content.boss.BossKind;
-import net.mew.repalamod.content.dungeon.DungeonFeature;
+import net.mew.repalamod.content.dungeon.DungeonStructure;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.LobbyClick;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.profile.Profiles;
@@ -65,17 +65,18 @@ public final class ExpeditionLobbies {
             refuse(player, "message.repalamod.boss.peaceful");
             return;
         }
-        Hall hall = ExpeditionGateBlock.hall(player.level().getBlockState(gate), gate);
-        if (hall == null) {
-            if (player.isCreative()) DungeonFeature.raise(player.serverLevel(), gate.below(), player.getRandom());
+        Site site = ExpeditionGateBlock.site(player.level().getBlockState(gate), gate);
+        if (site == null) {
+            if (player.isCreative()) DungeonStructure.raise(player.serverLevel(), gate.below(), player.getRandom());
             else refuse(player, "message.repalamod.expedition.nowhere");
             return;
         }
         if (Expeditions.at(player.level(), gate) != null) return;
+        Hall hall = site.first();
         if (!hall.stands(player.level())) {
             // an entrance of a former version, on its steps, or a ruin: the dungeon rises again
             boolean ruin = player.level().getBlockState(hall.floor()).is(RoomTheme.of(hall.kind()).light());
-            new Hall(ruin ? hall.floor() : gate.below(hall.size()), hall.kind(), hall.size()).build(player.serverLevel());
+            Site.of(ruin ? hall.floor() : gate.below(hall.size()), hall.kind(), hall.size(), site.halls().size()).build(player.serverLevel());
             refuse(player, "message.repalamod.expedition.rises");
             return;
         }
@@ -174,8 +175,8 @@ public final class ExpeditionLobbies {
     }
 
     private static void start(ServerPlayer leader, GlobalPos place, Lobby lobby) {
-        Hall hall = ExpeditionGateBlock.hall(leader.level().getBlockState(place.pos()), place.pos());
-        if (hall == null || Expeditions.at(leader.level(), place.pos()) != null) return;
+        Site site = ExpeditionGateBlock.site(leader.level().getBlockState(place.pos()), place.pos());
+        if (site == null || Expeditions.at(leader.level(), place.pos()) != null) return;
         List<ServerPlayer> team = players(leader.server, lobby);
         if (!leader.isCreative() && !pay(leader, key(lobby.dungeon))) {
             leader.displayClientMessage(Component.translatable("message.repalamod.expedition.key", new ItemStack(key(lobby.dungeon)).getHoverName()).withStyle(ChatFormatting.RED), true);
@@ -184,7 +185,7 @@ public final class ExpeditionLobbies {
         }
         LOBBIES.remove(place);
         for (ServerPlayer player : team) shut(player, place.pos());
-        Expeditions.start(team, leader.serverLevel(), hall, lobby.difficulty);
+        Expeditions.start(team, leader.serverLevel(), site, lobby.difficulty);
     }
 
     /** One key from the pockets or from a keyring. */
