@@ -26,6 +26,7 @@ final class FourthPhotos {
         player.removeAllEffects();
         if (ground == null) ground = new BlockPos(player.getBlockX(), 220, player.getBlockZ());
         for (BlockPos at : BlockPos.betweenClosed(ground.offset(-10, -1, -10), ground.offset(10, 8, 10))) level.setBlockAndUpdate(at, (at.getY() < ground.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState());
+        level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new net.minecraft.world.phys.AABB(ground).inflate(24), entity -> !(entity instanceof ServerPlayer)).forEach(net.minecraft.world.entity.Entity::discard);
         switch (name) {
             case "geodes" -> {
                 List<Block> closed = List.of(ModBlocks.COMMON_GEODE.get(), ModBlocks.RARE_GEODE.get(), ModBlocks.EPIC_GEODE.get(), ModBlocks.LEGENDARY_GEODE.get());
@@ -82,6 +83,16 @@ final class FourthPhotos {
                 }
                 look(player, 0.5, 0.6, -4.5, 4);
             }
+            case "overlay" -> {
+                for (int i = 0; i < 12; i++) level.setBlockAndUpdate(ground.offset(i % 6 - 3, i / 6, 3), Blocks.BARREL.defaultBlockState());
+                look(player, 0.5, 1, -2.5, 15);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.RED_UNCLAIM_FINDER.get()));
+            }
+            case "stains" -> {
+                look(player, 0.5, 0, 0.5, 10);
+                player.getInventory().clearContent();
+                net.mew.repalamod.content.corruption.Corruption.stain(player, true);
+            }
             case "finder", "guard" -> {
                 BlockPos top = ground.offset(0, 4, 60);
                 if (name.equals("finder")) {
@@ -96,7 +107,7 @@ final class FourthPhotos {
                 if (name.equals("finder")) player.teleportTo(level, top.getX() + 0.5, top.getY() + 1, top.getZ() - 11.5, 0, 18);
                 else player.teleportTo(level, top.getX() - 2.5, top.getY() - 3, top.getZ() - 10.5, 0, 5);
             }
-            case "hall", "way" -> {
+            case "hall", "way", "halls" -> {
                 var site = net.mew.repalamod.content.expedition.Site.of(ground.offset(0, 0, 150), net.mew.repalamod.content.boss.BossKind.MANELIOS, 2, 3);
                 if (name.equals("hall")) site.build(level);
                 var way = site.ways().get(0);

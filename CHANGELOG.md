@@ -1,5 +1,75 @@
 # Changelog
 
+## 0.21.2-beta
+
+Le home finder, des donjons à plusieurs salles, la corruption qui se propage, et de nouvelles fenêtres pour les factions, les métiers et le clicker.
+
+### À savoir avant de mettre à jour
+
+- C'est une version de test : sauvegardez votre monde.
+- Les avant-postes et Voragos n'existent plus, avec leurs blocs, leur clé et leur structure.
+- Les nouveaux donjons n'apparaissent que dans les zones pas encore explorées. Les donjons d'avant gardent leur salle unique.
+- Le home finder cherche maintenant les homes des joueurs, et plus les bases de faction. Un home finder déjà posé doit être construit.
+- Le niveau des métiers monte environ quatre fois moins vite.
+
+### Home finder
+
+- Une pyramide de quartz électrifié, comme une balise : de 1 à 5 étages, pour 8 à 128 blocs de rayon. Une fast sword en titane termine la structure.
+- 16 findium jetés dessus appellent la foudre. Les homes et les joueurs déconnectés apparaissent : leur skin, leur pseudo, à moitié transparents, pendant deux minutes.
+- La **pierre d'habitation** réveille un gardien. Le battre supprime le home.
+- Verrouillé, avec du findium dans un entonnoir au-dessus, il empêche les autres de poser un home ou de se déconnecter là.
+
+### Donjons
+
+- De une à cinq salles, reliées par des couloirs droits ou coudés. La grille se lève quand l'épreuve est finie, et se referme derrière l'équipe.
+- Des tonneaux avec de petits lots, différents chez chaque gardien.
+- La musique commence sur les marches, puis change pendant les épreuves. Plus de barre de boss.
+- **Nimbria charge** ceux qui restent loin : deux secondes pour s'écarter.
+- **L'équipement des quatre gardiens** : armure et épée, en trois niveaux, dans les coffres de leur donjon.
+- `/locate structure repalamod:dungeon` les trouve.
+
+### Corruption
+
+- Elle vient d'un bloc, très rare et loin du spawn, et s'étend très vite, par pulsations. Il faut l'option Corruption ou le préréglage V9.
+- Elle blesse, sauf avec l'armure symbiotique complète. Des monstres corrompus y rôdent.
+- **Table de purification** : un peu de purifite la ralentit, beaucoup la fait reculer.
+- Qui meurt là revient avec des taches sur la peau, à enlever avec de la purifite.
+
+### Factions, métiers et clicker
+
+- **Factions** : membres à promouvoir ou à expulser, banque, classement, quêtes de la semaine, village et demandes pour rejoindre. Une fenêtre à part pour ceux qui n'ont pas de faction.
+- **Métiers** : nouvelle fenêtre, inspirée de l'ancien Paladium. Les sticks ne demandent plus de niveau.
+- **Clicker** : celui du Paladium actuel, avec la boutique de Namuu, des améliorations, douze bâtiments et un décor au choix.
+- Les visages des joueurs dans le classement.
+
+### Géodes et grottes
+
+- Les géodes sont en trois dimensions et se posent comme des têtes.
+- Le broyeur et le concasseur de géodes ont leur fenêtre. Avec les grottes et les tenues, ils font partie du préréglage V13.
+- `/locate biome` trouve les cinq cavernes.
+
+### Objets et blocs
+
+- **Totem de fertilité** : pour le farmer, avec des lingots de paladium. Il fait pousser les cultures autour de lui, surtout celles du mod sur la terre fertile.
+- **Flasques** : eau, lave et tout autre liquide. Vides ou identiques, elles s'empilent par 16.
+- **Extracteur** : il se pose seulement contre une bûche. Le bouleau d'eau donne de l'eau.
+- **Endium caveblock** : tous les conteneurs derrière lui sont entourés de bleu.
+- **Unclaim finders et spawner finder** : un petit panneau sur l'écran, 1 % par conteneur, pour 1, 5, 10 ou 15 chunks de côté.
+- **XP berry** : clic droit pour recevoir l'expérience. Le buisson commence petit.
+- **Enclumes** : celle en paladium ne casse jamais.
+- **Hammer en paladium vert** : un volume de 3 × 3 × 3.
+- Le Grinder ne prend que des bâtons en fer pour le paladium.
+- Retirés : les têtes en améthyste et en titane, les sticks en endium et en paladium vert.
+- Les outils bonus en paladium vert vont avec le contenu de Paladium Bedrock.
+- Le Pocket Golem est devenu le **Mini Golem**.
+
+### Textures et JEI
+
+- Le quartz électrifié est animé. Les glueballs ont la taille d'une boule de slime.
+- Nouvelles textures des Lucky Blocks findium, endium, noir et ancien.
+- L'étable ne clignote plus, et ses blocs ont les noms de Paladium.
+- Pages JEI pour le chaudron d'alchimie, le palafurnace, les portails et les enclumes. Celle du crusher est plus claire.
+
 ## 0.21.0
 
 Les métiers, les donjons, les montures, les grottes et le Gardien de Paladium.

@@ -17,7 +17,7 @@ En jeu, la touche **J** ouvre le choix des fenêtres : métiers, quêtes, passe 
 
 ## Les donjons
 
-Nimbria, Talikus, Vitalys et Manelios : un donjon par métier, en quatre tailles, de un à quatre joueurs. Ce sont de grandes salles rares, dans l'Overworld et le Nether. Prenez la **clé** du donjon pour lancer l'épreuve sur l'autel, une **Invoker Stone** (ou un équipement de donjon) pour survivre aux coups, et un **sac à dos de donjon** pour rapporter le butin.
+Nimbria, Talikus, Vitalys et Manelios : un donjon par métier, en quatre tailles, de un à quatre joueurs. Ils se dressent, rares, dans l'Overworld et le Nether, avec une à cinq salles reliées par des couloirs. Prenez la **clé** du donjon pour lancer l'épreuve sur l'autel, une **Invoker Stone** (ou un équipement de donjon) pour survivre aux coups, et un **sac à dos de donjon** pour rapporter le butin.
 
 ## Les grottes de Fallendor
 
