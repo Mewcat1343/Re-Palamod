@@ -1,9 +1,11 @@
 package net.mew.repalamod.content.cave;
 
 import com.mojang.serialization.Codec;
+import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
 import net.mew.repalamod.profile.Toggle;
+import net.mew.repalamod.registry.DecorBlocks;
 import net.mew.repalamod.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -19,7 +22,6 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CaveVines;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.SeaPickleBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,13 +31,21 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /** Digs and dresses the part of a {@link Cavern} that falls in one chunk, and gives that part its biome. */
 public class CavernFeature extends Feature<NoneFeatureConfiguration> {
     private static final int DRESSING = 3;
+    /** Tries for a vein in each chunk, and the chance of a geode on each block of the ground. */
+    private static final int VEINS = 6;
+    private static final double GEODES = 0.0015D;
+    /** What the walls and the ground are made of: the veins may take its place. */
+    private static final Set<String> SKIN = Set.of("talikus_dirt", "red_dirt", "mossy_gray_cobble", "gray_cobble", "light_rock", "cracked_light_rock", "dark_rock", "cracked_dark_rock", "talikus_mossy_grass", "talikus_grass", "talikus_jungle_rock",
+            "talikus_mossy_jungle_rock", "coral_sea_stone", "polished_coral_sea_stone", "mossy_sea_stone_bricks", "sea_stone", "polished_sea_stone", "dark_sand", "dark_orcish_rock", "cracked_dark_orcish_rock", "vitalys_soil", "vitalys_scarlet_marble");
 
     /** An ore of the walls: the rate of the world that rules it, how often it comes, the most blocks in a vein. */
     private record Ore(Supplier<Block> stone, Supplier<Block> deepslate, Rate rate, int weight, int most) {
@@ -119,14 +129,19 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
             return blocks[random.nextInt(blocks.length)].defaultBlockState();
         }
 
+        /** One of these decoration blocks of the mod. */
+        private BlockState prop(String... ids) {
+            return DecorBlocks.get(ids[random.nextInt(ids.length)]).defaultBlockState();
+        }
+
         private BlockState wall(int x, int y, int z) {
             double noise = cavern.noise(x + y * 1.7D, z - y * 1.3D, 9);
             return switch (kind()) {
-                case PLAINS -> noise > 0.45D ? pick(Blocks.DIRT, Blocks.ROOTED_DIRT, Blocks.COARSE_DIRT) : noise < -0.6D ? pick(Blocks.MOSSY_COBBLESTONE, Blocks.STONE) : pick(Blocks.STONE, Blocks.STONE, Blocks.ANDESITE);
-                case STONE -> noise > 0.4D ? pick(Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.STONE) : noise < -0.5D ? pick(Blocks.TUFF, Blocks.GRAVEL, Blocks.STONE) : pick(Blocks.STONE, Blocks.STONE, Blocks.COBBLESTONE);
-                case TOXIC -> noise > 0.2D ? Blocks.MOSS_BLOCK.defaultBlockState() : pick(Blocks.DEEPSLATE, Blocks.DEEPSLATE, Blocks.COBBLED_DEEPSLATE);
-                case AQUATIC -> noise > 0.55D ? pick(Blocks.PRISMARINE, Blocks.DARK_PRISMARINE) : pick(Blocks.SANDSTONE, Blocks.SANDSTONE, Blocks.SMOOTH_SANDSTONE);
-                case VOLCANIC -> noise > 0.4D ? pick(Blocks.BASALT, Blocks.SMOOTH_BASALT) : noise < -0.6D ? pick(Blocks.NETHERRACK, Blocks.MAGMA_BLOCK, Blocks.NETHERRACK) : pick(Blocks.BLACKSTONE, Blocks.BLACKSTONE, Blocks.BASALT);
+                case PLAINS -> noise > 0.45D ? prop("talikus_dirt", "red_dirt") : noise < -0.6D ? prop("mossy_gray_cobble", "gray_cobble") : prop("light_rock", "light_rock", "light_rock", "cracked_light_rock");
+                case STONE -> noise > 0.4D ? prop("gray_cobble", "light_rock") : noise < -0.5D ? prop("dark_rock", "cracked_dark_rock") : prop("light_rock", "light_rock", "cracked_light_rock");
+                case TOXIC -> noise > 0.2D ? prop("talikus_mossy_grass") : prop("talikus_jungle_rock", "talikus_jungle_rock", "talikus_mossy_jungle_rock");
+                case AQUATIC -> noise > 0.55D ? prop("coral_sea_stone", "mossy_sea_stone_bricks") : prop("sea_stone", "sea_stone", "polished_sea_stone");
+                case VOLCANIC -> noise > 0.4D ? prop("dark_orcish_rock", "cracked_dark_orcish_rock") : noise < -0.6D ? prop("vitalys_soil", "vitalys_scarlet_marble") : prop("dark_rock", "dark_rock", "cracked_dark_rock");
             };
         }
 
@@ -134,12 +149,12 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
             double noise = cavern.noise(x + 150, z + 150, 12);
             boolean top = y == column.floor();
             return switch (kind()) {
-                case PLAINS -> (top ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState();
-                case STONE -> noise > 0.4D ? pick(Blocks.GRAVEL, Blocks.COBBLESTONE) : pick(Blocks.STONE, Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE);
-                case TOXIC -> top && !column.pool() && noise > 0.5D ? Blocks.SLIME_BLOCK.defaultBlockState() : top ? Blocks.MOSS_BLOCK.defaultBlockState() : pick(Blocks.DEEPSLATE, Blocks.COBBLED_DEEPSLATE);
-                // sand on sandstone: it never falls in a cave below
-                case AQUATIC -> !top ? Blocks.SANDSTONE.defaultBlockState() : noise > 0.55D ? pick(Blocks.PRISMARINE, Blocks.PRISMARINE_BRICKS, Blocks.PRISMARINE, Blocks.SEA_LANTERN) : Blocks.SAND.defaultBlockState();
-                case VOLCANIC -> noise > 0.45D ? pick(Blocks.MAGMA_BLOCK, Blocks.NETHERRACK, Blocks.NETHERRACK) : noise < -0.4D ? pick(Blocks.BASALT, Blocks.SMOOTH_BASALT) : pick(Blocks.BLACKSTONE, Blocks.BLACKSTONE, Blocks.GILDED_BLACKSTONE, Blocks.BLACKSTONE, Blocks.BASALT, Blocks.BLACKSTONE);
+                case PLAINS -> prop(top ? "talikus_grass" : "talikus_dirt");
+                case STONE -> noise > 0.4D ? prop("gray_cobble") : prop("light_rock", "light_rock", "cracked_light_rock");
+                case TOXIC -> top && !column.pool() && noise > 0.5D ? Blocks.SLIME_BLOCK.defaultBlockState() : prop(top ? "talikus_mossy_grass" : "talikus_mossy_jungle_rock");
+                case AQUATIC -> !top ? prop("sea_stone") : noise > 0.55D ? prop("coral_sea_stone", "polished_coral_sea_stone") : prop("dark_sand");
+                // the magma keeps the heat that one sees
+                case VOLCANIC -> noise > 0.45D ? random.nextInt(4) == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState() : prop("vitalys_soil") : prop("dark_rock", "dark_rock", "cracked_dark_rock", "dark_orcish_rock");
             };
         }
 
@@ -155,11 +170,11 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
             // trees and large mushrooms hold in their chunk: the next one may still be dug
             boolean inner = (x & 15) >= 3 && (x & 15) <= 12 && (z & 15) >= 3 && (z & 15) <= 12;
             boolean solid = level.getBlockState(foot.below()).isFaceSturdy(level, foot.below(), Direction.UP), hangs = level.getBlockState(roof.above()).isFaceSturdy(level, roof.above(), Direction.DOWN);
-            if (!column.pool() && solid && chance(0.007D)) {
+            if (!column.pool() && solid && chance(GEODES)) {
                 set(foot, geode());
                 return;
             }
-            if (!column.pool() && solid && kind() != Stratum.AQUATIC && chance(0.004D)) {
+            if (!column.pool() && solid && kind() != Stratum.AQUATIC && chance(0.0015D)) {
                 set(foot, ModBlocks.XP_BUSH.get().defaultBlockState());
                 return;
             }
@@ -169,8 +184,7 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
                     if (Math.floorMod(x, 7) == 3 && Math.floorMod(z, 7) == 3 && room > 5) set(foot.above(4), Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.LEVEL, 15));
                     if (hangs && chance(0.022D)) set(roof.above(), Blocks.SHROOMLIGHT.defaultBlockState());
                     else if (hangs && chance(0.05D)) set(roof, Blocks.HANGING_ROOTS.defaultBlockState());
-                    if (inner && room > 9 && chance(0.012D)) tree(foot);
-                    else if (chance(0.18D)) set(foot, pick(Blocks.GRASS, Blocks.GRASS, Blocks.GRASS, Blocks.FERN, Blocks.POPPY, Blocks.POPPY, Blocks.DANDELION, Blocks.OXEYE_DAISY));
+                    if (solid && chance(0.18D)) set(foot, pick(Blocks.GRASS, Blocks.GRASS, Blocks.GRASS, Blocks.FERN, Blocks.POPPY, Blocks.POPPY, Blocks.DANDELION, Blocks.OXEYE_DAISY));
                 }
                 case STONE -> {
                     if (hangs && chance(0.05D)) spikes(roof, Direction.DOWN, Math.min(3, room / 3));
@@ -190,7 +204,7 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
                     if (hangs && chance(0.012D)) set(roof.above(), Blocks.SHROOMLIGHT.defaultBlockState());
                     if (column.pool() || !solid) return;
                     if (chance(0.03D)) for (int i = random.nextInt(Math.min(5, room - 2)); i >= 0; i--) set(foot.above(i), Blocks.BASALT.defaultBlockState());
-                    else if (level.getBlockState(foot.below()).is(Blocks.NETHERRACK) && chance(0.15D)) set(foot, Blocks.FIRE.defaultBlockState());
+                    else if (level.getBlockState(foot.below()).is(Blocks.MAGMA_BLOCK) && chance(0.15D)) set(foot, Blocks.FIRE.defaultBlockState());
                     else if (chance(0.004D)) set(foot, pick(Blocks.CRYING_OBSIDIAN, ModBlocks.LAVA_OBSIDIAN.get()));
                 }
             }
@@ -199,19 +213,6 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
         private BlockState geode() {
             int luck = random.nextInt(100) + 6 * kind().ordinal();
             return (luck > 112 ? ModBlocks.LEGENDARY_GEODE : luck > 94 ? ModBlocks.EPIC_GEODE : luck > 62 ? ModBlocks.RARE_GEODE : ModBlocks.COMMON_GEODE).get().defaultBlockState().setValue(GeodeBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random));
-        }
-
-        private void tree(BlockPos foot) {
-            int trunk = 4 + random.nextInt(2);
-            BlockState leaves = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1);
-            for (BlockPos at : BlockPos.betweenClosed(foot.offset(-2, trunk - 2, -2), foot.offset(2, trunk + 1, 2))) {
-                int side = Math.max(Math.abs(at.getX() - foot.getX()), Math.abs(at.getZ() - foot.getZ())), sum = Math.abs(at.getX() - foot.getX()) + Math.abs(at.getZ() - foot.getZ());
-                boolean high = at.getY() >= foot.getY() + trunk;
-                if (high ? side > 1 || sum == 2 && at.getY() > foot.getY() + trunk : sum == 4 && random.nextBoolean()) continue;
-                if (level.isEmptyBlock(at)) set(at, leaves);
-            }
-            for (int i = 0; i < trunk; i++) set(foot.above(i), Blocks.OAK_LOG.defaultBlockState());
-            set(foot.below(), Blocks.DIRT.defaultBlockState());
         }
 
         /** Purple, with a cap that glows, as on the pictures of Paladium. */
@@ -307,7 +308,7 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
             List<Ore> ores = ores();
             double all = ores.stream().mapToDouble(Ore::share).sum();
             boolean dark = kind() == Stratum.TOXIC || kind() == Stratum.VOLCANIC;
-            for (int i = 0; i < 17 && all > 0; i++) {
+            for (int i = 0; i < VEINS && all > 0; i++) {
                 int at = random.nextInt(256), x = minX + (at & 15), z = minZ + (at >> 4);
                 Cavern.Column column = columns[at];
                 if (column.way() > 1 + 1.5D / cavern.radius) continue;
@@ -329,18 +330,18 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         private static boolean skin(BlockState state) {
-            return state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.BASE_STONE_NETHER) || state.is(BlockTags.DIRT) || state.is(Blocks.COBBLESTONE) || state.is(Blocks.COBBLED_DEEPSLATE)
-                    || state.is(Blocks.SANDSTONE) || state.is(Blocks.SMOOTH_SANDSTONE) || state.is(Blocks.SAND) || state.is(Blocks.PRISMARINE) || state.is(Blocks.GRAVEL) || state.is(Blocks.SMOOTH_BASALT);
+            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+            return state.is(BlockTags.BASE_STONE_OVERWORLD) || id != null && id.getNamespace().equals(RepalamodMod.MODID) && SKIN.contains(id.getPath());
         }
 
         // --- The sealed rooms ----------------------------------------------------------------------------------------
 
         private BlockState brick() {
             return switch (kind()) {
-                case PLAINS, STONE -> pick(Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS);
-                case TOXIC -> pick(Blocks.DEEPSLATE_BRICKS, Blocks.DEEPSLATE_BRICKS, Blocks.MOSSY_STONE_BRICKS);
-                case AQUATIC -> pick(Blocks.PRISMARINE_BRICKS, Blocks.DARK_PRISMARINE);
-                case VOLCANIC -> pick(Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE);
+                case PLAINS, STONE -> prop("large_bricks_1", "large_bricks_1", "large_bricks_2");
+                case TOXIC -> prop("talikus_jungle_rock_bricks", "talikus_jungle_rock_bricks", "talikus_mossy_jungle_rock_bricks");
+                case AQUATIC -> prop("sea_stone_bricks", "sea_stone_bricks", "gilded_sea_stone");
+                case VOLCANIC -> prop("vitalys_red_bricks");
             };
         }
 

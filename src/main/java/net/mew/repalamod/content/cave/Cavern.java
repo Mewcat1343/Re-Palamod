@@ -19,7 +19,7 @@ import java.util.List;
 public final class Cavern {
     private static final int CELL = 576, MARGIN = 104;
     /** The share of the squares that hold one: about 7 out of 10 on a scale of rarity. */
-    private static final double CHANCE = 0.6D;
+    private static final double CHANCE = 0.2D;
     private static final long SALT = 0x46414C4C454E44L;
     /** Beyond its edge the rock is still dressed, then nothing. */
     static final double SKIN = 5;
