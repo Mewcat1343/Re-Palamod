@@ -38,7 +38,7 @@ public class CaveTests {
 
     @GameTest(template = "empty")
     public static void cavernsAreRareClosedAndAlwaysTheSame(GameTestHelper helper) {
-        int found = 0, cells = 40 * 40;
+        int found = 0, lakes = 0, waterfalls = 0, cells = 40 * 40;
         Map<Stratum, Integer> kinds = new EnumMap<>(Stratum.class);
         for (int i = 0; i < 40; i++) for (int j = 0; j < 40; j++) {
             Cavern cavern = Cavern.around(12345, i * 576 + 5, j * 576 + 5), again = Cavern.around(12345, i * 576 + 570, j * 576 + 300);
@@ -46,6 +46,23 @@ public class CaveTests {
             if (cavern == null) continue;
             found++;
             kinds.merge(cavern.stratum, 1, Integer::sum);
+            if (cavern.stratum == Stratum.AQUATIC && lakes++ < 12) {
+                int open = 0, wet = 0, falls = 0;
+                for (int x = -60; x <= 60; x++) for (int z = -60; z <= 60; z++) {
+                    Cavern.Column column = cavern.column(cavern.x + x, cavern.z + z);
+                    if (!column.open()) continue;
+                    open++;
+                    if (column.pool()) wet++;
+                    if (cavern.falls(cavern.x + x, cavern.z + z, column)) falls++;
+                    // neither holes beside a lake nor water above its shore
+                    if (column.pool()) for (int side = -1; side <= 1; side += 2) {
+                        Cavern.Column next = cavern.column(cavern.x + x + side, cavern.z + z);
+                        check(next.pool() || next.floor() >= cavern.liquid(), "the lake runs out: " + next);
+                    }
+                }
+                check(wet > open * 0.12 && wet < open * 0.85, wet + " of " + open + " columns are lakes");
+                waterfalls += falls;
+            }
             check(Math.floorDiv(cavern.x - 104, 576) == i && Math.floorDiv(cavern.x + 104, 576) == i, "leaves its square");
             if (found > 40) continue;
             check(cavern.rooms().size() == 2 && cavern.column(cavern.x, cavern.z).way() == 0, "rooms " + cavern.rooms());
@@ -56,6 +73,7 @@ public class CaveTests {
                 if (column.open()) check(column.floor() > cavern.bottom() && column.ceiling() < cavern.top(), "out of its height " + column + cavern.stratum);
             }
         }
+        check(lakes > 0 && waterfalls > lakes * 4, waterfalls + " columns of falling water in " + lakes + " caverns");
         check(found > cells * 0.15 && found < cells * 0.25, found + " caverns");
         for (Stratum stratum : Stratum.values()) check(kinds.getOrDefault(stratum, 0) > found / 12, "few " + stratum + ": " + kinds);
         helper.succeed();
@@ -89,6 +107,7 @@ public class CaveTests {
         miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.EPIC_GEODE.get(), 2));
         GeodeCrackerEntity cracker = (GeodeCrackerEntity) level.getBlockEntity(at);
         check(!cracker.press(), "works without a geode");
+        check(GeodeMachineEntity.blows(0) == 0 && GeodeMachineEntity.blows(0.5F) == 2 && GeodeMachineEntity.blows(GeodeMachineEntity.OPENED) == 5, "blows");
         cracker.items.insertItem(0, miner.getMainHandItem().split(1), false);
         check(cracker.press() && !cracker.press() && cracker.items.extractItem(0, 1, true).is(ModItems.EPIC_GEODE.get()), "the vise does not close");
         BlockPos crush = at.west(2), put = at.north(2);

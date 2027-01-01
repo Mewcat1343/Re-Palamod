@@ -21,6 +21,9 @@ public final class Cavern {
     /** The share of the squares that hold one: about 7 out of 10 on a scale of rarity. */
     private static final double CHANCE = 0.2D;
     private static final long SALT = 0x46414C4C454E44L;
+    /** Where a lake of the aquatic stratum begins on a scale from -1 to 1, and how much deeper than its shore it gets. */
+    private static final double LAKE = 0.02D;
+    private static final int DEEPEST = 4;
     /** Beyond its edge the rock is still dressed, then nothing. */
     static final double SKIN = 5;
 
@@ -133,6 +136,13 @@ public final class Cavern {
         int floor = (int) Math.round(level + 2.6D * noise(blockX + 900, blockZ, 26) + 5 * Math.pow(inner, 8));
         double wet = noise(blockX, blockZ + 700, 22);
         boolean pool = false;
+        if (stratum == Stratum.AQUATIC && way < 0.9D) {
+            // lakes that deepen towards their middle, and the dry land between them
+            if (wet > LAKE) {
+                pool = true;
+                floor = level - 3 - (int) Math.min(DEEPEST, (wet - LAKE) * 9);
+            } else if (wet > LAKE - 0.25D) floor = Math.max(floor, level - 1);
+        }
         if ((stratum == Stratum.TOXIC || stratum == Stratum.VOLCANIC) && way < 0.88D) {
             // the liquid lies one block under a flat shore
             if (wet > 0.42D) {
@@ -144,6 +154,11 @@ public final class Cavern {
         // pillars from the ground to the roof
         if (!pool && stratum != Stratum.PLAINS && noise(blockX + 400, blockZ + 400, 15) > 0.86D) ceiling = floor;
         return new Column(floor, ceiling, way, pool);
+    }
+
+    /** Whether water falls from the roof into the lake of this column. */
+    boolean falls(int blockX, int blockZ, Column column) {
+        return stratum == Stratum.AQUATIC && column.pool && column.open() && noise(blockX + 1300, blockZ - 1300, 7) > 0.8D;
     }
 
     int liquid() {

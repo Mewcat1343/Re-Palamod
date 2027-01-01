@@ -22,6 +22,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CaveVines;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.SeaPickleBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -106,23 +107,28 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
         private void carve(int x, int z, Cavern.Column column) {
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
             boolean open = column.open();
-            BlockState inside = (kind() == Stratum.AQUATIC ? Blocks.WATER : Blocks.CAVE_AIR).defaultBlockState();
+            boolean falls = cavern.falls(x, z, column);
             int from = open ? column.floor() - DRESSING : kind().floor - 4, to = open ? column.ceiling() + DRESSING : kind().floor + 15;
             for (int y = from; y <= to; y++) {
                 pos.set(x, y, z);
                 if (open && y > column.floor() && y < column.ceiling()) {
-                    set(pos, column.pool() && y <= cavern.liquid() ? liquid() : inside);
+                    set(pos, column.pool() && y <= cavern.liquid() ? liquid() : falls ? Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 8) : Blocks.CAVE_AIR.defaultBlockState());
+                    continue;
+                }
+                // the water that falls comes from the roof
+                if (falls && y == column.ceiling()) {
+                    set(pos, Blocks.WATER.defaultBlockState());
                     continue;
                 }
                 BlockState old = level.getBlockState(pos);
-                // the natural caves that meet this one stay open, except under water
+                // the natural caves that meet this one stay open, except in the aquatic stratum
                 boolean leak = !old.getFluidState().isEmpty() || old.isAir() && (kind() == Stratum.AQUATIC || open && y == column.floor());
                 if (leak || old.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES)) set(pos, open && y <= column.floor() ? ground(x, y, z, column) : wall(x, y, z));
             }
         }
 
         private BlockState liquid() {
-            return (kind() == Stratum.TOXIC ? ModBlocks.SULFURIC_WATER.get() : Blocks.LAVA).defaultBlockState();
+            return (kind() == Stratum.AQUATIC ? Blocks.WATER : kind() == Stratum.TOXIC ? ModBlocks.SULFURIC_WATER.get() : Blocks.LAVA).defaultBlockState();
         }
 
         private BlockState pick(Block... blocks) {
@@ -174,7 +180,7 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
                 set(foot, geode());
                 return;
             }
-            if (!column.pool() && solid && kind() != Stratum.AQUATIC && chance(0.0015D)) {
+            if (!column.pool() && solid && chance(0.0015D)) {
                 set(foot, ModBlocks.XP_BUSH.get().defaultBlockState());
                 return;
             }
@@ -199,7 +205,14 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
                     if (inner && room > 8 && chance(0.01D)) mushroom(foot);
                     else if (chance(0.06D)) set(foot, pick(Blocks.BROWN_MUSHROOM, Blocks.MOSS_CARPET, Blocks.MOSS_CARPET, Blocks.GRASS));
                 }
-                case AQUATIC -> sea(foot, room);
+                case AQUATIC -> {
+                    if (cavern.falls(x, z, column)) return;
+                    if (hangs && chance(0.03D)) set(roof.above(), Blocks.SEA_LANTERN.defaultBlockState());
+                    else if (hangs && chance(0.03D)) spikes(roof, Direction.DOWN, Math.min(3, room / 3));
+                    else if (hangs && chance(0.03D)) vines(roof, 1 + random.nextInt(Math.max(1, Math.min(5, room - 9))));
+                    if (column.pool()) sea(foot, cavern.liquid() - column.floor());
+                    else if (solid && chance(0.09D)) set(foot, Blocks.MOSS_CARPET.defaultBlockState());
+                }
                 case VOLCANIC -> {
                     if (hangs && chance(0.012D)) set(roof.above(), Blocks.SHROOMLIGHT.defaultBlockState());
                     if (column.pool() || !solid) return;
@@ -241,19 +254,20 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
+        /** The bottom of a lake {@code room} blocks deep: nothing comes out of the water. */
         private void sea(BlockPos foot, int room) {
             double reef = cavern.noise(foot.getX() + 60, foot.getZ() + 60, 11);
             if (reef > 0.35D && chance(0.4D)) {
                 int color = random.nextInt(5);
                 Block block = List.of(Blocks.FIRE_CORAL_BLOCK, Blocks.BUBBLE_CORAL_BLOCK, Blocks.TUBE_CORAL_BLOCK, Blocks.HORN_CORAL_BLOCK, Blocks.BRAIN_CORAL_BLOCK).get(color);
                 Block plant = List.of(Blocks.FIRE_CORAL, Blocks.BUBBLE_CORAL, Blocks.TUBE_CORAL, Blocks.HORN_CORAL, Blocks.BRAIN_CORAL).get(color);
-                int tall = random.nextInt(Math.min(4, room - 1));
+                int tall = random.nextInt(Math.max(1, Math.min(4, room - 1)));
                 for (int i = 0; i < tall; i++) set(foot.above(i), block.defaultBlockState());
                 set(foot.above(tall), chance(0.3D) ? Blocks.SEA_PICKLE.defaultBlockState().setValue(SeaPickleBlock.PICKLES, 1 + random.nextInt(4)) : plant.defaultBlockState());
-            } else if (chance(0.012D)) set(foot.below(), Blocks.SEA_LANTERN.defaultBlockState());
+            } else if (chance(0.03D)) set(foot.below(), Blocks.SEA_LANTERN.defaultBlockState());
             else if (chance(0.16D)) set(foot, Blocks.SEAGRASS.defaultBlockState());
             else if (chance(0.03D)) {
-                int tall = 2 + random.nextInt(Math.max(1, room - 3));
+                int tall = Math.min(room, 2 + random.nextInt(Math.max(1, room - 1)));
                 for (int i = 0; i < tall; i++) set(foot.above(i), i == tall - 1 ? Blocks.KELP.defaultBlockState().setValue(BlockStateProperties.AGE_25, 25) : Blocks.KELP_PLANT.defaultBlockState());
             }
         }
@@ -360,7 +374,7 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
                     boolean hollow = up > 0 && up <= high && Math.abs(off) <= half && !(end && (beyond != 3 || Math.abs(off) > 1 || up > 3));
                     if (beyond <= 0) {
                         // still in the cavern: the way is only cleared
-                        if (hollow && Math.abs(off) <= 1) set(pos, (kind() == Stratum.AQUATIC ? Blocks.WATER : Blocks.CAVE_AIR).defaultBlockState());
+                        if (hollow && Math.abs(off) <= 1) set(pos, Blocks.CAVE_AIR.defaultBlockState());
                     } else if (!hollow) {
                         if (Math.abs(off) <= half + 1) set(pos, brick());
                     } else set(pos, (beyond <= 2 ? Blocks.CRACKED_STONE_BRICKS : Blocks.CAVE_AIR).defaultBlockState());
