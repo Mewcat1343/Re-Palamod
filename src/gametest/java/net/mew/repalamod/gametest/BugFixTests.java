@@ -362,7 +362,7 @@ public class BugFixTests {
 
     @GameTest(template = EMPTY)
     public static void customAdvancementsLoad(GameTestHelper helper) {
-        for (String id : List.of("hj", "sp", "woods", "wowtrixium", "xp_fruit")) {
+        for (String id : List.of("hj", "woods", "wowtrixium", "xp_fruit")) {
             check(helper.getLevel().getServer().getAdvancements().getAdvancement(new ResourceLocation("repalamod", id)) != null,
                     "advancement not loaded: " + id);
         }

@@ -1,5 +1,4 @@
 {
-  "parent": "repalamod:sp",
   "display": {
     "icon": {
       "item": "repalamod:amethyst_armor_helmet"
@@ -13,7 +12,8 @@
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": false,
+    "background": "repalamod:textures/screens/cover.png"
   },
   "criteria": {
     "hj_0": {
