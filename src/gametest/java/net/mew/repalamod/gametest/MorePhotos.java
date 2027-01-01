@@ -34,7 +34,7 @@ import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
+    static final List<String> NAMES = List.of("n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -58,6 +58,7 @@ final class MorePhotos {
         if (name.startsWith("sap_")) saps(player, name.equals("sap_tank"));
         if (name.startsWith("l3_")) third(player, name.substring(3));
         if (name.startsWith("mt_")) net.mew.repalamod.content.mount.MountPhotos.scene(player, name.substring(3));
+        if (name.startsWith("n4_")) FourthPhotos.scene(player, name.substring(3));
         if (name.startsWith("gg_")) net.mew.repalamod.content.golem.GolemPhotos.scene(player, name.substring(3));
         if (name.startsWith("cv_")) net.mew.repalamod.content.cave.CavePhotos.scene(player, name.substring(3));
         if (name.startsWith("dun_")) net.mew.repalamod.content.expedition.DungeonPhotos.scene(player, name.substring(4));
@@ -147,6 +148,7 @@ final class MorePhotos {
         if (step == 22 && name.equals("curios")) button(minecraft, "curios");
         if (step == 4 && (name.equals("trees") || name.startsWith("sap_"))) minecraft.setScreen(null);
         if (step == 4 && name.equals("options")) minecraft.setScreen(new net.minecraft.client.gui.screens.OptionsScreen(null, minecraft.options));
+        if (name.startsWith("n4_") && step == 20 && !(minecraft.screen instanceof net.mew.repalamod.client.gui.PaladiumScreen<?>)) minecraft.setScreen(null);
         if (name.startsWith("l3_") && step == 4 && !name.equals("l3_bridge")) minecraft.setScreen(null);
         if ((name.equals("mt_dig") || name.equals("mt_fly")) && step == 5) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
         if (name.equals("mt_fly") && step == 8) minecraft.options.keyJump.setDown(true);

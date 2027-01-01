@@ -330,7 +330,7 @@ public class BarnBlock extends BaseEntityBlock {
 
         @Override
         public AABB getRenderBoundingBox() {
-            return new AABB(worldPosition).inflate(8, 2, 8);
+            return new AABB(worldPosition).inflate(16, 3, 16);
         }
     }
 }

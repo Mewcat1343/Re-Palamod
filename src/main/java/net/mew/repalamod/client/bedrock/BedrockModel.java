@@ -22,8 +22,10 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** A model of Paladium Bedrock and its animations, read from assets/repalamod/bedrock. Sizes are in sixteenths of a block, the feet at zero. */
 public final class BedrockModel {
@@ -74,7 +76,7 @@ public final class BedrockModel {
                 for (JsonElement quad : bone.getAsJsonArray("quads")) for (JsonElement value : quad.getAsJsonArray()) quads.add(value.getAsFloat());
                 int parent = bone.has("parent") && !bone.get("parent").isJsonNull() ? places.get(bone.get("parent").getAsString()) : -1;
                 places.put(bone.get("name").getAsString(), model.bones.size());
-                model.bones.add(new Bone(parent, floats(bone.getAsJsonArray("pivot")), floats(bone.getAsJsonArray("rotation")), array(quads)));
+                model.bones.add(new Bone(parent, floats(bone.getAsJsonArray("pivot")), floats(bone.getAsJsonArray("rotation")), apart(array(quads))));
             }
             for (var each : file.getAsJsonObject("animations").entrySet()) {
                 JsonObject animation = each.getValue().getAsJsonObject();
@@ -136,6 +138,24 @@ public final class BedrockModel {
             if (!hidden) draw(pose.last().pose(), pose.last().normal(), bone.quads, buffer, light, overlay, shade);
             pose.popPose();
         }
+    }
+
+    /** The two sides of a flat piece lie at the same place and flicker: each moves a hair towards its own side. */
+    private static float[] apart(float[] quads) {
+        Map<Set<List<Float>>, Integer> places = new HashMap<>();
+        for (int i = 0; i + QUAD <= quads.length; i += QUAD) {
+            Set<List<Float>> corners = new HashSet<>();
+            for (int j = i + 3; j < i + QUAD; j += 5) corners.add(List.of(quads[j], quads[j + 1], quads[j + 2]));
+            Integer other = places.putIfAbsent(corners, i);
+            if (other == null) continue;
+            shift(quads, other);
+            shift(quads, i);
+        }
+        return quads;
+    }
+
+    private static void shift(float[] quads, int quad) {
+        for (int j = quad + 3; j < quad + QUAD; j += 5) for (int axis = 0; axis < 3; axis++) quads[j + axis] += quads[quad + axis] * 0.06F;
     }
 
     /** True when the animation makes the bone vanish. */

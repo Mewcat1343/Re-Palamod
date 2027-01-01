@@ -1,0 +1,87 @@
+package net.mew.repalamod.gametest;
+
+import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+
+import java.util.List;
+
+/** The blocks and windows of the fourth list. */
+final class FourthPhotos {
+    private static BlockPos ground;
+
+    private FourthPhotos() {}
+
+    static void scene(ServerPlayer player, String name) {
+        ServerLevel level = player.serverLevel();
+        player.closeContainer();
+        player.removeAllEffects();
+        if (ground == null) ground = new BlockPos(player.getBlockX(), 220, player.getBlockZ());
+        for (BlockPos at : BlockPos.betweenClosed(ground.offset(-10, -1, -10), ground.offset(10, 8, 10))) level.setBlockAndUpdate(at, (at.getY() < ground.getY() ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState());
+        switch (name) {
+            case "geodes" -> {
+                List<Block> closed = List.of(ModBlocks.COMMON_GEODE.get(), ModBlocks.RARE_GEODE.get(), ModBlocks.EPIC_GEODE.get(), ModBlocks.LEGENDARY_GEODE.get());
+                for (int i = 0; i < closed.size(); i++) level.setBlockAndUpdate(ground.offset(2 - i, 0, 0), closed.get(i).defaultBlockState());
+                level.setBlockAndUpdate(ground.offset(3, 0, 3), ModBlocks.GEODE_CRACKER.get().defaultBlockState());
+                level.setBlockAndUpdate(ground.offset(0, 0, 3), ModBlocks.GEODE_CRUSHER.get().defaultBlockState());
+                int slot = 0;
+                player.getInventory().clearContent();
+                for (var item : List.of(ModItems.COMMON_GEODE, ModItems.RARE_GEODE, ModItems.EPIC_GEODE, ModItems.LEGENDARY_GEODE, ModItems.OPENED_COMMON_GEODE, ModItems.OPENED_RARE_GEODE, ModItems.OPENED_EPIC_GEODE, ModItems.OPENED_LEGENDARY_GEODE)) player.getInventory().setItem(slot++, new ItemStack(item.get()));
+                look(player, 0.5, 2, -3.5, 25);
+            }
+            case "totem" -> {
+                for (BlockPos at : BlockPos.betweenClosed(ground.offset(-3, -1, -1), ground.offset(3, -1, 5))) {
+                    level.setBlockAndUpdate(at, ModBlocks.FERTILE_SOIL.get().defaultBlockState());
+                    level.setBlockAndUpdate(at.above(), ModBlocks.EGGPLANT_CROP.get().defaultBlockState());
+                }
+                level.setBlockAndUpdate(ground.offset(0, -1, 2), Blocks.SMOOTH_STONE.defaultBlockState());
+                level.removeBlock(ground.offset(0, 0, 2), false);
+                put(player, ground.offset(0, 0, 2), ModBlocks.FERTILITY_TOTEM.get());
+                look(player, 0.5, 2.5, -5, 22);
+            }
+            case "corruption" -> {
+                for (BlockPos at : BlockPos.betweenClosed(ground.offset(-8, -1, -2), ground.offset(8, -1, 9))) if (at.distSqr(ground.offset(0, -1, 4)) < 40) level.setBlockAndUpdate(at, ModBlocks.CORRUPTED_BLOCK.get().defaultBlockState());
+                put(player, ground.offset(0, 0, 2), ModBlocks.PURIFICATION_TABLE.get());
+                look(player, 0.5, 2.2, -2, 28);
+            }
+            case "purify", "cracker", "crusher" -> {
+                // each at a place of its own: the client still knows the block of the scene before
+                BlockPos at = ground.offset(name.length() - 6, 0, name.equals("cracker") ? 1 : name.equals("crusher") ? 2 : 3);
+                Block block = name.equals("purify") ? ModBlocks.PURIFICATION_TABLE.get() : name.equals("cracker") ? ModBlocks.GEODE_CRACKER.get() : ModBlocks.GEODE_CRUSHER.get();
+                put(player, at, block);
+                look(player, 0.5, 1, -1.5, 20);
+                if (level.getBlockEntity(at) instanceof net.mew.repalamod.content.cave.GeodeCrusherEntity crusher) {
+                    crusher.items.setStackInSlot(0, new ItemStack(ModItems.RARE_GEODE.get(), 12));
+                    crusher.items.setStackInSlot(net.mew.repalamod.content.cave.GeodeCrusherEntity.FUEL, new ItemStack(ModItems.GOLD_MIXED_COAL.get(), 3));
+                } else if (level.getBlockEntity(at) instanceof net.mew.repalamod.content.cave.GeodeCrackerEntity cracker) {
+                    cracker.items.setStackInSlot(0, new ItemStack(ModItems.LEGENDARY_GEODE.get()));
+                }
+                if (name.equals("purify")) player.getInventory().add(new ItemStack(ModItems.PERFECT_PURIFITE.get(), 20));
+                level.getBlockState(at).use(level, player, InteractionHand.MAIN_HAND, new BlockHitResult(at.getCenter(), Direction.NORTH, at, false));
+            }
+            case "stable" -> {
+                put(player, ground.offset(0, 0, 1), ModBlocks.BARN_MANAGER.get());
+                look(player, 0.5, 0.3, -0.6, 40);
+            }
+            default -> {}
+        }
+    }
+
+    private static void put(ServerPlayer player, BlockPos pos, Block block) {
+        block.asItem().useOn(new net.minecraft.world.item.context.UseOnContext(player.level(), player, InteractionHand.MAIN_HAND, new ItemStack(block), new BlockHitResult(pos.below().getCenter().add(0, 0.5, 0), Direction.UP, pos.below(), false)));
+    }
+
+    private static void look(ServerPlayer player, double x, double y, double z, float down) {
+        player.getAbilities().flying = true;
+        player.onUpdateAbilities();
+        player.teleportTo(player.serverLevel(), ground.getX() + x, ground.getY() + y, ground.getZ() + z, 0, down);
+    }
+}

@@ -83,6 +83,6 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 
     /** Opens the client side of a menu: the items and the numbers then arrive from the server. */
     protected static IItemHandler clientItems(Inventory inventory, BlockPos pos, int slots) {
-        return inventory.player.level().getBlockEntity(pos) instanceof MachineBlockEntity machine ? machine.items : new ItemStackHandler(slots);
+        return inventory.player.level().getBlockEntity(pos) instanceof MachineBlockEntity machine && machine.items.getSlots() == slots ? machine.items : new ItemStackHandler(slots);
     }
 }

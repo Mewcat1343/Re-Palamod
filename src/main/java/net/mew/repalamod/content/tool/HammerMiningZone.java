@@ -67,9 +67,10 @@ public final class HammerMiningZone {
         BlockPos origin = event.getPos();
         BlockHitResult hit = level.clip(new ClipContext(player.getEyePosition(), Vec3.atCenterOf(origin),
                 ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
-        if (hit.getType() != HitResult.Type.BLOCK || !hit.getBlockPos().equals(origin)) return;
-
-        Direction face = hit.getDirection();
+        // the middle of a block mined by its edge may be hidden: the look then gives the side
+        boolean seen = hit.getType() == HitResult.Type.BLOCK && hit.getBlockPos().equals(origin);
+        Vec3 look = player.getLookAngle();
+        Direction face = seen ? hit.getDirection() : Direction.getNearest(look.x, look.y, look.z).getOpposite();
         Direction inward = face.getOpposite();
         Direction a = face.getAxis() == Direction.Axis.X ? Direction.UP : Direction.EAST;
         Direction b = face.getAxis() == Direction.Axis.Z ? Direction.UP : Direction.SOUTH;

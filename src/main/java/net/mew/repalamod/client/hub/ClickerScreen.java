@@ -107,10 +107,11 @@ public class ClickerScreen extends HubScreen {
     }
 
     private static void panel(GuiGraphics g, int x, int y, int color) {
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         int edge = 0xFF000000 | (color & 0xFEFEFE) >> 1;
         g.fill(x, y, x + SIDE, y + PANEL_H, edge);
         g.fill(x + 2, y + 2, x + SIDE - 2, y + PANEL_H - 2, color);
+        // a fill leaves the blending off
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         for (int i = 0; i < SIDE - 4; i += 13) for (int j = 0; j < PANEL_H - 4; j += 26) {
             int w = Math.min(13, SIDE - 4 - i), h = Math.min(26, PANEL_H - 4 - j);
             g.blit(PaladiumGui.texture("clicker/pattern"), x + 2 + i, y + 2 + j, 0, 0, w, h, 13, 26);
