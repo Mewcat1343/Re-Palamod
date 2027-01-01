@@ -2,15 +2,16 @@ package net.mew.repalamod.content.corruption;
 
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.profile.Profiles;
+import net.mew.repalamod.registry.ModBlocks;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.mew.repalamod.registry.ModEntities;
+import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -19,8 +20,10 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -28,84 +31,83 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
-/** The corruption event, what it does to those who stay outside, and its monsters. */
+/** The corrupted land, what it does to those who walk there, and its monsters. */
 @GameTestHolder("repalamod")
 @PrefixGameTestTemplate(false)
 public class CorruptionTests {
-    /** Alone in its batch: the event and the night are for the whole world. */
+    /** Alone in its batch: the event is for the whole world. */
     @GameTest(template = "empty", timeoutTicks = 400, batch = "corruption")
-    public static void theNightCorruptsThoseWhoStayOutside(GameTestHelper helper) {
+    public static void theLandSpreadsHurtsAndHeals(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        BlockPos at = helper.absolutePos(new BlockPos(4, 1, 4)).atY(260);
-        ServerPlayer player = join(helper, "breather");
-        long time = level.getDayTime();
+        BlockPos foot = helper.absolutePos(new BlockPos(4, 1, 4));
+        // the land is the surface, whatever hangs above the tests
+        BlockPos at = foot.atY(level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, foot.getX(), foot.getZ()) + 4);
+        ServerPlayer player = join(helper, "walker");
+        CorruptedZones zones = CorruptedZones.of(level);
         helper.runAfterDelay(70, () -> {
             try {
-                player.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
-                sky(level, 18_000);
-                check(level.isNight(), "no night");
-                for (int i = 0; i < 100; i++) Corruption.second(player);
-                check(Corruption.of(player) == 0 && !Corruption.active(level), "corrupted without the event");
+                for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) level.setBlockAndUpdate(at.offset(x, 0, z), (x == 1 ? Blocks.BRICKS : Blocks.GRASS_BLOCK).defaultBlockState());
+                player.teleportTo(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 0, 0);
+                player.tickCount = 40;
+                float health = player.getHealth();
+                Corruption.second(player);
+                check(player.getHealth() == health && !Corruption.active(level), "hurt without the event");
 
                 Profiles.change(player.server, Toggle.CORRUPTION, true);
-                check(Corruption.active(level) && !Corruption.active(player.server.getLevel(Level.NETHER)), "the event is not there");
-                for (int i = 0; i < 100; i++) Corruption.second(player);
-                check(Corruption.of(player) > 20 && Corruption.of(player) < 30, "after 100 s: " + Corruption.of(player));
-                float before = Corruption.of(player);
-                level.setBlockAndUpdate(at.above(4), Blocks.STONE.defaultBlockState());
-                Corruption.second(player);
-                check(Corruption.of(player) == before - 1, "under a roof: " + Corruption.of(player));
-                level.setBlockAndUpdate(at.above(4), Blocks.AIR.defaultBlockState());
-                sky(level, 6000);
-                Corruption.second(player);
-                check(Corruption.of(player) == before - 2, "by day: " + Corruption.of(player));
+                zones.start(at);
+                zones.start(at.east());
+                check(zones.zones().size() == 1, zones.zones().size() + " lands");
+                for (int i = 0; i < 160; i++) zones.tick(level);
+                check(zones.zones().get(0).radius() >= 5, "radius " + zones.zones().get(0).radius());
+                check(level.getBlockState(at).is(ModBlocks.CORRUPTED_BLOCK.get()) && level.getBlockState(at).getValue(CorruptedBlock.ORIGIN) == CorruptedBlock.Origin.GRASS, "ground " + level.getBlockState(at) + " under " + level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, at.getX(), at.getZ()) + " at " + at + " inside " + zones.inside(at.getX() + 0.5, at.getZ() + 0.5) + " " + level.getBlockState(at.atY(level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, at.getX(), at.getZ()) - 1)));
+                check(level.getBlockState(at.east()).is(Blocks.BRICKS), "a wall was taken");
 
-                sky(level, 18_000);
-                Corruption.add(player, 50);
-                Corruption.protect(player, 60);
-                float kept = Corruption.of(player);
                 Corruption.second(player);
-                check(kept < 40 && Corruption.of(player) == kept, "not immune: " + kept + ", " + Corruption.of(player));
-
-                player.getPersistentData().remove("repalamodCorruptionImmune");
-                Corruption.add(player, 100);
-                float health = player.getHealth();
-                player.tickCount = 60;
+                check(player.getHealth() == health - 2 && Corruption.of(player) == 10, "health " + player.getHealth() + ", " + Corruption.of(player));
+                player.invulnerableTime = 0;
+                player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.SYMBIOTIC_ARMOR_HELMET.get()));
+                player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.SYMBIOTIC_ARMOR_CHESTPLATE.get()));
+                player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.SYMBIOTIC_ARMOR_LEGGINGS.get()));
+                player.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.SYMBIOTIC_ARMOR_BOOTS.get()));
                 Corruption.second(player);
-                check(player.getHealth() == health - 2, "health: " + player.getHealth());
+                check(player.getHealth() == health - 2, "hurt in symbiotic armour: " + player.getHealth());
 
-                CorruptedZombie zombie = ModEntities.CORRUPTED_ZOMBIE.get().create(level);
-                zombie.moveTo(player.position());
-                level.addFreshEntity(zombie);
-                zombie.hurt(player.damageSources().playerAttack(player), 1000);
-                check(!zombie.isAlive() && Corruption.of(player) == 96, "after a kill: " + Corruption.of(player));
+                player.kill();
+                check(Corruption.stained(player), "no stains");
+                check(Corruption.clean(player) && !Corruption.stained(player) && !Corruption.clean(player), "the stains stay");
+
+                CorruptedZones.Zone zone = zones.zones().get(0);
+                zone.purify(40);
+                check(zone.fight() == 1, "a little pushes it back");
+                zone.purify(CorruptedZones.PUSH);
+                check(zone.fight() == 2, "much does not push it back");
+                for (int i = 0; i < 600 && !zones.zones().isEmpty(); i++) zones.tick(level);
+                for (int i = 0; i < 200; i++) zones.tick(level);
+                check(zones.zones().isEmpty() && level.getBlockState(at).is(Blocks.GRASS_BLOCK), zones.zones().size() + " left, ground " + level.getBlockState(at));
             } finally {
+                zones.zones().clear();
                 Profiles.change(player.server, Toggle.CORRUPTION, false);
-                sky(level, time);
                 player.server.getPlayerList().remove(player);
             }
             helper.succeed();
         });
     }
 
-    /** Whether it is night is only worked out once per tick. */
-    private static void sky(ServerLevel level, long time) {
-        level.setDayTime(time);
-        level.updateSkyBrightness();
-    }
-
     @GameTest(template = "empty", batch = "corruption_spawns")
-    public static void partOfTheMonstersComeCorrupted(GameTestHelper helper) {
+    public static void monstersOfTheLandComeCorrupted(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(4, 1, 4));
         AABB around = new AABB(at).inflate(4);
         try {
             check(turned(level, at, around, MobSpawnType.NATURAL) == 0, "corrupted without the event");
             Profiles.change(level.getServer(), Toggle.CORRUPTION, true);
+            check(turned(level, at, around, MobSpawnType.NATURAL) == 0, "corrupted away from the land");
+            CorruptedZones.of(level).start(at);
             int natural = turned(level, at, around, MobSpawnType.NATURAL);
-            check(natural > 30 && natural < 110, "corrupted out of 200: " + natural);
+            check(natural == 200, "corrupted out of 200: " + natural);
             check(turned(level, at, around, MobSpawnType.SPAWNER) == 0, "a spawner was changed");
         } finally {
+            CorruptedZones.of(level).zones().clear();
             Profiles.change(level.getServer(), Toggle.CORRUPTION, false);
         }
         helper.succeed();
@@ -123,30 +125,6 @@ public class CorruptionTests {
         check(corrupted.size() == cancelled, cancelled + " cancelled, " + corrupted.size() + " corrupted");
         corrupted.forEach(zombie -> zombie.discard());
         return cancelled;
-    }
-
-    @GameTest(template = "empty", batch = "corruption_voragos")
-    public static void voragosComesOnlyDuringTheEvent(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        BlockPos floor = helper.absolutePos(new BlockPos(4, 0, 4));
-        try {
-            callVoragos(helper, level, floor, 0);
-            Profiles.change(level.getServer(), Toggle.CORRUPTION, true);
-            callVoragos(helper, level, floor, 1);
-        } finally {
-            Profiles.change(level.getServer(), Toggle.CORRUPTION, false);
-        }
-        helper.succeed();
-    }
-
-    private static void callVoragos(GameTestHelper helper, ServerLevel level, BlockPos floor, int expected) {
-        level.setBlockAndUpdate(floor, Blocks.STONE.defaultBlockState());
-        var key = new net.minecraft.world.item.ItemStack(net.mew.repalamod.registry.ModItems.VORAGOS_KEY.get());
-        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(floor), net.minecraft.core.Direction.UP, floor, false);
-        var answer = key.useOn(new net.minecraft.world.item.context.UseOnContext(level, helper.makeMockSurvivalPlayer(), net.minecraft.world.InteractionHand.MAIN_HAND, key, hit));
-        var bosses = level.getEntitiesOfClass(net.mew.repalamod.content.boss.GuardianBossEntity.class, new AABB(floor).inflate(5));
-        check(bosses.size() == expected, bosses.size() + " guardians, the key says " + answer);
-        bosses.forEach(boss -> boss.discard());
     }
 
     /** A big slime splits into corrupted ones, and the smallest leave slime balls. */

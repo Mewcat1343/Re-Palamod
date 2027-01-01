@@ -1,16 +1,28 @@
 package net.mew.repalamod.client.corruption;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.corruption.Corruption;
 import net.mew.repalamod.registry.ModEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.SkeletonRenderer;
 import net.minecraft.client.renderer.entity.SlimeRenderer;
 import net.minecraft.client.renderer.entity.ZombieRenderer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -45,7 +57,24 @@ public final class CorruptionClient {
     @Nullable
     private static ClientLevel world;
 
+    private static final Set<UUID> STAINED = new HashSet<>();
+
     private CorruptionClient() {}
+
+    /** The stains left by a death on the corrupted land, over the skin. */
+    private static final class StainLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+        private static final RenderType STAINS = RenderType.entityTranslucent(RepalamodMod.id("textures/entities/corrupted_stains.png"));
+
+        private StainLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbs, float speed, float partialTick, float age, float yaw, float pitch) {
+            if (player.isInvisible() || !STAINED.contains(player.getUUID())) return;
+            getParentModel().renderToBuffer(pose, buffers.getBuffer(STAINS), light, LivingEntityRenderer.getOverlayCoords(player, 0), 1, 1, 1, 1);
+        }
+    }
 
     private static void render(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
         Minecraft minecraft = Minecraft.getInstance();
@@ -110,6 +139,7 @@ public final class CorruptionClient {
         shown = 0;
         alert = -1;
         world = null;
+        STAINED.clear();
     }
 
     private static ResourceLocation skin(String name) {
@@ -123,12 +153,21 @@ public final class CorruptionClient {
         @SubscribeEvent
         public static void onSetup(FMLClientSetupEvent event) {
             Corruption.onLevel = value -> level = value;
+            Corruption.onStain = (player, on) -> {
+                if (on) STAINED.add(player);
+                else STAINED.remove(player);
+            };
         }
 
         @SubscribeEvent
         public static void onOverlays(RegisterGuiOverlaysEvent event) {
             event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "corruption", CorruptionClient::render);
             event.registerAboveAll("corruption_alert", CorruptionClient::renderAlert);
+        }
+
+        @SubscribeEvent
+        public static void onLayers(EntityRenderersEvent.AddLayers event) {
+            for (String skin : event.getSkins()) if (event.getSkin(skin) instanceof PlayerRenderer renderer) renderer.addLayer(new StainLayer(renderer));
         }
 
         @SubscribeEvent

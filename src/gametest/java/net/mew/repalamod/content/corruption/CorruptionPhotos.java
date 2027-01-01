@@ -1,7 +1,6 @@
 package net.mew.repalamod.content.corruption;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModEntities;
@@ -22,16 +21,21 @@ public final class CorruptionPhotos {
         ServerLevel level = player.serverLevel();
         BlockPos at = ground.offset(0, 0, 140).atY(level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, ground.getX(), ground.getZ() + 140));
         level.setDayTime(view.equals("full") ? 14_000 : 13_200);
-        if (view.equals("alert")) {
-            for (BlockPos pos : BlockPos.betweenClosed(at.offset(-13, -3, -13), at.offset(13, 16, 13))) level.setBlock(pos, (pos.getY() < at.getY() ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2);
-            Profiles.change(player.server, Toggle.CORRUPTION, true);
-        }
-        player.teleportTo(level, at.getX() + 0.5, at.getY() + 0.3, at.getZ() - 5.5, 0, 6);
+        if (view.equals("alert")) for (BlockPos pos : BlockPos.betweenClosed(at.offset(-30, -3, -10), at.offset(30, 16, 40))) level.setBlock(pos, (pos.getY() < at.getY() ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2);
+        Profiles.change(player.server, Toggle.CORRUPTION, true);
+        CorruptedZones zones = CorruptedZones.of(level);
+        BlockPos source = at.offset(0, 0, 16);
+        zones.start(source);
+        for (CorruptedZones.Zone zone : zones.zones()) while (zone.radius < 14) zones.tick(level);
+        for (int i = 0; i < 100; i++) zones.tick(level);
+        player.teleportTo(level, at.getX() + 0.5, at.getY() + (view.equals("boss") ? 9 : 0.3), at.getZ() - 5.5, 0, view.equals("boss") ? 24 : 6);
+        player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        player.getAbilities().flying = view.equals("boss");
+        player.onUpdateAbilities();
         Corruption.add(player, -Corruption.FULL);
-        Corruption.add(player, view.equals("full") ? 100 : view.equals("alert") ? 0 : 35);
+        Corruption.add(player, view.equals("full") ? 100 : 0);
         RepalamodMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new Corruption.Shown((int) Corruption.of(player)));
         level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(at).inflate(20)).forEach(Mob::discard);
-        if (view.equals("boss")) add(level, ModEntities.BOSSES.get(BossKind.VORAGOS).get().create(level), at);
         if (!view.equals("mobs")) return;
         for (int i = 0; i < 5; i++) {
             Mob mob = (i == 2 ? ModEntities.CORRUPTED_SLIME : i % 2 == 0 ? ModEntities.CORRUPTED_ZOMBIE : ModEntities.CORRUPTED_SKELETON).get().create(level);
