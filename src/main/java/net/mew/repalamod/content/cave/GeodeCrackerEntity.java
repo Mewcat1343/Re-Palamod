@@ -5,7 +5,6 @@ import net.mew.repalamod.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -69,11 +68,11 @@ public class GeodeCrackerEntity extends GeodeMachineEntity {
     @Override
     protected void serverTick(ServerLevel level) {
         if (!working) return;
-        if (raw(items.getStackInSlot(0)) && ++progress < TIME) return;
-        if (items.getStackInSlot(0).getItem() instanceof GeodeItem geode && !geode.opened) {
-            items.setStackInSlot(0, new ItemStack(geode.rarity.opened()));
-            level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.35F, 1.4F);
+        if (raw(items.getStackInSlot(0))) {
+            strike(level, TIME, items.getStackInSlot(0));
+            if (progress < TIME) return;
         }
+        if (items.getStackInSlot(0).getItem() instanceof GeodeItem geode && !geode.opened) items.setStackInSlot(0, new ItemStack(geode.opened()));
         progress = 0;
         working(false);
     }

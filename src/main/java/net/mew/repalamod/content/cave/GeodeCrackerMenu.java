@@ -31,7 +31,13 @@ public class GeodeCrackerMenu extends MachineMenu {
     private GeodeCrackerMenu(int id, Inventory inventory, IItemHandler items, ContainerData data, BlockPos pos, @Nullable GeodeCrackerEntity cracker) {
         super(MachineRegistry.GEODE_CRACKER_MENU.get(), id, items, data, pos);
         this.cracker = cracker;
-        input(0, SLOT_X, SLOT_Y);
+        input(new SlotItemHandler(items, 0, SLOT_X, SLOT_Y) {
+            // the window draws the geode itself while it breaks
+            @Override
+            public boolean isActive() {
+                return progress() < 0;
+            }
+        });
         inventory(inventory, 33, 152, 210);
     }
 

@@ -6,7 +6,6 @@ import net.mew.repalamod.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -116,11 +115,11 @@ public class GeodeCrusherEntity extends GeodeMachineEntity {
             return;
         }
         working(true);
-        if (progress++ == 0) level.playSound(null, worldPosition, ModSounds.GEODE_CRUSHER.get(), SoundSource.BLOCKS, 0.8F, 1);
+        if (progress == 0) level.playSound(null, worldPosition, ModSounds.GEODE_CRUSHER.get(), SoundSource.BLOCKS, 0.8F, 1);
+        strike(level, time(), items.getStackInSlot(input));
         if (progress < time()) return;
         store(open(items.getStackInSlot(input)), false);
         items.extractItem(input, 1, false);
-        level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.25F, 1.6F);
         fuel--;
         progress = 0;
         setChanged();

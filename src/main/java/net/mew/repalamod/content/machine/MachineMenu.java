@@ -32,7 +32,11 @@ public abstract class MachineMenu extends AbstractContainerMenu {
     }
 
     protected void input(int index, int x, int y) {
-        addSlot(new SlotItemHandler(items, index, x, y));
+        input(new SlotItemHandler(items, index, x, y));
+    }
+
+    protected void input(Slot slot) {
+        addSlot(slot);
         machineSlots++;
     }
 

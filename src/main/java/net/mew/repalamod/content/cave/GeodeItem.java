@@ -80,6 +80,11 @@ public class GeodeItem extends Item {
         this.opened = opened;
     }
 
+    /** What a cracker makes of it. */
+    public Item opened() {
+        return rarity.opened();
+    }
+
     @Override
     public Component getName(ItemStack stack) {
         return super.getName(stack).copy().withStyle(rarity.color);
