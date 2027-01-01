@@ -43,14 +43,14 @@ final class JeiInfo {
                 ModItems.GOLEM_HAT_FARMER, ModItems.GOLEM_HAT_LEPRECHAUN);
         add(registration, "guardians", ModItems.MANELIOS_KEY, ModItems.NIMBRIA_KEY, ModItems.TALIKUS_KEY, ModItems.VITALYS_KEY);
         add(registration, "expedition", ModBlocks.EXPEDITION_GATE);
-        add(registration, "outpost", ModBlocks.OUTPOST_TOTEM);
         add(registration, "elevator", ModBlocks.ELEVATOR);
         add(registration, "cauldron", ModBlocks.CAULDRON_CORE, ModBlocks.CAULDRON_CASING);
         add(registration, "flask", ModItems.FLASK_BOTTLE);
         add(registration, "extractor", ModItems.EXTRACTOR);
         add(registration, "glueballs", ModItems.GLUEBALL_PATTERN, ModItems.GREEN_GLUEBALL, ModItems.BLUE_GLUEBALL, ModItems.YELLOW_GLUEBALL, ModItems.RED_GLUEBALL, ModItems.ORANGE_GLUEBALL,
                 ModItems.GRAY_GLUEBALL, ModItems.PURPLE_GLUEBALL, ModItems.GREEN_FLASH_GLUEBALL, ModItems.GREEN_DARK_GLUEBALL, ModItems.CYAN_GLUEBALL);
-        add(registration, "corruption", ModItems.VORAGOS_KEY, ModItems.CORRUPTION_IMMUNITY_POTION);
+        add(registration, "corruption", ModItems.CORRUPTION_IMMUNITY_POTION, ModBlocks.CORRUPTED_BLOCK, ModBlocks.PURIFICATION_TABLE, ModItems.IMPERFECT_PURIFITE, ModItems.MEDIUM_PURIFITE, ModItems.AWESOME_PURIFITE, ModItems.PERFECT_PURIFITE, ModItems.DIVINE_PURIFITE);
+        add(registration, "fertility_totem", ModBlocks.FERTILITY_TOTEM, ModBlocks.FERTILE_SOIL);
         add(registration, "mining_world", ModBlocks.MINING_GATE);
         add(registration, "portals", ModItems.PORTAL_KEY, ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_ANGLE, ModBlocks.ENDIUM_PORTAL_HEART);
         add(registration, "safes", ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE);
