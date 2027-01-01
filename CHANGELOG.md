@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.22-beta
+
+Une version de corrections : ce qui n'existe pas sur Paladium s'en va, les géodes et les grottes de Fallendor sont revues, et la capture se fait à l'épée.
+
+### À savoir avant de mettre à jour
+
+- C'est une version de test : sauvegardez votre monde.
+- Les coffres-forts oubliés, la Tour des Marées et le portail de minage n'apparaissent plus et ne se fabriquent plus. Ceux déjà posés restent en place.
+- Les succès ajoutés par les dernières versions sont retirés. Il ne reste que les cinq d'origine.
+- Les nouvelles grottes n'apparaissent que dans les zones pas encore explorées.
+
+### Géodes et grottes de Fallendor
+
+- Une géode ouverte se **lance** : elle se brise avec un bruit de verre, et son contenu tombe.
+- Les cristaux d'une géode ouverte sont en volume, un peu transparents.
+- Dans l'inventaire, une géode est plus petite, comme le bloc posé.
+- Les grottes sont trois fois plus rares, avec beaucoup moins de minerais et de géodes.
+- Leurs murs et leur sol sont faits des blocs de décoration du mod. Plus d'arbres dans la strate des Plaines.
+
+### Objets
+
+- **Capture** : tuez une créature avec l'épée de capture, une pierre de capture dans la seconde main. Elle garde son nom et tout ce qui la définit. Le clic droit ne sert plus que pour les montures.
+- **Analyseur de chunk** : une fenêtre montre les minerais, les blocs utiles et les conteneurs du chunk.
+- Les marteaux et les excavatrices sont plus lents, surtout en améthyste. Ils ne s'enchantent qu'avec le contenu Bedrock.
+- Les ornements d'armure se voient sur l'objet, et plus seulement sur le joueur.
+- Le bonbon à déballer donne toujours un bonbon au hasard.
+- L'armure antique fait un bruit d'armure quand on l'enfile.
+
+### Monde et blocs
+
+- Les feuilles du mod donnent plus de pousses et de bâtons.
+- Le minerai d'endium est plus rare. La particule d'endium appartient au contenu Bedrock.
+- Le slimepad fait un bruit à chaque contact.
+- Le nom des obsidiennes indique leur effet.
+- L'éléphant a sa propre voix, et plus celle du ravageur.
+
+### Interfaces
+
+- Une page JEI montre comment construire le home finder.
+- Le clicker accepte aussi le clic droit et la molette. Son fond est uni.
+
+### Serveur
+
+- Les anciens événements (largages, météorites, colline, totems, œuf) ne se lancent plus.
+- À la place, des **évents de serveur**, à activer dans la configuration : une question dans le chat toutes les 20 à 40 minutes, et 500 $ pour la première bonne réponse. `/event start` en pose une tout de suite.
+
 ## 0.21.2-beta
 
 Le home finder, des donjons à plusieurs salles, la corruption qui se propage, et de nouvelles fenêtres pour les factions, les métiers et le clicker.

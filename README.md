@@ -55,9 +55,8 @@ Sur un serveur dédié, le fichier `config/repalamod-server-profile.json` est lu
 | `/home`, `/sethome`, `/delhome`, `/homes`, `/spawn` | Voyager |
 | `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny` | Rejoindre un joueur |
 | `/whitelistgolem add <joueur>` ou `remove` | Remplit la Guardian Whitelist que l'on tient |
-| `/event` | Où se passe l'événement en cours |
 
-Pour les opérateurs : `/event start <type>`, `/event stop`, `/money give <joueur> <somme>`, `/mining reset` et `/cavern [strate]`, qui donne la caverne la plus proche.
+Pour les opérateurs : `/event start` (une question dans le chat), `/money give <joueur> <somme>`, `/mining reset` et `/cavern [strate]`, qui donne la caverne la plus proche.
 
 ## Changer les prix et les cadeaux
 
