@@ -28,6 +28,7 @@ import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * What Paladium Bedrock has and Paladium Java has not. When the world does not want it, none of it generates, is crafted
@@ -40,6 +41,8 @@ public final class BedrockContent {
     private static final Map<Item, Item> ITEMS = new IdentityHashMap<>();
     /** The other way round: what only the Java edition has. */
     private static final Map<Item, Item> TWINS = new IdentityHashMap<>();
+
+    private static final Map<Boolean, Map<Item, Item>> WITHOUT_CAVES = new ConcurrentHashMap<>();
 
     private BedrockContent() {}
 
@@ -56,6 +59,8 @@ public final class BedrockContent {
             put(ModBlocks.INVOKER_ORE, ModItems.RAW_INVOKER_STONE);
             put(ModItems.DOUBLE_XP_POTION, ModItems.POWER_POTION);
             put(null, ModItems.RAW_INVOKER_STONE_NUGGET, ModItems.INVOKER_NUGGET, ModBlocks.UNSTABLE_ORE, ModBlocks.XP_ORE, ModBlocks.DEEPSLATE_XP_ORE, ModBlocks.DEEPSLATE_RANDOM_ORE);
+            put(null, ModItems.GREEN_PALADIUM_FASTSWORD, ModItems.GREEN_PALADIUM_BROADSWORD, ModItems.GREEN_PALADIUM_HAMMER, ModItems.GREEN_PALADIUM_EXCAVATOR, ModItems.GREEN_PALADIUM_BUILDER_WAND, ModItems.GREEN_PALADIUM_BACKPACK,
+                    ModItems.GREEN_PALADIUM_FASTSWORD_HEAD, ModItems.GREEN_PALADIUM_BROADSWORD_HEAD, ModItems.GREEN_PALADIUM_HAMMER_HEAD, ModItems.GREEN_PALADIUM_EXCAVATOR_HEAD);
             put(null, ModItems.PROTOTYPE_ARMOR.toArray(RegistryObject[]::new));
         }
         return ITEMS;
@@ -75,9 +80,22 @@ public final class BedrockContent {
         return !others(profile).containsKey(item.asItem());
     }
 
-    /** What the edition of this world does not have. */
+    /** What this world does not have: that of the other edition, and the gear of Fallendor where there are no such caves. */
     private static Map<Item, Item> others(Profile profile) {
-        if (!profile.is(Toggle.BEDROCK_CONTENT)) return items();
+        boolean bedrock = profile.is(Toggle.BEDROCK_CONTENT);
+        if (profile.is(Toggle.FALLENDOR)) return edition(bedrock);
+        return WITHOUT_CAVES.computeIfAbsent(bedrock, key -> {
+            Map<Item, Item> all = new IdentityHashMap<>(edition(key));
+            for (RegistryObject<? extends ItemLike> item : List.of(ModItems.GAS_MASK, ModItems.FILTER, ModItems.DIVING_HELMET, ModItems.DIVING_CHESTPLATE, ModItems.DIVING_LEGGINGS, ModItems.DIVING_BOOTS, ModItems.OXYGEN_BOTTLE,
+                    ModItems.THERMAL_HELMET, ModItems.THERMAL_CHESTPLATE, ModItems.THERMAL_LEGGINGS, ModItems.THERMAL_BOOTS, ModItems.COOLANT_CELL, ModBlocks.GEODE_CRACKER, ModBlocks.GEODE_CRUSHER, ModBlocks.CAVE_CHEST,
+                    ModItems.PRODUCTION_MODULE, ModItems.STORAGE_MODULE, ModItems.LOOT_MODULE, ModItems.COMMON_GEODE, ModItems.RARE_GEODE, ModItems.EPIC_GEODE, ModItems.LEGENDARY_GEODE,
+                    ModItems.OPENED_COMMON_GEODE, ModItems.OPENED_RARE_GEODE, ModItems.OPENED_EPIC_GEODE, ModItems.OPENED_LEGENDARY_GEODE)) all.put(item.get().asItem(), null);
+            return all;
+        });
+    }
+
+    private static Map<Item, Item> edition(boolean bedrock) {
+        if (!bedrock) return items();
         if (TWINS.isEmpty()) {
             TWINS.put(ModItems.AMETHYST_PARTICLES.get(), ModItems.AMETHYST_NUGGET.get());
             TWINS.put(ModItems.TITANE_PARTICLES.get(), ModItems.TITANE_NUGGET.get());

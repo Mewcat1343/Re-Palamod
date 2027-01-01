@@ -27,6 +27,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.event.CommandEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -149,8 +150,21 @@ public final class CaveHazards {
         event.getDispatcher().register(root);
     }
 
+    /** The biomes of the caves are written by the caverns themselves: the search of the game never meets them, this one does. */
+    @SubscribeEvent
+    public static void onCommand(CommandEvent event) {
+        String[] words = event.getParseResults().getReader().getString().replaceFirst("^/", "").trim().split("\\s+");
+        CommandSourceStack source = event.getParseResults().getContext().getSource();
+        if (words.length != 3 || !words[0].equals("locate") || !words[1].equals("biome") || !source.hasPermission(2)) return;
+        for (Stratum stratum : Stratum.values()) {
+            if (!words[2].equals(stratum.biome.location().toString())) continue;
+            event.setCanceled(true);
+            find(source, stratum);
+        }
+    }
+
     private static int find(CommandSourceStack source, @Nullable Stratum wanted) {
-        Cavern cavern = Cavern.nearest(source.getServer().overworld().getSeed(), BlockPos.containing(source.getPosition()), wanted);
+        Cavern cavern = !Profiles.server().is(Toggle.FALLENDOR) ? null : Cavern.nearest(source.getServer().overworld().getSeed(), BlockPos.containing(source.getPosition()), wanted);
         if (cavern == null) {
             source.sendFailure(Component.translatable("cave.repalamod.none"));
             return 0;

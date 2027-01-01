@@ -3,7 +3,7 @@ package net.mew.repalamod.client.bedrock;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.bedrock.ShownEntity;
+import net.mew.repalamod.content.bedrock.Shown;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
@@ -12,8 +12,9 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
-public final class ShownBlockRenderer<T extends ShownEntity> implements BlockEntityRenderer<T> {
+public final class ShownBlockRenderer<T extends BlockEntity & Shown> implements BlockEntityRenderer<T> {
     private static final double LABEL_DISTANCE = 16;
 
     public ShownBlockRenderer(BlockEntityRendererProvider.Context context) {}

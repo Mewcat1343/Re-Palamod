@@ -1,18 +1,33 @@
 package net.mew.repalamod.content.cave;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A geode that lies on the ground of the caves. */
-public class GeodeBlock extends Block {
-    private static final VoxelShape SHAPE = box(2, 0, 2, 14, 12, 14);
+/** A geode, of the size of a head, on the ground of the caves or where a player puts it. */
+public class GeodeBlock extends HorizontalDirectionalBlock {
+    private static final VoxelShape SHAPE = box(4, 0, 4, 12, 8, 12);
 
     public GeodeBlock(Properties properties) {
         super(properties);
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
     @Override

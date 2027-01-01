@@ -76,6 +76,8 @@ public final class Profile {
             Draft draft = Preset.byId(name).draft();
             draft.preset = name;
             JsonObject toggles = json.has("toggles") ? json.getAsJsonObject("toggles") : new JsonObject();
+            // the worlds made before this setting had the caves
+            if (json.has("toggles") && !toggles.has(Toggle.FALLENDOR.id())) draft.put(Toggle.FALLENDOR, true);
             for (Toggle toggle : Toggle.values()) {
                 if (toggles.has(toggle.id())) draft.put(toggle, toggles.get(toggle.id()).getAsBoolean());
             }

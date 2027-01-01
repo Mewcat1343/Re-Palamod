@@ -24,11 +24,9 @@ public enum Toggle {
     GRADUAL_DUNGEONS(Group.WORLD),
     /** Without dungeon gear or an Invoker Stone, one blow is enough in a dungeon. */
     DUNGEON_GEAR(Group.WORLD),
-    /** Camps to conquer, alone or with a faction. */
-    OUTPOSTS(Group.WORLD),
     /** Crates, meteorites, hills, totems and eggs, announced to everybody. */
     WORLD_EVENTS(Group.WORLD),
-    /** The corruption falls on the overworld: bad air at night, corrupted monsters, and Voragos. */
+    /** The corrupted land that spreads from a block, in the far corners of the overworld. */
     CORRUPTION(Group.WORLD, false),
     /** What only exists on Paladium Bedrock: raw ores, nuggets, the experience, random and unstable ores, the prototype gear. */
     BEDROCK_CONTENT(Group.WORLD, false),
@@ -59,12 +57,12 @@ public enum Toggle {
     COMBAT_MODE(Group.PLAYERS),
     /** Whether explosions break the blocks of claimed land. */
     CLAIM_EXPLOSIONS(Group.PLAYERS),
-    /** Voragos, called with its key. */
-    BOSSES(Group.WORLD),
     /** The sail in the back of the players who glide. Paladium shows none. */
     GLIDER_SAIL(Group.ITEMS, false),
     /** Snails, crabs and what they give to their owner. */
     PETS(Group.ITEMS),
+    /** The caves of Fallendor, their biomes and geodes, and the gear made for them. */
+    FALLENDOR(Group.WORLD),
     /** The bad air, the deep water and the heat of the caves of Fallendor. */
     CAVE_HAZARDS(Group.WORLD),
     /** Ravirok, Tedarok, Dancarok, their stable, and the elephants. */

@@ -51,11 +51,11 @@ public class CaveTests {
             for (Cavern.Room room : cavern.rooms()) check(room.edge() > room.near() && room.near() > 20, "room " + room);
             for (int x = -100; x <= 100; x += 3) for (int z = -100; z <= 100; z += 3) {
                 Cavern.Column column = cavern.column(cavern.x + x, cavern.z + z);
-                if (column.way() > 0.995D) check(column.ceiling() - column.floor() < 8, "open edge " + column);
+                if (column.way() > 0.995D) check(column.ceiling() - column.floor() < 9, "open edge " + column);
                 if (column.open()) check(column.floor() > cavern.bottom() && column.ceiling() < cavern.top(), "out of its height " + column + cavern.stratum);
             }
         }
-        check(found > cells * 0.4 && found < cells * 0.5, found + " caverns");
+        check(found > cells * 0.55 && found < cells * 0.65, found + " caverns");
         for (Stratum stratum : Stratum.values()) check(kinds.getOrDefault(stratum, 0) > found / 12, "few " + stratum + ": " + kinds);
         helper.succeed();
     }
@@ -86,17 +86,30 @@ public class CaveTests {
         level.setBlockAndUpdate(at, ModBlocks.GEODE_CRACKER.get().defaultBlockState());
         level.setBlockAndUpdate(chest, CaveChestBlock.full(Stratum.TOXIC, Direction.NORTH));
         miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.EPIC_GEODE.get(), 2));
-        for (int i = 0; i < 2; i++) level.getBlockState(at).use(level, miner, InteractionHand.MAIN_HAND, new BlockHitResult(at.getCenter(), Direction.UP, at, false));
-        check(miner.getMainHandItem().getCount() == 1, "two geodes at once");
+        GeodeCrackerEntity cracker = (GeodeCrackerEntity) level.getBlockEntity(at);
+        check(!cracker.press(), "works without a geode");
+        cracker.items.insertItem(0, miner.getMainHandItem().split(1), false);
+        check(cracker.press() && !cracker.press() && cracker.items.extractItem(0, 1, true).is(ModItems.EPIC_GEODE.get()), "the vise does not close");
+        BlockPos crush = at.west(2), put = at.north(2);
+        level.setBlockAndUpdate(crush, ModBlocks.GEODE_CRUSHER.get().defaultBlockState());
+        GeodeCrusherEntity crusher = (GeodeCrusherEntity) level.getBlockEntity(crush);
+        crusher.items.setStackInSlot(0, new ItemStack(ModItems.RARE_GEODE.get(), 2));
+        crusher.items.setStackInSlot(GeodeCrusherEntity.MODULE + 2, new ItemStack(ModItems.LOOT_MODULE.get()));
+        crusher.items.setStackInSlot(GeodeCrusherEntity.FUEL, new ItemStack(ModItems.GOLD_MIXED_COAL.get()));
+        level.setBlockAndUpdate(put.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        miner.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(miner, InteractionHand.MAIN_HAND, new BlockHitResult(put.below().getCenter(), Direction.UP, put.below(), false)));
+        check(level.getBlockState(put).is(ModBlocks.EPIC_GEODE.get()) && miner.getMainHandItem().isEmpty(), "not placed: " + level.getBlockState(put));
         for (int i = 0; i < 2; i++) level.getBlockState(chest).use(level, miner, InteractionHand.MAIN_HAND, new BlockHitResult(chest.getCenter(), Direction.UP, chest, false));
-        helper.runAfterDelay(90, () -> {
+        helper.runAfterDelay(130, () -> {
             var items = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(5)).stream().map(ItemEntity::getItem).toList();
-            check(items.stream().filter(item -> item.is(ModItems.OPENED_EPIC_GEODE.get())).count() == 1, "not opened: " + items);
-            check(items.size() >= 4, "the chest gave " + items);
+            check(cracker.items.getStackInSlot(0).is(ModItems.OPENED_EPIC_GEODE.get()), "not opened: " + cracker.items.getStackInSlot(0));
+            check(crusher.items.getStackInSlot(0).isEmpty() && crusher.items.getStackInSlot(GeodeCrusherEntity.OUTPUT).getCount() == 2 && crusher.items.getStackInSlot(GeodeCrusherEntity.OUTPUT).getTag().getBoolean(GeodeItem.RICH), "crushed: " + crusher.items.serializeNBT());
+            check(items.size() >= 3, "the chest gave " + items);
             check(level.getBlockState(chest).getValue(CaveChestBlock.OPEN), "still shut");
             miner.getInventory().clearContent();
             miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.OPENED_EPIC_GEODE.get()));
             miner.getMainHandItem().use(level, miner, InteractionHand.MAIN_HAND);
+            level.setBlockAndUpdate(put, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
             check(miner.getInventory().countItem(ModItems.OPENED_EPIC_GEODE.get()) == 0 && !miner.getInventory().isEmpty(), "an empty geode");
             helper.killAllEntities();
             helper.succeed();

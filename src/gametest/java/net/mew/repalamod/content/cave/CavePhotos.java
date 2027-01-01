@@ -22,6 +22,7 @@ public final class CavePhotos {
         player.setGameMode(GameType.CREATIVE);
         Stratum wanted = name.equals("room") ? Stratum.STONE : name.equals("gear") ? Stratum.PLAINS : Stratum.valueOf(name.toUpperCase(Locale.ROOT));
         Cavern cavern = Cavern.nearest(level.getSeed(), BlockPos.ZERO, wanted);
+        net.mew.repalamod.profile.Profiles.change(level.getServer(), net.mew.repalamod.profile.Toggle.FALLENDOR, true);
         BlockPos middle = cavern.middle();
         for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) level.getChunk((middle.getX() >> 4) + x, (middle.getZ() >> 4) + z);
         report(level, cavern);

@@ -3,6 +3,7 @@ package net.mew.repalamod.content.cave;
 import com.mojang.serialization.Codec;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
+import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -51,7 +52,7 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         int minX = context.origin().getX() & ~15, minZ = context.origin().getZ() & ~15;
-        if (level.getLevel().dimension() != Level.OVERWORLD || level.getMinBuildHeight() > -64) return false;
+        if (!Profiles.server().is(Toggle.FALLENDOR) || level.getLevel().dimension() != Level.OVERWORLD || level.getMinBuildHeight() > -64) return false;
         Cavern cavern = Cavern.around(level.getSeed(), minX, minZ);
         return cavern != null && cavern.reaches(minX, minZ) && new Dig(level, cavern, minX, minZ, RandomSource.create(cavern.seed ^ minX * 341873128712L ^ minZ * 132897987541L)).run();
     }
@@ -197,7 +198,7 @@ public class CavernFeature extends Feature<NoneFeatureConfiguration> {
 
         private BlockState geode() {
             int luck = random.nextInt(100) + 6 * kind().ordinal();
-            return (luck > 112 ? ModBlocks.LEGENDARY_GEODE : luck > 94 ? ModBlocks.EPIC_GEODE : luck > 62 ? ModBlocks.RARE_GEODE : ModBlocks.COMMON_GEODE).get().defaultBlockState();
+            return (luck > 112 ? ModBlocks.LEGENDARY_GEODE : luck > 94 ? ModBlocks.EPIC_GEODE : luck > 62 ? ModBlocks.RARE_GEODE : ModBlocks.COMMON_GEODE).get().defaultBlockState().setValue(GeodeBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random));
         }
 
         private void tree(BlockPos foot) {
