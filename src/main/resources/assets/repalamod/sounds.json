@@ -509,5 +509,15 @@
     "sounds": [
       "repalamod:cave/geode_crusher"
     ]
+  },
+  "elephant_ambient": {
+    "sounds": [
+      "repalamod:mount/elephant_ambient"
+    ]
+  },
+  "elephant_trumpet": {
+    "sounds": [
+      "repalamod:mount/elephant_trumpet"
+    ]
   }
 }

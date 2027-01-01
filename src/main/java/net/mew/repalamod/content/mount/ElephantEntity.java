@@ -3,6 +3,7 @@ package net.mew.repalamod.content.mount;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModEntities;
+import net.mew.repalamod.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -87,7 +88,7 @@ public class ElephantEntity extends Animal {
     @Override
     public boolean doHurtTarget(Entity target) {
         level().broadcastEntityEvent(this, (byte) 4);
-        playSound(SoundEvents.RAVAGER_ATTACK, 1.0F, 1.2F);
+        playSound(ModSounds.ELEPHANT_TRUMPET.get(), 1.0F, 1.2F);
         boolean hurt = super.doHurtTarget(target);
         if (hurt && target instanceof LivingEntity) target.push(0, 0.35D, 0);
         return hurt;
@@ -117,17 +118,17 @@ public class ElephantEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.RAVAGER_AMBIENT;
+        return ModSounds.ELEPHANT_AMBIENT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.RAVAGER_HURT;
+        return ModSounds.ELEPHANT_TRUMPET.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.RAVAGER_DEATH;
+        return ModSounds.ELEPHANT_AMBIENT.get();
     }
 
     @Override
@@ -147,6 +148,6 @@ public class ElephantEntity extends Animal {
 
     @Override
     public float getVoicePitch() {
-        return super.getVoicePitch() * 1.25F;
+        return super.getVoicePitch();
     }
 }

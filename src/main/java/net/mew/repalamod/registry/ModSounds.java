@@ -29,6 +29,9 @@ public final class ModSounds {
 
     public static final RegistryObject<SoundEvent> ANTIQUE_ARMOR_EQUIP = sound("antique_armor_equip");
 
+    public static final RegistryObject<SoundEvent> ELEPHANT_AMBIENT = sound("elephant_ambient");
+    public static final RegistryObject<SoundEvent> ELEPHANT_TRUMPET = sound("elephant_trumpet");
+
     // those of the dungeons of Paladium
     public static final RegistryObject<SoundEvent> DUNGEON_ERROR = sound("dungeon_error");
     public static final RegistryObject<SoundEvent> DUNGEON_SUCCESS = sound("dungeon_success");

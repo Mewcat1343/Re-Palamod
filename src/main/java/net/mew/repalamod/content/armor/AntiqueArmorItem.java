@@ -6,9 +6,9 @@ import net.mew.repalamod.client.armor.GeoArmorModel;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.material.ModArmorMaterial;
 import net.mew.repalamod.registry.ModItems;
-import net.mew.repalamod.registry.ModSounds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,7 +51,7 @@ public class AntiqueArmorItem extends ArmorItem {
 
     @Override
     public SoundEvent getEquipSound() {
-        return ModSounds.ANTIQUE_ARMOR_EQUIP.get();
+        return SoundEvents.ARMOR_EQUIP_NETHERITE;
     }
 
     @Override

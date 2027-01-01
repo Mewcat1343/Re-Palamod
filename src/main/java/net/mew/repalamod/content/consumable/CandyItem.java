@@ -41,9 +41,9 @@ public class CandyItem extends Item {
         return super.finishUsingItem(stack, level, entity);
     }
 
-    /** Unwrapped by a right click. There is not always a candy inside. */
+    /** Unwrapped by a right click. There is always a candy inside, of a random colour. */
     public static class Wrapped extends Item {
-        private static final float FULL = 0.5F, RAINBOW = 0.1F;
+        private static final float RAINBOW = 0.1F;
 
         public Wrapped(Properties properties) {
             super(properties);
@@ -54,12 +54,10 @@ public class CandyItem extends Item {
             ItemStack stack = player.getItemInHand(hand);
             if (level.isClientSide) return InteractionResultHolder.success(stack);
             level.playSound(null, player.blockPosition(), SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.PLAYERS, 1.0F, 1.2F);
-            if (level.random.nextFloat() < FULL) {
-                List<Item> colors = List.of(ModItems.BLUE_CANDY.get(), ModItems.GREEN_CANDY.get(), ModItems.PURPLE_CANDY.get(), ModItems.YELLOW_CANDY.get());
-                ItemStack candy = new ItemStack(level.random.nextFloat() < RAINBOW ? ModItems.RAINBOW_CANDY.get() : colors.get(level.random.nextInt(colors.size())));
-                player.displayClientMessage(Component.translatable("message.repalamod.candy", candy.getHoverName()).withStyle(ChatFormatting.GREEN), true);
-                if (!player.getInventory().add(candy)) player.drop(candy, false);
-            } else player.displayClientMessage(Component.translatable("message.repalamod.candy.empty").withStyle(ChatFormatting.RED), true);
+            List<Item> colors = List.of(ModItems.BLUE_CANDY.get(), ModItems.GREEN_CANDY.get(), ModItems.PURPLE_CANDY.get(), ModItems.YELLOW_CANDY.get());
+            ItemStack candy = new ItemStack(level.random.nextFloat() < RAINBOW ? ModItems.RAINBOW_CANDY.get() : colors.get(level.random.nextInt(colors.size())));
+            player.displayClientMessage(Component.translatable("message.repalamod.candy", candy.getHoverName()).withStyle(ChatFormatting.GREEN), true);
+            if (!player.getInventory().add(candy)) player.drop(candy, false);
             if (!player.getAbilities().instabuild) stack.shrink(1);
             return InteractionResultHolder.consume(player.getItemInHand(hand));
         }

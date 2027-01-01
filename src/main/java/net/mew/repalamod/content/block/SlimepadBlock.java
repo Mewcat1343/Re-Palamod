@@ -33,6 +33,7 @@ public class SlimepadBlock extends HalfTransparentBlock {
     public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class, DyeColor.LIME, DyeColor.BLACK, DyeColor.BLUE, DyeColor.BROWN, DyeColor.CYAN,
             DyeColor.MAGENTA, DyeColor.ORANGE, DyeColor.PINK, DyeColor.PURPLE, DyeColor.RED, DyeColor.WHITE, DyeColor.YELLOW);
     private static final double HEIGHT = 9;
+    private static final String TOUCHED = "repalamodSlimepad";
     private static final VoxelShape SHAPE = box(1.5D, 0, 1.5D, 14.5D, HEIGHT, 14.5D);
     /** Of each tick inside, as on Paladium, and where it stops growing. */
     private static final double PUSH = 0.2D, MOST_SIDE = 1.6D, MOST_UP = 0.9D;
@@ -66,7 +67,11 @@ public class SlimepadBlock extends HalfTransparentBlock {
         Vec3 motion = entity.getDeltaMovement();
         entity.setDeltaMovement(limited(motion.x - Math.sin(angle) * PUSH), Math.min(Math.max(motion.y, 0) + PUSH, MOST_UP), limited(motion.z + Math.cos(angle) * PUSH));
         entity.resetFallDistance();
-        if (!level.isClientSide && entity.tickCount % 10 == 0) level.playSound(null, pos, SoundEvents.SLIME_BLOCK_FALL, SoundSource.BLOCKS, 0.8F, 1.3F);
+        if (level.isClientSide) return;
+        // each time it is touched, and not at each tick spent inside
+        long now = level.getGameTime(), last = entity.getPersistentData().getLong(TOUCHED);
+        entity.getPersistentData().putLong(TOUCHED, now);
+        if (now - last > 3 || now < last) level.playSound(null, pos, SoundEvents.SLIME_BLOCK_FALL, SoundSource.BLOCKS, 1.0F, 1.3F);
     }
 
     private static double limited(double speed) {
