@@ -23,17 +23,17 @@ public class ModifiableHammerItem extends PickaxeItem {
 
     @Override
     public boolean isEnchantable(ItemStack stack) {
-        return false;
+        return Modifiers.enchants() && super.isEnchantable(stack);
     }
 
     @Override
     public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        return false;
+        return Modifiers.enchants();
     }
 
     @Override
     public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-        return false;
+        return Modifiers.enchants() && super.canApplyAtEnchantingTable(stack, enchantment);
     }
 
     @Override

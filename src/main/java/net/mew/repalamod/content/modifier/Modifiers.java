@@ -11,6 +11,11 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import java.util.List;
 
 public final class Modifiers {
+    /** The hammers and the excavators only take enchantments with the content of Paladium Bedrock. */
+    static boolean enchants() {
+        return net.mew.repalamod.profile.Profiles.current().is(net.mew.repalamod.profile.Toggle.BEDROCK_CONTENT);
+    }
+
     public static final int BASE_SLOTS = 3, MAX_SLOTS = 5;
     public static final int SPEED_LEVELS_PER_MODIFIER = 2;
     private static final String ROOT = "repalamod_modifiers";
