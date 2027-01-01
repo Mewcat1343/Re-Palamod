@@ -52,6 +52,7 @@ public final class BedrockContent {
             put(ModItems.TITANE_PARTICLES, ModItems.TITANE_NUGGET, ModItems.RAW_TITANE_NUGGET, ModBlocks.TITANE_NUGGET_ORE, ModBlocks.DEEPSLATE_TITANE_NUGGET_ORE);
             put(ModItems.PALADIUM_PARTICLES, ModItems.PALADIUM_NUGGET, ModItems.RAW_PALADIUM_NUGGET, ModBlocks.PALADIUM_NUGGET_ORE, ModBlocks.DEEPSLATE_PALADIUM_NUGGET_ORE,
                     ModItems.GREEN_PALADIUM_NUGGET, ModItems.RAW_GREEN_PALADIUM_NUGGET, ModBlocks.GREEN_PALADIUM_NUGGET_ORE, ModBlocks.DEEPSLATE_GREEN_PALADIUM_NUGGET_ORE);
+            put(ModItems.ENDIUM_FRAGMENT, ModItems.ENDIUM_PARTICLE);
             put(ModBlocks.AMETHYST_ORE, ModItems.RAW_AMETHYST);
             put(ModBlocks.TITANE_ORE, ModItems.RAW_TITANE);
             put(ModBlocks.PALADIUM_ORE, ModItems.RAW_PALADIUM);

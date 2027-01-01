@@ -36,7 +36,6 @@ final class JeiInfo {
         add(registration, "gifts", ModItems.CANDY, ModItems.DOUBLE_ICE_CREAM, ModItems.XP_BERRY);
         add(registration, "discs", ModItems.FUZEIII_DISC, ModItems.FUZE_REINE_DES_NEIGES_DISC, ModItems.KUMIZ_DISC, ModItems.MII_CHALLENGE_DISC, ModItems.ROULETTE_PALADIUM_DISC,
                 ModItems.CHRISTMAS_DISC, ModItems.PALADIUM_GO_DISC, ModItems.PALADIUM_BEST_SONG_DISC, ModItems.HALLOWEEN_DISC, ModItems.REFUZAY_DISC, ModItems.NATIONS_GLORY_DISC);
-        add(registration, "vault", ModBlocks.VAULT, ModItems.AMETHYST_KEY, ModItems.TITANE_KEY, ModItems.PALADIUM_KEY, ModItems.ENDIUM_KEY);
         add(registration, "golem", ModItems.GUARDIAN_STONE, ModBlocks.GUARDIAN_BLOCK, ModBlocks.GUARDIAN_KEEPER, ModItems.GUARDIAN_WHITELIST, ModItems.GUARDIAN_RENAMER, ModItems.GUARDIAN_HAMMER, ModItems.WRENCH);
         add(registration, "guardian_box", ModBlocks.GUARDIAN_BOX_BLOCK, ModBlocks.GUARDIAN_BOX_FRAME, ModItems.MINI_GOLEM, ModBlocks.FOOD_MACHINE, ModItems.GOLEM_FOOD);
         add(registration, "golem_cosmetics", ModItems.GOLEM_SKIN_DIRTY, ModItems.GOLEM_SKIN_FUTURIST, ModItems.GOLEM_SKIN_STEAMPUNK, ModItems.GOLEM_SKIN_CHRISTMAS, ModItems.GOLEM_PARTICLES_ENDER, ModItems.GOLEM_PARTICLES_FLAME,
@@ -51,7 +50,6 @@ final class JeiInfo {
                 ModItems.GRAY_GLUEBALL, ModItems.PURPLE_GLUEBALL, ModItems.GREEN_FLASH_GLUEBALL, ModItems.GREEN_DARK_GLUEBALL, ModItems.CYAN_GLUEBALL);
         add(registration, "corruption", ModItems.CORRUPTION_IMMUNITY_POTION, ModBlocks.CORRUPTED_BLOCK, ModBlocks.PURIFICATION_TABLE, ModItems.IMPERFECT_PURIFITE, ModItems.MEDIUM_PURIFITE, ModItems.AWESOME_PURIFITE, ModItems.PERFECT_PURIFITE, ModItems.DIVINE_PURIFITE);
         add(registration, "fertility_totem", ModBlocks.FERTILITY_TOTEM, ModBlocks.FERTILE_SOIL);
-        add(registration, "mining_world", ModBlocks.MINING_GATE);
         add(registration, "portals", ModItems.PORTAL_KEY, ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_ANGLE, ModBlocks.ENDIUM_PORTAL_HEART);
         add(registration, "home_finder", ModBlocks.HOME_FINDER, ModItems.HOUSING_STONE, ModBlocks.EMPOWERED_QUARTZ);
         add(registration, "safes", ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE);

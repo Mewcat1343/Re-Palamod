@@ -204,6 +204,9 @@ public class NatureTests {
         helper.succeed();
     }
 
+    /** Only there for the worlds that already have them. */
+    private static final java.util.Set<String> GONE = java.util.Set.of("vault", "mining_gate");
+
     /** Every item in one tab, and only one. */
     @GameTest(template = EMPTY)
     public static void tabsHoldEveryItemOnce(GameTestHelper helper) {
@@ -213,7 +216,7 @@ public class NatureTests {
             String before = seen.put(stack.getItem(), tab.getId().getPath());
             check(before == null, stack + " is in " + before + " and " + tab.getId().getPath());
         }));
-        String missing = ForgeRegistries.ITEMS.getKeys().stream().filter(id -> id.getNamespace().equals("repalamod")).filter(id -> !seen.containsKey(ForgeRegistries.ITEMS.getValue(id)) && BedrockContent.allows(net.mew.repalamod.profile.Profiles.server(), ForgeRegistries.ITEMS.getValue(id))).map(ResourceLocation::getPath).sorted().collect(Collectors.joining(" "));
+        String missing = ForgeRegistries.ITEMS.getKeys().stream().filter(id -> id.getNamespace().equals("repalamod") && !GONE.contains(id.getPath())).filter(id -> !seen.containsKey(ForgeRegistries.ITEMS.getValue(id)) && BedrockContent.allows(net.mew.repalamod.profile.Profiles.server(), ForgeRegistries.ITEMS.getValue(id))).map(ResourceLocation::getPath).sorted().collect(Collectors.joining(" "));
         check(missing.isEmpty(), "in no tab: " + missing);
         helper.succeed();
     }

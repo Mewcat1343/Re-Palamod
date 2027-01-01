@@ -128,7 +128,7 @@ public final class ModTabs {
             // Dungeons, land and events
             ModItems.NIMBRIA_KEY, ModItems.TALIKUS_KEY, ModItems.VITALYS_KEY, ModItems.MANELIOS_KEY, ModItems.COMMON_RUNE_FRAGMENT,
             ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModBlocks.EXPEDITION_GATE, ModBlocks.DUNGEON_CHEST, ModBlocks.DUNGEON_BARS,
-            ModBlocks.VAULT, ModItems.AMETHYST_KEY, ModItems.TITANE_KEY, ModItems.PALADIUM_KEY, ModItems.ENDIUM_KEY, ModItems.PARCHMENT, ModBlocks.MINING_GATE,
+            ModItems.AMETHYST_KEY, ModItems.TITANE_KEY, ModItems.PALADIUM_KEY, ModItems.ENDIUM_KEY, ModItems.PARCHMENT,
             // Caves of Fallendor
             ModItems.GAS_MASK, ModItems.FILTER, ModItems.DIVING_HELMET, ModItems.DIVING_CHESTPLATE, ModItems.DIVING_LEGGINGS, ModItems.DIVING_BOOTS, ModItems.OXYGEN_BOTTLE,
             ModItems.THERMAL_HELMET, ModItems.THERMAL_CHESTPLATE, ModItems.THERMAL_LEGGINGS, ModItems.THERMAL_BOOTS, ModItems.COOLANT_CELL, ModBlocks.GEODE_CRACKER, ModBlocks.GEODE_CRUSHER, ModItems.PRODUCTION_MODULE, ModItems.STORAGE_MODULE, ModItems.LOOT_MODULE, ModBlocks.CAVE_CHEST,
