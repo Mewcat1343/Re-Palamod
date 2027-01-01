@@ -1,5 +1,8 @@
 package net.mew.repalamod.gametest;
 
+import java.util.List;
+import net.mew.repalamod.content.armor.GuardianGear;
+import net.mew.repalamod.content.boss.BossKind;
 import java.util.Map;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.AnvilUpdateEvent;
@@ -19,6 +22,7 @@ import net.mew.repalamod.content.dungeon.VaultBlock;
 import net.mew.repalamod.content.rune.RuneStat;
 import net.mew.repalamod.content.treasure.KeyringItem;
 import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.registry.ModEntities;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -103,6 +107,30 @@ public class RuneTests {
             MinecraftForge.EVENT_BUS.post(hurt);
             check(Math.abs(hurt.getAmount() - (dungeon ? 8 : 10)) < 0.001, helmet + ": " + hurt.getAmount());
         }
+        helper.succeed();
+    }
+
+    /** The sets of the guardians: against their own guardian only, twice when whole. */
+    @GameTest(template = "empty")
+    public static void guardianSetsKnowTheirGuardian(GameTestHelper helper) {
+        FakePlayer player = player(helper);
+        var vitalys = ModEntities.BOSSES.get(BossKind.VITALYS).get().create(helper.getLevel());
+        int pieces = 0;
+        for (EquipmentSlot slot : List.of(EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD)) {
+            String piece = List.of("boots", "leggings", "chestplate", "helmet").get(pieces++);
+            player.setItemSlot(slot, new ItemStack(GuardianGear.get(BossKind.VITALYS, GuardianGear.Tier.LEGENDARY, piece)));
+            check(GuardianGear.guard(player, BossKind.VITALYS) == (pieces == 4 ? 40 : 5 * pieces) && GuardianGear.guard(player, BossKind.NIMBRIA) == 0, pieces + " pieces: " + GuardianGear.guard(player, BossKind.VITALYS));
+        }
+        LivingHurtEvent hurt = new LivingHurtEvent(player, helper.getLevel().damageSources().mobAttack(vitalys), 10);
+        MinecraftForge.EVENT_BUS.post(hurt);
+        check(Math.abs(hurt.getAmount() - 6) < 0.001, "hurt " + hurt.getAmount());
+        for (BossKind own : List.of(BossKind.VITALYS, BossKind.TALIKUS)) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(GuardianGear.get(own, GuardianGear.Tier.PLAIN, "sword")));
+            LivingHurtEvent blow = new LivingHurtEvent(vitalys, helper.getLevel().damageSources().playerAttack(player), 10);
+            MinecraftForge.EVENT_BUS.post(blow);
+            check(Math.abs(blow.getAmount() - (own == BossKind.VITALYS ? 11 : 10)) < 0.001, own + ": " + blow.getAmount());
+        }
+        check(Rune.canTake(player.getMainHandItem()), "no rune on the sword");
         helper.succeed();
     }
 

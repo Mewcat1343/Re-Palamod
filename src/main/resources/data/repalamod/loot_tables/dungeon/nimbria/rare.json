@@ -101,6 +101,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "repalamod:dungeon/nimbria/gear",
+          "weight": 17
         }
       ]
     }

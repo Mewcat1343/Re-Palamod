@@ -101,6 +101,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "repalamod:dungeon/talikus/gear",
+          "weight": 17
         }
       ]
     }

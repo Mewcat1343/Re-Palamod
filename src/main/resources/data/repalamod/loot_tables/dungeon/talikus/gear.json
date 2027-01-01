@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:talikus_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:talikus_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:talikus_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:talikus_boots"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:talikus_sword"
+        }
+      ]
+    }
+  ]
+}

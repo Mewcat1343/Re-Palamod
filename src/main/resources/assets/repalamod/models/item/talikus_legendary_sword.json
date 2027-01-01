@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "repalamod:item/talikus_legendary_sword"
+  }
+}

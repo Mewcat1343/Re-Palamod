@@ -76,6 +76,11 @@
           "type": "minecraft:item",
           "name": "repalamod:jump_chest",
           "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "repalamod:dungeon/talikus/gear_legendary",
+          "weight": 15
         }
       ]
     }

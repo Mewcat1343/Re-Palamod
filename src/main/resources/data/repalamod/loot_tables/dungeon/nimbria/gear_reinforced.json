@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:nimbria_reinforced_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:nimbria_reinforced_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:nimbria_reinforced_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:nimbria_reinforced_boots"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "repalamod:nimbria_reinforced_sword"
+        }
+      ]
+    }
+  ]
+}

@@ -231,7 +231,10 @@ public final class ModTabs {
             ModItems.CORRUPTED_FREEZE_POTION, ModItems.CORRUPTED_POTION, ModItems.MAGIC_POTION, ModItems.JOB_QUEST_POTION, ModItems.X10_XP_POTION,
             ModItems.SCROLL);
 
-    public static final RegistryObject<CreativeModeTab> RE_PALAMOD = tab("re_palamod", null, () -> new ItemStack(ModBlocks.PALADIUM_SET.block().get()), output -> PALADIUM.forEach(entry -> output.accept(entry.get())));
+    public static final RegistryObject<CreativeModeTab> RE_PALAMOD = tab("re_palamod", null, () -> new ItemStack(ModBlocks.PALADIUM_SET.block().get()), output -> {
+        PALADIUM.forEach(entry -> output.accept(entry.get()));
+        ModItems.GUARDIAN_GEAR.values().forEach(entry -> output.accept(entry.get()));
+    });
     public static final RegistryObject<CreativeModeTab> PILLAGE_TAB = tab("pillage", "re_palamod", () -> new ItemStack(ModItems.PALADIUM_DYNAMITE.get()), output -> PILLAGE.forEach(entry -> output.accept(entry.get())));
     public static final RegistryObject<CreativeModeTab> PLANTS_TAB = tab("plants", "pillage", () -> new ItemStack(ModBlocks.JACARANDA_SAPLING.get()), output -> {
         PLANTS.forEach(entry -> output.accept(entry.get()));

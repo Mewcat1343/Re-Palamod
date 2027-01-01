@@ -123,6 +123,11 @@
           "name": "repalamod:dungeon_robust_backpack",
           "weight": -2,
           "quality": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "repalamod:dungeon/nimbria/gear_reinforced",
+          "weight": 17
         }
       ]
     }

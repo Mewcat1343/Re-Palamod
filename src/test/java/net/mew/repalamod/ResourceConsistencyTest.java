@@ -92,6 +92,10 @@ class ResourceConsistencyTest {
             TABLE_LINE.matcher(Files.readString(JAVA.resolve(source))).results().forEach(line -> ITEMS.add(line.group(1)));
         }
 
+        for (String guardian : List.of("manelios", "nimbria", "talikus", "vitalys")) for (String tier : List.of("", "_reinforced", "_legendary")) {
+            for (String piece : List.of("helmet", "chestplate", "leggings", "boots", "sword")) ITEMS.add(guardian + tier + "_" + piece);
+        }
+
         if (BLOCKS.size() < 100 || ITEMS.size() < 300) {
             fail("Registries not parsed: " + BLOCKS.size() + " blocks, " + ITEMS.size() + " items");
         }

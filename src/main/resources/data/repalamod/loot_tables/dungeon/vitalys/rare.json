@@ -101,6 +101,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "repalamod:dungeon/vitalys/gear",
+          "weight": 17
         }
       ]
     }

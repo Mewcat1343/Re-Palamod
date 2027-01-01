@@ -68,6 +68,13 @@ public final class Expeditions {
         return null;
     }
 
+    /** The guardian a monster serves, null for one that is not of the dungeon of this player. */
+    @Nullable
+    public static BossKind sideOf(Entity foe, Entity player) {
+        ExpeditionRun run = RUNS.isEmpty() ? null : of(player);
+        return run != null && run.isFoe(foe) ? run.dungeon : null;
+    }
+
     /** The dungeon under way around a place. */
     @Nullable
     static ExpeditionRun at(LevelAccessor level, BlockPos pos) {

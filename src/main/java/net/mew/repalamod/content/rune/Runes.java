@@ -10,11 +10,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
 import net.minecraftforge.event.TickEvent;
@@ -39,15 +41,17 @@ public final class Runes {
 
     private Runes() {}
 
-    /** Points of all the armour worn. */
+    /** Points of all the armour worn and of the sword held. */
     static int total(LivingEntity entity, RuneStat stat) {
         if (!(entity instanceof Player) || !Profiles.of(entity.level()).is(Toggle.RUNES)) return 0;
         int points = 0;
-        for (ItemStack stack : entity.getArmorSlots()) {
-            Rune rune = stack.is(ModTags.DUNGEON_GEAR) ? Rune.of(stack) : null;
-            if (rune != null) points += rune.stats().getOrDefault(stat, 0);
-        }
-        return points;
+        for (ItemStack stack : entity.getArmorSlots()) points += points(stack, stat);
+        return entity.getMainHandItem().getItem() instanceof SwordItem ? points + points(entity.getMainHandItem(), stat) : points;
+    }
+
+    private static int points(ItemStack stack, RuneStat stat) {
+        Rune rune = stack.is(ModTags.DUNGEON_GEAR) ? Rune.of(stack) : null;
+        return rune == null ? 0 : rune.stats().getOrDefault(stat, 0);
     }
 
     static List<Component> lines(Rune rune) {
@@ -68,7 +72,8 @@ public final class Runes {
     @SubscribeEvent
     public static void onAttributes(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
-        if (!(stack.getItem() instanceof ArmorItem armor) || armor.getEquipmentSlot() != event.getSlotType() || !stack.is(ModTags.DUNGEON_GEAR)) return;
+        EquipmentSlot place = stack.getItem() instanceof ArmorItem armor ? armor.getEquipmentSlot() : stack.getItem() instanceof SwordItem ? EquipmentSlot.MAINHAND : null;
+        if (place != event.getSlotType() || !stack.is(ModTags.DUNGEON_GEAR)) return;
         Rune rune = Rune.of(stack);
         if (rune == null || !Profiles.current().is(Toggle.RUNES)) return;
         rune.stats().forEach((stat, points) -> {

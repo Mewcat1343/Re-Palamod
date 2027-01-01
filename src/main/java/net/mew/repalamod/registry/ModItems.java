@@ -27,6 +27,7 @@ import net.mew.repalamod.content.gadget.FieldGadgets;
 import net.mew.repalamod.content.gadget.GadgetItem;
 import net.mew.repalamod.content.gadget.Gadgets;
 import net.mew.repalamod.content.armor.AntiqueArmorItem;
+import net.mew.repalamod.content.armor.GuardianGear;
 import net.mew.repalamod.content.armor.JetpackItem;
 import net.mew.repalamod.content.armor.LegendaryArmorItem;
 import net.mew.repalamod.content.armor.PrototypeArmorItem;
@@ -343,6 +344,7 @@ public final class ModItems {
     public static final RegistryObject<Item> ANTIQUE_CHESTPLATE = register("antique_chestplate", () -> new AntiqueArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(EPIC)));
     public static final RegistryObject<Item> ANTIQUE_LEGGINGS = register("antique_leggings", () -> new AntiqueArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(EPIC)));
     public static final RegistryObject<Item> ANTIQUE_BOOTS = register("antique_boots", () -> new AntiqueArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(EPIC)));
+    public static final Map<String, RegistryObject<Item>> GUARDIAN_GEAR = GuardianGear.register(ModItems::register);
     public static final RegistryObject<Item> JETPACK = register("jetpack", () -> new JetpackItem(ModArmorMaterial.LEGENDARY, new Item.Properties().rarity(EPIC)));
     public static final RegistryObject<Item> TRAVEL_LEGGINGS = legendary("travel_leggings", ArmorItem.Type.LEGGINGS, 700, "travel_leggings",
             new LegendaryArmorItem.Bonus(() -> Attributes.MOVEMENT_SPEED, 0.15D, AttributeModifier.Operation.MULTIPLY_BASE));

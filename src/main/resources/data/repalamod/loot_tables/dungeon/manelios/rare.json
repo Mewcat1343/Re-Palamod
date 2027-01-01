@@ -86,6 +86,11 @@
           "name": "repalamod:scroll",
           "weight": 2,
           "quality": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "repalamod:dungeon/manelios/gear",
+          "weight": 15
         }
       ]
     }

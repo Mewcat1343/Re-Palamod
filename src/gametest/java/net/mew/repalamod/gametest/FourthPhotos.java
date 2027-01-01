@@ -67,6 +67,21 @@ final class FourthPhotos {
                 if (name.equals("purify")) player.getInventory().add(new ItemStack(ModItems.PERFECT_PURIFITE.get(), 20));
                 level.getBlockState(at).use(level, player, InteractionHand.MAIN_HAND, new BlockHitResult(at.getCenter(), Direction.NORTH, at, false));
             }
+            case "sets" -> {
+                for (int i = 0; i < 12; i++) {
+                    var kind = net.mew.repalamod.content.boss.BossKind.GUARDIANS.get(i / 3);
+                    var tier = net.mew.repalamod.content.armor.GuardianGear.Tier.values()[i % 3];
+                    var stand = new net.minecraft.world.entity.decoration.ArmorStand(level, ground.getX() + 0.5 + (i / 3 - 1.5) * 3.4 + (i % 3 - 1), ground.getY() + (i % 3) * 0.0, ground.getZ() + 1.5 + (i % 3) * 0.6);
+                    stand.setShowArms(true);
+                    stand.setYRot(180);
+                    for (String piece : net.mew.repalamod.content.armor.GuardianGear.PIECES) {
+                        ItemStack stack = new ItemStack(net.mew.repalamod.content.armor.GuardianGear.get(kind, tier, piece));
+                        stand.setItemSlot(net.minecraft.world.entity.LivingEntity.getEquipmentSlotForItem(stack), stack);
+                    }
+                    level.addFreshEntity(stand);
+                }
+                look(player, 0.5, 0.6, -4.5, 4);
+            }
             case "stable" -> {
                 put(player, ground.offset(0, 0, 1), ModBlocks.BARN_MANAGER.get());
                 look(player, 0.5, 0.3, -0.6, 40);
