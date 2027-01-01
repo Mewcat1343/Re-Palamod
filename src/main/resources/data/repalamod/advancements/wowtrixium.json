@@ -1,4 +1,5 @@
 {
+  "parent": "repalamod:hj",
   "display": {
     "icon": {
       "item": "repalamod:trixium"
@@ -30,6 +31,5 @@
   },
   "rewards": {
     "experience": 11
-  },
-  "parent": "repalamod:hj"
+  }
 }

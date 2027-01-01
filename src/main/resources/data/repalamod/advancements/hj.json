@@ -1,4 +1,5 @@
 {
+  "parent": "repalamod:sp",
   "display": {
     "icon": {
       "item": "repalamod:amethyst_armor_helmet"
@@ -138,6 +139,5 @@
   },
   "rewards": {
     "experience": 9
-  },
-  "parent": "repalamod:sp"
+  }
 }

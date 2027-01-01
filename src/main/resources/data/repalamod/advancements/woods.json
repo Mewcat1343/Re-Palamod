@@ -1,4 +1,5 @@
 {
+  "parent": "repalamod:sp",
   "display": {
     "icon": {
       "item": "repalamod:maple_log"
@@ -78,6 +79,5 @@
   },
   "rewards": {
     "experience": 12
-  },
-  "parent": "repalamod:root"
+  }
 }

@@ -1,5 +1,4 @@
 {
-  "parent": "repalamod:root",
   "display": {
     "icon": {
       "item": "repalamod:diamond_particles"
@@ -13,7 +12,8 @@
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": false,
+    "background": "repalamod:textures/screens/cover.png"
   },
   "criteria": {
     "sp_0": {

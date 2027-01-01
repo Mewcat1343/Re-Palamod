@@ -1,4 +1,5 @@
 {
+  "parent": "repalamod:sp",
   "display": {
     "icon": {
       "item": "repalamod:xp_berry"
@@ -30,6 +31,5 @@
   },
   "rewards": {
     "experience": 14
-  },
-  "parent": "repalamod:root"
+  }
 }
