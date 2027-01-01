@@ -1,5 +1,26 @@
 # Changelog
 
+## Non publié
+
+### Corruption
+
+- La terre corrompue est un **biome** : brouillard violet et écran teinté dès qu'on y entre.
+- Elle prend **tous les blocs** : murs, maisons, escaliers, falaises, plantes. Guérie, elle les rend à l'identique. Seuls restent les blocs qui contiennent quelque chose (coffres, machines, lits, panneaux), l'eau et la bedrock.
+- Les monstres corrompus n'apparaissent plus que sur elle, et plus à côté.
+- Option Corruption coupée : plus aucun objet corrompu ni purifite, dans les butins, les recettes, la boutique, les échanges et les Lucky Blocks.
+- **Lucky Block de novembre** : l'évènement « Corruption » donne un objet corrompu au hasard, même option coupée. Si c'est le bloc et qu'on le laisse se propager, l'option s'active.
+- La dernière zone vaincue, l'option se coupe d'elle-même.
+- La table de purification voit le bloc corrompu placé juste sous elle.
+
+### Géodes et grottes de Fallendor
+
+- **Casseur et broyeur** : les pistons se collent à la géode, elle se fissure coup par coup avec des clics et des éclats qui tombent, puis ils repartent vite.
+- **Strate Aquatique** : des lacs et des cascades entre des rives sèches, au lieu d'une caverne noyée. Seulement dans les zones pas encore explorées.
+
+### Divers
+
+- Le succès « Étincelles de Diamant » est retiré.
+
 ## 0.22-beta
 
 Une version de corrections : ce qui n'existe pas sur Paladium s'en va, les géodes et les grottes de Fallendor sont revues, et la capture se fait à l'épée.

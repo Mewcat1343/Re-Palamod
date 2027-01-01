@@ -171,6 +171,7 @@ final class MorePhotos {
         if (step == 4 && (name.equals("trees") || name.startsWith("sap_"))) minecraft.setScreen(null);
         if (step == 4 && name.equals("options")) minecraft.setScreen(new net.minecraft.client.gui.screens.OptionsScreen(null, minecraft.options));
         if (name.startsWith("n4_") && step == 20 && !(minecraft.screen instanceof net.mew.repalamod.client.gui.PaladiumScreen<?>)) minecraft.setScreen(null);
+        if (name.equals("n4_cracker") && step == 25 && minecraft.screen instanceof net.mew.repalamod.client.cave.GeodeCrackerScreen open) minecraft.gameMode.handleInventoryButtonClick(open.getMenu().containerId, 0);
         if (name.startsWith("l3_") && step == 4 && !name.equals("l3_bridge")) minecraft.setScreen(null);
         if ((name.equals("mt_dig") || name.equals("mt_fly")) && step == 5) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
         if (name.equals("mt_fly") && step == 8) minecraft.options.keyJump.setDown(true);
