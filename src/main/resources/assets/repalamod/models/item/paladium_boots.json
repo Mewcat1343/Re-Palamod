@@ -2,5 +2,97 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "repalamod:item/paladium_boots"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "trim_type": 0.01
+      },
+      "model": "repalamod:item/trim/paladium_boots_repalamod_amethyst"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.02
+      },
+      "model": "repalamod:item/trim/paladium_boots_repalamod_endium"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.03
+      },
+      "model": "repalamod:item/trim/paladium_boots_repalamod_green_paladium"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.04
+      },
+      "model": "repalamod:item/trim/paladium_boots_repalamod_paladium"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.05
+      },
+      "model": "repalamod:item/trim/paladium_boots_repalamod_titane"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.1
+      },
+      "model": "repalamod:item/trim/paladium_boots_quartz"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.2
+      },
+      "model": "repalamod:item/trim/paladium_boots_iron"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.3
+      },
+      "model": "repalamod:item/trim/paladium_boots_netherite"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.4
+      },
+      "model": "repalamod:item/trim/paladium_boots_redstone"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.5
+      },
+      "model": "repalamod:item/trim/paladium_boots_copper"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.6
+      },
+      "model": "repalamod:item/trim/paladium_boots_gold"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.7
+      },
+      "model": "repalamod:item/trim/paladium_boots_emerald"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.8
+      },
+      "model": "repalamod:item/trim/paladium_boots_diamond"
+    },
+    {
+      "predicate": {
+        "trim_type": 0.9
+      },
+      "model": "repalamod:item/trim/paladium_boots_lapis"
+    },
+    {
+      "predicate": {
+        "trim_type": 1.0
+      },
+      "model": "repalamod:item/trim/paladium_boots_amethyst"
+    }
+  ]
 }

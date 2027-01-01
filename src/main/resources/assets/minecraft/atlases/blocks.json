@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "trims/items/leggings_trim",
+        "trims/items/chestplate_trim",
+        "trims/items/helmet_trim",
+        "trims/items/boots_trim"
+      ],
+      "palette_key": "trims/color_palettes/trim_palette",
+      "permutations": {
+        "repalamod_amethyst": "repalamod:trims/color_palettes/amethyst",
+        "repalamod_endium": "repalamod:trims/color_palettes/endium",
+        "repalamod_green_paladium": "repalamod:trims/color_palettes/green_paladium",
+        "repalamod_paladium": "repalamod:trims/color_palettes/paladium",
+        "repalamod_titane": "repalamod:trims/color_palettes/titane"
+      }
+    }
+  ]
+}
