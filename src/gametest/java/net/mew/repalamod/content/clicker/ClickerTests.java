@@ -55,6 +55,49 @@ public class ClickerTests {
         helper.succeed();
     }
 
+    /** The gloves of the older versions are upgrades now; upgrades ask for buildings, and the shop is never free. */
+    @GameTest(template = "empty")
+    public static void upgradesAndShop(GameTestHelper helper) {
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), "clicker"));
+        Clicker first = new Clicker();
+        first.answer(player, ask(Action.SHOW, 0), START);
+        CompoundTag tag = first.save(new CompoundTag()), game = tag.getList("Games", 10).getCompound(0);
+        game.putInt("Glove", 3);
+        game.remove("Upgrades");
+        game.putIntArray("Owned", new int[] {10, 1, 0, 0, 0, 0, 0, 0});
+        game.putDouble("Nuggets", 5e6);
+        Clicker clicker = Clicker.load(tag);
+        var view = clicker.answer(player, ask(Action.SHOW, 0), START);
+        check(view.owned().length == Machine.values().length && view.owned()[0] == 10 && view.upgrades().cardinality() == 3, "the older game: " + view.upgrades());
+        check(Math.abs(view.perClick() - 8 - view.perSecond() * 0.02) < 1e-6, "three gloves give " + view.perClick());
+        int pick = number("building_0_0"), more = number("building_0_1");
+        double making = view.perSecond(Machine.PICKAXE);
+        view = clicker.answer(player, new Ask(Page.CLICKER, Action.BUY, "", pick, 1), START);
+        check(view.upgrades().get(pick) && Math.abs(view.perSecond(Machine.PICKAXE) - 2 * making) < 1e-6, "not doubled");
+        double left = view.nuggets();
+        view = clicker.answer(player, new Ask(Page.CLICKER, Action.BUY, "", more, 1), START);
+        check(!view.upgrades().get(more) && view.nuggets() == left, "25 pickaxes are needed");
+        check(Upgrade.ALL.stream().map(Upgrade::id).distinct().count() == Upgrade.ALL.size(), "two upgrades with one name");
+
+        check(view.offers().size() == ClickerShop.ALL && view.offers().stream().allMatch(offer -> offer.price() >= 6 * 60 * 20 && offer.left() > 0), "the offers: " + view.offers());
+        int place = ClickerShop.WEEKLY;
+        var offer = view.offers().get(place);
+        for (int i = 0; i < 10; i++) view = clicker.answer(player, new Ask(Page.CLICKER, Action.BUY, "", place, 2), START);
+        check(view.offers().get(place).left() == 0 && player.getInventory().countItem(offer.stack().getItem()) == offer.left() * offer.stack().getCount(), "sold: " + player.getInventory().countItem(offer.stack().getItem()));
+        view = Clicker.load(clicker.save(new CompoundTag())).answer(player, ask(Action.SHOW, 0), START);
+        check(view.offers().get(place).left() == 0 && view.upgrades().get(pick), "not saved");
+        check(clicker.answer(player, ask(Action.SHOW, 0), START + DAY).offers().stream().allMatch(each -> each.left() > 0), "the shelf of the next day");
+        view = clicker.answer(player, new Ask(Page.CLICKER, Action.LIST, "", 1, 3), START + DAY);
+        check(view.skin() == 1 && view.color() == 3, "the choices");
+        check(clicker.answer(player, new Ask(Page.CLICKER, Action.LIST, "", 6, 3), START + DAY).skin() == 1, "a skin without the building");
+        helper.succeed();
+    }
+
+    private static int number(String id) {
+        for (int i = 0; i < Upgrade.ALL.size(); i++) if (Upgrade.ALL.get(i).id().equals(id)) return i;
+        throw new GameTestAssertException("no upgrade " + id);
+    }
+
     private static Ask ask(Action action, long first) {
         return new Ask(Page.CLICKER, action, "", first, 0);
     }
