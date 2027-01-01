@@ -51,7 +51,13 @@ public final class Faction {
     final Set<UUID> invited = new HashSet<>();
     @Nullable
     GlobalPos home;
+    /** Not saved either: those who knock at the door. */
+    final Set<UUID> asking = new LinkedHashSet<>();
     final FactionChest chest = new FactionChest();
+    public final FactionQuests quests = new FactionQuests();
+    private final int[] village = new int[Village.values().length];
+    /** The last movements of the bank, the newest first. */
+    public final java.util.LinkedList<Movement> movements = new java.util.LinkedList<>();
     /** Money that the members put together. */
     long bank;
     private int experience;
@@ -65,6 +71,11 @@ public final class Faction {
         return Map.copyOf(members);
     }
 
+    /** The one who leads, or nobody for a moment. */
+    public UUID leader() {
+        return members.entrySet().stream().filter(member -> member.getValue() == Rank.LEADER).map(Map.Entry::getKey).findFirst().orElse(net.minecraft.Util.NIL_UUID);
+    }
+
     public String name() {
         return name;
     }
@@ -76,6 +87,26 @@ public final class Faction {
     @Nullable
     public GlobalPos home() {
         return home;
+    }
+
+    /** {@code amount}: negative when it was taken out. */
+    public record Movement(String name, long amount) {}
+
+    void moved(String name, long amount) {
+        movements.addFirst(new Movement(name, amount));
+        if (movements.size() > 20) movements.removeLast();
+    }
+
+    public int village(Village building) {
+        return village[building.ordinal()];
+    }
+
+    void build(Village building) {
+        village[building.ordinal()]++;
+    }
+
+    public int most() {
+        return Factions.MAX_MEMBERS + village(Village.HOUSES) * Village.HOUSES.gain;
     }
 
     public static final int TOP_LEVEL = 10;
@@ -130,6 +161,16 @@ public final class Faction {
         }
         tag.putLong("Bank", bank);
         tag.putInt("Experience", experience);
+        tag.putIntArray("Village", village);
+        tag.put("Quests", quests.save());
+        ListTag moves = new ListTag();
+        for (Movement movement : movements) {
+            CompoundTag move = new CompoundTag();
+            move.putString("Name", movement.name);
+            move.putLong("Amount", movement.amount);
+            moves.add(move);
+        }
+        tag.put("Movements", moves);
         return chest.save(tag);
     }
 
@@ -147,6 +188,10 @@ public final class Faction {
         if (tag.contains("Home")) faction.home = GlobalPos.of(dimension(tag.getString("HomeDimension")), NbtUtils.readBlockPos(tag.getCompound("Home")));
         faction.bank = tag.getLong("Bank");
         faction.experience = tag.getInt("Experience");
+        int[] built = tag.getIntArray("Village");
+        System.arraycopy(built, 0, faction.village, 0, Math.min(built.length, faction.village.length));
+        faction.quests.load(tag.getCompound("Quests"));
+        for (Tag entry : tag.getList("Movements", Tag.TAG_COMPOUND)) faction.movements.add(new Movement(((CompoundTag) entry).getString("Name"), ((CompoundTag) entry).getLong("Amount")));
         faction.chest.load(tag);
         return faction;
     }

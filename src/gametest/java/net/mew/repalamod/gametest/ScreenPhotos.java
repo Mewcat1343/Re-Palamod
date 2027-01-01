@@ -29,7 +29,10 @@ import net.mew.repalamod.content.machine.CrusherBlockEntity;
 import net.mew.repalamod.content.machine.PalamachineBlockEntity;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
+import net.mew.repalamod.content.contract.Contract;
 import net.mew.repalamod.content.expedition.Hall;
+import net.mew.repalamod.content.faction.FactionQuests;
+import net.mew.repalamod.content.faction.Village;
 import net.mew.repalamod.content.pet.PetEntity;
 import net.mew.repalamod.content.pet.PetSpecies;
 import net.mew.repalamod.content.treasure.FlaskItem;
@@ -64,6 +67,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 /**
@@ -76,7 +80,7 @@ public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
     private static final List<String> SCREENS = wanted("world", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "jobs_job", "jobs_levels", "jobs_sources", "large_jobs", "large_palamachine", "large_crusher", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
-            "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_faction", "hub_relations", "hub_bank", "hub_members", "hub_land", "hub_clicker", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_win", "exp_theme1", "exp_theme2", "exp_theme3", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
+            "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_join", "hub_found", "hub_faction", "hub_members", "hub_bank", "hub_best", "hub_week", "hub_village", "hub_relations", "hub_land", "hub_clicker", "hub_upgrades", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_win", "exp_theme1", "exp_theme2", "exp_theme3", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
     private static final List<String> PAGES = wanted("grinder_structure", "guardian_box_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "lucky", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
     private static final List<RegistryObject<Block>> LUCKY = List.of(ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK, ModBlocks.JUNE_LUCKY_BLOCK, ModBlocks.JULY_LUCKY_BLOCK,
@@ -167,7 +171,7 @@ public final class ScreenPhotos implements IModPlugin {
             case "hub_quests" -> new net.mew.repalamod.client.hub.QuestScreen();
             case "hub_pass" -> new net.mew.repalamod.client.hub.PassScreen();
             case "hub_ranking" -> new net.mew.repalamod.client.hub.RankingScreen();
-            case "hub_clicker" -> new net.mew.repalamod.client.hub.ClickerScreen();
+            case "hub_clicker", "hub_upgrades" -> new net.mew.repalamod.client.hub.ClickerScreen();
             case "hub_guide", "hub_guide2", "hub_guide3" -> new net.mew.repalamod.client.hub.GuideScreen();
             default -> new FactionScreen();
         });
@@ -177,10 +181,13 @@ public final class ScreenPhotos implements IModPlugin {
             case "hub_sell" -> press(minecraft, 330, 214, 94, 52);
             case "hub_guide2" -> press(minecraft, 330, 214, 73, 42 + 17 * 7 + 5);
             case "hub_guide3" -> press(minecraft, 330, 214, 73, 42 + 17 * 5 + 5);
-            case "hub_relations", "hub_bank", "hub_members", "hub_land" -> press(minecraft, 330, 214, 40 + 54 * (List.of("hub_relations", "hub_bank", "hub_members", "hub_land").indexOf(name) + 1), 20);
+            case "hub_faction", "hub_members", "hub_bank", "hub_best", "hub_week", "hub_village", "hub_relations", "hub_land" -> press(minecraft, 420, 236, 40, 46 + 22 * FACTION.indexOf(name));
+            case "hub_join" -> press(minecraft, 420, 236, 110, 165);
+            case "hub_found" -> press(minecraft, 420, 236, 300, 165);
             default -> {}
         }
-        if (step >= 36 && step < 47 && step % 2 == 0 && name.equals("hub_clicker")) press(minecraft, 400, 262, 60 + step, 200 - step);
+        if (step >= 36 && step < 47 && step % 2 == 0 && name.equals("hub_clicker")) press(minecraft, 480, 262, 20 + step, 190 - step);
+        if (step == 34 && name.equals("hub_upgrades")) press(minecraft, 480, 262, 327, 234);
     }
 
     /** A click at this place of a window of this size, which is made smaller when it does not fit. */
@@ -245,14 +252,15 @@ public final class ScreenPhotos implements IModPlugin {
             net.mew.repalamod.content.quest.SeasonPass.earn(player, 4 * 80 + 47);
             return;
         }
-        if (name.equals("hub_clicker")) {
+        if (List.of("hub_clicker", "hub_upgrades").contains(name)) {
             var tag = new net.minecraft.nbt.CompoundTag();
             var clicker = net.mew.repalamod.content.clicker.Clicker.of(player.server);
             clicker.answer(player, new net.mew.repalamod.content.hub.Hub.Ask(net.mew.repalamod.content.hub.Hub.Page.CLICKER, net.mew.repalamod.content.hub.Hub.Action.SHOW, "", 0, 0));
             var game = clicker.save(tag).getList("Games", 10).getCompound(0);
             game.putDouble("Nuggets", 3_456_789);
-            game.putIntArray("Owned", new int[] {24, 18, 15, 11, 7, 3, 0, 0});
+            game.putIntArray("Owned", new int[] {26, 18, 15, 11, 7, 3, 0, 0});
             game.putInt("Glove", 6);
+            game.putDouble("All", 34_567_890);
             player.server.overworld().getDataStorage().set("repalamod_clicker", net.mew.repalamod.content.clicker.Clicker.load(tag));
             return;
         }
@@ -272,7 +280,12 @@ public final class ScreenPhotos implements IModPlugin {
             }
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PALADIUM_INGOT.get(), 16));
         }
-        if (List.of("hub_faction", "hub_relations", "hub_bank", "hub_members", "hub_land").contains(name) && factions.of(player) == null) {
+        if (name.equals("hub_join")) for (String rival : List.of("Nether", "Aether", "Loutres")) {
+            ServerPlayer leader = other(player, Map.of("Nether", "Herobrine", "Aether", "jeb_", "Loutres", "Notch").get(rival));
+            factions.create(leader, rival);
+            if (rival.equals("Aether")) factions.invite(leader, player);
+        }
+        if (FACTION.contains(name) && factions.of(player) == null) {
             Faction.Claim here = Faction.Claim.of(player.level(), player.blockPosition());
             ServerPlayer rival = other(player, "Herobrine"), friend = other(player, "Alex"), second = other(player, "Steve");
             factions.create(player, "Mewcats");
@@ -281,11 +294,20 @@ public final class ScreenPhotos implements IModPlugin {
                 factions.join(each, "Mewcats");
             }
             factions.rank(player, "Alex", Faction.Rank.OFFICER);
-            factions.create(rival, "Nether");
+            if (factions.byName("Nether") == null) factions.create(rival, "Nether");
             for (int i = 0; i < 9; i++) factions.claim(player, here.offset(i % 3 - 1, i / 3 - 1));
+            factions.apply(other(player, "Dinnerbone"), "Mewcats");
+            economy.change(player, 90_000);
+            for (int i = 0; i < 24; i++) Factions.earn(player, 50);
+            for (long amount : new long[] {25_000, 12_500, -3_000, 800}) factions.bank(player, amount);
+            factions.bank(friend, 400);
+            for (Village building : List.of(Village.HOUSES, Village.WATCHTOWER, Village.WATCHTOWER, Village.MARKET)) factions.build(player, building);
+            for (int i = 0; i < 90; i++) for (Contract kind : Contract.values()) FactionQuests.count(player, kind);
             for (int i = 0; i < 6; i++) factions.claim(rival, here.offset(4 + i % 2, -4 + i / 2));
         }
     }
+
+    private static final List<String> FACTION = List.of("hub_faction", "hub_members", "hub_bank", "hub_best", "hub_week", "hub_village", "hub_relations", "hub_land");
 
     private static ServerPlayer other(ServerPlayer player, String name) {
         return new ServerPlayer(player.server, player.serverLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(name.getBytes()), name));

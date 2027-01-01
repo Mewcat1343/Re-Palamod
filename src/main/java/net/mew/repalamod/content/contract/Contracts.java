@@ -36,6 +36,7 @@ public final class Contracts {
 
     private static void once(ServerPlayer player, Object what) {
         Quests.count(player, what);
+        net.mew.repalamod.content.faction.FactionQuests.count(player, what);
         if (!Profiles.server().is(Toggle.CONTRACTS)) return;
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
             ItemStack stack = player.getInventory().getItem(slot);

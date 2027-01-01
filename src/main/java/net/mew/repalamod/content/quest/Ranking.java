@@ -158,7 +158,7 @@ public final class Ranking extends SavedData {
         List<Faction> all = factions.strongest();
         Faction own = factions.of(player);
         int place = own == null ? 0 : all.indexOf(own) + 1;
-        return new View(board.ordinal(), all.stream().limit(LINES).map(faction -> new Line(faction.name(), factions.name(faction.leader()), power(factions, faction))).toList(), place, own == null ? Component.empty() : power(factions, own));
+        return new View(board.ordinal(), all.stream().limit(LINES).map(faction -> new Line(faction.name(), factions.nameOf(faction.leader()), power(factions, faction))).toList(), place, own == null ? Component.empty() : power(factions, own));
     }
 
     private static Component power(Factions factions, Faction faction) {

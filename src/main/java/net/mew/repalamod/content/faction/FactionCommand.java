@@ -57,7 +57,7 @@ public final class FactionCommand {
         f.then(simple("chest", Factions::openChest));
         f.then(bank("deposit", 1));
         f.then(bank("withdraw", -1));
-        f.then(named("join", FACTIONS, Factions::join));
+        f.then(named("join", FACTIONS, Factions::apply));
         f.then(named("ally", FACTIONS, Factions::ally));
         f.then(named("neutral", FACTIONS, Factions::neutral));
         f.then(named("kick", MEMBERS, Factions::kick));
@@ -142,7 +142,7 @@ public final class FactionCommand {
             player.sendSystemMessage(Component.translatable("faction.repalamod." + (faction == null ? "no_faction" : "no_home")).withStyle(ChatFormatting.RED));
             return 0;
         }
-        return Travel.start(player, () -> Factions.of(player.server).of(player) == faction ? Travel.Place.at(player, faction.home) : null) ? 1 : 0;
+        return Travel.start(player, Travel.SECONDS * 20 - 10 * Village.PORTAL.gain * faction.village(Village.PORTAL), () -> Factions.of(player.server).of(player) == faction ? Travel.Place.at(player, faction.home) : null) ? 1 : 0;
     }
 
     private static int map(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

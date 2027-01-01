@@ -1,50 +1,80 @@
 package net.mew.repalamod.client.hub;
 
+import net.mew.repalamod.client.gui.Heads;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
+import net.mew.repalamod.client.gui.PaladiumWidgets.Look;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.faction.Faction;
+import net.mew.repalamod.content.faction.FactionQuests;
 import net.mew.repalamod.content.faction.FactionView;
+import net.mew.repalamod.content.faction.Village;
 import net.mew.repalamod.content.hub.Hub;
 import net.mew.repalamod.content.hub.Hub.Action;
+import net.mew.repalamod.profile.Profiles;
+import net.mew.repalamod.profile.Toggle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Without a faction: founding one, invitations and the strongest. With one: its banner, relations, bank, members and land, each under a tab. */
+/**
+ * The window of a faction: its pages in a column on the left. Without a faction it is a smaller window, with a question
+ * mark and two ways on: joining one or founding one.
+ */
 public class FactionScreen extends HubScreen {
-    private enum Tab { FACTION, RELATIONS, BANK, MEMBERS, LAND }
+    private enum Tab {
+        FACTION("custom_blason"), MEMBERS("more_faction_players"), BANK("gold_b"), RANKING("platinum"), QUESTS("motd"), VILLAGE("faction_home"), RELATIONS("faction_chat"), LAND("obtaining_claims");
 
-    private static final int TAB_X = 12, TAB_Y = 12, TAB_W = 53, TAB_H = 15, TOP = 34, ROW = 16, ROWS = 8, CELL = 11, MAP_X = 20, MAP_Y = 42;
+        private final String icon;
+
+        Tab(String icon) {
+            this.icon = "faction/" + icon;
+        }
+    }
+
+    private enum Door { ASK, JOIN, FOUND }
+
+    private static final int W = 420, H = 236, SIDE_X = 12, SIDE_Y = 40, SIDE_W = 92, SIDE_ROW = 22, LEFT = 114, TOP = 40, WIDE = W - 16 - LEFT, CELL = 12;
     private static final int[] SIDES = {0xFF37D45A, 0xFF3FB8FF, 0xFFEF3926};
-    private static final int MEMBER = 0, OFFICER = 1, LEADER = 2;
+    private static final String[] LEAGUES = {"diamond", "platinum", "gold", "silver", "bronze"}, BUILDINGS = {"more_faction_players", "obtaining_claims", "reduced_damages", "gold_a", "cooldown_tp_b"};
+    private static final int MEMBER = 0, OFFICER = 1, LEADER = 2, DIM = 0xFF1B1B20, LINE = 0xFF2C2B33;
+    /** Kept while the window is closed. */
+    private static Tab tab = Tab.FACTION;
     @Nullable
     private FactionView view;
     private EditBox name, amount;
-    private Tab tab = Tab.FACTION;
-    private boolean inviting, leaving;
+    private Door door = Door.ASK;
+    private boolean leaving;
+    /** A question asked a second time before a member is sent away or made the leader. */
+    private String sure = "";
     private int scroll;
+    private long receivedAt;
 
     public FactionScreen() {
-        super(Hub.Page.FACTION);
+        super(Hub.Page.FACTION, W, H);
     }
 
     static void receive(FactionView received) {
         if (!(Minecraft.getInstance().screen instanceof FactionScreen screen)) return;
         screen.view = received;
+        screen.receivedAt = System.currentTimeMillis();
         screen.leaving = false;
+        screen.sure = "";
+        if (!received.name().isEmpty()) screen.door = Door.ASK;
         if (!received.message().getString().isEmpty()) screen.message = received.message();
         screen.fields();
     }
 
     private void fields() {
-        name.visible = view != null && view.name().isEmpty();
+        name.visible = view != null && view.name().isEmpty() && door == Door.FOUND;
         amount.visible = view != null && !view.name().isEmpty() && tab == Tab.BANK;
         name.active = name.visible;
         amount.active = amount.visible;
@@ -55,12 +85,12 @@ public class FactionScreen extends HubScreen {
     @Override
     protected void init() {
         String typed = name == null ? "" : name.getValue(), sum = amount == null ? "" : amount.getValue();
-        name = new EditBox(font, left() + 20, top() + 54, 96, 14, Component.translatable("screen.repalamod.faction.name"));
+        name = new EditBox(font, left() + W / 2 - 80, top() + 108, 160, 18, Component.translatable("screen.repalamod.faction.name"));
         name.setMaxLength(16);
         name.setFilter(text -> text.matches("[A-Za-z0-9_]*"));
         name.setValue(typed);
         name.setHint(Component.translatable("screen.repalamod.faction.name"));
-        amount = new EditBox(font, left() + 22, top() + 92, 96, 14, Component.translatable("screen.repalamod.faction.amount"));
+        amount = new EditBox(font, left() + LEFT + 8, top() + TOP + 49, 124, 15, Component.translatable("screen.repalamod.faction.amount"));
         amount.setMaxLength(10);
         amount.setFilter(text -> text.chars().allMatch(Character::isDigit));
         amount.setValue(sum);
@@ -77,15 +107,107 @@ public class FactionScreen extends HubScreen {
         amount.tick();
     }
 
+    private static Component text(String key, Object... values) {
+        return Component.translatable("screen.repalamod.faction." + key, values);
+    }
+
     private boolean officer() {
         return view != null && view.rank() >= OFFICER;
     }
 
-    @Override
-    protected void frame(GuiGraphics g, int x, int y) {
-        if (view == null || view.name().isEmpty()) super.frame(g, x, y);
-        else PaladiumGui.frame(g, x, y, windowWidth, windowHeight);
+    private static boolean has(Tab tab) {
+        return tab != Tab.QUESTS || Profiles.current().is(Toggle.QUESTS);
     }
+
+    // --- Without a faction --------------------------------------------------------------------------------------------
+
+    private void alone(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        int middle = x + W / 2;
+        switch (door) {
+            case ASK -> {
+                float beat = 1 + 0.03F * (float) Math.sin(System.currentTimeMillis() / 350.0);
+                g.pose().pushPose();
+                g.pose().translate(middle, y + 77, 0);
+                g.pose().scale(beat, beat, 1);
+                PaladiumGui.sprite(g, "faction/interrogation", -25, -25, 50, 50);
+                g.pose().popPose();
+                PaladiumGui.centeredTitle(g, text("alone"), middle, y + 112, W - 60, PaladiumGui.WHITE, 0xFF5B5B5B);
+                g.drawCenteredString(font, text("alone.info"), middle, y + 132, PaladiumGui.MUTED);
+                button(g, text("join"), middle - 124, y + 156, 120, 24, mouseX, mouseY, true);
+                PaladiumWidgets.button(g, text("create"), middle + 4, y + 156, 120, 24, mouseX, mouseY, true, Look.GOLD);
+                if (!view.invitations().isEmpty()) g.drawCenteredString(font, text("invited_by", String.join(", ", view.invitations())), middle, y + 192, PaladiumGui.ORANGE);
+            }
+            case FOUND -> {
+                PaladiumGui.centeredTitle(g, text("found"), middle, y + 62, W - 60, PaladiumGui.WHITE, 0xFF5B5B5B);
+                g.drawCenteredString(font, text("found.info"), middle, y + 84, PaladiumGui.MUTED);
+                button(g, text("back"), middle - 80, y + 140, 50, 18, mouseX, mouseY, true);
+                PaladiumWidgets.button(g, text("create"), middle - 26, y + 140, 106, 18, mouseX, mouseY, name.getValue().length() >= 3, Look.GOLD);
+            }
+            case JOIN -> {
+                List<FactionView.Known> all = open();
+                if (all.isEmpty()) g.drawCenteredString(font, text("none"), middle, y + 110, PaladiumGui.MUTED);
+                for (int i = scroll; i < Math.min(all.size(), scroll + 7); i++) {
+                    FactionView.Known known = all.get(i);
+                    int row = y + TOP + 2 + (i - scroll) * 22;
+                    boolean invited = view.invitations().contains(known.name()), asked = view.asking().contains(known.name()), full = known.members() >= known.most();
+                    PaladiumWidgets.row(g, x + 18, row, W - 40, 20, false);
+                    Heads.draw(g, known.leader(), x + 23, row + 4, 12);
+                    g.drawString(font, known.name(), x + 41, row + 6, invited ? PaladiumGui.ORANGE : PaladiumGui.WHITE, false);
+                    PaladiumWidgets.small(g, text("join.info", known.level(), known.members(), known.most(), (int) known.power()), x + 150, row + 7, 0.8F, PaladiumGui.MUTED);
+                    PaladiumWidgets.button(g, text(invited ? "join" : asked ? "asked" : "apply"), x + W - 110, row + 2, 84, 16, mouseX, mouseY, !asked && !full || invited, invited ? Look.GOLD : Look.RED);
+                }
+                PaladiumWidgets.scrollBar(g, x + W - 19, y + TOP + 2, 152, scroll, 7, all.size());
+                button(g, text("back"), x + 18, y + H - 36, 60, 17, mouseX, mouseY, true);
+            }
+        }
+    }
+
+    /** Those that invite first. */
+    private List<FactionView.Known> open() {
+        List<FactionView.Known> all = new ArrayList<>(view.strongest());
+        all.sort(java.util.Comparator.comparing(known -> !view.invitations().contains(known.name())));
+        return all;
+    }
+
+    private boolean pressAlone(int x, int y, double mouseX, double mouseY) {
+        int middle = x + W / 2;
+        switch (door) {
+            case ASK -> {
+                boolean join = PaladiumGui.inside(mouseX, mouseY, middle - 124, y + 156, 120, 24);
+                if (!join && !PaladiumGui.inside(mouseX, mouseY, middle + 4, y + 156, 120, 24)) return false;
+                door = join ? Door.JOIN : Door.FOUND;
+                scroll = 0;
+                fields();
+                if (!join) setFocused(name);
+                name.setFocused(!join);
+                return true;
+            }
+            case FOUND -> {
+                if (PaladiumGui.inside(mouseX, mouseY, middle - 80, y + 140, 50, 18)) return back();
+                if (name.getValue().length() < 3 || !PaladiumGui.inside(mouseX, mouseY, middle - 26, y + 140, 106, 18)) return false;
+                ask(Action.CREATE, name.getValue(), 0, 0);
+                return true;
+            }
+            default -> {
+                if (PaladiumGui.inside(mouseX, mouseY, x + 18, y + H - 36, 60, 17)) return back();
+                List<FactionView.Known> all = open();
+                for (int i = scroll; i < Math.min(all.size(), scroll + 7); i++) {
+                    if (!PaladiumGui.inside(mouseX, mouseY, x + W - 110, y + TOP + 4 + (i - scroll) * 22, 84, 16)) continue;
+                    ask(Action.JOIN, all.get(i).name(), 0, 0);
+                    return true;
+                }
+                return false;
+            }
+        }
+    }
+
+    private boolean back() {
+        door = Door.ASK;
+        fields();
+        return true;
+    }
+
+    // --- The frame and the column -------------------------------------------------------------------------------------
 
     @Override
     protected void content(GuiGraphics g, int x, int y, int mouseX, int mouseY, float partialTick) {
@@ -94,93 +216,274 @@ public class FactionScreen extends HubScreen {
             alone(g, x, y, mouseX, mouseY);
             return;
         }
-        for (Tab each : Tab.values()) PaladiumWidgets.tab(g, Component.translatable("screen.repalamod.faction.tab." + each.name().toLowerCase(Locale.ROOT)), x + TAB_X + each.ordinal() * (TAB_W + 1), y + TAB_Y, TAB_W, TAB_H, each == tab, mouseX, mouseY);
+        int row = y + SIDE_Y;
+        for (Tab each : Tab.values()) {
+            if (!has(each)) continue;
+            boolean chosen = each == tab, over = PaladiumGui.inside(mouseX, mouseY, x + SIDE_X, row, SIDE_W, SIDE_ROW - 2);
+            g.fill(x + SIDE_X, row, x + SIDE_X + SIDE_W, row + SIDE_ROW - 2, chosen ? PaladiumGui.RED : over ? LINE : PaladiumGui.PANEL);
+            if (chosen) g.fill(x + SIDE_X, row, x + SIDE_X + 2, row + SIDE_ROW - 2, PaladiumGui.WHITE);
+            PaladiumGui.sprite(g, each.icon, x + SIDE_X + 5, row + 2, 16, 16);
+            PaladiumWidgets.fitted(g, text("tab." + each.name().toLowerCase(Locale.ROOT)), x + SIDE_X + 25, row + 7, SIDE_W - 29, chosen || over ? PaladiumGui.WHITE : PaladiumGui.MUTED);
+            row += SIDE_ROW;
+        }
         switch (tab) {
-            case FACTION -> own(g, x, y, mouseX, mouseY);
-            case RELATIONS -> relations(g, x, y, mouseX, mouseY);
-            case BANK -> bank(g, x, y, mouseX, mouseY);
-            case MEMBERS -> members(g, x, y, mouseX, mouseY);
-            case LAND -> land(g, x, y, mouseX, mouseY);
+            case FACTION -> own(g, x + LEFT, y + TOP, mouseX, mouseY);
+            case MEMBERS -> members(g, x + LEFT, y + TOP, mouseX, mouseY);
+            case BANK -> bank(g, x + LEFT, y + TOP, mouseX, mouseY);
+            case RANKING -> ranking(g, x + LEFT, y + TOP);
+            case QUESTS -> quests(g, x + LEFT, y + TOP);
+            case VILLAGE -> village(g, x + LEFT, y + TOP, mouseX, mouseY);
+            case RELATIONS -> relations(g, x + LEFT, y + TOP, mouseX, mouseY);
+            case LAND -> land(g, x + LEFT, y + TOP, mouseX, mouseY);
         }
     }
 
-    private void alone(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-        PaladiumGui.label(g, Component.translatable("screen.repalamod.faction.found"), x + 20, y + 42, PaladiumGui.WHITE);
-        button(g, Component.translatable("screen.repalamod.faction.create"), x + 122, y + 53, 54, 16, mouseX, mouseY, name.getValue().length() >= 3);
-        PaladiumGui.label(g, Component.translatable("screen.repalamod.faction.invitations"), x + 20, y + 82, PaladiumGui.WHITE);
-        if (view.invitations().isEmpty()) g.drawString(font, Component.translatable("screen.repalamod.faction.no_invitation"), x + 20, y + 95, PaladiumGui.MUTED, false);
-        for (int i = 0; i < Math.min(5, view.invitations().size()); i++) {
-            int row = y + 94 + i * 19;
-            PaladiumWidgets.row(g, x + 20, row, 156, 17, false);
-            g.drawString(font, view.invitations().get(i), x + 26, row + 5, PaladiumGui.WHITE, false);
-            button(g, Component.translatable("screen.repalamod.faction.join"), x + 121, row + 1, 54, 15, mouseX, mouseY, true);
-        }
-        PaladiumGui.label(g, Component.translatable("screen.repalamod.faction.strongest"), x + 190, y + 42, PaladiumGui.WHITE);
-        for (int i = 0; i < view.strongest().size(); i++) {
-            FactionView.Known known = view.strongest().get(i);
-            int row = y + 52 + i * 17;
-            PaladiumWidgets.row(g, x + 190, row, 120, 15, false);
-            g.drawString(font, (i + 1) + ". " + known.name(), x + 195, row + 4, i == 0 ? PaladiumGui.ORANGE : PaladiumGui.WHITE, false);
-            String power = String.valueOf((int) known.power());
-            g.drawString(font, power, x + 305 - font.width(power), row + 4, PaladiumGui.MUTED, false);
-        }
-        if (view.strongest().isEmpty()) g.drawString(font, Component.translatable("screen.repalamod.faction.none"), x + 190, y + 56, PaladiumGui.MUTED, false);
-    }
+    // --- The faction --------------------------------------------------------------------------------------------------
 
     private void own(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-        PaladiumGui.sprite(g, "menu/faction_banner", x + 15, y + TOP - 2, 76, 114);
-        PaladiumGui.sprite(g, "menu/recube", x + 29, y + TOP + 14, 48, 48);
-        PaladiumGui.centeredLabel(g, Component.translatable("screen.repalamod.faction.level", view.level()), x + 53, y + TOP + 72, PaladiumGui.WHITE);
+        PaladiumGui.sprite(g, "menu/faction_banner", x, y, 76, 114);
+        PaladiumGui.sprite(g, "menu/recube", x + 14, y + 16, 48, 48);
+        PaladiumGui.centeredLabel(g, text("level", view.level()), x + 38, y + 74, PaladiumGui.WHITE);
 
-        int middle = x + 100;
-        PaladiumGui.title(g, Component.literal(view.name()), middle, y + TOP + 1, 118, PaladiumGui.WHITE, 0xFF5B5B5B);
+        int middle = x + 86, w = WIDE - 86;
+        PaladiumGui.title(g, Component.literal(view.name()), middle, y + 2, w, PaladiumGui.WHITE, 0xFF5B5B5B);
         long online = view.members().stream().filter(FactionView.Member::online).count();
-        PaladiumGui.sprite(g, "menu/online", middle - 2, y + TOP + 19, 10, 10);
-        PaladiumWidgets.small(g, Component.translatable("screen.repalamod.faction.online", online, view.members().size()), middle + 10, y + TOP + 21, 0.75F, 0xFF5AD401);
-        stat(g, "power", String.format(Locale.ROOT, "%.0f", view.power()), middle, y + TOP + 34, 56);
-        stat(g, "land", String.valueOf(view.claims()), middle + 60, y + TOP + 34, 56);
+        PaladiumGui.sprite(g, "menu/online", middle - 2, y + 20, 10, 10);
+        PaladiumWidgets.small(g, text("online", online, view.members().size()), middle + 10, y + 22, 0.75F, 0xFF5AD401);
+        int part = (w - 8) / 3;
+        stat(g, "power", (int) view.power() + "", "menu/power", middle, y + 36, part);
+        stat(g, "land", view.claims() + "", "menu/category", middle + part + 4, y + 36, part);
+        stat(g, "members", view.members().size() + "/" + view.most(), "faction/profile", middle + 2 * part + 8, y + 36, part);
         int from = Faction.needed(view.level()), to = Faction.needed(view.level() + 1);
         boolean top = view.level() >= Faction.TOP_LEVEL;
-        PaladiumWidgets.small(g, Component.translatable("screen.repalamod.faction.level", view.level()), middle, y + TOP + 60, 0.7F, PaladiumGui.MUTED);
-        g.fill(middle, y + TOP + 68, middle + 116, y + TOP + 79, 0xFF0C1E15);
-        g.fill(middle, y + TOP + 68, middle + (top ? 116 : 116 * (view.experience() - from) / (to - from)), y + TOP + 79, 0xFF00C853);
-        PaladiumGui.centeredLabel(g, Component.literal(top ? "MAX" : view.experience() - from + " / " + (to - from)), middle + 58, y + TOP + 71, PaladiumGui.WHITE);
-        button(g, Component.translatable("screen.repalamod.faction.home"), middle, y + TOP + 86, 56, 14, mouseX, mouseY, view.home());
-        button(g, Component.translatable("screen.repalamod.faction." + (leaving ? "sure" : "leave")), middle + 60, y + TOP + 86, 56, 14, mouseX, mouseY, true);
+        g.fill(middle, y + 66, middle + w, y + 79, 0xFF0C1E15);
+        g.fill(middle, y + 66, middle + (top ? w : w * (view.experience() - from) / (to - from)), y + 79, 0xFF00C853);
+        PaladiumGui.centeredLabel(g, Component.literal(top ? "MAX" : view.experience() - from + " / " + (to - from)), middle + w / 2.0F, y + 70, PaladiumGui.WHITE);
 
-        PaladiumGui.label(g, Component.translatable("screen.repalamod.faction.allies"), x + 18, y + TOP + 121, PaladiumGui.WHITE);
-        g.fill(x + 16, y + TOP + 130, x + 216, y + TOP + 162, PaladiumGui.PANEL);
-        Component allies = view.allies().isEmpty() ? Component.translatable("screen.repalamod.faction.no_ally") : Component.literal(String.join(", ", view.allies()));
-        PaladiumWidgets.smallLines(g, allies, x + 21, y + TOP + 135, 190, 0.8F, 3, view.allies().isEmpty() ? PaladiumGui.MUTED : 0xFF3FB8FF);
+        g.fill(middle, y + 86, middle + w, y + 114, PaladiumGui.PANEL);
+        PaladiumGui.sprite(g, "faction/home", middle + 6, y + 92, 16, 16);
+        PaladiumWidgets.small(g, text("base"), middle + 28, y + 91, 0.75F, PaladiumGui.MUTED);
+        g.drawString(font, view.home() ? Component.literal(view.base()) : text("no_base"), middle + 28, y + 100, view.home() ? PaladiumGui.WHITE : PaladiumGui.MUTED, false);
+        button(g, text("home"), middle + w - 82, y + 92, 76, 16, mouseX, mouseY, view.home());
 
-        int right = x + 226, w = windowWidth - 226 - 16;
-        g.fill(right, y + TOP, right + w, y + TOP + 14, PaladiumGui.PANEL);
-        PaladiumWidgets.fitted(g, Component.translatable("screen.repalamod.faction.members"), right + 5, y + TOP + 5, w - 26, PaladiumGui.WHITE);
-        PaladiumWidgets.small(g, Component.literal(String.valueOf(view.members().size())), right + w - 13, y + TOP + 4, 0.8F, PaladiumGui.MUTED);
-        for (int i = scroll; i < Math.min(view.members().size(), scroll + ROWS); i++) member(g, view.members().get(i), right, y + TOP + 17 + (i - scroll) * ROW, w, false, mouseX, mouseY);
-        PaladiumWidgets.scrollBar(g, right + w + 1, y + TOP + 17, ROWS * ROW - 1, scroll, ROWS, view.members().size());
+        int half = (WIDE - 6) / 2;
+        for (int i = 0; i < 2; i++) {
+            int left = x + i * (half + 6);
+            PaladiumGui.label(g, text(i == 0 ? "allies" : "quests"), left + 1, y + 123, PaladiumGui.WHITE);
+            g.fill(left, y + 132, left + half, y + 160, PaladiumGui.PANEL);
+        }
+        Component allies = view.allies().isEmpty() ? text("no_ally") : Component.literal(String.join(", ", view.allies()));
+        PaladiumWidgets.smallLines(g, allies, x + 5, y + 137, half - 10, 0.8F, 2, view.allies().isEmpty() ? PaladiumGui.MUTED : SIDES[1]);
+        long done = view.quests().stream().filter(quest -> quest.done() >= quest.goal()).count();
+        PaladiumWidgets.small(g, text("quests.done", done, view.quests().size()), x + half + 11, y + 137, 0.8F, PaladiumGui.WHITE);
+        PaladiumWidgets.bar(g, x + half + 11, y + 150, half - 10, 4, view.quests().isEmpty() ? 0 : done / (float) view.quests().size());
+        button(g, text(leaving ? "sure" : "leave"), x + WIDE - 76, y + 164, 76, 15, mouseX, mouseY, true);
     }
 
-    private void stat(GuiGraphics g, String word, String value, int x, int y, int w) {
-        PaladiumWidgets.small(g, Component.translatable("screen.repalamod.faction.stat." + word), x, y, 0.7F, PaladiumGui.MUTED);
-        g.fill(x, y + 8, x + w, y + 22, PaladiumGui.PANEL);
-        PaladiumGui.sprite(g, word.equals("power") ? "menu/power" : "menu/category", x + 4, y + 10, word.equals("power") ? 7 : 10, 10);
-        PaladiumGui.label(g, Component.literal(value), x + 19, y + 13, PaladiumGui.WHITE);
+    private void stat(GuiGraphics g, String word, String value, String icon, int x, int y, int w) {
+        PaladiumWidgets.small(g, text("stat." + word), x, y, 0.7F, PaladiumGui.MUTED);
+        g.fill(x, y + 8, x + w, y + 24, PaladiumGui.PANEL);
+        PaladiumGui.sprite(g, icon, x + 4, y + 11, icon.equals("menu/power") ? 7 : 10, 10);
+        PaladiumWidgets.fitted(g, Component.literal(value), x + 18, y + 14, w - 20, PaladiumGui.WHITE);
     }
 
-    /** @param tools with the marks that raise, lower and send away */
-    private void member(GuiGraphics g, FactionView.Member member, int x, int y, int w, boolean tools, int mouseX, int mouseY) {
-        boolean over = PaladiumGui.inside(mouseX, mouseY, x, y, w, ROW - 1);
-        g.fill(x, y, x + w, y + ROW - 1, over ? 0xFF2C2B33 : PaladiumGui.PANEL);
-        if (member.rank() == LEADER) PaladiumGui.sprite(g, "expedition/crown", x + 4, y + 3, 9, 9);
-        else if (member.rank() == OFFICER) g.drawString(font, "\u2605", x + 5, y + 4, PaladiumGui.ORANGE, false);
-        g.drawString(font, font.plainSubstrByWidth(member.name(), w - (tools ? 48 : 20)), x + 16, y + 4, member.online() ? PaladiumGui.WHITE : PaladiumGui.MUTED, false);
-        if (!tools || !over) return;
-        if (view.rank() == LEADER && member.rank() < LEADER) g.drawString(font, member.rank() == OFFICER ? "\u25bc" : "\u25b2", x + w - 28, y + 4, member.rank() == OFFICER ? PaladiumGui.ORANGE : PaladiumGui.GREEN, false);
-        if (view.rank() > member.rank()) PaladiumGui.sprite(g, "expedition/kick", x + w - 13, y + 4, 8, 8);
+    // --- The members --------------------------------------------------------------------------------------------------
+
+    private static final int SEEN = 7, ROW = 22;
+
+    /** The members, those who ask to come in, and the players of the server without a faction. */
+    private List<Object> rows() {
+        List<Object> rows = new ArrayList<>();
+        if (officer()) rows.addAll(view.asking());
+        rows.addAll(view.members());
+        if (officer()) for (String guest : view.guests()) if (!view.asking().contains(guest)) rows.add(guest);
+        return rows;
     }
 
-    // --- Relations ----------------------------------------------------------------------------------------------------
+    private void members(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        List<Object> rows = rows();
+        PaladiumGui.label(g, text("members"), x + 2, y + 3, PaladiumGui.WHITE);
+        Component count = text("members.count", view.members().size(), view.most(), view.members().stream().filter(FactionView.Member::online).count());
+        PaladiumWidgets.small(g, count, x + WIDE - 8 - font.width(count) * 0.8F, y + 2, 0.8F, PaladiumGui.MUTED);
+        for (int i = scroll; i < Math.min(rows.size(), scroll + SEEN); i++) {
+            int top = y + 14 + (i - scroll) * ROW;
+            boolean over = PaladiumGui.inside(mouseX, mouseY, x, top, WIDE - 6, ROW - 2);
+            g.fill(x, top, x + WIDE - 6, top + ROW - 2, over ? LINE : PaladiumGui.PANEL);
+            if (rows.get(i) instanceof FactionView.Member member) {
+                Heads.draw(g, member.name(), x + 5, top + 4, 12);
+                if (!member.online()) g.fill(x + 5, top + 4, x + 17, top + 16, 0x90101014);
+                g.fill(x + 15, top + 14, x + 19, top + 18, DIM);
+                g.fill(x + 16, top + 15, x + 18, top + 17, member.online() ? 0xFF5AD401 : 0xFF77777F);
+                g.drawString(font, font.plainSubstrByWidth(member.name(), 92), x + 24, top + 2, member.online() ? PaladiumGui.WHITE : PaladiumGui.MUTED, false);
+                if (member.rank() == LEADER) PaladiumGui.sprite(g, "faction/leader", x + 24, top + 12, 7, 6);
+                Component rank = Component.translatable("faction.repalamod.rank." + Faction.Rank.values()[member.rank()].name().toLowerCase(Locale.ROOT));
+                PaladiumWidgets.small(g, rank, x + (member.rank() == LEADER ? 33 : 24), top + 12, 0.7F, member.rank() == MEMBER ? PaladiumGui.MUTED : PaladiumGui.ORANGE);
+                boolean raise = view.rank() == LEADER && member.rank() < LEADER;
+                if (raise) PaladiumWidgets.button(g, text(member.rank() == MEMBER ? "promote" : sure.equals("+" + member.name()) ? "sure" : "crown"), x + WIDE - 178, top + 3, 58, 14, mouseX, mouseY, true, Look.GOLD);
+                if (raise && member.rank() == OFFICER) button(g, text("demote"), x + WIDE - 117, top + 3, 50, 14, mouseX, mouseY, true);
+                if (view.rank() > member.rank()) button(g, text(sure.equals("-" + member.name()) ? "sure" : "kick"), x + WIDE - 64, top + 3, 54, 14, mouseX, mouseY, true);
+            } else {
+                String guest = (String) rows.get(i);
+                boolean asks = view.asking().contains(guest);
+                Heads.draw(g, guest, x + 5, top + 4, 12);
+                g.drawString(font, font.plainSubstrByWidth(guest, 92), x + 24, top + 2, asks ? PaladiumGui.ORANGE : PaladiumGui.SLOT_EDGE, false);
+                PaladiumWidgets.small(g, text(asks ? "asks" : "free_player"), x + 24, top + 12, 0.7F, PaladiumGui.MUTED);
+                PaladiumWidgets.button(g, text(asks ? "accept" : "invite"), x + WIDE - 74, top + 3, 64, 14, mouseX, mouseY, true, asks ? Look.GOLD : Look.RED);
+            }
+        }
+        PaladiumWidgets.scrollBar(g, x + WIDE - 3, y + 14, SEEN * ROW - 2, scroll, SEEN, rows.size());
+    }
+
+    private boolean pressMembers(int x, int y, double mouseX, double mouseY) {
+        List<Object> rows = rows();
+        for (int i = scroll; i < Math.min(rows.size(), scroll + SEEN); i++) {
+            int top = y + 17 + (i - scroll) * ROW;
+            if (!PaladiumGui.inside(mouseX, mouseY, x, top, WIDE - 6, 14)) continue;
+            if (!(rows.get(i) instanceof FactionView.Member member)) {
+                if (mouseX < x + WIDE - 74) return false;
+                ask(Action.INVITE, (String) rows.get(i), 0, 0);
+                return true;
+            }
+            boolean raise = view.rank() == LEADER && member.rank() < LEADER;
+            if (raise && PaladiumGui.inside(mouseX, mouseY, x + WIDE - 178, top, 58, 14)) {
+                if (member.rank() == MEMBER) ask(Action.PROMOTE, member.name(), 0, 0);
+                else if (twice("+" + member.name())) ask(Action.PROMOTE, member.name(), 1, 0);
+            } else if (raise && member.rank() == OFFICER && PaladiumGui.inside(mouseX, mouseY, x + WIDE - 117, top, 50, 14)) {
+                ask(Action.DEMOTE, member.name(), 0, 0);
+            } else if (view.rank() > member.rank() && PaladiumGui.inside(mouseX, mouseY, x + WIDE - 64, top, 54, 14)) {
+                if (twice("-" + member.name())) ask(Action.KICK, member.name(), 0, 0);
+            } else {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private boolean twice(String what) {
+        boolean again = sure.equals(what);
+        sure = again ? "" : what;
+        return again;
+    }
+
+    // --- The bank -----------------------------------------------------------------------------------------------------
+
+    private void bank(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        boolean typed = !amount.getValue().isEmpty(), on = economy(), may = officer();
+        g.fill(x, y, x + 140, y + 112, PaladiumGui.PANEL);
+        PaladiumWidgets.small(g, text("balance"), x + 8, y + 7, 0.8F, PaladiumGui.MUTED);
+        PaladiumGui.title(g, on ? Economy.text(view.bank()) : Component.literal("-"), x + 8, y + 20, 124, 0xFF5AD401, 0xFF00882E);
+        amount.active = on;
+        PaladiumWidgets.small(g, text("owned", Economy.text(view.purse())), x + 8, y + 38, 0.7F, PaladiumGui.MUTED);
+        button(g, text("deposit"), x + 8, y + 70, 60, 16, mouseX, mouseY, on && typed);
+        button(g, text("withdraw"), x + 72, y + 70, 60, 16, mouseX, mouseY, on && may && typed);
+        PaladiumWidgets.smallLines(g, text("bank.info"), x + 8, y + 91, 124, 0.65F, 3, PaladiumGui.MUTED);
+
+        g.fill(x, y + 118, x + 140, y + 178, PaladiumGui.PANEL);
+        PaladiumWidgets.small(g, text("chest"), x + 8, y + 124, 0.8F, PaladiumGui.MUTED);
+        g.pose().pushPose();
+        g.pose().translate(x + 8, y + 136, 0);
+        g.pose().scale(2, 2, 1);
+        g.renderItem(new ItemStack(Items.CHEST), 0, 0);
+        g.pose().popPose();
+        button(g, text("open"), x + 52, y + 144, 80, 18, mouseX, mouseY, true);
+
+        int left = x + 146, w = WIDE - 146;
+        g.fill(left, y, left + w, y + 178, PaladiumGui.PANEL);
+        PaladiumWidgets.small(g, text("movements"), left + 8, y + 7, 0.8F, PaladiumGui.MUTED);
+        if (view.movements().isEmpty()) PaladiumWidgets.small(g, text("no_movement"), left + 8, y + 24, 0.8F, PaladiumGui.MUTED);
+        for (int i = 0; i < Math.min(10, view.movements().size()); i++) {
+            Faction.Movement movement = view.movements().get(i);
+            int row = y + 20 + i * 15;
+            boolean in = movement.amount() > 0;
+            g.fill(left + 5, row, left + w - 5, row + 13, i % 2 == 0 ? DIM : 0xFF202026);
+            PaladiumGui.sprite(g, in ? "faction/deposit" : "faction/withdraw", left + 8, row + 3, 7, 7);
+            Component sum = Component.literal((in ? "+" : "-") + Economy.text(Math.abs(movement.amount())).getString());
+            float width = font.width(sum) * 0.75F;
+            PaladiumWidgets.small(g, Component.literal(font.plainSubstrByWidth(movement.name(), (int) ((w - 36 - width) / 0.75F))), left + 19, row + 4, 0.75F, PaladiumGui.WHITE);
+            PaladiumWidgets.small(g, sum, left + w - 9 - width, row + 4, 0.75F, in ? 0xFF5AD401 : 0xFFEF3926);
+        }
+    }
+
+    private static boolean economy() {
+        return Profiles.current().is(Toggle.ECONOMY);
+    }
+
+    // --- The ranking --------------------------------------------------------------------------------------------------
+
+    private static final int BEST = 9;
+
+    private void ranking(GuiGraphics g, int x, int y) {
+        PaladiumGui.label(g, text("strongest"), x + 2, y + 3, PaladiumGui.WHITE);
+        float[] columns = {WIDE - 130, WIDE - 88, WIDE - 50, WIDE - 12};
+        String[] words = {"level", "power", "land", "members"};
+        for (int i = 0; i < 4; i++) {
+            Component word = text("column." + words[i]);
+            PaladiumWidgets.small(g, word, x + columns[i] - font.width(word) * 0.65F, y + 4, 0.65F, PaladiumGui.MUTED);
+        }
+        List<FactionView.Known> all = view.strongest();
+        for (int i = scroll; i < Math.min(all.size(), scroll + BEST); i++) {
+            FactionView.Known known = all.get(i);
+            boolean mine = known.name().equals(view.name());
+            int row = y + 14 + (i - scroll) * 18;
+            g.fill(x, row, x + WIDE - 6, row + 17, mine ? 0xFF40404D : i % 2 == 0 ? 0xFF232228 : PaladiumGui.PANEL);
+            if (i < LEAGUES.length) PaladiumGui.sprite(g, "faction/" + LEAGUES[i], x + 3, row, 17, 17);
+            else g.drawCenteredString(font, String.valueOf(i + 1), x + 11, row + 5, PaladiumGui.MUTED);
+            Heads.draw(g, known.leader(), x + 25, row + 3, 10);
+            g.drawString(font, font.plainSubstrByWidth(known.name(), 96), x + 40, row + 5, mine ? PaladiumGui.ORANGE : PaladiumGui.WHITE, false);
+            String[] values = {String.valueOf(known.level()), String.valueOf((int) known.power()), String.valueOf(known.claims()), known.members() + "/" + known.most()};
+            for (int j = 0; j < 4; j++) PaladiumWidgets.small(g, Component.literal(values[j]), x + columns[j] - font.width(values[j]) * 0.8F, row + 6, 0.8F, j == 1 ? 0xFFFFB800 : PaladiumGui.SLOT_EDGE);
+        }
+        PaladiumWidgets.scrollBar(g, x + WIDE - 3, y + 14, BEST * 18 - 1, scroll, BEST, all.size());
+    }
+
+    // --- The quests ---------------------------------------------------------------------------------------------------
+
+    private void quests(GuiGraphics g, int x, int y) {
+        PaladiumGui.label(g, text("quests"), x + 2, y + 3, PaladiumGui.WHITE);
+        long left = Math.max(0, view.left() - (System.currentTimeMillis() - receivedAt) / 1000);
+        Component wait = text("quests.next", left / 86400, left / 3600 % 24);
+        PaladiumWidgets.small(g, wait, x + WIDE - 2 - font.width(wait) * 0.8F, y + 2, 0.8F, PaladiumGui.MUTED);
+        int market = view.village()[Village.MARKET.ordinal()];
+        for (int i = 0; i < view.quests().size(); i++) {
+            FactionView.Quest quest = view.quests().get(i);
+            int row = y + 16 + i * 47, done = Math.min(quest.done(), quest.goal());
+            boolean finished = done == quest.goal();
+            g.fill(x, row, x + WIDE, row + 43, PaladiumGui.PANEL);
+            PaladiumGui.outline(g, x, row, WIDE, 43, finished ? PaladiumGui.GREEN : PaladiumGui.EDGE);
+            PaladiumGui.slot(g, x + 8, row + 12);
+            g.renderItem(new ItemStack(QuestScreen.icon(quest.kind())), x + 9, row + 13);
+            g.drawString(font, font.plainSubstrByWidth(Component.translatable("contract.repalamod." + quest.kind().id(), quest.goal()).getString(), WIDE - 44), x + 34, row + 7, finished ? PaladiumGui.MUTED : PaladiumGui.WHITE, false);
+            PaladiumWidgets.bar(g, x + 34, row + 20, WIDE - 44, 5, done / (float) quest.goal());
+            PaladiumWidgets.small(g, Component.literal(done + " / " + quest.goal()), x + 34, row + 30, 0.8F, finished ? PaladiumGui.GREEN : PaladiumGui.MUTED);
+            Component pay = Component.literal((economy() ? Economy.text(FactionQuests.money(i, market)).getString() + "  +  " : "") + FactionQuests.EXPERIENCE[i] + " XP");
+            PaladiumWidgets.small(g, pay, x + WIDE - 10 - font.width(pay) * 0.8F, row + 30, 0.8F, 0xFF5AD401);
+        }
+        PaladiumWidgets.smallLines(g, text("quests.info"), x + 2, y + 160, WIDE - 4, 0.75F, 2, PaladiumGui.MUTED);
+    }
+
+    // --- The village --------------------------------------------------------------------------------------------------
+
+    private void village(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        PaladiumGui.label(g, text("tab.village"), x + 2, y + 3, PaladiumGui.WHITE);
+        Component purse = economy() ? text("bank", Economy.text(view.bank())) : text("level", view.level());
+        PaladiumWidgets.small(g, purse, x + WIDE - 2 - font.width(purse) * 0.8F, y + 2, 0.8F, 0xFF5AD401);
+        for (Village building : Village.values()) {
+            int i = building.ordinal(), row = y + 14 + i * 33, level = view.village()[i];
+            g.fill(x, row, x + WIDE, row + 31, PaladiumGui.PANEL);
+            g.fill(x + 5, row + 4, x + 28, row + 27, DIM);
+            PaladiumGui.sprite(g, "faction/" + BUILDINGS[i], x + 8, row + 7, 16, 16);
+            g.drawString(font, Component.translatable("village.repalamod." + building.id()), x + 34, row + 4, PaladiumGui.WHITE, false);
+            for (int step = 0; step < Village.TOP; step++) g.fill(x + 34 + step * 13, row + 14, x + 45 + step * 13, row + 17, step < level ? PaladiumGui.ORANGE : 0xFF3A3A44);
+            float gain = building == Village.PORTAL ? level / 2.0F : building.gain * level;
+            PaladiumWidgets.small(g, Component.translatable("village.repalamod." + building.id() + ".info", gain == (int) gain ? String.valueOf((int) gain) : String.valueOf(gain)), x + 34, row + 21, 0.7F, PaladiumGui.MUTED);
+            boolean top = level >= Village.TOP, ready = !top && view.level() >= Village.needed(level);
+            Component word = top ? text("village.top") : !ready ? text("village.needs", Village.needed(level)) : economy() ? Economy.text(Village.cost(level)) : text("village.build");
+            PaladiumWidgets.button(g, word, x + WIDE - 86, row + 7, 80, 17, mouseX, mouseY, ready && officer() && (!economy() || view.bank() >= Village.cost(level)), Look.GOLD);
+        }
+    }
+
+    // --- The others ---------------------------------------------------------------------------------------------------
 
     /** The allies first, then the strongest of the others. */
     private List<String> known() {
@@ -191,136 +494,76 @@ public class FactionScreen extends HubScreen {
 
     private void relations(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
         List<String> names = known();
-        if (names.isEmpty()) PaladiumGui.centeredLabel(g, Component.translatable("screen.repalamod.faction.none"), x + windowWidth / 2.0F, y + 100, PaladiumGui.MUTED);
-        for (int i = scroll; i < Math.min(names.size(), scroll + ROWS); i++) {
-            int row = y + TOP + 4 + (i - scroll) * 19;
+        PaladiumGui.label(g, text("tab.relations"), x + 2, y + 3, PaladiumGui.WHITE);
+        if (names.isEmpty()) g.drawString(font, text("none"), x + 4, y + 20, PaladiumGui.MUTED, false);
+        for (int i = scroll; i < Math.min(names.size(), scroll + SEEN); i++) {
+            int row = y + 14 + (i - scroll) * ROW;
             boolean ally = view.allies().contains(names.get(i));
-            PaladiumWidgets.row(g, x + 16, row, windowWidth - 34, 17, false);
-            g.fill(x + 19, row + 3, x + 22, row + 14, ally ? SIDES[1] : SIDES[2]);
-            g.drawString(font, names.get(i), x + 28, row + 5, PaladiumGui.WHITE, false);
-            Component state = Component.translatable("screen.repalamod.faction." + (ally ? "ally" : "neutral"));
-            PaladiumWidgets.small(g, state, x + 170, row + 6, 0.8F, ally ? SIDES[1] : PaladiumGui.MUTED);
-            button(g, Component.translatable("screen.repalamod.faction." + (ally ? "break" : "propose")), x + 238, row + 1, 72, 15, mouseX, mouseY, officer());
+            g.fill(x, row, x + WIDE - 6, row + ROW - 2, PaladiumGui.PANEL);
+            g.fill(x, row, x + 3, row + ROW - 2, ally ? SIDES[1] : SIDES[2]);
+            g.drawString(font, names.get(i), x + 10, row + 6, PaladiumGui.WHITE, false);
+            PaladiumWidgets.small(g, text(ally ? "ally" : "neutral"), x + 128, row + 7, 0.8F, ally ? SIDES[1] : PaladiumGui.MUTED);
+            button(g, text(ally ? "break" : "propose"), x + WIDE - 88, row + 3, 78, 14, mouseX, mouseY, officer());
         }
-        PaladiumWidgets.scrollBar(g, x + windowWidth - 15, y + TOP + 4, ROWS * 19 - 2, scroll, ROWS, names.size());
+        PaladiumWidgets.scrollBar(g, x + WIDE - 3, y + 14, SEEN * ROW - 2, scroll, SEEN, names.size());
     }
-
-    // --- Bank ---------------------------------------------------------------------------------------------------------
-
-    private void bank(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-        g.fill(x + 16, y + TOP + 4, x + 190, y + 134, PaladiumGui.PANEL);
-        PaladiumWidgets.small(g, Component.translatable("screen.repalamod.faction.balance"), x + 22, y + TOP + 10, 0.8F, PaladiumGui.MUTED);
-        PaladiumGui.title(g, Economy.text(view.bank()), x + 22, y + TOP + 22, 160, 0xFF5AD401, 0xFF00882E);
-        button(g, Component.translatable("screen.repalamod.faction.deposit"), x + 22, y + 112, 76, 15, mouseX, mouseY, !amount.getValue().isEmpty());
-        button(g, Component.translatable("screen.repalamod.faction.withdraw"), x + 102, y + 112, 76, 15, mouseX, mouseY, officer() && !amount.getValue().isEmpty());
-        g.fill(x + 196, y + TOP + 4, x + windowWidth - 16, y + 134, PaladiumGui.PANEL);
-        PaladiumWidgets.small(g, Component.translatable("screen.repalamod.faction.chest"), x + 202, y + TOP + 10, 0.8F, PaladiumGui.MUTED);
-        g.pose().pushPose();
-        g.pose().translate(x + 230, y + 56, 0);
-        g.pose().scale(3, 3, 1);
-        g.renderItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHEST), 0, 0);
-        g.pose().popPose();
-        button(g, Component.translatable("screen.repalamod.faction.open"), x + 202, y + 112, 106, 15, mouseX, mouseY, true);
-        PaladiumWidgets.smallLines(g, Component.translatable("screen.repalamod.faction.bank.info"), x + 18, y + 146, windowWidth - 36, 0.85F, 4, PaladiumGui.MUTED);
-    }
-
-    // --- Members ------------------------------------------------------------------------------------------------------
-
-    private List<?> rows() {
-        return inviting ? view.guests() : view.members();
-    }
-
-    private static int memberX(int x, int i) {
-        return x + 16 + i % 2 * 148;
-    }
-
-    private int memberY(int y, int i) {
-        return y + TOP + 22 + (i / 2 - scroll) * ROW;
-    }
-
-    private void members(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-        List<?> rows = rows();
-        g.fill(x + 16, y + TOP + 2, x + 226, y + TOP + 18, PaladiumGui.PANEL);
-        PaladiumGui.label(g, Component.translatable("screen.repalamod.faction." + (inviting ? "guests" : "members")), x + 22, y + TOP + 8, PaladiumGui.WHITE);
-        g.drawString(font, String.valueOf(rows.size()), x + 220 - font.width(String.valueOf(rows.size())), y + TOP + 6, PaladiumGui.MUTED, false);
-        button(g, Component.translatable("screen.repalamod.faction." + (inviting ? "members" : "invite")), x + 230, y + TOP + 2, 80, 16, mouseX, mouseY, inviting || officer());
-        if (rows.isEmpty()) g.drawString(font, Component.translatable("screen.repalamod.faction.nobody"), x + 22, y + TOP + 28, PaladiumGui.MUTED, false);
-        for (int i = scroll * 2; i < Math.min(rows.size(), (scroll + ROWS) * 2); i++) {
-            int left = memberX(x, i), top = memberY(y, i);
-            if (rows.get(i) instanceof FactionView.Member member) {
-                member(g, member, left, top, 145, true, mouseX, mouseY);
-            } else {
-                boolean over = PaladiumGui.inside(mouseX, mouseY, left, top, 145, ROW - 1);
-                g.fill(left, top, left + 145, top + ROW - 1, over ? 0xFF2C2B33 : PaladiumGui.PANEL);
-                g.drawString(font, (String) rows.get(i), left + 6, top + 4, PaladiumGui.WHITE, false);
-                g.drawString(font, "+", left + 133, top + 4, over ? PaladiumGui.GREEN : PaladiumGui.MUTED, false);
-            }
-        }
-        PaladiumWidgets.scrollBar(g, x + windowWidth - 16, y + TOP + 22, ROWS * ROW - 1, scroll, ROWS, (rows.size() + 1) / 2);
-    }
-
-    // --- Land ---------------------------------------------------------------------------------------------------------
 
     private void land(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-        int side = FactionView.SIDE, mapX = x + MAP_X, mapY = y + MAP_Y, right = mapX + side * CELL + 12, w = x + windowWidth - 18 - right;
-        g.fill(mapX - 2, mapY - 2, mapX + side * CELL + 1, mapY + side * CELL + 1, PaladiumGui.EDGE);
+        int side = FactionView.SIDE, right = x + side * CELL + 12, w = WIDE - side * CELL - 12;
+        g.fill(x, y, x + side * CELL + 3, y + side * CELL + 3, PaladiumGui.EDGE);
         for (int i = 0; i < side * side; i++) {
-            int cellX = mapX + i % side * CELL, cellY = mapY + i / side * CELL, owner = view.land()[i];
+            int cellX = x + 2 + i % side * CELL, cellY = y + 2 + i / side * CELL, owner = view.land()[i];
             g.fill(cellX, cellY, cellX + CELL - 1, cellY + CELL - 1, owner == 0 ? PaladiumGui.SLOT : SIDES[view.owners().get(owner - 1).side()]);
-            if (i == side * side / 2) g.fill(cellX + 3, cellY + 3, cellX + CELL - 4, cellY + CELL - 4, PaladiumGui.WHITE);
+            if (i == side * side / 2) Heads.draw(g, minecraft.player.getGameProfile().getName(), cellX + 1, cellY + 1, 9);
             if (PaladiumGui.inside(mouseX, mouseY, cellX, cellY, CELL, CELL)) PaladiumGui.outline(g, cellX - 1, cellY - 1, CELL + 1, CELL + 1, PaladiumGui.WHITE);
         }
         String[] legend = {"ours", "ally", "enemy"};
         for (int i = 0; i < legend.length; i++) {
-            g.fill(right, mapY + 2 + i * 14, right + 9, mapY + 11 + i * 14, SIDES[i]);
-            PaladiumWidgets.small(g, Component.translatable("screen.repalamod.faction.land." + legend[i]), right + 14, mapY + 3 + i * 14, 0.85F, PaladiumGui.WHITE);
+            g.fill(right, y + 2 + i * 14, right + 9, y + 11 + i * 14, SIDES[i]);
+            PaladiumWidgets.small(g, text("land." + legend[i]), right + 14, y + 3 + i * 14, 0.85F, PaladiumGui.WHITE);
         }
-        PaladiumWidgets.smallLines(g, Component.translatable("screen.repalamod.faction.land.info"), right, mapY + 50, w, 0.8F, 5, PaladiumGui.MUTED);
-        button(g, Component.translatable("screen.repalamod.faction.set_home"), right, mapY + side * CELL - 16, w, 16, mouseX, mouseY, officer());
+        PaladiumWidgets.small(g, text("land.count", view.claims(), (int) view.power()), right, y + 48, 0.85F, PaladiumGui.ORANGE);
+        PaladiumWidgets.smallLines(g, text("land.info"), right, y + 62, w, 0.8F, 8, PaladiumGui.MUTED);
+        button(g, text("set_home"), right, y + side * CELL - 14, w, 17, mouseX, mouseY, officer());
         int over = cell(x, y, mouseX, mouseY);
         if (over < 0) return;
         int owner = view.land()[over];
-        g.renderTooltip(font, owner == 0 ? Component.translatable(officer() ? "screen.repalamod.faction.claim" : "screen.repalamod.faction.free") : Component.literal(view.owners().get(owner - 1).name()), mouseX, mouseY);
+        g.renderTooltip(font, owner == 0 ? text(officer() ? "claim" : "free") : Component.literal(view.owners().get(owner - 1).name()), mouseX, mouseY);
     }
 
     private static int cell(int x, int y, double mouseX, double mouseY) {
         int side = FactionView.SIDE;
-        return PaladiumGui.inside(mouseX, mouseY, x + MAP_X, y + MAP_Y, side * CELL, side * CELL) ? (int) (mouseX - x - MAP_X) / CELL + (int) (mouseY - y - MAP_Y) / CELL * side : -1;
+        return PaladiumGui.inside(mouseX, mouseY, x + 2, y + 2, side * CELL, side * CELL) ? (int) (mouseX - x - 2) / CELL + (int) (mouseY - y - 2) / CELL * side : -1;
     }
 
     // --- Clicks -------------------------------------------------------------------------------------------------------
 
     @Override
-    protected boolean press(int x, int y, double mouseX, double mouseY) {
+    protected boolean press(int windowX, int windowY, double mouseX, double mouseY) {
         if (view == null) return false;
-        if (view.name().isEmpty()) {
-            if (name.getValue().length() >= 3 && PaladiumGui.inside(mouseX, mouseY, x + 122, y + 53, 54, 16)) {
-                ask(Action.CREATE, name.getValue(), 0, 0);
-                return true;
-            }
-            for (int i = 0; i < Math.min(5, view.invitations().size()); i++) {
-                if (!PaladiumGui.inside(mouseX, mouseY, x + 121, y + 95 + i * 19, 54, 15)) continue;
-                ask(Action.JOIN, view.invitations().get(i), 0, 0);
-                return true;
-            }
-            return false;
-        }
+        if (view.name().isEmpty()) return pressAlone(windowX, windowY, mouseX, mouseY);
         boolean wasLeaving = leaving;
         leaving = false;
+        int row = windowY + SIDE_Y, x = windowX + LEFT, y = windowY + TOP;
         for (Tab each : Tab.values()) {
-            if (!PaladiumGui.inside(mouseX, mouseY, x + TAB_X + each.ordinal() * (TAB_W + 1), y + TAB_Y, TAB_W, TAB_H)) continue;
-            tab = each;
-            scroll = 0;
-            inviting = false;
-            fields();
-            return true;
+            if (!has(each)) continue;
+            if (PaladiumGui.inside(mouseX, mouseY, windowX + SIDE_X, row, SIDE_W, SIDE_ROW - 2)) {
+                tab = each;
+                scroll = 0;
+                sure = "";
+                message = Component.empty();
+                fields();
+                ask(Action.SHOW, "", 0, 0);
+                return true;
+            }
+            row += SIDE_ROW;
         }
         return switch (tab) {
             case FACTION -> {
-                if (view.home() && PaladiumGui.inside(mouseX, mouseY, x + 100, y + TOP + 86, 56, 14)) {
+                if (view.home() && PaladiumGui.inside(mouseX, mouseY, x + WIDE - 82, y + 92, 76, 16)) {
                     minecraft.player.connection.sendCommand("f home");
                     onClose();
-                } else if (PaladiumGui.inside(mouseX, mouseY, x + 160, y + TOP + 86, 56, 14)) {
+                } else if (PaladiumGui.inside(mouseX, mouseY, x + WIDE - 76, y + 164, 76, 15)) {
                     if (wasLeaving) ask(Action.LEAVE, "", 0, 0);
                     else leaving = true;
                 } else {
@@ -328,71 +571,71 @@ public class FactionScreen extends HubScreen {
                 }
                 yield true;
             }
+            case MEMBERS -> pressMembers(x, y, mouseX, mouseY);
+            case BANK -> {
+                if (PaladiumGui.inside(mouseX, mouseY, x + 52, y + 144, 80, 18)) {
+                    minecraft.player.connection.sendCommand("f chest");
+                    onClose();
+                    yield true;
+                }
+                boolean deposit = PaladiumGui.inside(mouseX, mouseY, x + 8, y + 70, 60, 16), withdraw = officer() && PaladiumGui.inside(mouseX, mouseY, x + 72, y + 70, 60, 16);
+                if (!deposit && !withdraw || amount.getValue().isEmpty() || !economy()) yield false;
+                ask(deposit ? Action.SELL : Action.TAKE, "", Long.parseLong(amount.getValue()), 0);
+                amount.setValue("");
+                yield true;
+            }
+            case VILLAGE -> {
+                for (Village building : Village.values()) {
+                    int level = view.village()[building.ordinal()];
+                    if (!officer() || level >= Village.TOP || !PaladiumGui.inside(mouseX, mouseY, x + WIDE - 86, y + 21 + building.ordinal() * 33, 80, 17)) continue;
+                    ask(Action.BUY, "", building.ordinal(), 0);
+                    yield true;
+                }
+                yield false;
+            }
             case RELATIONS -> {
                 List<String> names = known();
-                for (int i = scroll; officer() && i < Math.min(names.size(), scroll + ROWS); i++) {
-                    if (!PaladiumGui.inside(mouseX, mouseY, x + 238, y + TOP + 5 + (i - scroll) * 19, 72, 15)) continue;
+                for (int i = scroll; officer() && i < Math.min(names.size(), scroll + SEEN); i++) {
+                    if (!PaladiumGui.inside(mouseX, mouseY, x + WIDE - 88, y + 17 + (i - scroll) * ROW, 78, 14)) continue;
                     ask(view.allies().contains(names.get(i)) ? Action.NEUTRAL : Action.ALLY, names.get(i), 0, 0);
                     yield true;
                 }
                 yield false;
             }
-            case BANK -> {
-                boolean deposit = PaladiumGui.inside(mouseX, mouseY, x + 22, y + 112, 76, 15), withdraw = officer() && PaladiumGui.inside(mouseX, mouseY, x + 102, y + 112, 76, 15);
-                if (PaladiumGui.inside(mouseX, mouseY, x + 202, y + 112, 106, 15)) {
-                    minecraft.player.connection.sendCommand("f chest");
-                    onClose();
-                    yield true;
-                }
-                if (!deposit && !withdraw || amount.getValue().isEmpty()) yield false;
-                minecraft.player.connection.sendCommand((deposit ? "f deposit " : "f withdraw ") + amount.getValue());
-                amount.setValue("");
-                ask(Action.SHOW, "", 0, 0);
-                yield true;
-            }
-            case MEMBERS -> {
-                if ((inviting || officer()) && PaladiumGui.inside(mouseX, mouseY, x + 230, y + TOP + 2, 80, 16)) {
-                    inviting = !inviting;
-                    scroll = 0;
-                    yield true;
-                }
-                List<?> rows = rows();
-                for (int i = scroll * 2; i < Math.min(rows.size(), (scroll + ROWS) * 2); i++) {
-                    int left = memberX(x, i);
-                    if (!PaladiumGui.inside(mouseX, mouseY, left, memberY(y, i), 145, ROW - 1)) continue;
-                    if (!(rows.get(i) instanceof FactionView.Member member)) ask(Action.INVITE, (String) rows.get(i), 0, 0);
-                    else if (view.rank() > member.rank() && mouseX >= left + 130) ask(Action.KICK, member.name(), 0, 0);
-                    else if (view.rank() == LEADER && member.rank() < LEADER && mouseX >= left + 114) ask(member.rank() == MEMBER ? Action.PROMOTE : Action.DEMOTE, member.name(), 0, 0);
-                    else yield false;
-                    yield true;
-                }
-                yield false;
-            }
             case LAND -> {
-                int right = x + MAP_X + FactionView.SIDE * CELL + 12, cell = cell(x, y, mouseX, mouseY);
+                int side = FactionView.SIDE, right = x + side * CELL + 12, cell = cell(x, y, mouseX, mouseY);
                 if (!officer()) yield false;
-                if (PaladiumGui.inside(mouseX, mouseY, right, y + MAP_Y + FactionView.SIDE * CELL - 16, x + windowWidth - 18 - right, 16)) {
+                if (PaladiumGui.inside(mouseX, mouseY, right, y + side * CELL - 14, WIDE - side * CELL - 12, 17)) {
                     ask(Action.SET_HOME, "", 0, 0);
                     yield true;
                 }
                 if (cell < 0) yield false;
                 int owner = view.land()[cell];
                 boolean ours = owner > 0 && view.owners().get(owner - 1).side() == 0;
-                ask(ours ? Action.UNCLAIM : Action.CLAIM, "", cell % FactionView.SIDE - FactionView.REACH, cell / FactionView.SIDE - FactionView.REACH);
+                ask(ours ? Action.UNCLAIM : Action.CLAIM, "", cell % side - FactionView.REACH, cell / side - FactionView.REACH);
                 yield true;
             }
+            default -> false;
         };
     }
 
     @Override
     protected void wheel(double mouseX, double mouseY, int way) {
-        if (view == null || view.name().isEmpty()) return;
-        int all = switch (tab) {
-            case FACTION -> view.members().size();
-            case RELATIONS -> known().size();
-            case MEMBERS -> (rows().size() + 1) / 2;
-            default -> 0;
-        };
-        scroll = Math.max(0, Math.min(Math.max(0, all - ROWS), scroll + way));
+        if (view == null) return;
+        int all = 0, seen = SEEN;
+        if (view.name().isEmpty()) {
+            if (door == Door.JOIN) all = view.strongest().size();
+        } else {
+            switch (tab) {
+                case RELATIONS -> all = known().size();
+                case MEMBERS -> all = rows().size();
+                case RANKING -> {
+                    all = view.strongest().size();
+                    seen = BEST;
+                }
+                default -> {}
+            }
+        }
+        scroll = Math.max(0, Math.min(Math.max(0, all - seen), scroll + way));
     }
 }

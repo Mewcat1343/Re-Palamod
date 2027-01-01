@@ -54,9 +54,10 @@ public final class Travel {
         private final Vec3 start;
         private final ServerLevel level;
         private final Supplier<Place> to;
-        private int left = SECONDS * 20;
+        private int left;
 
-        private Trip(ServerPlayer player, Supplier<Place> to) {
+        private Trip(ServerPlayer player, int ticks, Supplier<Place> to) {
+            this.left = ticks;
             this.start = player.position();
             this.level = player.serverLevel();
             this.to = to;
@@ -77,9 +78,13 @@ public final class Travel {
 
     /** The place is asked for at the end of the wait: it may have moved, or be gone. */
     public static boolean start(ServerPlayer player, Supplier<Place> to) {
+        return start(player, SECONDS * 20, to);
+    }
+
+    public static boolean start(ServerPlayer player, int ticks, Supplier<Place> to) {
         if (!mayLeave(player)) return false;
-        TRIPS.put(player.getUUID(), new Trip(player, to));
-        say(player, true, "travel.repalamod.wait", SECONDS);
+        TRIPS.put(player.getUUID(), new Trip(player, ticks, to));
+        say(player, true, "travel.repalamod.wait", ticks % 20 == 0 ? String.valueOf(ticks / 20) : String.valueOf(ticks / 20.0F));
         return true;
     }
 

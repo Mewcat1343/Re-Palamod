@@ -142,6 +142,16 @@ public final class FactionEvents {
         if (event.getEntity() instanceof ServerPlayer player && on()) Factions.of(player.server).changePower(player.getUUID(), -Factions.POWER_LOST_BY_DEATH);
     }
 
+    /** The ramparts of the village. */
+    @SubscribeEvent
+    public static void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !on() || event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        Factions factions = Factions.of(player.server);
+        Faction own = factions.of(player);
+        if (own == null || own.village(Village.RAMPARTS) == 0 || factions.at(Claim.of(player.level(), player.blockPosition())) != own) return;
+        event.setAmount(event.getAmount() * (1 - own.village(Village.RAMPARTS) * Village.RAMPARTS.gain / 100.0F));
+    }
+
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % MINUTE != 0 || !on()) return;

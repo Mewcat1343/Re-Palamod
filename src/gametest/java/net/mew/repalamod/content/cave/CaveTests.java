@@ -100,11 +100,13 @@ public class CaveTests {
         miner.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(miner, InteractionHand.MAIN_HAND, new BlockHitResult(put.below().getCenter(), Direction.UP, put.below(), false)));
         check(level.getBlockState(put).is(ModBlocks.EPIC_GEODE.get()) && miner.getMainHandItem().isEmpty(), "not placed: " + level.getBlockState(put));
         for (int i = 0; i < 2; i++) level.getBlockState(chest).use(level, miner, InteractionHand.MAIN_HAND, new BlockHitResult(chest.getCenter(), Direction.UP, chest, false));
+        // before the prizes roll off the floor of the test
+        List<ItemStack> items = new java.util.ArrayList<>();
+        helper.runAfterDelay(35, () -> level.getEntitiesOfClass(ItemEntity.class, new AABB(chest).inflate(4)).forEach(entity -> items.add(entity.getItem().copy())));
         helper.runAfterDelay(130, () -> {
-            var items = level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(5)).stream().map(ItemEntity::getItem).toList();
             check(cracker.items.getStackInSlot(0).is(ModItems.OPENED_EPIC_GEODE.get()), "not opened: " + cracker.items.getStackInSlot(0));
             check(crusher.items.getStackInSlot(0).isEmpty() && crusher.items.getStackInSlot(GeodeCrusherEntity.OUTPUT).getCount() == 2 && crusher.items.getStackInSlot(GeodeCrusherEntity.OUTPUT).getTag().getBoolean(GeodeItem.RICH), "crushed: " + crusher.items.serializeNBT());
-            check(items.size() >= 3, "the chest gave " + items);
+            check(items.stream().mapToInt(ItemStack::getCount).sum() >= 3, "the chest gave " + items);
             check(level.getBlockState(chest).getValue(CaveChestBlock.OPEN), "still shut");
             miner.getInventory().clearContent();
             miner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.OPENED_EPIC_GEODE.get()));

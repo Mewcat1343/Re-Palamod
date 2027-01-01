@@ -1,11 +1,16 @@
 package net.mew.repalamod.gametest;
 
+import net.mew.repalamod.content.contract.Contract;
+import java.util.List;
 import com.mojang.authlib.GameProfile;
 import net.mew.repalamod.content.faction.Faction;
 import net.mew.repalamod.content.faction.Faction.Claim;
 import net.mew.repalamod.content.faction.Faction.Rank;
 import net.mew.repalamod.content.faction.FactionEvents;
+import net.mew.repalamod.content.faction.FactionQuests;
 import net.mew.repalamod.content.faction.Factions;
+import net.mew.repalamod.content.faction.Village;
+import net.mew.repalamod.content.quest.Quests;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -50,6 +55,45 @@ public class FactionTests {
         check(factions.leave(leader).ok() && !leader.isAlliedTo(guest), "still in the team");
         check(factions.disband(guest).ok() && factions.byName(name) == null, "not disbanded");
         done(helper);
+    }
+
+    /** Somebody knocks, the whole faction works for its quests, and its bank builds the village. */
+    @GameTest(template = "empty")
+    public static void factionsTakeRequestsQuestsAndBuild(GameTestHelper helper) {
+        Factions factions = Factions.of(helper.getLevel().getServer());
+        ServerPlayer leader = player(helper), member = player(helper);
+        String name = name();
+        factions.create(leader, name);
+        check(factions.apply(member, name).ok() && factions.of(member) == null && !factions.apply(member, name).ok(), "the request");
+        check(factions.invite(leader, member).ok() && factions.of(member) == factions.of(leader), "the request is not accepted");
+        Faction faction = factions.of(leader);
+        check(faction.leader().equals(leader.getUUID()), "the leader");
+
+        long now = Quests.now(), before = faction.bank();
+        int experience = faction.experience();
+        List<Contract> kinds = List.copyOf(faction.quests.of(faction, now));
+        for (int i = 0; i < FactionQuests.COUNT; i++) faction.quests.done[i] = FactionQuests.goal(kinds.get(i), i) - 1;
+        for (Contract kind : kinds) for (Object each : candidates(kind)) FactionQuests.count(member, each, now);
+        for (int i = 0; i < FactionQuests.COUNT; i++) check(faction.quests.done[i] == FactionQuests.goal(kinds.get(i), i), "quest " + kinds.get(i) + ": " + faction.quests.done[i]);
+        check(faction.bank() == before + 7000 && faction.experience() == experience + 280, "paid " + faction.bank() + ", " + faction.experience());
+        check(faction.quests.of(faction, now + 8L * 24 * 60 * 60 * 1000).size() == FactionQuests.COUNT && faction.quests.done[0] == 0, "the next week");
+
+        double power = factions.power(faction);
+        check(!factions.build(member, Village.WATCHTOWER).ok(), "built by a member");
+        check(factions.build(leader, Village.WATCHTOWER).ok() && factions.power(faction) == power + 5 && faction.bank() == before + 5000, "the watchtower");
+        check(!factions.build(leader, Village.WATCHTOWER).ok(), "the second level asks for the level 3 of the faction");
+        check(factions.build(leader, Village.HOUSES).ok() && faction.most() == Factions.MAX_MEMBERS + 2, "the houses");
+        Faction loaded = Factions.load(leader.server, factions.save(new net.minecraft.nbt.CompoundTag())).byName(name);
+        check(loaded.village(Village.HOUSES) == 1 && loaded.movements.size() == 2 && loaded.movements.getFirst().amount() == -2000, "saved: " + loaded.movements);
+        done(helper);
+    }
+
+    private static List<Object> candidates(Contract kind) {
+        List<Object> all = new java.util.ArrayList<>(List.of(kind));
+        net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValues().stream().map(net.minecraft.world.level.block.Block::defaultBlockState).filter(kind::counts).limit(1).forEach(all::add);
+        net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValues().stream().filter(kind::counts).limit(1).forEach(all::add);
+        if (all.size() > 1) all.remove(0);
+        return all;
     }
 
     /** The level brings power and rows; the chest and the bank are shared, saved, and never lost with the faction. */

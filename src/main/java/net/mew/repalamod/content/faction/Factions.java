@@ -114,7 +114,7 @@ public final class Factions extends SavedData {
     }
 
     public double power(Faction faction) {
-        return faction.members.keySet().stream().mapToDouble(member -> power(member)).sum() + POWER_PER_LEVEL * (faction.level() - 1);
+        return faction.members.keySet().stream().mapToDouble(member -> power(member)).sum() + POWER_PER_LEVEL * (faction.level() - 1) + faction.village(Village.WATCHTOWER) * Village.WATCHTOWER.gain;
     }
 
     public List<Faction> strongest() {
@@ -185,6 +185,10 @@ public final class Factions extends SavedData {
         Answer refused = officer(player, faction);
         if (refused != null) return refused;
         if (of(guest) != null) return no("target_has_faction", guest.getDisplayName());
+        if (faction.asking.contains(guest.getUUID())) {
+            faction.invited.add(guest.getUUID());
+            return join(guest, faction.name);
+        }
         faction.invited.add(guest.getUUID());
         return yes("invited", guest.getDisplayName());
     }
@@ -194,11 +198,27 @@ public final class Factions extends SavedData {
         Faction faction = byName(name);
         if (faction == null) return no("unknown", name);
         if (!faction.invited.contains(player.getUUID())) return no("not_invited", faction.name);
-        if (faction.members.size() >= MAX_MEMBERS) return no("full", MAX_MEMBERS);
+        if (faction.members.size() >= faction.most()) return no("full", faction.most());
         faction.invited.remove(player.getUUID());
+        factions.values().forEach(each -> each.asking.remove(player.getUUID()));
         add(faction, player, Rank.MEMBER);
         tell(faction, message("joined", player.getDisplayName()));
         return yes("welcome", faction.name);
+    }
+
+    /** For those who were not invited: the officers see them in the list of the members. */
+    public Answer apply(ServerPlayer player, String name) {
+        Faction faction = byName(name);
+        if (of(player) != null || faction == null || faction.invited.contains(player.getUUID())) return join(player, name);
+        if (faction.members.size() >= faction.most()) return no("full", faction.most());
+        if (!faction.asking.add(player.getUUID())) return no("asked_already", faction.name);
+        meet(player);
+        for (Map.Entry<UUID, Rank> member : faction.members.entrySet()) {
+            ServerPlayer officer = member.getValue() == Rank.MEMBER ? null : server.getPlayerList().getPlayer(member.getKey());
+            if (officer != null) officer.sendSystemMessage(message("asks", player.getDisplayName()).copy().withStyle(style -> style.withUnderlined(true)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/f invite " + player.getGameProfile().getName()))));
+        }
+        return yes("asked", faction.name);
     }
 
     private void add(Faction faction, ServerPlayer player, Rank rank) {
@@ -297,6 +317,7 @@ public final class Factions extends SavedData {
         if (amount == 0 || faction.bank + amount < 0 || faction.bank + amount > MOST_IN_BANK) return no("bank_amount", Economy.text(faction.bank));
         if (!Economy.of(server).change(player, -amount)) return no("bank_poor");
         faction.bank += amount;
+        faction.moved(player.getGameProfile().getName(), amount);
         setDirty();
         Answer answer = yes(amount > 0 ? "deposited" : "withdrawn", player.getDisplayName(), Economy.text(Math.abs(amount)), Economy.text(faction.bank));
         for (UUID id : faction.members.keySet()) {
@@ -304,6 +325,25 @@ public final class Factions extends SavedData {
             if (member != null && member != player) member.sendSystemMessage(answer.message());
         }
         return answer;
+    }
+
+    /** One level more for a building of the village. */
+    public Answer build(ServerPlayer player, Village building) {
+        Faction faction = of(player);
+        Answer refused = officer(player, faction);
+        if (refused != null) return refused;
+        int level = faction.village(building);
+        if (level >= Village.TOP) return no("village_top");
+        if (faction.level() < Village.needed(level)) return no("village_level", Village.needed(level));
+        long cost = Economy.on() ? Village.cost(level) : 0;
+        if (faction.bank < cost) return no("bank_amount", Economy.text(faction.bank));
+        faction.bank -= cost;
+        if (cost > 0) faction.moved(player.getGameProfile().getName(), -cost);
+        faction.build(building);
+        setDirty();
+        Component name = Component.translatable("village.repalamod." + building.id());
+        tell(faction, message("village_built", name, level + 1));
+        return yes("village_built", name, level + 1);
     }
 
     private void refund(ServerPlayer leader, Faction faction) {
