@@ -687,7 +687,7 @@ public final class ModItems {
     public static final RegistryObject<Item> PALADIUM_HORN = register("paladium_horn", () -> new HornItem(new Item.Properties().durability(9999).rarity(RARE), "paladium", 5, 13.5F, 4));
     public static final RegistryObject<Item> MOUNT_GEMSTONE = register("mount_gemstone", () -> new MountGemItem(new Item.Properties().stacksTo(1).rarity(RARE)));
     public static final RegistryObject<Item> BANDAGE = item("bandage", UNCOMMON);
-    public static final RegistryObject<Item> ELEPHANT_EGG = register("elephant_egg", () -> new ForgeSpawnEggItem(ModEntities.ELEPHANT, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final RegistryObject<Item> ELEPHANT_EGG = register("elephant_egg", () -> new ForgeSpawnEggItem(ModEntities.ELEPHANT, 0x8E8E8E, 0xB98E63, new Item.Properties()));
     public static final RegistryObject<Item> SNAIL_SHELL = item("snail_shell", UNCOMMON);
     public static final RegistryObject<Item> WING = item("wing");
     public static final RegistryObject<Item> AMETHYST_SNAIL_SHELL = item("amethyst_snail_shell", RARE);
