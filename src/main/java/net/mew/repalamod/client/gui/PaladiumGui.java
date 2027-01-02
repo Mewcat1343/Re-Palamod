@@ -153,6 +153,14 @@ public final class PaladiumGui {
         sprite(g, hovered ? "close_hover" : "close", x, y, CLOSE_SIZE, CLOSE_SIZE);
     }
 
+    /** Keeps what follows in a rectangle, until {@code disableScissor}. It follows the window: its scale and its slide. */
+    public static void clip(GuiGraphics g, float x, float y, float w, float h) {
+        var pose = g.pose().last().pose();
+        var corner = pose.transformPosition(new org.joml.Vector3f(x, y, 0));
+        var end = pose.transformPosition(new org.joml.Vector3f(x + w, y + h, 0));
+        g.enableScissor(Math.round(corner.x), Math.round(corner.y), Math.round(end.x), Math.round(end.y));
+    }
+
     public static boolean inside(double mouseX, double mouseY, int x, int y, int w, int h) {
         return mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
     }

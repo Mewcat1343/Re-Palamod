@@ -34,7 +34,7 @@ import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("l7_wake", "l7_hold", "l7_ceiling", "v5_items", "v5_chunk", "n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "n4_sets", "n4_finder", "n4_overlay", "n4_stains", "n4_guard", "n4_hall", "n4_way", "n4_halls", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
+    static final List<String> NAMES = List.of("l7_slide", "l7_wake", "l7_hold", "l7_ceiling", "v5_items", "v5_chunk", "n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "n4_sets", "n4_finder", "n4_overlay", "n4_stains", "n4_guard", "n4_hall", "n4_way", "n4_halls", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -174,8 +174,10 @@ final class MorePhotos {
     /** Scenes of the seventh list: the antique armour wakes up, a geode beside a head, and a player under a ceiling. */
     private static void seventh(Minecraft minecraft, String name, int step) {
         if (step == 4) minecraft.setScreen(null);
-        boolean wake = name.equals("l7_wake");
-        if (step == 5 && !name.equals("l7_hold") || step == 34 && name.equals("l7_hold")) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        boolean wake = name.equals("l7_wake"), slide = name.equals("l7_slide");
+        if (slide && step == 10) minecraft.setScreen(new net.mew.repalamod.client.hub.MenuScreen());
+        if (slide && step > 10 && step < 17) shot(minecraft, "l7_slide_" + step);
+        if (step == 5 && !slide && !name.equals("l7_hold") || step == 34 && name.equals("l7_hold")) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
         if (step == 32 && name.equals("l7_hold")) shot(minecraft, "l7_hand");
         if (wake && step == 8) minecraft.getSingleplayerServer().execute(() -> {
             ServerPlayer player = minecraft.getSingleplayerServer().getPlayerList().getPlayers().get(0);

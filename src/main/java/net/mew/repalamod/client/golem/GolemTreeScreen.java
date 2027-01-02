@@ -45,10 +45,7 @@ public class GolemTreeScreen extends GolemWindow {
     @Override
     protected void frame(GuiGraphics g, int x, int y) {
         GolemSheet sheet = golem.sheet();
-        // the scissor counts in points of the screen, whatever the scale of the window
-        var corner = g.pose().last().pose().transformPosition(new org.joml.Vector3f(x + VIEW_X, y + VIEW_Y, 0));
-        var end = g.pose().last().pose().transformPosition(new org.joml.Vector3f(x + VIEW_X + VIEW_W, y + VIEW_Y + VIEW_H, 0));
-        g.enableScissor((int) corner.x, (int) corner.y, (int) end.x, (int) end.y);
+        PaladiumGui.clip(g, x + VIEW_X, y + VIEW_Y, VIEW_W, VIEW_H);
         GolemArt.sprite(g, "tree_ground", x + VIEW_X, y + VIEW_Y - (int) scroll, VIEW_W, GROUND_H);
         for (GolemSkill skill : GolemSkill.VALUES) if (skill.before != null) link(g, x, y, skill, sheet.has(skill) ? GolemArt.GOLD : sheet.canLearn(skill) ? 0xFFC56A1C : 0xFF2A1210);
         g.disableScissor();
@@ -66,9 +63,7 @@ public class GolemTreeScreen extends GolemWindow {
     protected void content(GuiGraphics g, int x, int y, int mouseX, int mouseY, float partialTick) {
         GolemSheet sheet = golem.sheet();
         GolemSkill over = at(x, y, mouseX, mouseY);
-        var corner = g.pose().last().pose().transformPosition(new org.joml.Vector3f(x + VIEW_X, y + VIEW_Y, 0));
-        var end = g.pose().last().pose().transformPosition(new org.joml.Vector3f(x + VIEW_X + VIEW_W, y + VIEW_Y + VIEW_H, 0));
-        g.enableScissor((int) corner.x, (int) corner.y, (int) end.x, (int) end.y);
+        PaladiumGui.clip(g, x + VIEW_X, y + VIEW_Y, VIEW_W, VIEW_H);
         for (GolemSkill skill : GolemSkill.VALUES) {
             int left = x + nodeX(skill) - NODE / 2, top = y + nodeY(skill) - NODE / 2;
             boolean known = sheet.has(skill), can = sheet.canLearn(skill);

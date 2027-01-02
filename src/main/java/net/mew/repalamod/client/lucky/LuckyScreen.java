@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.lucky;
 
+import net.mew.repalamod.client.gui.MenuEffects;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.InterfaceSize;
@@ -128,7 +129,7 @@ public class LuckyScreen extends Screen implements InterfaceSize.Sized {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
+        MenuEffects.background(this, g);
         LuckyBlock block = block();
         if (block == null) return;
         int x = left(), y = top();
@@ -167,7 +168,7 @@ public class LuckyScreen extends Screen implements InterfaceSize.Sized {
 
     private void reels(GuiGraphics g, int x, int y, float partialTick) {
         PaladiumGui.sprite(g, "lucky/reels", x, y, REELS_WIDTH, REELS_HEIGHT);
-        g.enableScissor(x + 10, y + 2, x + REELS_WIDTH - 10, y + REELS_HEIGHT - 2);
+        PaladiumGui.clip(g, x + 10, y + 2, REELS_WIDTH - 20, REELS_HEIGHT - 4);
         for (int reel = 0; reel < 3; reel++) {
             int left = x + REELS_WIDTH / 2 - ICON / 2 + (reel - 1) * 62, middle = y + (REELS_HEIGHT - ICON) / 2;
             float at = event == null ? 1 : turned(reel, partialTick);

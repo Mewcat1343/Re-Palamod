@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.lucky;
 
+import net.mew.repalamod.client.gui.MenuEffects;
 import net.mew.repalamod.profile.Profiles;
 import com.mojang.blaze3d.systems.RenderSystem;
 
@@ -85,7 +86,7 @@ public class LuckyStatsScreen extends Screen implements InterfaceSize.Sized {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
+        MenuEffects.background(this, g);
         int x = left(), y = top();
         PaladiumGui.frame(g, x, y, WIDTH, HEIGHT);
         PaladiumGui.title(g, title, x + 21, y + 15, 180);

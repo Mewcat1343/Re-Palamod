@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.gadget;
 
+import net.mew.repalamod.client.gui.MenuEffects;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumGui;
@@ -34,7 +35,7 @@ public class AdminRadioScreen extends Screen implements InterfaceSize.Sized {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
+        MenuEffects.background(this, g);
         PaladiumGui.frame(g, left, top, WIDTH, height);
         g.renderItem(ModItems.ADMIN_RADIO.get().getDefaultInstance(), left + 10, top + 11);
         PaladiumGui.title(g, title, left + 32, top + 13, WIDTH - 60);

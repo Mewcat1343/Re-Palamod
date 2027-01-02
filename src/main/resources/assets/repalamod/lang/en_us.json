@@ -3599,5 +3599,12 @@
   "tooltip.repalamod.amulet.worn": "Amulet: %s",
   "tooltip.repalamod.amulet.worn.sneaking": "Amulet, sneaking: %s",
   "jei.repalamod.info.amulets": "In the off hand, an amulet gives its effect.\n\nThe paladium anvil, and no other, merges it with a piece of paladium, green paladium, mixed endium or endium armour, for 15 levels. The effect then lasts as long as the piece is worn. A piece takes only one amulet.",
-  "block.repalamod.harpagophytum.info": "Planted in a base, each flower takes 1% off what the unclaim finders see there."
+  "block.repalamod.harpagophytum.info": "Planted in a base, each flower takes 1% off what the unclaim finders see there.",
+  "choice.repalamod.effects": "Menu effects",
+  "choice.repalamod.effects.all": "All",
+  "choice.repalamod.effects.all.info": "The menus of the mod slide and fade in, and the game behind them blurs.",
+  "choice.repalamod.effects.no_blur": "No blur",
+  "choice.repalamod.effects.no_blur.info": "The menus still slide, but the game behind them stays sharp.",
+  "choice.repalamod.effects.none": "None",
+  "choice.repalamod.effects.none.info": "The menus open at once."
 }

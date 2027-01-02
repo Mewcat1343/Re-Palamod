@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.expedition;
 
+import net.mew.repalamod.client.gui.MenuEffects;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.Card;
 import net.mew.repalamod.content.expedition.ExpeditionNetwork.Result;
@@ -11,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.mew.repalamod.registry.ModSounds;
 
 /** The rank, then the prizes, turned over one by one with a click. */
-public class ExpeditionResultScreen extends Screen {
+public class ExpeditionResultScreen extends Screen implements MenuEffects.Window {
     private static final int CARD_W = 66, CARD_H = 78, GAP = 6;
     private final Result result;
     private final boolean[] shown;
@@ -70,7 +71,7 @@ public class ExpeditionResultScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
+        MenuEffects.background(this, g);
         int top = result.chest() ? height / 2 - 36 : height / 2 - 112;
         PaladiumGui.title(g, title, (width - Math.min(width - 20, PaladiumGui.titleWidth(title))) / 2.0F, top, width - 20);
         if (result.chest()) {

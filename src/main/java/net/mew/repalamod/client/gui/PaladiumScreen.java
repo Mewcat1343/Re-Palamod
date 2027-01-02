@@ -44,7 +44,7 @@ public abstract class PaladiumScreen<T extends AbstractContainerMenu> extends Ab
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
+        MenuEffects.background(this, g);
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
         renderHover(g, leftPos, topPos, mouseX, mouseY);

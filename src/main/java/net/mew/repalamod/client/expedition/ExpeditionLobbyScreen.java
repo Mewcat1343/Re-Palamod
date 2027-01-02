@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.expedition;
 
+import net.mew.repalamod.client.gui.MenuEffects;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
@@ -70,7 +71,7 @@ public class ExpeditionLobbyScreen extends Screen implements InterfaceSize.Sized
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
+        MenuEffects.background(this, g);
         int x = left(), y = top();
         PaladiumGui.frame(g, x, y, WIDTH, HEIGHT);
         PaladiumGui.title(g, title, x + 21, y + 15, WIDTH - 60);

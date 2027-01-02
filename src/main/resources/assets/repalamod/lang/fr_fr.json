@@ -3599,5 +3599,12 @@
   "tooltip.repalamod.amulet.worn": "Amulette : %s",
   "tooltip.repalamod.amulet.worn.sneaking": "Amulette, accroupi : %s",
   "jei.repalamod.info.amulets": "Dans la main secondaire, une amulette donne son effet.\n\nL'enclume en paladium, et elle seule, la fusionne avec une pièce d'armure en paladium, paladium vert, endium mixé ou endium, pour 15 niveaux. L'effet dure alors tant que la pièce est portée. Une pièce ne prend qu'une amulette.",
-  "block.repalamod.harpagophytum.info": "Plantée dans une base, chaque fleur retire 1 % à ce que les unclaim finders y voient."
+  "block.repalamod.harpagophytum.info": "Plantée dans une base, chaque fleur retire 1 % à ce que les unclaim finders y voient.",
+  "choice.repalamod.effects": "Effets des menus",
+  "choice.repalamod.effects.all": "Tous",
+  "choice.repalamod.effects.all.info": "Les menus du mod glissent et apparaissent en fondu, et le jeu derrière devient flou.",
+  "choice.repalamod.effects.no_blur": "Sans flou",
+  "choice.repalamod.effects.no_blur.info": "Les menus glissent toujours, mais le jeu derrière reste net.",
+  "choice.repalamod.effects.none": "Aucun",
+  "choice.repalamod.effects.none.info": "Les menus s'ouvrent d'un coup."
 }

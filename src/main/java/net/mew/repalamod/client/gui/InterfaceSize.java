@@ -35,7 +35,7 @@ public enum InterfaceSize {
     private static boolean changed;
 
     /** A window with a size of its own. */
-    public interface Sized {
+    public interface Sized extends MenuEffects.Window {
         int windowWidth();
 
         int windowHeight();

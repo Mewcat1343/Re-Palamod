@@ -71,7 +71,7 @@ public class GeodeCrusherScreen extends PaladiumScreen<GeodeCrusherMenu> {
         PaladiumGui.outline(g, x, y, PRESS_W, PRESS_H, PaladiumGui.EDGE);
         float partialTick = minecraft.getFrameTime();
         int gap = Math.round(24 - 17 * breaking.closed(partialTick)), middle = y + PRESS_H / 2;
-        g.enableScissor(x + 1, y + 1, x + PRESS_W - 1, y + PRESS_H - 1);
+        PaladiumGui.clip(g, x + 1, y + 1, PRESS_W - 2, PRESS_H - 2);
         PaladiumGui.sprite(g, "cave/press_top", x + 4, middle - gap - 41, 46, 41);
         PaladiumGui.sprite(g, "cave/press_bottom", x + 4, middle + gap, 46, 41);
         breaking.render(g, geode(), x + PRESS_W / 2, middle, partialTick);

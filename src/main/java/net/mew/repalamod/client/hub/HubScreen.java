@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.hub;
 
+import net.mew.repalamod.client.gui.MenuEffects;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.client.gui.PaladiumGui;
@@ -103,7 +104,7 @@ public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
 
     @Override
     public final void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
+        MenuEffects.background(this, g);
         float fit = fit();
         int x = left(), y = top(), atX = (int) (mouseX / fit), atY = (int) (mouseY / fit);
         g.pose().pushPose();

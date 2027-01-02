@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.expedition;
 
+import net.mew.repalamod.client.gui.MenuEffects;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.content.expedition.Boost;
@@ -18,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /** Up to three cards: the next room, a power, or what the merchant sells. */
-public class ExpeditionCardsScreen extends Screen {
+public class ExpeditionCardsScreen extends Screen implements MenuEffects.Window {
     private static final int CARD_W = 112, CARD_H = 132, BANNER_W = 76, BANNER_H = 122, GAP = 12;
     private final Offer offer;
     private int age;
@@ -55,7 +56,7 @@ public class ExpeditionCardsScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
+        MenuEffects.background(this, g);
         int over = at(mouseX, mouseY);
         PaladiumGui.title(g, title, (width - Math.min(width - 20, PaladiumGui.titleWidth(title))) / 2.0F, y() - 24, width - 20);
         for (int i = 0; i < offer.cards().length; i++) {

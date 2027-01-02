@@ -38,7 +38,7 @@ public class GeodeCrackerScreen extends PaladiumScreen<GeodeCrackerMenu> {
         float partialTick = minecraft.getFrameTime();
         int gap = Math.round(OPEN + (SHUT - OPEN) * breaking.closed(partialTick));
         if (progress >= 0) PaladiumGui.slot(g, x + GeodeCrackerMenu.SLOT_X - 1, y + GeodeCrackerMenu.SLOT_Y - 1);
-        g.enableScissor(x + 22, y + 51, x + 204, y + 107);
+        PaladiumGui.clip(g, x + 22, y + 51, 182, 56);
         PaladiumGui.sprite(g, "cave/vise_left", x + MIDDLE - gap - 108, y + 57, 108, 44);
         PaladiumGui.sprite(g, "cave/vise_right", x + MIDDLE + gap, y + 57, 108, 44);
         breaking.render(g, progress >= 0 ? menu.geode() : ItemStack.EMPTY, x + MIDDLE, y + GeodeCrackerMenu.SLOT_Y + 8, partialTick);

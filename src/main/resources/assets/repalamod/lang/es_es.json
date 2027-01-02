@@ -3599,5 +3599,12 @@
   "tooltip.repalamod.amulet.worn": "Amuleto: %s",
   "tooltip.repalamod.amulet.worn.sneaking": "Amuleto, agachado: %s",
   "jei.repalamod.info.amulets": "En la mano secundaria, un amuleto da su efecto.\n\nSolo el yunque de paladium lo fusiona con una pieza de armadura de paladium, paladium verde, endium mixto o endium, por 15 niveles. El efecto dura mientras se lleve la pieza. Una pieza solo admite un amuleto.",
-  "block.repalamod.harpagophytum.info": "Plantada en una base, cada flor resta un 1 % a lo que ven allí los unclaim finders."
+  "block.repalamod.harpagophytum.info": "Plantada en una base, cada flor resta un 1 % a lo que ven allí los unclaim finders.",
+  "choice.repalamod.effects": "Efectos de los menús",
+  "choice.repalamod.effects.all": "Todos",
+  "choice.repalamod.effects.all.info": "Los menús del mod se deslizan y aparecen con fundido, y el juego de detrás se desenfoca.",
+  "choice.repalamod.effects.no_blur": "Sin desenfoque",
+  "choice.repalamod.effects.no_blur.info": "Los menús siguen deslizándose, pero el juego de detrás queda nítido.",
+  "choice.repalamod.effects.none": "Ninguno",
+  "choice.repalamod.effects.none.info": "Los menús se abren de golpe."
 }

@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.configpanel;
 
+import net.mew.repalamod.client.gui.MenuEffects;
 import net.mew.repalamod.client.gui.InterfaceSize;
 import net.mew.repalamod.profile.Preset;
 import net.mew.repalamod.profile.Profile;
@@ -38,9 +39,13 @@ public final class ConfigPanelEvents {
                 panel = new ConfigPanel(draft);
             }
         } else {
-            // the size of the windows belongs to the player, not to the world
-            if (screen instanceof OptionsScreen) e.addListener(CycleButton.builder((InterfaceSize size) -> Component.translatable("choice.repalamod.interface." + size.id())).withValues(InterfaceSize.values()).withInitialValue(InterfaceSize.current())
-                    .withTooltip(size -> Tooltip.create(Component.translatable("choice.repalamod.interface." + size.id() + ".info"))).create(6, 6, Math.min(170, screen.width / 2 - 45), 20, Component.translatable("choice.repalamod.interface"), (button, size) -> InterfaceSize.set(size)));
+            // the windows belong to the player, not to the world
+            if (!(screen instanceof OptionsScreen)) return;
+            int width = Math.min(170, screen.width / 2 - 45);
+            e.addListener(CycleButton.builder((InterfaceSize size) -> Component.translatable("choice.repalamod.interface." + size.id())).withValues(InterfaceSize.values()).withInitialValue(InterfaceSize.current())
+                    .withTooltip(size -> Tooltip.create(Component.translatable("choice.repalamod.interface." + size.id() + ".info"))).create(6, 6, width, 20, Component.translatable("choice.repalamod.interface"), (button, size) -> InterfaceSize.set(size)));
+            e.addListener(CycleButton.builder((MenuEffects effects) -> Component.translatable("choice.repalamod.effects." + effects.id())).withValues(MenuEffects.values()).withInitialValue(MenuEffects.current())
+                    .withTooltip(effects -> Tooltip.create(Component.translatable("choice.repalamod.effects." + effects.id() + ".info"))).create(screen.width - 6 - width, 6, width, 20, Component.translatable("choice.repalamod.effects"), (button, effects) -> MenuEffects.set(effects)));
             return;
         }
         owner = screen;

@@ -52,7 +52,7 @@ public class GolemScreen extends PaladiumScreen<GolemMenu> {
         GolemArt.shaded(g, Component.translatable("golem.repalamod.level", sheet.level, GolemSheet.MAX_LEVEL).append(last ? "" : "  -  " + sheet.part + " / " + step + " XP"), x + 249.5F, y + 72, 172, PaladiumGui.WHITE);
         PaladiumGui.centeredLabel(g, Component.literal(String.format(java.util.Locale.ROOT, "%.1f", sheet.damage())), x + 272, y + 112, PaladiumGui.WHITE);
         PaladiumWidgets.fitted(g, Component.literal(Math.round(golem.life()) + "/" + Math.round(sheet.health())), x + 303, y + 112, 33, PaladiumGui.WHITE);
-        g.enableScissor(x + 82, y + 90, x + 143, y + 186);
+        PaladiumGui.clip(g, x + 82, y + 90, 61, 96);
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 113, y + 178, 27, x + 113 - mouseX, y + 118 - mouseY, golem);
         g.disableScissor();
         for (int i = 0; i < NAV.length; i++) {

@@ -3599,5 +3599,12 @@
   "tooltip.repalamod.amulet.worn": "Amulett: %s",
   "tooltip.repalamod.amulet.worn.sneaking": "Amulett, beim Schleichen: %s",
   "jei.repalamod.info.amulets": "In der Zweithand gibt ein Amulett seinen Effekt.\n\nNur der Paladiumamboss verschmilzt es für 15 Stufen mit einem Rüstungsteil aus Paladium, grünem Paladium, gemischtem Endium oder Endium. Der Effekt hält dann, solange das Teil getragen wird. Ein Teil nimmt nur ein Amulett auf.",
-  "block.repalamod.harpagophytum.info": "In einer Basis gepflanzt, nimmt jede Blume den Unclaim Findern dort 1 % weg."
+  "block.repalamod.harpagophytum.info": "In einer Basis gepflanzt, nimmt jede Blume den Unclaim Findern dort 1 % weg.",
+  "choice.repalamod.effects": "Menüeffekte",
+  "choice.repalamod.effects.all": "Alle",
+  "choice.repalamod.effects.all.info": "Die Menüs der Mod gleiten und blenden ein, und das Spiel dahinter wird unscharf.",
+  "choice.repalamod.effects.no_blur": "Ohne Unschärfe",
+  "choice.repalamod.effects.no_blur.info": "Die Menüs gleiten weiterhin, aber das Spiel dahinter bleibt scharf.",
+  "choice.repalamod.effects.none": "Keine",
+  "choice.repalamod.effects.none.info": "Die Menüs öffnen sich sofort."
 }
