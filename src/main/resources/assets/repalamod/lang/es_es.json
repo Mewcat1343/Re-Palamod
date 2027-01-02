@@ -2229,7 +2229,6 @@
   "screen.repalamod.faction.level": "Nivel %s",
   "screen.repalamod.faction.chest": "Cofre",
   "screen.repalamod.faction.bank": "En el banco: %s",
-  "message.repalamod.welcome": "¡Bienvenido a Re-Palamod! La tecla %s abre el menú: oficios, misiones, facción, tienda y una guía de todo el mod.",
   "jei.repalamod.info.random_ore": "Cada bloque da de uno a tres hallazgos de las otras menas, al azar. Fortuna cuenta. Con toque de seda, el bloque sale entero.",
   "economy.repalamod.busy": "No se puede poner nada en venta durante un combate o una mazmorra.",
   "toggle.repalamod.bounties": "Recompensas",

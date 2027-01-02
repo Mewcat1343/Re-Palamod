@@ -2229,7 +2229,6 @@
   "screen.repalamod.faction.level": "Niveau %s",
   "screen.repalamod.faction.chest": "Coffre",
   "screen.repalamod.faction.bank": "En banque : %s",
-  "message.repalamod.welcome": "Bienvenue sur Re-Palamod ! La touche %s ouvre le menu : métiers, quêtes, faction, boutique et un guide de tout le mod.",
   "jei.repalamod.info.random_ore": "Chaque bloc donne une à trois trouvailles des autres minerais, tirées au sort. Fortune compte. Avec toucher de soie, le bloc vient entier.",
   "economy.repalamod.busy": "Rien ne se met en vente pendant un combat ou un donjon.",
   "toggle.repalamod.bounties": "Primes",

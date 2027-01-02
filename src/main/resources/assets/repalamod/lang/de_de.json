@@ -2229,7 +2229,6 @@
   "screen.repalamod.faction.level": "Stufe %s",
   "screen.repalamod.faction.chest": "Truhe",
   "screen.repalamod.faction.bank": "Auf der Bank: %s",
-  "message.repalamod.welcome": "Willkommen bei Re-Palamod! Die Taste %s öffnet das Menü: Berufe, Quests, Fraktion, Laden und eine Anleitung zur ganzen Mod.",
   "jei.repalamod.info.random_ore": "Jeder Block gibt ein bis drei zufällige Funde der anderen Erze. Glück zählt. Mit Behutsamkeit kommt der Block ganz.",
   "economy.repalamod.busy": "Während eines Kampfes oder einem Dungeon kann nichts verkauft werden.",
   "toggle.repalamod.bounties": "Kopfgelder",
