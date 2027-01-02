@@ -83,7 +83,7 @@
     },
     {
       "item": "repalamod:endium_nugget",
-      "sell": 3000
+      "sell": 30000
     },
     {
       "item": "repalamod:trixium",
@@ -91,7 +91,7 @@
     },
     {
       "item": "repalamod:endium_ingot",
-      "sell": 27000
+      "sell": 270000
     },
     {
       "item": "repalamod:invoker_stone",
