@@ -144,6 +144,7 @@ public final class ModItems {
     public static final RegistryObject<Item> AMETHYST_PARTICLES = item("amethyst_particles");
     public static final RegistryObject<Item> TITANE_PARTICLES = item("titane_particles");
     public static final RegistryObject<Item> PALADIUM_PARTICLES = item("paladium_particles");
+    public static final RegistryObject<Item> GREEN_PALADIUM_PARTICLES = item("green_paladium_particles");
     public static final RegistryObject<Item> COPPER_PARTICLES = item("copper_particles");
     public static final RegistryObject<Item> EMERALD_PARTICLES = item("emerald_particles", UNCOMMON);
     public static final RegistryObject<Item> DIAMOND_STRING = item("diamond_string", UNCOMMON);

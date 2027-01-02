@@ -1042,7 +1042,7 @@
   "item.repalamod.scuba_helmet": "Casque de plongée",
   "item.repalamod.scuba_helmet.info": "Respire sous l'eau.",
   "item.repalamod.slimy_helmet": "Casque de slime",
-  "item.repalamod.slimy_helmet.info": "Rebondit au lieu de tomber. S'accroupir pour atterrir.",
+  "item.repalamod.slimy_helmet.info": "Rebondit au lieu de tomber : aucun dégât de chute. S'accroupir pour atterrir. Maintenir Saut contre un plafond pour y rester collé.",
   "item.repalamod.cave_helmet": "Casque de spéléologue",
   "item.repalamod.cave_helmet.info": "Éclaire les grottes sous la couche 50.",
   "item.repalamod.jump_chest": "Plastron de saut",
@@ -1776,7 +1776,7 @@
   "jei.repalamod.info.runes": "Une rune augmente les statistiques d'un équipement de donjon, et de rien d'autre : une seule par pièce, pour toujours.\n\nElle a quatre tiers et deux statistiques au hasard ; une commune peut n'en avoir qu'une. Les fragments, les runes et l'armure antique se gagnent en donjon. Cinq fragments donnent une rune dans la Palamachine.\n\nÀ l'enclume, une autre rune du même tier la fait monter d'un tier et ajoute les statistiques qu'elles partagent : 10, 15, puis 20 niveaux.\n\nLe Grinder la fusionne, dans du paladium fondu : casque 5, plastron 8, jambières 7, bottes 4.",
   "jei.repalamod.info.unstable_ore": "Il explose une fois sur trois quand on le mine. L'explosion blesse mais ne casse rien. Le toucher de soie est sans danger.",
   "jei.repalamod.info.saplings": "Tombe des feuilles de son arbre.",
-  "jei.repalamod.info.god_pickaxe": "Elle ne casse jamais et gagne des niveaux en minant, jusqu'à 20 : plus rapide, puis avec Fortune.\n\nLes potions divines ajoutent la fonte et le 3x3, quand la pioche a le niveau demandé.",
+  "jei.repalamod.info.god_pickaxe": "Elle ne casse jamais et gagne des niveaux en minant, jusqu'à 20. Le chemin est long : plus de 100 000 blocs. Elle va de plus en plus vite, gagne de la Fortune tous les quatre niveaux, et au dernier un seul coup suffit à n'importe quel bloc.\n\nLes potions divines ajoutent la fonte et le 3x3, quand la pioche a le niveau demandé.",
   "screen.repalamod.faction": "Faction",
   "screen.repalamod.shop": "Admin shop",
   "screen.repalamod.market": "Market",
@@ -3592,5 +3592,12 @@
   "toggle.repalamod.pillage": "Pillage",
   "toggle.repalamod.pillage.info": "Dynamites, TNT, withers, obsidiennes du mod et pics. Coupé, aucun de ces objets ne se trouve ni ne se fabrique.",
   "toggle.repalamod.mixed_endium": "Endium mixé",
-  "toggle.repalamod.mixed_endium.info": "L'armure entre le paladium vert et l'endium. Venue avec la V9."
+  "toggle.repalamod.mixed_endium.info": "L'armure entre le paladium vert et l'endium. Venue avec la V9.",
+  "item.repalamod.green_paladium_particles": "Particules de paladium vert",
+  "tooltip.repalamod.god_pickaxe.last": "Un seul coup suffit à n'importe quel bloc",
+  "tooltip.repalamod.amulet.fusion": "Se fusionne avec une pièce d'armure en paladium, paladium vert, endium mixé ou endium, dans une enclume en paladium.",
+  "tooltip.repalamod.amulet.worn": "Amulette : %s",
+  "tooltip.repalamod.amulet.worn.sneaking": "Amulette, accroupi : %s",
+  "jei.repalamod.info.amulets": "Dans la main secondaire, une amulette donne son effet.\n\nL'enclume en paladium, et elle seule, la fusionne avec une pièce d'armure en paladium, paladium vert, endium mixé ou endium, pour 15 niveaux. L'effet dure alors tant que la pièce est portée. Une pièce ne prend qu'une amulette.",
+  "block.repalamod.harpagophytum.info": "Plantée dans une base, chaque fleur retire 1 % à ce que les unclaim finders y voient."
 }

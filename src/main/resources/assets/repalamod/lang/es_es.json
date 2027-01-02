@@ -1042,7 +1042,7 @@
   "item.repalamod.scuba_helmet": "Casco de buceo",
   "item.repalamod.scuba_helmet.info": "Respira bajo el agua.",
   "item.repalamod.slimy_helmet": "Casco de slime",
-  "item.repalamod.slimy_helmet.info": "Rebota en vez de caer. Agáchate para aterrizar.",
+  "item.repalamod.slimy_helmet.info": "Rebota en vez de caer: sin daño de caída. Agáchate para aterrizar. Mantén Saltar contra un techo para quedarte pegado.",
   "item.repalamod.cave_helmet": "Casco de espeleólogo",
   "item.repalamod.cave_helmet.info": "Ilumina las cuevas bajo la capa 50.",
   "item.repalamod.jump_chest": "Pechera de salto",
@@ -1776,7 +1776,7 @@
   "jei.repalamod.info.runes": "Una runa aumenta las estadísticas del equipo de mazmorra, y de nada más: una por pieza, para siempre.\n\nTiene cuatro niveles y dos estadísticas al azar; una común puede tener solo una. Los fragmentos, las runas y la armadura antigua se ganan en las mazmorras. Cinco fragmentos dan una runa en la Palamachine.\n\nEn el yunque, otra runa del mismo nivel la sube un nivel y suma las estadísticas que comparten: 10, 15 y luego 20 niveles.\n\nEl Grinder la fusiona en paladium fundido: casco 5, peto 8, grebas 7, botas 4.",
   "jei.repalamod.info.unstable_ore": "Explota una de cada tres veces al picarlo. La explosión hiere pero no rompe nada. El toque de seda es seguro.",
   "jei.repalamod.info.saplings": "Cae de las hojas de su propio árbol.",
-  "jei.repalamod.info.god_pickaxe": "Nunca se rompe y sube de nivel al picar, hasta 20: más rápida y luego con Fortuna.\n\nLas pociones divinas añaden la fundición y el 3x3 cuando el pico tiene el nivel exigido.",
+  "jei.repalamod.info.god_pickaxe": "Nunca se rompe y sube de nivel al minar, hasta 20. El camino es largo: más de 100 000 bloques. Es cada vez más rápida, gana Fortuna cada cuatro niveles y, en el último, un solo golpe basta para cualquier bloque.\n\nLas pociones divinas añaden la fundición y el 3x3 cuando el pico tiene el nivel pedido.",
   "screen.repalamod.faction": "Facción",
   "screen.repalamod.shop": "Admin shop",
   "screen.repalamod.market": "Mercado",
@@ -3592,5 +3592,12 @@
   "toggle.repalamod.pillage": "Saqueo",
   "toggle.repalamod.pillage.info": "Dinamitas, TNT, withers, obsidianas del mod y pinchos. Si se apaga, estos objetos no se encuentran ni se fabrican.",
   "toggle.repalamod.mixed_endium": "Endium mixto",
-  "toggle.repalamod.mixed_endium.info": "La armadura entre el paladium verde y el endium. Llegó con la V9."
+  "toggle.repalamod.mixed_endium.info": "La armadura entre el paladium verde y el endium. Llegó con la V9.",
+  "item.repalamod.green_paladium_particles": "Partículas de paladium verde",
+  "tooltip.repalamod.god_pickaxe.last": "Un solo golpe basta para cualquier bloque",
+  "tooltip.repalamod.amulet.fusion": "Se fusiona con una pieza de armadura de paladium, paladium verde, endium mixto o endium, en un yunque de paladium.",
+  "tooltip.repalamod.amulet.worn": "Amuleto: %s",
+  "tooltip.repalamod.amulet.worn.sneaking": "Amuleto, agachado: %s",
+  "jei.repalamod.info.amulets": "En la mano secundaria, un amuleto da su efecto.\n\nSolo el yunque de paladium lo fusiona con una pieza de armadura de paladium, paladium verde, endium mixto o endium, por 15 niveles. El efecto dura mientras se lleve la pieza. Una pieza solo admite un amuleto.",
+  "block.repalamod.harpagophytum.info": "Plantada en una base, cada flor resta un 1 % a lo que ven allí los unclaim finders."
 }

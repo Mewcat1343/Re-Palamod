@@ -1042,7 +1042,7 @@
   "item.repalamod.scuba_helmet": "Scuba Helmet",
   "item.repalamod.scuba_helmet.info": "Breathes under water.",
   "item.repalamod.slimy_helmet": "Slimy Helmet",
-  "item.repalamod.slimy_helmet.info": "Bounces instead of falling. Sneak to land.",
+  "item.repalamod.slimy_helmet.info": "Bounces instead of falling: no fall damage. Sneak to land. Hold Jump against a ceiling to stick to it.",
   "item.repalamod.cave_helmet": "Cave Helmet",
   "item.repalamod.cave_helmet.info": "Lights up the caves below layer 50.",
   "item.repalamod.jump_chest": "Jump Chestplate",
@@ -1776,7 +1776,7 @@
   "jei.repalamod.info.runes": "A rune raises the statistics of dungeon equipment, and of nothing else: one rune for each piece, for good.\n\nIt has four tiers and two random statistics; a common one may have only one. Fragments, runes and the antique armour are won in dungeons. Five fragments make a rune in the Palamachine.\n\nAt the anvil, another rune of the same tier raises it by one tier and adds the statistics they share: 10, 15, then 20 levels.\n\nThe Grinder merges it, in molten paladium: helmet 5, chestplate 8, leggings 7, boots 4.",
   "jei.repalamod.info.unstable_ore": "It explodes one time out of three when it is mined. The explosion hurts but breaks nothing. Silk touch is safe.",
   "jei.repalamod.info.saplings": "Dropped by the leaves of its own tree.",
-  "jei.repalamod.info.god_pickaxe": "It never breaks and gains a level as it mines, up to 20: faster, then with Fortune.\n\nThe divine potions add the smelting and the 3x3, once the pickaxe has the level they ask for.",
+  "jei.repalamod.info.god_pickaxe": "It never breaks and gains levels by mining, up to 20. The road is long: more than 100,000 blocks. It gets faster and faster, gains Fortune every four levels, and at the last one a single blow is enough for any block.\n\nThe divine potions add smelting and 3x3 mining, once the pickaxe has the level they ask for.",
   "screen.repalamod.faction": "Faction",
   "screen.repalamod.shop": "Admin shop",
   "screen.repalamod.market": "Market",
@@ -3592,5 +3592,12 @@
   "toggle.repalamod.pillage": "Raiding",
   "toggle.repalamod.pillage.info": "Dynamite, TNT, withers, the obsidians of the mod and spikes. Off, none of these items is found or crafted.",
   "toggle.repalamod.mixed_endium": "Mixed endium",
-  "toggle.repalamod.mixed_endium.info": "The armour between green paladium and endium. Came with V9."
+  "toggle.repalamod.mixed_endium.info": "The armour between green paladium and endium. Came with V9.",
+  "item.repalamod.green_paladium_particles": "Green Paladium Particles",
+  "tooltip.repalamod.god_pickaxe.last": "One blow is enough for any block",
+  "tooltip.repalamod.amulet.fusion": "Merges with a piece of paladium, green paladium, mixed endium or endium armour, in a paladium anvil.",
+  "tooltip.repalamod.amulet.worn": "Amulet: %s",
+  "tooltip.repalamod.amulet.worn.sneaking": "Amulet, sneaking: %s",
+  "jei.repalamod.info.amulets": "In the off hand, an amulet gives its effect.\n\nThe paladium anvil, and no other, merges it with a piece of paladium, green paladium, mixed endium or endium armour, for 15 levels. The effect then lasts as long as the piece is worn. A piece takes only one amulet.",
+  "block.repalamod.harpagophytum.info": "Planted in a base, each flower takes 1% off what the unclaim finders see there."
 }

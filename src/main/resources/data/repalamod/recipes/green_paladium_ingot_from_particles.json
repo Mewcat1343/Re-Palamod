@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "repalamod:green_paladium_particles"
+    }
+  },
+  "result": {
+    "item": "repalamod:green_paladium_ingot",
+    "count": 1
+  }
+}

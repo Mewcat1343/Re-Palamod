@@ -56,8 +56,8 @@ public final class BedrockContent {
         if (ITEMS.isEmpty()) {
             put(ModItems.AMETHYST_PARTICLES, ModItems.AMETHYST_NUGGET, ModItems.RAW_AMETHYST_NUGGET, ModBlocks.AMETHYST_NUGGET_ORE, ModBlocks.DEEPSLATE_AMETHYST_NUGGET_ORE);
             put(ModItems.TITANE_PARTICLES, ModItems.TITANE_NUGGET, ModItems.RAW_TITANE_NUGGET, ModBlocks.TITANE_NUGGET_ORE, ModBlocks.DEEPSLATE_TITANE_NUGGET_ORE);
-            put(ModItems.PALADIUM_PARTICLES, ModItems.PALADIUM_NUGGET, ModItems.RAW_PALADIUM_NUGGET, ModBlocks.PALADIUM_NUGGET_ORE, ModBlocks.DEEPSLATE_PALADIUM_NUGGET_ORE,
-                    ModItems.GREEN_PALADIUM_NUGGET, ModItems.RAW_GREEN_PALADIUM_NUGGET, ModBlocks.GREEN_PALADIUM_NUGGET_ORE, ModBlocks.DEEPSLATE_GREEN_PALADIUM_NUGGET_ORE);
+            put(ModItems.PALADIUM_PARTICLES, ModItems.PALADIUM_NUGGET, ModItems.RAW_PALADIUM_NUGGET, ModBlocks.PALADIUM_NUGGET_ORE, ModBlocks.DEEPSLATE_PALADIUM_NUGGET_ORE);
+            put(ModItems.GREEN_PALADIUM_PARTICLES, ModItems.GREEN_PALADIUM_NUGGET, ModItems.RAW_GREEN_PALADIUM_NUGGET, ModBlocks.GREEN_PALADIUM_NUGGET_ORE, ModBlocks.DEEPSLATE_GREEN_PALADIUM_NUGGET_ORE);
             put(ModItems.ENDIUM_FRAGMENT, ModItems.ENDIUM_PARTICLE);
             put(ModBlocks.AMETHYST_ORE, ModItems.RAW_AMETHYST);
             put(ModBlocks.TITANE_ORE, ModItems.RAW_TITANE);
@@ -107,6 +107,7 @@ public final class BedrockContent {
             TWINS.put(ModItems.AMETHYST_PARTICLES.get(), ModItems.AMETHYST_NUGGET.get());
             TWINS.put(ModItems.TITANE_PARTICLES.get(), ModItems.TITANE_NUGGET.get());
             TWINS.put(ModItems.PALADIUM_PARTICLES.get(), ModItems.PALADIUM_NUGGET.get());
+            TWINS.put(ModItems.GREEN_PALADIUM_PARTICLES.get(), ModItems.GREEN_PALADIUM_NUGGET.get());
         }
         return TWINS;
     }

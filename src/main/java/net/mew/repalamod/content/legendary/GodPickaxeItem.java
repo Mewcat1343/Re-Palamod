@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Never breaks and grows with what it mines: faster at each of its 20 levels, luckier at 10, 15 and 20. */
+/** Never breaks and grows with what it mines: faster at each of its 20 levels, luckier every four, until nothing but bedrock holds for more than one blow. */
 public class GodPickaxeItem extends PickaxeItem {
     public enum Upgrade {
         /** Smelts what is mined. */
@@ -45,17 +45,17 @@ public class GodPickaxeItem extends PickaxeItem {
 
     public static final int MAX_LEVEL = 20;
     private static final String MINED = "Mined";
-    private static final float FIRST_SPEED = 4.0F, SPEED_PER_LEVEL = 1.6F;
-    private static final int BLOCKS = 40;
+    private static final float FIRST_SPEED = 8.0F, GROWTH = 1.25F, ONE_BLOW = 1_000_000.0F;
+    private static final int BLOCKS = 15;
 
     public GodPickaxeItem(Properties properties) {
         // no uses: it cannot be damaged
         super(ToolMaterial.ENDIUM.tier(0, FIRST_SPEED, 3.0F, 0), 1, -2.8F, properties);
     }
 
-    /** Blocks to mine, from the start, to reach a level. The last asks for 14 440. */
+    /** Blocks to mine, from the start, to reach a level. The last asks for 102 885. */
     public static int needed(int level) {
-        return BLOCKS * (level - 1) * (level - 1);
+        return BLOCKS * (level - 1) * (level - 1) * (level - 1);
     }
 
     public static int mined(ItemStack stack) {
@@ -67,7 +67,9 @@ public class GodPickaxeItem extends PickaxeItem {
     }
 
     public static int level(ItemStack stack) {
-        return Math.min(MAX_LEVEL, 1 + (int) Math.sqrt(mined(stack) / (double) BLOCKS));
+        int level = 1, mined = mined(stack);
+        while (level < MAX_LEVEL && mined >= needed(level + 1)) level++;
+        return level;
     }
 
     public static boolean has(ItemStack stack, Upgrade upgrade) {
@@ -83,8 +85,16 @@ public class GodPickaxeItem extends PickaxeItem {
 
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
+        int level = level(stack);
+        if (level == MAX_LEVEL) return ONE_BLOW;
         float speed = super.getDestroySpeed(stack, state);
-        return speed > 1.0F ? FIRST_SPEED + SPEED_PER_LEVEL * (level(stack) - 1) : speed;
+        return speed > 1.0F ? FIRST_SPEED * (float) Math.pow(GROWTH, level - 1) : speed;
+    }
+
+    /** At its last level, earth, wood and webs give way like stone. */
+    @Override
+    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        return level(stack) == MAX_LEVEL || super.isCorrectToolForDrops(stack, state);
     }
 
     @Override
@@ -100,8 +110,7 @@ public class GodPickaxeItem extends PickaxeItem {
     }
 
     private static int luck(ItemStack stack) {
-        int level = level(stack);
-        return level >= 20 ? 3 : level >= 15 ? 2 : level >= 10 ? 1 : 0;
+        return level(stack) / 4;
     }
 
     @Override
@@ -133,6 +142,7 @@ public class GodPickaxeItem extends PickaxeItem {
         int level = level(stack);
         lines.add(Component.translatable("tooltip.repalamod.god_pickaxe.level", level, MAX_LEVEL).withStyle(ChatFormatting.GOLD));
         if (level < MAX_LEVEL) lines.add(Component.translatable("tooltip.repalamod.god_pickaxe.next", mined(stack) - needed(level), needed(level + 1) - needed(level)).withStyle(ChatFormatting.GRAY));
+        else lines.add(Component.translatable("tooltip.repalamod.god_pickaxe.last").withStyle(ChatFormatting.LIGHT_PURPLE));
         if (luck(stack) > 0) lines.add(Component.translatable("tooltip.repalamod.god_pickaxe.luck", luck(stack)).withStyle(ChatFormatting.BLUE));
         for (Upgrade upgrade : Upgrade.values()) {
             String key = "tooltip.repalamod.god_pickaxe." + upgrade.name().toLowerCase(Locale.ROOT);

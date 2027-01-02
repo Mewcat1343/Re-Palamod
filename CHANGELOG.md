@@ -11,6 +11,15 @@
 - Le passe de saison est coupé par défaut.
 - Une vingtaine de réglages sans intérêt sont partis : leur contenu reste toujours actif. Les mondes existants gardent leurs choix.
 
+### Armures et outils
+
+- **Armure antique** : elle s'éveille avec son bruit quand on enfile la dernière pièce. Une vague monte des pieds à la tête et chaque plaque vient se poser.
+- **Pioche des dieux** : bien plus forte, et bien plus longue à monter. Il faut plus de 100 000 blocs pour le niveau 20, où un seul coup suffit à n'importe quel bloc. Fortune monte jusqu'à V. Une pioche déjà commencée garde ses blocs minés, mais son niveau baisse.
+- **Amulettes** : l'enclume en paladium, et elle seule, les fusionne avec une pièce en paladium, paladium vert, endium mixé ou endium.
+- **Casque de slime** : maintenir Saut contre un plafond pour y rester collé.
+- **Harpagophytum** : chaque fleur plantée retire 1 % sur les unclaim finders.
+- **Particules de paladium vert**, avec leurs recettes.
+
 ### Retiré
 
 - Les **contrats** : les parchemins deviennent du papier. Les quêtes du jour et de faction restent.

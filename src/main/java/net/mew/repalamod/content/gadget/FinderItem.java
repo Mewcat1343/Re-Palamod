@@ -1,5 +1,7 @@
 package net.mew.repalamod.content.gadget;
 
+import net.mew.repalamod.registry.ModBlocks;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.mew.repalamod.content.Details;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
@@ -23,7 +25,7 @@ import java.util.List;
 
 /**
  * Held in the hand, tells on the screen what is around: one percent for each block that can hold items, or whether there
- * is a spawner. That figure and its 150 minutes of use are those of Paladium.
+ * is a spawner. Each harpagophytum planted there hides one percent. That figure and its 150 minutes of use are those of Paladium.
  */
 public class FinderItem extends Item {
     private static final int SECONDS = 150 * 60;
@@ -56,9 +58,21 @@ public class FinderItem extends Item {
                 LevelChunk chunk = level.getChunkSource().getChunkNow(center.x + x, center.z + z);
                 if (chunk == null) continue;
                 for (BlockEntity block : chunk.getBlockEntities().values()) if (findsSpawners() ? block instanceof SpawnerBlockEntity : block instanceof Container) found++;
+                if (!findsSpawners()) found -= flowers(chunk);
             }
         }
-        return found;
+        return Math.max(0, found);
+    }
+
+    private static int flowers(LevelChunk chunk) {
+        int[] flowers = new int[1];
+        for (LevelChunkSection section : chunk.getSections()) {
+            if (section.hasOnlyAir() || !section.maybeHas(state -> state.is(ModBlocks.HARPAGOPHYTUM.get()))) continue;
+            section.getStates().count((state, count) -> {
+                if (state.is(ModBlocks.HARPAGOPHYTUM.get())) flowers[0] += count;
+            });
+        }
+        return flowers[0];
     }
 
     @Override

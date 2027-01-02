@@ -249,6 +249,10 @@ public class ItemPowerTests {
         int before = green.count(helper.getLevel(), chunk);
         helper.setBlock(CENTER, Blocks.CHEST);
         check(green.count(helper.getLevel(), chunk) == before + 1, "chest not counted");
+        helper.setBlock(CENTER.east().below(), Blocks.GRASS_BLOCK);
+        helper.setBlock(CENTER.east(), ModBlocks.HARPAGOPHYTUM.get());
+        check(green.count(helper.getLevel(), chunk) == before, "the flower hides nothing");
+        helper.setBlock(CENTER.east(), Blocks.AIR);
         helper.setBlock(CENTER, Blocks.AIR);
         helper.succeed();
     }

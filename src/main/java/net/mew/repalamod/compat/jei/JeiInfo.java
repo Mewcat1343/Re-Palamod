@@ -50,6 +50,7 @@ final class JeiInfo {
                 ModItems.GRAY_GLUEBALL, ModItems.PURPLE_GLUEBALL, ModItems.GREEN_FLASH_GLUEBALL, ModItems.GREEN_DARK_GLUEBALL, ModItems.CYAN_GLUEBALL);
         add(registration, "corruption", ModItems.CORRUPTION_IMMUNITY_POTION, ModBlocks.CORRUPTED_BLOCK, ModBlocks.PURIFICATION_TABLE, ModItems.IMPERFECT_PURIFITE, ModItems.MEDIUM_PURIFITE, ModItems.AWESOME_PURIFITE, ModItems.PERFECT_PURIFITE, ModItems.DIVINE_PURIFITE);
         add(registration, "fertility_totem", ModBlocks.FERTILITY_TOTEM, ModBlocks.FERTILE_SOIL);
+        add(registration, "amulets", ModItems.DISCRETION_AMULET, ModItems.VOYANCE_AMULET, ModItems.COMBAT_AMULET, ModItems.MAGMA_AMULET, ModItems.HUNTER_AMULET, ModBlocks.PALADIUM_ANVIL);
         add(registration, "portals", ModItems.PORTAL_KEY, ModBlocks.AMETHYST_PORTAL_BLOCK, ModBlocks.TITANE_PORTAL_BLOCK, ModBlocks.PALADIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_BLOCK, ModBlocks.ENDIUM_PORTAL_ANGLE, ModBlocks.ENDIUM_PORTAL_HEART);
         add(registration, "home_finder", ModBlocks.HOME_FINDER, ModItems.HOUSING_STONE, ModBlocks.EMPOWERED_QUARTZ);
         add(registration, "safes", ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE);

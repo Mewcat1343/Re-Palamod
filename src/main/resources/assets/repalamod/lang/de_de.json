@@ -1042,7 +1042,7 @@
   "item.repalamod.scuba_helmet": "Taucherhelm",
   "item.repalamod.scuba_helmet.info": "Atmet unter Wasser.",
   "item.repalamod.slimy_helmet": "Schleimhelm",
-  "item.repalamod.slimy_helmet.info": "Prallt ab, statt zu fallen. Zum Landen schleichen.",
+  "item.repalamod.slimy_helmet.info": "Prallt ab, statt zu fallen: kein Fallschaden. Zum Landen schleichen. Springen an einer Decke gedrückt halten, um daran zu kleben.",
   "item.repalamod.cave_helmet": "Höhlenhelm",
   "item.repalamod.cave_helmet.info": "Erhellt Höhlen unter Ebene 50.",
   "item.repalamod.jump_chest": "Sprung-Brustplatte",
@@ -1776,7 +1776,7 @@
   "jei.repalamod.info.runes": "Eine Rune erhöht die Werte von Dungeon-Ausrüstung, und nur davon: eine je Teil, für immer.\n\nSie hat vier Stufen und zwei zufällige Werte; eine gewöhnliche hat manchmal nur einen. Fragmente, Runen und die antike Rüstung gewinnt man auf Dungeons. Fünf Fragmente ergeben in der Palamachine eine Rune.\n\nAm Amboss hebt eine andere Rune gleicher Stufe sie um eine Stufe und addiert gemeinsame Werte: 10, 15, dann 20 Level.\n\nDer Grinder verschmilzt sie in flüssigem Paladium: Helm 5, Brustpanzer 8, Beinschutz 7, Stiefel 4.",
   "jei.repalamod.info.unstable_ore": "Es explodiert in einem von drei Fällen beim Abbau. Die Explosion verletzt, zerstört aber nichts. Behutsamkeit ist sicher.",
   "jei.repalamod.info.saplings": "Fällt aus den Blättern des eigenen Baumes.",
-  "jei.repalamod.info.god_pickaxe": "Sie zerbricht nie und steigt beim Abbauen bis Stufe 20: schneller, dann mit Glück.\n\nDie göttlichen Tränke fügen das Schmelzen und 3x3 hinzu, sobald die Spitzhacke die verlangte Stufe hat.",
+  "jei.repalamod.info.god_pickaxe": "Sie zerbricht nie und steigt beim Abbauen bis Stufe 20 auf. Der Weg ist lang: über 100 000 Blöcke. Sie wird immer schneller, erhält alle vier Stufen Glück, und auf der letzten genügt ein Schlag für jeden Block.\n\nDie göttlichen Tränke fügen Schmelzen und 3x3 hinzu, sobald die Spitzhacke die nötige Stufe hat.",
   "screen.repalamod.faction": "Fraktion",
   "screen.repalamod.shop": "Admin-Shop",
   "screen.repalamod.market": "Markt",
@@ -3592,5 +3592,12 @@
   "toggle.repalamod.pillage": "Plündern",
   "toggle.repalamod.pillage.info": "Dynamit, TNT, Wither, Obsidiane des Mods und Stacheln. Aus: nichts davon ist zu finden oder herzustellen.",
   "toggle.repalamod.mixed_endium": "Gemischtes Endium",
-  "toggle.repalamod.mixed_endium.info": "Die Rüstung zwischen grünem Paladium und Endium. Kam mit V9."
+  "toggle.repalamod.mixed_endium.info": "Die Rüstung zwischen grünem Paladium und Endium. Kam mit V9.",
+  "item.repalamod.green_paladium_particles": "Grüne Paladiumpartikel",
+  "tooltip.repalamod.god_pickaxe.last": "Ein Schlag genügt für jeden Block",
+  "tooltip.repalamod.amulet.fusion": "Verschmilzt mit einem Rüstungsteil aus Paladium, grünem Paladium, gemischtem Endium oder Endium, in einem Paladiumamboss.",
+  "tooltip.repalamod.amulet.worn": "Amulett: %s",
+  "tooltip.repalamod.amulet.worn.sneaking": "Amulett, beim Schleichen: %s",
+  "jei.repalamod.info.amulets": "In der Zweithand gibt ein Amulett seinen Effekt.\n\nNur der Paladiumamboss verschmilzt es für 15 Stufen mit einem Rüstungsteil aus Paladium, grünem Paladium, gemischtem Endium oder Endium. Der Effekt hält dann, solange das Teil getragen wird. Ein Teil nimmt nur ein Amulett auf.",
+  "block.repalamod.harpagophytum.info": "In einer Basis gepflanzt, nimmt jede Blume den Unclaim Findern dort 1 % weg."
 }

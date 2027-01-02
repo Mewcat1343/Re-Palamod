@@ -1,5 +1,6 @@
 package net.mew.repalamod.client.armor;
 
+import net.minecraft.util.Mth;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -56,6 +57,7 @@ public final class GeoArmorModel extends HumanoidModel<LivingEntity> {
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
                 GeoArmorModel model = models.computeIfAbsent(slot, each -> new GeoArmorModel(RepalamodMod.id("geo/" + file.get() + ".json"), each, frames));
                 model.whole = isWhole.test(entity);
+                model.age = AntiqueAwakening.age(entity);
                 model.frame = entity.tickCount / FRAME_TICKS % frames;
                 return model;
             }
@@ -92,8 +94,11 @@ public final class GeoArmorModel extends HumanoidModel<LivingEntity> {
 
     private final Map<ModelPart, List<float[]>> faces = new HashMap<>();
     private final int frames;
+    private static final float TALL = 34, AWAY = 9;
     private boolean whole;
     private int frame;
+    /** Ticks since the whole set is worn. */
+    private float age = AntiqueAwakening.AWAKE;
 
     private GeoArmorModel(ResourceLocation file, EquipmentSlot slot, int frames) {
         super(LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64).bakeRoot());
@@ -125,10 +130,13 @@ public final class GeoArmorModel extends HumanoidModel<LivingEntity> {
             part.translateAndRotate(pose);
             PoseStack.Pose at = pose.last();
             for (float[] face : list) {
-                if (face[0] == 1 != whole) continue;
+                // while the set wakes up, each plate waits for the wave, then comes from afar and takes the place of the sleeping one
+                float landed = whole ? Mth.clamp((age - (24 - part.y - face[6]) / TALL * AntiqueAwakening.CLIMB) / AntiqueAwakening.LANDING, 0, 1) : 0;
+                if (face[0] == 1 ? landed == 0 : landed == 1) continue;
+                float away = face[0] == 1 ? (1 - landed) * (1 - landed) * AWAY : 0;
                 int shine = face[1] == 1 ? LightTexture.FULL_BRIGHT : light;
                 for (int i = 5; i < NUMBERS; i += 5) {
-                    out.vertex(at.pose(), face[i] / 16, face[i + 1] / 16, face[i + 2] / 16).color(red, green, blue, alpha).uv(face[i + 3], (face[i + 4] + frame) / frames)
+                    out.vertex(at.pose(), (face[i] + face[2] * away) / 16, (face[i + 1] + face[3] * away) / 16, (face[i + 2] + face[4] * away) / 16).color(red, green, blue, alpha).uv(face[i + 3], (face[i + 4] + frame) / frames)
                             .overlayCoords(overlay).uv2(shine).normal(at.normal(), face[2], face[3], face[4]).endVertex();
                 }
             }

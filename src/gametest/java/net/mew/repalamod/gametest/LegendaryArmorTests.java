@@ -35,6 +35,34 @@ import java.util.UUID;
 @GameTestHolder("repalamod")
 @PrefixGameTestTemplate(false)
 public class LegendaryArmorTests {
+    @GameTest(template = "empty")
+    public static void amuletsMergeOnlyInThePaladiumAnvil(GameTestHelper helper) {
+        var player = helper.makeMockSurvivalPlayer();
+        player.experienceLevel = 30;
+        var at = helper.absolutePos(new net.minecraft.core.BlockPos(4, 2, 4));
+        for (var anvil : java.util.List.of(net.mew.repalamod.registry.ModBlocks.TITANE_ANVIL, net.mew.repalamod.registry.ModBlocks.PALADIUM_ANVIL)) {
+            helper.getLevel().setBlockAndUpdate(at, anvil.get().defaultBlockState());
+            var menu = (net.minecraft.world.inventory.AnvilMenu) helper.getLevel().getBlockState(at).getMenuProvider(helper.getLevel(), at).createMenu(1, player.getInventory(), player);
+            menu.getSlot(0).set(new ItemStack(ModItems.ENDIUM_CHESTPLATE.get()));
+            menu.getSlot(1).set(new ItemStack(ModItems.COMBAT_AMULET.get(), 1));
+            ItemStack merged = menu.getSlot(2).getItem().copy();
+            boolean right = anvil == net.mew.repalamod.registry.ModBlocks.PALADIUM_ANVIL;
+            check(merged.isEmpty() != right, anvil.getId() + " gives " + merged);
+            if (!right) continue;
+            check(menu.getCost() == net.mew.repalamod.content.amulet.AmuletFusion.COST && menu.getSlot(2).mayPickup(player), "cost " + menu.getCost());
+            menu.getSlot(2).onTake(player, merged);
+            check(menu.getSlot(0).getItem().isEmpty() && menu.getSlot(1).getItem().isEmpty() && player.experienceLevel == 15, "not paid: " + player.experienceLevel);
+            check(net.mew.repalamod.content.amulet.AmuletFusion.of(merged) == ModItems.COMBAT_AMULET.get(), "no amulet inside");
+            check(net.mew.repalamod.content.amulet.AmuletFusion.merge(merged, new ItemStack(ModItems.MAGMA_AMULET.get())).isEmpty(), "two amulets in one piece");
+            check(net.mew.repalamod.content.amulet.AmuletFusion.merge(new ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE), new ItemStack(ModItems.MAGMA_AMULET.get())).isEmpty(), "diamond takes one");
+            player.setItemSlot(EquipmentSlot.CHEST, merged);
+            player.tickCount = 20;
+            net.mew.repalamod.content.amulet.AmuletFusion.onTick(new net.minecraftforge.event.TickEvent.PlayerTickEvent(net.minecraftforge.event.TickEvent.Phase.END, player));
+            check(player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST), "no effect once worn");
+        }
+        helper.succeed();
+    }
+
     private static final BlockPos CENTER = new BlockPos(4, 2, 4);
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 

@@ -56,7 +56,13 @@ public class LegendaryToolTests {
             GodPickaxeItem.setMined(pickaxe, GodPickaxeItem.needed(level));
             check(GodPickaxeItem.level(pickaxe) == level, "wrong step " + level);
         }
-        check(pickaxe.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE) == 3, "no luck");
+        check(pickaxe.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE) == 5, "no luck");
+        for (var block : java.util.List.of(Blocks.OBSIDIAN, Blocks.DIRT, Blocks.OAK_LOG, Blocks.ANCIENT_DEBRIS)) {
+            helper.setBlock(CENTER, block);
+            check(helper.getBlockState(CENTER).getDestroyProgress(player, helper.getLevel(), helper.absolutePos(CENTER)) >= 1, block + " holds");
+        }
+        helper.setBlock(CENTER, Blocks.BEDROCK);
+        check(helper.getBlockState(CENTER).getDestroyProgress(player, helper.getLevel(), helper.absolutePos(CENTER)) <= 0, "bedrock gives way");
 
         GodPickaxeItem.setMined(pickaxe, GodPickaxeItem.needed(5));
         Slot slot = new Slot(new SimpleContainer(pickaxe), 0, 0, 0);

@@ -1,5 +1,7 @@
 package net.mew.repalamod.content.anvil;
 
+import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.content.amulet.AmuletFusion;
 import net.mew.repalamod.content.Details;
 import net.mew.repalamod.content.machine.MachineRegistry;
 import net.minecraft.core.BlockPos;
@@ -90,6 +92,14 @@ public class MetalAnvilBlock extends AnvilBlock {
         public void createResult() {
             if (kept < 0) return;
             ItemStack first = inputSlots.getItem(0), second = inputSlots.getItem(1);
+            ItemStack merged = access.evaluate((level, pos) -> level.getBlockState(pos).is(ModBlocks.PALADIUM_ANVIL.get()), false) ? AmuletFusion.merge(first, second) : ItemStack.EMPTY;
+            if (!merged.isEmpty()) {
+                resultSlots.setItem(0, merged);
+                setMaximumCost(AmuletFusion.COST);
+                repairItemCountCost = 1;
+                broadcastChanges();
+                return;
+            }
             int firstCost = first.getBaseRepairCost(), secondCost = second.getBaseRepairCost();
             pricing = true;
             try {

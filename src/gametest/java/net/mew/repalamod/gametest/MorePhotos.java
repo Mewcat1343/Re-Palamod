@@ -34,7 +34,7 @@ import java.util.List;
 
 /** More scenes for {@link ScreenPhotos}: what the server prepares, then what the client does at each tick. */
 final class MorePhotos {
-    static final List<String> NAMES = List.of("v5_items", "v5_chunk", "n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "n4_sets", "n4_finder", "n4_overlay", "n4_stains", "n4_guard", "n4_hall", "n4_way", "n4_halls", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
+    static final List<String> NAMES = List.of("l7_wake", "l7_hold", "l7_ceiling", "v5_items", "v5_chunk", "n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "n4_sets", "n4_finder", "n4_overlay", "n4_stains", "n4_guard", "n4_hall", "n4_way", "n4_halls", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
     private static BlockPos pos;
 
     private MorePhotos() {}
@@ -57,6 +57,18 @@ final class MorePhotos {
         if (name.equals("trees")) trees(player);
         if (name.startsWith("sap_")) saps(player, name.equals("sap_tank"));
         if (name.startsWith("l3_")) third(player, name.substring(3));
+        if (name.startsWith("l7_")) {
+            BlockPos floor = player.blockPosition().atY(150);
+            for (BlockPos at : BlockPos.betweenClosed(floor.offset(-6, -1, -6), floor.offset(6, 5, 6))) level.setBlockAndUpdate(at, (at.getY() < floor.getY() || at.getY() == floor.getY() + 3 && name.equals("l7_ceiling") ? Blocks.SMOOTH_STONE : Blocks.AIR).defaultBlockState());
+            player.getInventory().clearContent();
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            player.teleportTo(level, floor.getX() + 0.5, floor.getY(), floor.getZ() + 0.5, 20, 5);
+            if (name.equals("l7_ceiling")) player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(ModItems.SLIMY_HELMET.get()));
+            if (name.equals("l7_hold")) {
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(ModItems.EPIC_GEODE.get()));
+                player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(net.minecraft.world.item.Items.PLAYER_HEAD));
+            }
+        }
         if (name.equals("v5_items")) {
             player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
             player.getInventory().clearContent();
@@ -155,7 +167,31 @@ final class MorePhotos {
         player.teleportTo(level, corner.getX() + 3.5, corner.getY() + 1, corner.getZ() + 5.5, 150, started ? 18 : 48);
     }
 
+    private static void shot(Minecraft minecraft, String name) {
+        net.minecraft.client.Screenshot.grab(minecraft.gameDirectory, "screen-" + name + ".png", minecraft.getMainRenderTarget(), message -> {});
+    }
+
+    /** Scenes of the seventh list: the antique armour wakes up, a geode beside a head, and a player under a ceiling. */
+    private static void seventh(Minecraft minecraft, String name, int step) {
+        if (step == 4) minecraft.setScreen(null);
+        boolean wake = name.equals("l7_wake");
+        if (step == 5 && !name.equals("l7_hold") || step == 34 && name.equals("l7_hold")) minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        if (step == 32 && name.equals("l7_hold")) shot(minecraft, "l7_hand");
+        if (wake && step == 8) minecraft.getSingleplayerServer().execute(() -> {
+            ServerPlayer player = minecraft.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            for (var piece : List.of(ModItems.ANTIQUE_HELMET, ModItems.ANTIQUE_CHESTPLATE, ModItems.ANTIQUE_LEGGINGS, ModItems.ANTIQUE_BOOTS)) player.setItemSlot(((net.minecraft.world.item.ArmorItem) piece.get()).getEquipmentSlot(), new ItemStack(piece.get()));
+        });
+        if (wake && List.of(14, 20, 26, 32, 38, 44).contains(step)) shot(minecraft, "l7_wake_" + step);
+        if (name.equals("l7_ceiling") && step == 10) minecraft.options.keyJump.setDown(true);
+        if (name.equals("l7_ceiling") && step % 8 == 0) net.mew.repalamod.RepalamodMod.LOGGER.info("CEILING {} y {} ground {}", step, minecraft.player.getY(), minecraft.player.onGround());
+        if (step == 49) {
+            minecraft.options.keyJump.setDown(false);
+            minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
+    }
+
     static void client(Minecraft minecraft, String name, int step) {
+        if (name.startsWith("l7_")) seventh(minecraft, name, step);
         if (name.startsWith("gg_")) net.mew.repalamod.content.golem.GolemPhotos.client(minecraft, name.substring(3), step);
         if (step == 12 && (name.startsWith("tabs_") || name.startsWith("bedrock_"))) minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(minecraft.player, minecraft.player.connection.enabledFeatures(), true));
         if (step == 12 && (name.equals("curios") || name.equals("v5_items"))) minecraft.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player));
