@@ -27,14 +27,14 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The settings over the screen, but for a dark strip at the right where the screen under it still shows: the versions of
+ * The settings over the screen, but for a dark strip at the left where the screen under it still shows: the versions of
  * Paladium, then the switches in small cards that say what they are about, and the multipliers when they are asked for.
  */
 public final class ConfigPanel {
     private static final ResourceLocation BUTTON = PaladiumGui.texture("config_panel_button");
-    private static final int STRIP = 52, LEFT = 24, TOP = 22, BOTTOM = 16, BAR = 5, LINE = 10, STEP = 30, SHADOW = 40;
+    private static final int STRIP = 52, LEFT = STRIP + 24, CORNER = 3, TOP = 22, BOTTOM = 16, BAR = 5, LINE = 10, STEP = 30, SHADOW = 40;
     private static final int GAP = 8, PAD = 9, TWO_COLUMNS = 420, SWITCH_W = 22, INDENT = SWITCH_W + 8, CHIP_LEAST = 31, CHIP_MOST = 52, CHIP_GAP = 3, CHIP_H = 18, ARROWS = 150;
-    private static final int LIT = 0xFF2B2930, OFF = 0xFF55555F, ON = 0xFFA5301A, ON_EDGE = 0xFFE0552B, GLASS = 0x8C000000;
+    private static final int LIT = 0xFF2B2930, OFF = 0xFF55555F, ON = 0xFFA5301A, ON_EDGE = 0xFFE0552B, GLASS = 0x8C;
 
     private enum Kind { VERSION, GROUP, CARD, SWITCH, CHOICE, SLIDER }
 
@@ -152,12 +152,8 @@ public final class ConfigPanel {
         return choice.values.get(draft.get(choice));
     }
 
-    private int panelW() {
-        return screenW - STRIP;
-    }
-
     private int width() {
-        return panelW() - LEFT - 32;
+        return barX() - 12 - LEFT;
     }
 
     /** Under the title and its line of text. */
@@ -183,7 +179,7 @@ public final class ConfigPanel {
 
     /** At the right of the panel, beside the button. */
     private int barX() {
-        return panelW() - 19;
+        return screenW - PanelTransition.BUTTON_W - 8 - BAR;
     }
 
     /** All the versions on one row, unless the screen is too narrow for it. */
@@ -249,9 +245,11 @@ public final class ConfigPanel {
         g.pose().translate(0, 0, 400);
         float x = transition.panelX(screenW);
         if (x < screenW) {
+            // what is left of the screen darkens as the panel comes in
+            g.fill(0, 0, screenW, screenH, (int) (GLASS * (1 - x / screenW)) << 24);
             g.pose().pushPose();
             g.pose().translate(x, 0, 0);
-            for (int i = 2; i <= SHADOW && x > 0; i += 2) g.fill(-i, 0, 2 - i, screenH, 0xA0 * (SHADOW - i) / SHADOW << 24);
+            for (int i = 2; i <= SHADOW; i += 2) g.fill(STRIP - i, 0, STRIP + 2 - i, screenH, 0x60 * (SHADOW - i) / SHADOW << 24);
             renderContent(g, mouseX, mouseY, Mth.ceil(x));
             g.pose().popPose();
         }
@@ -288,14 +286,13 @@ public final class ConfigPanel {
     }
 
     private void renderContent(GuiGraphics g, int mouseX, int mouseY, int shift) {
-        int w = panelW();
-        g.fill(w, 0, screenW, screenH, GLASS);
-        for (int i = 0; i < 16; i += 2) g.fill(w + i, 0, w + i + 2, screenH, 0x60 * (16 - i) / 16 << 24);
-        g.fill(0, 0, w, screenH, PaladiumGui.BACKGROUND);
-        PaladiumGui.frame(g, 0, 0, w, screenH);
+        // the two corners towards the strip are cut
+        for (int i = 0; i < CORNER; i++) g.fill(STRIP + i, CORNER - i, STRIP + i + 1, screenH - CORNER + i, PaladiumGui.BACKGROUND);
+        g.fill(STRIP + CORNER, 0, screenW, screenH, PaladiumGui.BACKGROUND);
+        PaladiumGui.frame(g, STRIP, 0, screenW - STRIP, screenH);
         PaladiumGui.title(g, Component.translatable("screen.repalamod.config_panel"), LEFT, TOP, width());
         g.drawString(font, font.substrByWidth(Component.translatable("screen.repalamod.hint"), width()).getString(), LEFT, TOP + 19, PaladiumGui.MUTED, false);
-        g.enableScissor(shift, listTop(), shift + w, listTop() + listHeight());
+        g.enableScissor(shift + STRIP, listTop(), shift + screenW, listTop() + listHeight());
         boolean free = transition.isOpen() && !draggingBar;
         Entry hovered = free ? at(mouseX, mouseY) : null;
         for (Entry entry : entries) {

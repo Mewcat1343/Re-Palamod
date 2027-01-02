@@ -4,7 +4,7 @@
 
 ### Config Panel
 
-- **Nouvelle présentation** : les réglages sont rangés en petites cartes expliquées, dans l'ordre Monde, Joueurs, Combats, Objets. Le panel laisse une bande sombre transparente à droite, la barre de défilement est à côté du bouton, et les boutons glissent en douceur, en rouge orangé.
+- **Nouvelle présentation** : les réglages sont rangés en petites cartes expliquées, dans l'ordre Monde, Joueurs, Combats, Objets. Le panel laisse une bande sombre transparente à gauche, la barre de défilement est à côté du bouton, et les boutons glissent en douceur, en rouge orangé.
 - **Versions de Paladium** : V8, V8.5, V9, V9.5, V10, V10.5, V11, V12 et V13. Chacune ajoute ce qui est arrivé avec elle : montures, corruption et endium mixé, familiers et clicker, donjons et runes, grottes de Fallendor. Un nouveau monde part de la V13.
 - **Option Pillage** : dynamites, TNT, withers, obsidiennes du mod et pics. Coupée, aucun de ces objets ne se trouve ni ne se fabrique.
 - **Option Endium mixé**.

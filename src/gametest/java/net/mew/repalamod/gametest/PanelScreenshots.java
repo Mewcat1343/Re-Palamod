@@ -47,15 +47,15 @@ public final class PanelScreenshots {
             case 34 -> photo("panel-move-3");
             case 37 -> photo("panel-move-4");
             case 60 -> photo("panel-top");
-            case 61 -> click(screen, 152, 82); // V9
+            case 61 -> click(screen, 190, 82); // V9
             case 65 -> photo("panel-version");
             case 66 -> scroll(screen, 9);
             case 74 -> photo("panel-middle");
             case 75 -> scroll(screen, 200);
-            case 84 -> click(screen, 41, screen.height - 43);
+            case 84 -> click(screen, 95, screen.height - 43);
             case 85 -> photo("panel-switch");
             case 92 -> photo("panel-advanced");
-            case 93 -> click(screen, 100, middle);
+            case 93 -> click(screen, 160, middle);
             case 94 -> scroll(screen, 200);
             case 104 -> photo("panel-end");
             case 111 -> click(screen, right, middle);
