@@ -542,15 +542,27 @@ public final class ScreenPhotos implements IModPlugin {
                 level.setBlock(at.offset(-1, 2, 0), wood.trapdoor().get().defaultBlockState().setValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN, true).setValue(net.minecraft.world.level.block.TrapDoorBlock.FACING, Direction.NORTH), 2);
                 level.setBlock(at.offset(0, 2, -1), wood.wallSign().get().defaultBlockState().setValue(net.minecraft.world.level.block.WallSignBlock.FACING, Direction.NORTH), 2);
                 level.setBlock(at.offset(1, 0, -1), wood.sign().get().defaultBlockState().setValue(net.minecraft.world.level.block.StandingSignBlock.ROTATION, 8), 2);
-                for (BlockPos pos : List.of(at.offset(0, 2, -1), at.offset(1, 0, -1))) if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) sign.setText(sign.getFrontText().setMessage(1, net.minecraft.network.chat.Component.literal("Paladium")), true);
+                // hung from a beam in front of the wall
+                level.setBlock(at.offset(-1, 4, -1), Blocks.STRIPPED_OAK_LOG.defaultBlockState(), 2);
+                level.setBlock(at.offset(-1, 3, -1), wood.hangingSign().get().defaultBlockState().setValue(net.minecraft.world.level.block.CeilingHangingSignBlock.ROTATION, 8), 2);
+                for (BlockPos pos : List.of(at.offset(0, 2, -1), at.offset(1, 0, -1), at.offset(-1, 3, -1))) if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) sign.setText(sign.getFrontText().setMessage(1, net.minecraft.network.chat.Component.literal("Paladium")), true);
                 net.minecraft.world.entity.vehicle.Boat boat = i % 2 == 0 ? ModEntities.CHEST_BOAT.get().create(level) : ModEntities.BOAT.get().create(level);
                 var tag = boat.saveWithoutId(new net.minecraft.nbt.CompoundTag());
                 tag.putString("Wood", wood.name());
                 boat.load(tag);
                 boat.moveTo(at.getX() + 0.5, corner.getY(), corner.getZ() - 3.5, 150, 0);
-                player.getInventory().setItem(i, new ItemStack(i < 3 ? wood.boat().get() : wood.chestBoat().get()));
+                player.getInventory().setItem(i, new ItemStack(i < 3 ? wood.hangingSign().get() : wood.door().get()));
                 level.addFreshEntity(boat);
             }
+            ItemStack trimmed = new ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE);
+            var registries = level.registryAccess();
+            net.minecraft.world.item.armortrim.ArmorTrim.setTrim(registries, trimmed, new net.minecraft.world.item.armortrim.ArmorTrim(
+                    registries.registryOrThrow(net.minecraft.core.registries.Registries.TRIM_MATERIAL).getHolderOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.TRIM_MATERIAL, new net.minecraft.resources.ResourceLocation("repalamod", "paladium"))),
+                    registries.registryOrThrow(net.minecraft.core.registries.Registries.TRIM_PATTERN).getHolderOrThrow(net.minecraft.world.item.armortrim.TrimPatterns.SENTRY)));
+            player.getInventory().setItem(6, trimmed);
+            player.getInventory().setItem(7, new ItemStack(net.mew.repalamod.registry.ModItems.ELEPHANT_EGG.get()));
+            player.getInventory().setItem(8, new ItemStack(net.mew.repalamod.registry.ModBlocks.COMMON_GEODE.get()));
+            player.getInventory().selected = 8;
             player.teleportTo(level, corner.getX() + 0.5, corner.getY() + 2.5, corner.getZ() - 10, 0, 14);
             player.getAbilities().flying = true;
             player.onUpdateAbilities();

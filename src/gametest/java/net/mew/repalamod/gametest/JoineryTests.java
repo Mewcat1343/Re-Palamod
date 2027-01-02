@@ -93,6 +93,30 @@ public class JoineryTests {
         helper.succeed();
     }
 
+    /** Under a block or on a wall, with a text, and six for six stripped logs and two chains. */
+    @GameTest(template = "empty")
+    public static void signsHang(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(CENTER.above());
+        for (Joinery wood : ModBlocks.JOINERY) {
+            for (Block block : new Block[] {wood.hangingSign().get(), wood.wallHangingSign().get()}) {
+                helper.setBlock(CENTER.above(2), Blocks.STONE);
+                helper.setBlock(CENTER.above(), block);
+                check(level.getBlockEntity(pos) instanceof SignBlockEntity sign && sign.getType().isValid(sign.getBlockState()), wood.name() + ": no text on " + block);
+                SignBlockEntity sign = (SignBlockEntity) level.getBlockEntity(pos);
+                sign.setText(sign.getFrontText().setMessage(0, Component.literal("Base")), true);
+                SignBlockEntity copy = (SignBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(pos, sign.getBlockState(), sign.saveWithFullMetadata());
+                check(copy != null && copy.getFrontText().getMessage(0, false).getString().equals("Base"), wood.name() + ": text lost on " + block);
+                check(sign.getBlockState().is(BlockTags.ALL_HANGING_SIGNS) && sign.getBlockState().is(BlockTags.MINEABLE_WITH_AXE), wood.name() + ": tags of " + block);
+                check(Block.getDrops(sign.getBlockState(), level, pos, null).stream().allMatch(drop -> drop.is(wood.hangingSign().get().asItem())) && Block.getDrops(sign.getBlockState(), level, pos, null).size() == 1, wood.name() + ": drops of " + block);
+            }
+            var recipe = level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("repalamod", wood.name() + "_hanging_sign")).orElseThrow();
+            check(recipe.getResultItem(level.registryAccess()).is(wood.hangingSign().get().asItem()) && recipe.getResultItem(level.registryAccess()).getCount() == 6, wood.name() + ": recipe");
+            check(recipe.getIngredients().stream().noneMatch(each -> !each.isEmpty() && each.getItems()[0].is(net.minecraft.world.item.Items.BARRIER)), wood.name() + ": unknown ingredient");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void doorsStandAndDropOnce(GameTestHelper helper) {
         Player player = helper.makeMockSurvivalPlayer();
