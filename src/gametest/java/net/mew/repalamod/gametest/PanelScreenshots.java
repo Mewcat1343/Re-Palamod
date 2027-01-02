@@ -47,20 +47,21 @@ public final class PanelScreenshots {
             case 34 -> photo("panel-move-3");
             case 37 -> photo("panel-move-4");
             case 60 -> photo("panel-top");
-            case 61 -> click(screen, 192, 88);
+            case 61 -> click(screen, 152, 82); // V9
             case 65 -> photo("panel-version");
             case 66 -> scroll(screen, 9);
-            case 70 -> photo("panel-middle");
-            case 71 -> scroll(screen, 200);
-            case 72 -> click(screen, 41, screen.height - 34);
-            case 76 -> photo("panel-advanced");
-            case 77 -> click(screen, 100, middle);
-            case 78 -> scroll(screen, 200);
-            case 82 -> photo("panel-end");
-            case 91 -> click(screen, right, middle);
-            case 98 -> photo("panel-close-1");
-            case 130 -> photo("panel-closed-again");
-            case 140 -> screen.children().stream().filter(child -> child instanceof Button button && button.getMessage().equals(Component.translatable("selectWorld.create")))
+            case 74 -> photo("panel-middle");
+            case 75 -> scroll(screen, 200);
+            case 84 -> click(screen, 41, screen.height - 43);
+            case 85 -> photo("panel-switch");
+            case 92 -> photo("panel-advanced");
+            case 93 -> click(screen, 100, middle);
+            case 94 -> scroll(screen, 200);
+            case 104 -> photo("panel-end");
+            case 111 -> click(screen, right, middle);
+            case 118 -> photo("panel-close-1");
+            case 150 -> photo("panel-closed-again");
+            case 160 -> screen.children().stream().filter(child -> child instanceof Button button && button.getMessage().equals(Component.translatable("selectWorld.create")))
                     .forEach(child -> ((Button) child).onPress());
             default -> {}
         }

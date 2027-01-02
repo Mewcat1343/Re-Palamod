@@ -25,7 +25,7 @@ public final class ClickerShop {
 
     private static final List<Good> WEEK = List.of(
             new Good(ModItems.PALADIUM_INGOT, 2, 40, 3), new Good(ModBlocks.PALADIUM_LUCKY_BLOCK, 1, 60, 2), new Good(ModItems.TITANE_INGOT, 6, 30, 3), new Good(ModItems.AMETHYST_INGOT, 12, 25, 3),
-            new Good(ModItems.GIFT, 1, 90, 1), new Good(ModItems.SCROLL, 1, 30, 2), new Good(() -> Items.DIAMOND, 4, 35, 3), new Good(() -> Items.GOLDEN_APPLE, 2, 30, 3), new Good(ModItems.ENDIUM_NUGGET, 1, 120, 1),
+            new Good(ModItems.GIFT, 1, 90, 1), new Good(() -> Items.EXPERIENCE_BOTTLE, 16, 30, 2), new Good(() -> Items.DIAMOND, 4, 35, 3), new Good(() -> Items.GOLDEN_APPLE, 2, 30, 3), new Good(ModItems.ENDIUM_NUGGET, 1, 120, 1),
             new Good(ModBlocks.CAVEBLOCK, 2, 45, 2), new Good(() -> Items.ENDER_PEARL, 8, 25, 3), new Good(ModItems.MINI_GOLEM, 1, 110, 1), new Good(ModItems.PALADIUM_PICKAXE, 1, 75, 1), new Good(() -> Items.NAME_TAG, 2, 20, 2));
     private static final List<Good> DAY = List.of(
             new Good(ModItems.GREEN_GLUEBALL, 8, 10, 3), new Good(ModItems.XP_BERRY, 6, 12, 3), new Good(() -> Items.IRON_INGOT, 16, 10, 4), new Good(() -> Items.GOLD_INGOT, 8, 12, 4), new Good(ModItems.PALADIUM_NUGGET, 4, 15, 3),

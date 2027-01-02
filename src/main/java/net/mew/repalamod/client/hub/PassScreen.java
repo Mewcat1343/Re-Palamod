@@ -163,7 +163,7 @@ public class PassScreen extends HubScreen {
             g.fill(x, row, x + 8, row + 7, PaladiumGui.ORANGE);
             PaladiumWidgets.small(g, Component.translatable("pass.repalamod.daily"), x + 2.5F, row + 1, 0.6F, PaladiumGui.WHITE);
             String count = Math.min(quest.done(), quest.goal()) + "/" + quest.goal();
-            PaladiumWidgets.smallLines(g, Component.translatable("contract.repalamod." + quest.kind().id(), quest.goal()), x + 11, row + 1, 76, 0.6F, 2, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE);
+            PaladiumWidgets.smallLines(g, Component.translatable("mission.repalamod." + quest.kind().id(), quest.goal()), x + 11, row + 1, 76, 0.6F, 2, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE);
             PaladiumWidgets.small(g, Component.literal(count), x + 116 - font.width(count) * 0.6F, row + 1, 0.6F, quest.finished() ? PaladiumGui.GREEN : 0xFFB1B5BC);
         }
         PaladiumWidgets.button(g, Component.translatable("pass.repalamod.see"), x + 78, y + 56, 38, 10, mouseX, mouseY, true, PaladiumWidgets.Look.RED);

@@ -40,7 +40,7 @@ public class GuideScreen extends HubScreen {
             own("start", null, ModItems.PALADIUM_INGOT), own("tools", Toggle.TOOL_MODIFIERS, ModBlocks.GRINDER_BLOCK), own("machines", Toggle.MACHINES, ModBlocks.PALAMACHINE),
             own("jobs", Toggle.JOBS, () -> Items.IRON_PICKAXE), own("quests", Toggle.QUESTS, () -> Items.WRITABLE_BOOK), own("pass", Toggle.SEASON_PASS, () -> Items.NETHER_STAR), own("factions", Toggle.FACTIONS, () -> Items.SHIELD), own("economy", Toggle.ECONOMY, () -> Items.EMERALD),
             jei("corruption", Toggle.CORRUPTION, ModBlocks.CORRUPTED_BLOCK), jei("cauldron", Toggle.MACHINES, ModBlocks.CAULDRON_CORE), jei("fertility_totem", null, ModBlocks.FERTILITY_TOTEM), own("events", Toggle.WORLD_EVENTS, () -> Items.FIREWORK_ROCKET), jei("guardians", Toggle.EXPEDITIONS, ModItems.MANELIOS_KEY),
-            jei("expedition", Toggle.EXPEDITIONS, ModBlocks.EXPEDITION_GATE), jei("runes", Toggle.RUNES, ModItems.EPIC_RUNE), jei("contracts", Toggle.CONTRACTS, ModItems.SCROLL),
+            jei("expedition", Toggle.EXPEDITIONS, ModBlocks.EXPEDITION_GATE), jei("runes", Toggle.RUNES, ModItems.EPIC_RUNE),
             jei("pets", Toggle.PETS, ModItems.PET_SNACK), jei("mounts", Toggle.MOUNTS, ModBlocks.BARN_MANAGER), jei("golem", Toggle.GOLEMS, ModItems.GUARDIAN_STONE), jei("guardian_box", Toggle.GOLEMS, ModBlocks.GUARDIAN_BOX_BLOCK), jei("caves", Toggle.FALLENDOR, ModItems.GAS_MASK), jei("god_pickaxe", Toggle.LEGENDARY_GEAR, ModItems.GOD_PICKAXE), jei("portals", Toggle.PORTALS, ModItems.PORTAL_KEY),
             jei("safes", null, ModBlocks.SAFE), jei("elevator", null, ModBlocks.ELEVATOR), own("travel", Toggle.TRAVEL, () -> Items.ENDER_PEARL), own("clicker", Toggle.CLICKER, ModBlocks.PALADIUM_ORE));
 

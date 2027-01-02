@@ -145,8 +145,9 @@ public final class Profiles {
     private static Profile readServerFile() {
         Path file = FMLPaths.CONFIGDIR.get().resolve(SERVER_FILE);
         if (Files.exists(file)) return read(file);
-        write(file, Profile.CLASSIC);
-        return Profile.CLASSIC;
+        Profile latest = Preset.LATEST.draft().build();
+        write(file, latest);
+        return latest;
     }
 
     private static Profile read(Path file) {

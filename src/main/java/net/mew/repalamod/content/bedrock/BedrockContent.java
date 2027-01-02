@@ -1,7 +1,7 @@
 package net.mew.repalamod.content.bedrock;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.corruption.CorruptedContent;
+import net.mew.repalamod.content.OptionalContent;
 import net.mew.repalamod.profile.Profile;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
@@ -84,7 +84,7 @@ public final class BedrockContent {
 
     /** Whether the world shows and gives this item. */
     public static boolean allows(Profile profile, ItemLike item) {
-        return CorruptedContent.allows(profile, item) && !others(profile).containsKey(item.asItem());
+        return OptionalContent.allows(profile, item) && !others(profile).containsKey(item.asItem());
     }
 
     /** What this world does not have: that of the other edition, and the gear of Fallendor where there are no such caves. */
@@ -117,7 +117,7 @@ public final class BedrockContent {
     }
 
     public static ItemStack of(Profile profile, ItemStack stack) {
-        if (!CorruptedContent.allows(profile, stack.getItem())) return ItemStack.EMPTY;
+        if (!OptionalContent.allows(profile, stack.getItem())) return ItemStack.EMPTY;
         if (allows(profile, stack.getItem())) return stack;
         Item instead = others(profile).get(stack.getItem());
         return instead == null ? ItemStack.EMPTY : new ItemStack(instead, stack.getCount());
@@ -138,12 +138,12 @@ public final class BedrockContent {
 
     private static void apply(MinecraftServer server) {
         loaded = edit(server.getRecipeManager().getRecipes(), Profiles.server(), server.registryAccess());
-        server.getRecipeManager().replaceRecipes(CorruptedContent.recipes(loaded, Profiles.server(), server.registryAccess()));
+        server.getRecipeManager().replaceRecipes(OptionalContent.recipes(loaded, Profiles.server(), server.registryAccess()));
     }
 
     /** The corruption begins or ends in a running world: its recipes come or go, without reading the others again. */
     public static void onCorruption(MinecraftServer server) {
-        server.getRecipeManager().replaceRecipes(CorruptedContent.recipes(loaded, Profiles.server(), server.registryAccess()));
+        server.getRecipeManager().replaceRecipes(OptionalContent.recipes(loaded, Profiles.server(), server.registryAccess()));
         ClientboundUpdateRecipesPacket packet = new ClientboundUpdateRecipesPacket(server.getRecipeManager().getRecipes());
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             player.connection.send(packet);

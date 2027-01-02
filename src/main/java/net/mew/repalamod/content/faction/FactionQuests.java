@@ -1,6 +1,6 @@
 package net.mew.repalamod.content.faction;
 
-import net.mew.repalamod.content.contract.Contract;
+import net.mew.repalamod.content.quest.Mission;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.quest.Quests;
 import net.mew.repalamod.profile.Profiles;
@@ -22,10 +22,10 @@ public final class FactionQuests {
     private static final long WEEK = 7L * 24 * 60 * 60 * 1000, MONDAY = 4L * 24 * 60 * 60 * 1000;
 
     private long week = -1;
-    private final List<Contract> kinds = new ArrayList<>();
+    private final List<Mission> kinds = new ArrayList<>();
     public int[] done = new int[COUNT];
 
-    public static int goal(Contract kind, int place) {
+    public static int goal(Mission kind, int place) {
         return kind.goal * SIZE[place];
     }
 
@@ -34,19 +34,19 @@ public final class FactionQuests {
         return (int) ((WEEK - Math.floorMod(now - MONDAY, WEEK)) / 1000);
     }
 
-    public List<Contract> of(Faction faction, long now) {
+    public List<Mission> of(Faction faction, long now) {
         long current = Math.floorDiv(now - MONDAY, WEEK);
         if (current == week && kinds.size() == COUNT) return kinds;
         week = current;
         done = new int[COUNT];
         kinds.clear();
-        List<Contract> all = new ArrayList<>(Stream.of(Contract.values()).filter(Contract::possible).toList());
+        List<Mission> all = new ArrayList<>(Stream.of(Mission.values()).filter(Mission::possible).toList());
         Collections.shuffle(all, new Random(faction.id.getLeastSignificantBits() * 31 + current * 0x9E3779B97F4A7C15L));
-        for (Contract kind : all) if (kinds.size() < COUNT && kinds.stream().noneMatch(other -> other.job == kind.job)) kinds.add(kind);
+        for (Mission kind : all) if (kinds.size() < COUNT && kinds.stream().noneMatch(other -> other.job == kind.job)) kinds.add(kind);
         return kinds;
     }
 
-    /** See {@code Contracts.count}. */
+    /** See {@code Missions.count}. */
     public static void count(ServerPlayer player, Object what) {
         if (FactionEvents.on() && Profiles.server().is(Toggle.QUESTS)) count(player, what, Quests.now());
     }
@@ -56,7 +56,7 @@ public final class FactionQuests {
         Faction faction = factions.of(player);
         if (faction == null) return;
         FactionQuests quests = faction.quests;
-        List<Contract> kinds = quests.of(faction, now);
+        List<Mission> kinds = quests.of(faction, now);
         for (int i = 0; i < COUNT; i++) {
             int goal = goal(kinds.get(i), i);
             if (quests.done[i] >= goal || !kinds.get(i).counts(what)) continue;
@@ -85,7 +85,7 @@ public final class FactionQuests {
         int[] saved = tag.getIntArray("Kinds"), counts = tag.getIntArray("Done");
         if (saved.length != COUNT || counts.length != COUNT) return;
         week = tag.getLong("Week");
-        for (int kind : saved) kinds.add(Contract.values()[Math.floorMod(kind, Contract.values().length)]);
+        for (int kind : saved) kinds.add(Mission.values()[Math.floorMod(kind, Mission.values().length)]);
         done = counts;
     }
 }

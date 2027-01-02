@@ -33,7 +33,7 @@ public final class ConfigPanelEvents {
         Screen screen = e.getScreen();
         if (screen instanceof CreateWorldScreen) {
             if (owner != screen) {
-                Profile.Draft draft = Preset.CLASSIC.draft();
+                Profile.Draft draft = Preset.LATEST.draft();
                 Profiles.setPending(draft);
                 panel = new ConfigPanel(draft);
             }

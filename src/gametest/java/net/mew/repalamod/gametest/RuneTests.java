@@ -15,9 +15,6 @@ import net.mew.repalamod.content.grinder.GrinderBlockEntity;
 import net.mew.repalamod.content.rune.RuneItem;
 import net.mew.repalamod.content.rune.Rune;
 import com.mojang.authlib.GameProfile;
-import net.mew.repalamod.content.contract.Contract;
-import net.mew.repalamod.content.contract.ContractItem;
-import net.mew.repalamod.content.contract.Contracts;
 import net.mew.repalamod.content.dungeon.VaultBlock;
 import net.mew.repalamod.content.rune.RuneStat;
 import net.mew.repalamod.content.treasure.KeyringItem;
@@ -43,7 +40,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
-/** Runes, contracts and keyring. */
+/** Runes and keyring. */
 @GameTestHolder("repalamod")
 @PrefixGameTestTemplate(false)
 public class RuneTests {
@@ -131,29 +128,6 @@ public class RuneTests {
             check(Math.abs(blow.getAmount() - (own == BossKind.VITALYS ? 11 : 10)) < 0.001, own + ": " + blow.getAmount());
         }
         check(Rune.canTake(player.getMainHandItem()), "no rune on the sword");
-        helper.succeed();
-    }
-
-    @GameTest(template = "empty")
-    public static void contractsCountAndPay(GameTestHelper helper) {
-        FakePlayer player = player(helper);
-        ItemStack parchment = new ItemStack(ModItems.PARCHMENT.get(), 2);
-        player.setItemInHand(InteractionHand.MAIN_HAND, parchment);
-        parchment.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        check(parchment.getCount() == 1 && player.getInventory().countItem(ModItems.SCROLL.get()) == 1, "no mission");
-        player.getInventory().clearContent();
-
-        ItemStack mission = ContractItem.of(Contract.TITANE);
-        player.setItemInHand(InteractionHand.MAIN_HAND, mission);
-        Contracts.count(player, ModBlocks.PALADIUM_ORE.get().defaultBlockState());
-        Contracts.count(player, EntityType.ZOMBIE);
-        check(ContractItem.done(mission) == 0, "counts anything");
-        mission.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        check(!player.getMainHandItem().isEmpty(), "paid before the end");
-        for (int i = 0; i < Contract.TITANE.goal + 3; i++) Contracts.count(player, ModBlocks.TITANE_ORE.get().defaultBlockState());
-        check(ContractItem.done(mission) == Contract.TITANE.goal, "counted " + ContractItem.done(mission));
-        mission.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        check(player.getInventory().countItem(ModItems.SCROLL.get()) == 0 && !player.getInventory().isEmpty(), "not paid");
         helper.succeed();
     }
 

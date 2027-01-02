@@ -1,6 +1,6 @@
 package net.mew.repalamod.gametest;
 
-import net.mew.repalamod.content.contract.Contract;
+import net.mew.repalamod.content.quest.Mission;
 import java.util.List;
 import com.mojang.authlib.GameProfile;
 import net.mew.repalamod.content.faction.Faction;
@@ -71,9 +71,9 @@ public class FactionTests {
 
         long now = Quests.now(), before = faction.bank();
         int experience = faction.experience();
-        List<Contract> kinds = List.copyOf(faction.quests.of(faction, now));
+        List<Mission> kinds = List.copyOf(faction.quests.of(faction, now));
         for (int i = 0; i < FactionQuests.COUNT; i++) faction.quests.done[i] = FactionQuests.goal(kinds.get(i), i) - 1;
-        for (Contract kind : kinds) for (Object each : candidates(kind)) FactionQuests.count(member, each, now);
+        for (Mission kind : kinds) for (Object each : candidates(kind)) FactionQuests.count(member, each, now);
         for (int i = 0; i < FactionQuests.COUNT; i++) check(faction.quests.done[i] == FactionQuests.goal(kinds.get(i), i), "quest " + kinds.get(i) + ": " + faction.quests.done[i]);
         check(faction.bank() == before + 7000 && faction.experience() == experience + 280, "paid " + faction.bank() + ", " + faction.experience());
         check(faction.quests.of(faction, now + 8L * 24 * 60 * 60 * 1000).size() == FactionQuests.COUNT && faction.quests.done[0] == 0, "the next week");
@@ -88,7 +88,7 @@ public class FactionTests {
         done(helper);
     }
 
-    private static List<Object> candidates(Contract kind) {
+    private static List<Object> candidates(Mission kind) {
         List<Object> all = new java.util.ArrayList<>(List.of(kind));
         net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValues().stream().map(net.minecraft.world.level.block.Block::defaultBlockState).filter(kind::counts).limit(1).forEach(all::add);
         net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValues().stream().filter(kind::counts).limit(1).forEach(all::add);

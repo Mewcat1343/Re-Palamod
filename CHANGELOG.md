@@ -2,6 +2,31 @@
 
 ## Non publié
 
+### Config Panel
+
+- **Nouvelle présentation** : les réglages sont rangés en petites cartes expliquées, dans l'ordre Monde, Joueurs, Combats, Objets. Le panel laisse une bande sombre transparente à droite, la barre de défilement est à côté du bouton, et les boutons glissent en douceur, en rouge orangé.
+- **Versions de Paladium** : V8, V8.5, V9, V9.5, V10, V10.5, V11, V12 et V13. Chacune ajoute ce qui est arrivé avec elle : montures, corruption et endium mixé, familiers et clicker, donjons et runes, grottes de Fallendor. Un nouveau monde part de la V13.
+- **Option Pillage** : dynamites, TNT, withers, obsidiennes du mod et pics. Coupée, aucun de ces objets ne se trouve ni ne se fabrique.
+- **Option Endium mixé**.
+- Le passe de saison est coupé par défaut.
+- Une vingtaine de réglages sans intérêt sont partis : leur contenu reste toujours actif. Les mondes existants gardent leurs choix.
+
+### Retiré
+
+- Les **contrats** : les parchemins deviennent du papier. Les quêtes du jour et de faction restent.
+- Les dynamites en améthyste, titane et paladium deviennent des dynamites normales.
+- Le message de bienvenue en entrant dans un monde.
+
+### Bois, armures et objets
+
+- **Panneaux suspendus** dans les six bois, avec leurs recettes. Nouvelles icônes des portes et panneaux, bateaux d'une seule teinte.
+- Les ornements du mod se voient sur les armures vanilla.
+- Nouvelles textures : endium mixé, endium compressé, armure d'invocateur, œuf d'éléphant.
+- Les géodes tenues en main ont la taille d'une tête. Le totem de fertilité a son icône plate.
+- L'endium se vend dix fois plus cher.
+- La musique des donjons suit le volume des sons ambiants.
+- Un Lucky Block ne peut plus ne rien donner.
+
 ### Corruption
 
 - La terre corrompue est un **biome** : brouillard violet et écran teinté dès qu'on y entre.

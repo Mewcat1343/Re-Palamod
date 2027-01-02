@@ -5,7 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.bedrock.BedrockContent;
-import net.mew.repalamod.content.corruption.CorruptedContent;
+import net.mew.repalamod.content.OptionalContent;
 import net.mew.repalamod.content.treasure.Seasons;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
@@ -56,7 +56,7 @@ public final class ShopStock extends SimpleJsonResourceReloadListener {
     public static List<Category> categories() {
         LocalDate today = LocalDate.now();
         return (Profiles.server().is(Toggle.BEDROCK_CONTENT) ? categories : javaCategories).stream()
-                .map(category -> new Category(category.name, category.icon, category.order, category.entries.stream().filter(entry -> Seasons.sold(entry.item, today) && CorruptedContent.allows(Profiles.server(), entry.item)).toList()))
+                .map(category -> new Category(category.name, category.icon, category.order, category.entries.stream().filter(entry -> Seasons.sold(entry.item, today) && OptionalContent.allows(Profiles.server(), entry.item)).toList()))
                 .filter(category -> !category.entries.isEmpty()).toList();
     }
 

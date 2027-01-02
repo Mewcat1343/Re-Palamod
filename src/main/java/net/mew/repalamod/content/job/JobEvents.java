@@ -3,8 +3,8 @@ package net.mew.repalamod.content.job;
 import org.jetbrains.annotations.Nullable;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
-import net.mew.repalamod.content.contract.Contract;
-import net.mew.repalamod.content.contract.Contracts;
+import net.mew.repalamod.content.quest.Mission;
+import net.mew.repalamod.content.quest.Missions;
 import net.mew.repalamod.content.job.JobSources.Way;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -81,7 +81,7 @@ public final class JobEvents {
         if (job == Job.FARMER && !ripe(state) && !grown(level, event.getPos(), state)) return;
         ItemStack tool = player.getMainHandItem();
         if (ore && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, tool) > 0) return;
-        if (ore || ripe(state)) Contracts.count(player, ore ? state : Contract.CROPS);
+        if (ore || ripe(state)) Missions.count(player, ore ? state : Mission.CROPS);
         // the ores of other mods pay a little too
         if (source == null) Jobs.work(player, job, OTHER_ORES);
         else pay(player, source, 1);
@@ -94,7 +94,7 @@ public final class JobEvents {
     @SubscribeEvent
     public static void onBirth(BabyEntitySpawnEvent event) {
         if (!(event.getCausedByPlayer() instanceof ServerPlayer player)) return;
-        Contracts.count(player, Contract.BREEDING);
+        Missions.count(player, Mission.BREEDING);
         pay(player, JobSources.find(Way.BREED, null), 1);
     }
 
@@ -107,7 +107,7 @@ public final class JobEvents {
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
         if (!(dead instanceof Mob mob) || dead.isBaby() && !(dead instanceof Enemy) || !(event.getSource().getEntity() instanceof ServerPlayer player)) return;
-        if (dead instanceof Enemy) Contracts.count(player, dead.getType());
+        if (dead instanceof Enemy) Missions.count(player, dead.getType());
         double share = mob.getPersistentData().getBoolean(FROM_SPAWNER) || GuardianBossEntity.isHelper(dead) ? SPAWNER_SHARE : 1;
         JobSources.Source source = JobSources.find(Way.KILL, ForgeRegistries.ENTITY_TYPES.getKey(dead.getType()));
         if (source == null && dead.getType().is(Tags.EntityTypes.BOSSES)) source = JobSources.find(Way.BOSS, null);
@@ -139,7 +139,7 @@ public final class JobEvents {
         Potion potion = PotionUtils.getPotion(stack);
         if (potion.getEffects().isEmpty() || stack.getOrCreateTag().getBoolean(PAID)) return;
         stack.getOrCreateTag().putBoolean(PAID, true);
-        Contracts.count(player, Contract.POTIONS);
+        Missions.count(player, Mission.POTIONS);
         pay(player, JobSources.find(Way.BREW, null), 1);
     }
 

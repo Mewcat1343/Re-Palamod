@@ -53,7 +53,6 @@ import net.mew.repalamod.content.misc.NationsGloryDiscItem;
 import net.mew.repalamod.content.modifier.ModifiableExcavatorItem;
 import net.mew.repalamod.content.modifier.ModifiableHammerItem;
 import net.mew.repalamod.content.corruption.Corruption;
-import net.mew.repalamod.content.contract.ContractItem;
 import net.mew.repalamod.content.gadget.Radios;
 import net.mew.repalamod.content.golem.GolemItems;
 import net.mew.repalamod.content.golem.GolemSheet;
@@ -460,9 +459,6 @@ public final class ModItems {
     public static final RegistryObject<Item> BIG_DYNAMITE = dynamite("big_dynamite", UNCOMMON, 4, 1.5);
     public static final RegistryObject<Item> ENDIUM_DYNAMITE = dynamite("endium_dynamite", RARE, 15, 0);
     public static final RegistryObject<Item> NINJA_DYNAMITE = dynamite("ninja_dynamite", UNCOMMON, 2, 0);
-    public static final RegistryObject<Item> AMETHYST_DYNAMITE = dynamite("amethyst_dynamite", COMMON, 2.5F, 0);
-    public static final RegistryObject<Item> TITANE_DYNAMITE = dynamite("titane_dynamite", COMMON, 3, 0);
-    public static final RegistryObject<Item> PALADIUM_DYNAMITE = dynamite("paladium_dynamite", UNCOMMON, 3.5F, 0.5);
 
     // --- Orbs, sticks with a power and amulets -------------------------------------------------------------------------
     public static final RegistryObject<Item> MODERATOR_STICK = register("moderator_stick", () -> new ModeratorStickItem(new Item.Properties().rarity(EPIC).stacksTo(1)));
@@ -542,7 +538,7 @@ public final class ModItems {
         if (Profiles.server().is(Toggle.JOBS)) for (Job job : Job.values()) Jobs.give(player, job, 500);
         else player.giveExperiencePoints(800);
     });
-    /** Contracts and quests count double. */
+    /** Quests count double. */
     public static final RegistryObject<Item> JOB_QUEST_POTION = drink("job_quest_potion", RARE, 16, QuestBoost::give);
     public static final RegistryObject<Item> POWER_POTION = drink("power_potion", RARE, 1, player -> {
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1800, 1));
@@ -713,15 +709,13 @@ public final class ModItems {
     public static final RegistryObject<Item> LASSO = gadget("lasso", UNCOMMON, 16, 30, false, FieldGadgets::throwLasso);
     public static final RegistryObject<Item> PLAYER_SADDLE = register("player_saddle", () -> new PlayerSaddleItem(new Item.Properties().rarity(RARE).stacksTo(1)));
 
-    // --- Runes, contracts and keyring --------------------------------------------------------------------------
+    // --- Runes and keyring -------------------------------------------------------------------------------------
     public static final RegistryObject<Item> COMMON_RUNE_FRAGMENT = item("common_rune_fragment", COMMON);
     public static final RegistryObject<Item> RARE_RUNE_FRAGMENT = item("rare_rune_fragment", UNCOMMON);
     public static final RegistryObject<Item> COMMON_RUNE = rune("common_rune", 1);
     public static final RegistryObject<Item> RARE_RUNE = rune("rare_rune", 2);
     public static final RegistryObject<Item> EPIC_RUNE = rune("epic_rune", 3);
     public static final RegistryObject<Item> LEGENDARY_RUNE = rune("legendary_rune", 4);
-    public static final RegistryObject<Item> PARCHMENT = register("parchment", () -> new ContractItem.Parchment(new Item.Properties().stacksTo(16)));
-    public static final RegistryObject<Item> SCROLL = register("scroll", () -> new ContractItem(new Item.Properties().stacksTo(1).rarity(UNCOMMON)));
     public static final RegistryObject<Item> KEYRING = register("keyring", () -> new KeyringItem(new Item.Properties().stacksTo(1).rarity(UNCOMMON)));
 
     // --- Music discs ---------------------------------------------------------------------------------------------------

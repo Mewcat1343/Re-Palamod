@@ -4,6 +4,7 @@ import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -22,7 +23,8 @@ public final class RemovedContent {
     private static final Map<String, Supplier<Block>> BLOCKS = Map.of("diamond_tank", ModBlocks.AMETHYST_TANK, "emerald_tank", ModBlocks.GOLDEN_TANK, "green_paladium_tank", ModBlocks.PALADIUM_TANK,
             "endium_tank", ModBlocks.PALADIUM_TANK, "pave", () -> Blocks.COBBLESTONE, "outpost_totem", () -> Blocks.CHISELED_STONE_BRICKS);
 
-    private static final Map<String, Supplier<Item>> ITEMS = Map.of("endium_spear", ModItems.ENDIUM_SWORD, "endium_stick", ModItems.IRON_STICK, "green_paladium_stick", ModItems.IRON_STICK, "golem_spawner", ModItems.GUARDIAN_STONE, "voragos_key", ModItems.MANELIOS_KEY);
+    private static final Map<String, Supplier<Item>> ITEMS = Map.of("parchment", () -> Items.PAPER, "scroll", () -> Items.PAPER, "amethyst_dynamite", ModItems.DYNAMITE, "titane_dynamite", ModItems.DYNAMITE, "paladium_dynamite", ModItems.DYNAMITE,
+            "endium_spear", ModItems.ENDIUM_SWORD, "endium_stick", ModItems.IRON_STICK, "green_paladium_stick", ModItems.IRON_STICK, "golem_spawner", ModItems.GUARDIAN_STONE, "voragos_key", ModItems.MANELIOS_KEY);
 
     private RemovedContent() {}
 

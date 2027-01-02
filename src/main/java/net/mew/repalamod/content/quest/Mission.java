@@ -1,4 +1,4 @@
-package net.mew.repalamod.content.contract;
+package net.mew.repalamod.content.quest;
 
 import net.mew.repalamod.content.job.Job;
 import net.mew.repalamod.profile.Profiles;
@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.Locale;
 import java.util.function.Supplier;
 
-/** The missions a parchment can hold. {@code what} is a block state, an entity type or nothing. */
-public enum Contract {
+/** What a quest can ask for. {@code what} is a block state, an entity type or nothing. */
+public enum Mission {
     PALADIUM(Job.MINER, 8, "paladium"), TITANE(Job.MINER, 16, "titane"), AMETHYST(Job.MINER, 32, "amethyst"),
     DIAMOND(Job.MINER, 8, "diamond"), IRON(Job.MINER, 40, "iron"),
     COAL(Job.MINER, 48, "coal"), GOLD(Job.MINER, 16, "gold"), REDSTONE(Job.MINER, 16, "redstone"), LAPIS(Job.MINER, 12, "lapis"),
@@ -28,19 +28,19 @@ public enum Contract {
     private final String ore;
     private final Supplier<EntityType<?>> creature;
 
-    Contract(Job job, int goal) {
+    Mission(Job job, int goal) {
         this(job, goal, null, null);
     }
 
-    Contract(Job job, int goal, String ore) {
+    Mission(Job job, int goal, String ore) {
         this(job, goal, ore, null);
     }
 
-    Contract(Job job, int goal, Supplier<EntityType<?>> creature) {
+    Mission(Job job, int goal, Supplier<EntityType<?>> creature) {
         this(job, goal, null, creature);
     }
 
-    Contract(Job job, int goal, String ore, Supplier<EntityType<?>> creature) {
+    Mission(Job job, int goal, String ore, Supplier<EntityType<?>> creature) {
         this.job = job;
         this.goal = goal;
         this.ore = ore;
@@ -67,8 +67,8 @@ public enum Contract {
         return what == this;
     }
 
-    public static Contract byId(String id) {
-        for (Contract contract : values()) if (contract.id().equals(id)) return contract;
+    public static Mission byId(String id) {
+        for (Mission mission : values()) if (mission.id().equals(id)) return mission;
         return ZOMBIES;
     }
 }

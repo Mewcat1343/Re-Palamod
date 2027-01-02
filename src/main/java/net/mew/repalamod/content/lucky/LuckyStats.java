@@ -97,7 +97,7 @@ public final class LuckyStats extends SavedData {
     /** As on the wiki, without the trophies and the items that the mod does not have. */
     public static List<ItemStack> rewards(LuckyPool pool, int tier) {
         String[] rewards = switch (pool) {
-            case PALADIUM -> new String[][] {{"paladium_lucky_block*10", "legendary_stone_random", "scroll"}, {"paladium_lucky_block*20", "endium_lucky_block"},
+            case PALADIUM -> new String[][] {{"paladium_lucky_block*10", "legendary_stone_random"}, {"paladium_lucky_block*20", "endium_lucky_block"},
                     {"paladium_lucky_block*30", "bionic_snowball"}, {"lucky_sword", "jetpack"}}[tier];
             case FINDIUM -> new String[][] {{"findium_lucky_block*10", "radio"}, {"findium_lucky_block*20", "cave_helmet"}, {"findium_lucky_block*30", "megasafe"}, {"ultrasafe", "findium_block*4"}}[tier];
             default -> new String[] {pool.id() + "_lucky_block*5"};

@@ -29,7 +29,7 @@ import net.mew.repalamod.content.machine.CrusherBlockEntity;
 import net.mew.repalamod.content.machine.PalamachineBlockEntity;
 import net.mew.repalamod.content.boss.BossKind;
 import net.mew.repalamod.content.boss.GuardianBossEntity;
-import net.mew.repalamod.content.contract.Contract;
+import net.mew.repalamod.content.quest.Mission;
 import net.mew.repalamod.content.expedition.Hall;
 import net.mew.repalamod.content.faction.FactionQuests;
 import net.mew.repalamod.content.faction.Village;
@@ -222,7 +222,7 @@ public final class ScreenPhotos implements IModPlugin {
         Factions factions = Factions.of(player.server);
         if (name.equals("hub_quests")) {
             player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-            for (var kind : net.mew.repalamod.content.contract.Contract.values()) for (int i = 0; i < 9; i++) net.mew.repalamod.content.quest.Quests.count(player, kind);
+            for (var kind : net.mew.repalamod.content.quest.Mission.values()) for (int i = 0; i < 9; i++) net.mew.repalamod.content.quest.Quests.count(player, kind);
             for (int i = 0; i < 24; i++) for (var block : List.of(Blocks.IRON_ORE, Blocks.GOLD_ORE, Blocks.COAL_ORE, Blocks.REDSTONE_ORE, Blocks.DIAMOND_ORE, Blocks.LAPIS_ORE, ModBlocks.TITANE_ORE.get(), ModBlocks.PALADIUM_ORE.get(), ModBlocks.AMETHYST_ORE.get())) net.mew.repalamod.content.quest.Quests.count(player, block.defaultBlockState());
             player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
             return;
@@ -304,7 +304,7 @@ public final class ScreenPhotos implements IModPlugin {
             for (long amount : new long[] {25_000, 12_500, -3_000, 800}) factions.bank(player, amount);
             factions.bank(friend, 400);
             for (Village building : List.of(Village.HOUSES, Village.WATCHTOWER, Village.WATCHTOWER, Village.MARKET)) factions.build(player, building);
-            for (int i = 0; i < 90; i++) for (Contract kind : Contract.values()) FactionQuests.count(player, kind);
+            for (int i = 0; i < 90; i++) for (Mission kind : Mission.values()) FactionQuests.count(player, kind);
             for (int i = 0; i < 6; i++) factions.claim(rival, here.offset(4 + i % 2, -4 + i / 2));
         }
     }
@@ -844,7 +844,7 @@ public final class ScreenPhotos implements IModPlugin {
     /** Three objects with their description, side by side. */
     /** Switches the corruption on by real clicks in the pause menu, where the game stands still. */
     private static final class Tooltips extends net.minecraft.client.gui.screens.Screen {
-        private final ItemStack sword = of(ModItems.ANTIQUE_CHESTPLATE, 1), scroll = net.mew.repalamod.content.contract.ContractItem.of(net.mew.repalamod.content.contract.Contract.TITANE), ring = of(ModItems.KEYRING, 1);
+        private final ItemStack sword = of(ModItems.ANTIQUE_CHESTPLATE, 1), ring = of(ModItems.KEYRING, 1);
 
         private final boolean legend;
         private final ItemStack pickaxe = of(ModItems.GOD_PICKAXE, 1), gauntlet = of(ModItems.INFINITE_GAUNTLET, 1);
@@ -856,7 +856,6 @@ public final class ScreenPhotos implements IModPlugin {
             for (var upgrade : net.mew.repalamod.content.legendary.GodPickaxeItem.Upgrade.values()) net.mew.repalamod.content.legendary.GodPickaxeItem.add(pickaxe, upgrade);
             var random = net.minecraft.util.RandomSource.create(7);
             net.mew.repalamod.content.rune.Rune.draw(4, random).write(sword);
-            scroll.getOrCreateTag().putInt("Done", 9);
             net.mew.repalamod.content.treasure.KeyringItem.add(ring, of(ModItems.PALADIUM_KEY, 3));
             net.mew.repalamod.content.treasure.KeyringItem.add(ring, of(ModItems.TALIKUS_KEY, 1));
         }
@@ -879,10 +878,9 @@ public final class ScreenPhotos implements IModPlugin {
                 g.renderTooltip(font, pickaxe, 0, 70);
                 return;
             }
-            List<RegistryObject<Item>> row = List.of(ModItems.COMMON_RUNE_FRAGMENT, ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModItems.PARCHMENT, ModItems.SCROLL, ModItems.KEYRING);
+            List<RegistryObject<Item>> row = List.of(ModItems.COMMON_RUNE_FRAGMENT, ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModItems.KEYRING);
             for (int i = 0; i < row.size(); i++) g.renderItem(of(row.get(i), 1), 20 + 24 * i, 12);
             g.renderTooltip(font, sword, 8, 60);
-            g.renderTooltip(font, scroll, 210, 60);
             g.renderTooltip(font, ring, 210, 120);
         }
     }

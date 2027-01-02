@@ -1,6 +1,6 @@
 package net.mew.repalamod.content.faction;
 
-import net.mew.repalamod.content.contract.Contract;
+import net.mew.repalamod.content.quest.Mission;
 import net.mew.repalamod.content.faction.Faction.Claim;
 import net.mew.repalamod.content.faction.Faction.Rank;
 import net.mew.repalamod.content.faction.Factions.Answer;
@@ -32,9 +32,9 @@ public record FactionView(String name, int rank, double power, int claims, boole
     }
 
     /** {@code done}: what the whole faction did this week. */
-    public record Quest(Contract kind, int goal, int done) {
+    public record Quest(Mission kind, int goal, int done) {
         Quest(FriendlyByteBuf buffer) {
-            this(buffer.readEnum(Contract.class), buffer.readVarInt(), buffer.readVarInt());
+            this(buffer.readEnum(Mission.class), buffer.readVarInt(), buffer.readVarInt());
         }
     }
 
@@ -109,7 +109,7 @@ public record FactionView(String name, int rank, double power, int claims, boole
     }
 
     private static List<Quest> quests(Faction own) {
-        List<Contract> kinds = own.quests.of(own, Quests.now());
+        List<Mission> kinds = own.quests.of(own, Quests.now());
         List<Quest> quests = new ArrayList<>();
         for (int i = 0; i < kinds.size(); i++) quests.add(new Quest(kinds.get(i), FactionQuests.goal(kinds.get(i), i), own.quests.done[i]));
         return quests;

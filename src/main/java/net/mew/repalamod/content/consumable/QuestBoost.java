@@ -3,7 +3,7 @@ package net.mew.repalamod.content.consumable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-/** The quest potion: each step of a contract or of a quest counts twice for a while. Lost on death, like a potion. */
+/** The quest potion: each step of a quest counts twice for a while. Lost on death, like a potion. */
 public final class QuestBoost {
     private static final String UNTIL = "repalamod_quest_until";
     private static final int MINUTES = 10;

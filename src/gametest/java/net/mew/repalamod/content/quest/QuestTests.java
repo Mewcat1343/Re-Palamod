@@ -1,7 +1,6 @@
 package net.mew.repalamod.content.quest;
 
 import com.mojang.authlib.GameProfile;
-import net.mew.repalamod.content.contract.Contract;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.hub.Hub.Action;
 import net.mew.repalamod.content.hub.Hub.Ask;
@@ -95,10 +94,32 @@ public class QuestTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void theQuestPotionCountsTwice(GameTestHelper helper) {
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), "drinker"));
+        var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        player.connection = new net.minecraft.server.network.ServerGamePacketListenerImpl(player.server, connection, player);
+        Quests quests = Quests.of(player.server);
+        var quest = quests.answer(player, ask(Action.SHOW, 0), Quests.now()).quests().get(0);
+        Object what = wanted(quest.kind());
+        Missions.count(player, what);
+        check(quests.answer(player, ask(Action.SHOW, 0), Quests.now()).quests().get(0).done() == 1, "one step");
+        net.mew.repalamod.content.consumable.QuestBoost.give(player);
+        Missions.count(player, what);
+        int done = quests.answer(player, ask(Action.SHOW, 0), Quests.now()).quests().get(0).done();
+        check(done == Math.min(3, quest.goal()), "boosted: " + done);
+        helper.succeed();
+    }
+
+    private static Object wanted(Mission kind) {
+        return Stream.concat(Stream.concat(BuiltInRegistries.BLOCK.stream().map(Block::defaultBlockState), BuiltInRegistries.ENTITY_TYPE.stream()), Stream.of(Mission.values()))
+                .filter(kind::counts).findFirst().orElseThrow(() -> new GameTestAssertException("nothing counts for " + kind));
+    }
+
     private static void work(Quests quests, ServerPlayer player, long now) {
         for (var quest : quests.answer(player, ask(Action.SHOW, 0), now).quests()) {
-            Object what = Stream.concat(Stream.concat(BuiltInRegistries.BLOCK.stream().map(Block::defaultBlockState), BuiltInRegistries.ENTITY_TYPE.stream()), Stream.of(Contract.values()))
-                    .filter(quest.kind()::counts).findFirst().orElseThrow(() -> new GameTestAssertException("nothing counts for " + quest.kind()));
+            Object what = wanted(quest.kind());
             for (int i = 0; i < quest.goal() + 2; i++) quests.count(player, what, now);
         }
         check(quests.answer(player, ask(Action.SHOW, 0), now).quests().stream().allMatch(quest -> quest.done() == quest.goal()), "not all done");

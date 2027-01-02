@@ -83,12 +83,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "repalamod:scroll",
-          "weight": 2,
-          "quality": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:golden_carrot",
           "weight": 4,
           "functions": [

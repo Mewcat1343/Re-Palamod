@@ -2,7 +2,7 @@ package net.mew.repalamod.client.hub;
 
 import net.mew.repalamod.client.gui.PaladiumGui;
 import net.mew.repalamod.client.gui.PaladiumWidgets;
-import net.mew.repalamod.content.contract.Contract;
+import net.mew.repalamod.content.quest.Mission;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.hub.Hub;
 import net.mew.repalamod.content.hub.Hub.Action;
@@ -54,7 +54,7 @@ public class QuestScreen extends HubScreen {
         if (i >= view.quests().size()) return;
         Quest quest = view.quests().get(i);
         g.renderItem(new ItemStack(icon(quest.kind())), x + 4, y + 5);
-        PaladiumWidgets.smallLines(g, Component.translatable("contract.repalamod." + quest.kind().id(), quest.goal()), x + 24, y + 5, w - 28, 0.65F, 3, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE);
+        PaladiumWidgets.smallLines(g, Component.translatable("mission.repalamod." + quest.kind().id(), quest.goal()), x + 24, y + 5, w - 28, 0.65F, 3, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE);
         PaladiumWidgets.bar(g, x + 5, y + h - 8, w - 10, 3, Math.min(quest.done(), quest.goal()) / (float) quest.goal());
         PaladiumWidgets.small(g, Component.literal(Math.min(quest.done(), quest.goal()) + "/" + quest.goal()), x + 5, y + h - 16, 0.65F, quest.finished() ? PaladiumGui.GREEN : PaladiumGui.MUTED);
         Component pay = Profiles.current().is(Toggle.ECONOMY) ? Economy.text(Quests.MONEY[i]) : Component.literal(Quests.JOB_XP[i] + " XP");
@@ -65,7 +65,7 @@ public class QuestScreen extends HubScreen {
         return view;
     }
 
-    static ItemLike icon(Contract kind) {
+    static ItemLike icon(Mission kind) {
         return switch (kind) {
             case PALADIUM -> ModBlocks.PALADIUM_ORE.get();
             case TITANE -> ModBlocks.TITANE_ORE.get();
@@ -108,7 +108,7 @@ public class QuestScreen extends HubScreen {
             PaladiumGui.outline(g, x + 22, top, w, ROW - 4, quest.finished() ? quest.paid() ? PaladiumGui.EDGE : PaladiumGui.GREEN : PaladiumGui.EDGE);
             PaladiumGui.slot(g, x + 29, top + 8);
             g.renderItem(new ItemStack(icon(quest.kind())), x + 30, top + 9);
-            g.drawString(font, font.plainSubstrByWidth(Component.translatable("contract.repalamod." + quest.kind().id(), quest.goal()).getString(), w - 34 - BUTTON), x + 54, top + 6, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE, false);
+            g.drawString(font, font.plainSubstrByWidth(Component.translatable("mission.repalamod." + quest.kind().id(), quest.goal()).getString(), w - 34 - BUTTON), x + 54, top + 6, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE, false);
             int bar = w - 46 - BUTTON, filled = bar * Math.min(quest.done(), quest.goal()) / quest.goal();
             g.fill(x + 54, top + 21, x + 54 + bar, top + 25, PaladiumGui.DIM);
             g.fill(x + 54, top + 21, x + 54 + filled, top + 25, quest.kind().job.color | 0xFF000000);

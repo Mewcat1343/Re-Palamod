@@ -13,7 +13,8 @@ import java.util.Set;
 /** The settings of a world. Once it exists, only the few {@link Toggle#isLive live} ones change: {@link Draft} is the editable form. */
 public final class Profile {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    public static final Profile CLASSIC = Preset.CLASSIC.draft().build();
+    /** The worlds that have no settings of their own: as the first releases were. */
+    public static final Profile CLASSIC = Draft.classic().build();
 
     private final String preset;
     private final Set<Toggle> disabled;
@@ -32,7 +33,7 @@ public final class Profile {
     }
 
     public boolean is(Toggle toggle) {
-        return !disabled.contains(toggle);
+        return !disabled.contains(toggle) && (toggle.parent() == null || !disabled.contains(toggle.parent()));
     }
 
     public double get(Rate rate) {
@@ -46,7 +47,7 @@ public final class Profile {
 
     public Draft draft() {
         Draft draft = new Draft(preset);
-        for (Toggle toggle : Toggle.values()) draft.put(toggle, is(toggle));
+        for (Toggle toggle : Toggle.values()) draft.put(toggle, !disabled.contains(toggle));
         draft.rates.putAll(rates);
         draft.choices.putAll(choices);
         return draft;
@@ -56,7 +57,7 @@ public final class Profile {
         JsonObject json = new JsonObject();
         json.addProperty("preset", preset);
         JsonObject toggles = new JsonObject();
-        for (Toggle toggle : Toggle.values()) toggles.addProperty(toggle.id(), is(toggle));
+        for (Toggle toggle : Toggle.values()) toggles.addProperty(toggle.id(), !disabled.contains(toggle));
         json.add("toggles", toggles);
         JsonObject numbers = new JsonObject();
         for (Rate rate : Rate.values()) numbers.addProperty(rate.id(), get(rate));
@@ -72,14 +73,14 @@ public final class Profile {
         try {
             JsonObject json = GSON.fromJson(text, JsonObject.class);
             if (json == null) throw new JsonParseException("Empty profile");
-            String name = json.has("preset") ? json.get("preset").getAsString() : Preset.CLASSIC.id();
-            Draft draft = Preset.byId(name).draft();
+            String name = json.has("preset") ? json.get("preset").getAsString() : Draft.CLASSIC;
+            Preset preset = Preset.byId(name);
+            Draft draft = preset == null ? Draft.classic() : preset.draft();
             draft.preset = name;
             JsonObject toggles = json.has("toggles") ? json.getAsJsonObject("toggles") : new JsonObject();
-            // the worlds made before this setting had the caves
-            if (json.has("toggles") && !toggles.has(Toggle.FALLENDOR.id())) draft.put(Toggle.FALLENDOR, true);
             for (Toggle toggle : Toggle.values()) {
                 if (toggles.has(toggle.id())) draft.put(toggle, toggles.get(toggle.id()).getAsBoolean());
+                else if (json.has("toggles") && toggle.isMissingMeansOn()) draft.put(toggle, true);
             }
             JsonObject numbers = json.has("rates") ? json.getAsJsonObject("rates") : new JsonObject();
             for (Rate rate : Rate.values()) {
@@ -97,7 +98,7 @@ public final class Profile {
 
     /** A profile being edited. */
     public static final class Draft {
-        public static final String CUSTOM = "custom";
+        public static final String CUSTOM = "custom", CLASSIC = "classic";
 
         private String preset;
         private final Set<Toggle> disabled = EnumSet.noneOf(Toggle.class);
@@ -107,6 +108,10 @@ public final class Profile {
         Draft(String preset) {
             this.preset = preset;
             for (Toggle toggle : Toggle.values()) put(toggle, toggle.onByDefault);
+        }
+
+        static Draft classic() {
+            return new Draft(CLASSIC).put(Toggle.FALLENDOR, false).put(Toggle.SEASON_PASS, true).put(Rate.CORRUPTED_ORE, 0);
         }
 
         public String preset() {

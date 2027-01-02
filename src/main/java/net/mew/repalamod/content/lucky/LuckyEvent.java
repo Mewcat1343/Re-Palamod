@@ -1,7 +1,7 @@
 package net.mew.repalamod.content.lucky;
 
 import net.mew.repalamod.RepalamodMod;
-import net.mew.repalamod.content.corruption.CorruptedContent;
+import net.mew.repalamod.content.OptionalContent;
 import net.mew.repalamod.profile.Profile;
 import net.mew.repalamod.profile.Profiles;
 import net.minecraft.network.chat.Component;
@@ -21,7 +21,7 @@ public record LuckyEvent(LuckyPool pool, String id, @Nullable String icon, int r
 
     /** Without the corruption, its items only come from the event of that name. */
     public boolean happens(Profile profile) {
-        return id.equals(CORRUPTION) || icon == null || CorruptedContent.allows(profile, iconStack().getItem());
+        return id.equals(CORRUPTION) || icon == null || OptionalContent.allows(profile, iconStack().getItem());
     }
 
     public Component name() {

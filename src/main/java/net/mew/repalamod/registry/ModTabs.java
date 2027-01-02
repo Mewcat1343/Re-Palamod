@@ -128,7 +128,7 @@ public final class ModTabs {
             // Dungeons, land and events
             ModItems.NIMBRIA_KEY, ModItems.TALIKUS_KEY, ModItems.VITALYS_KEY, ModItems.MANELIOS_KEY, ModItems.COMMON_RUNE_FRAGMENT,
             ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE, ModBlocks.EXPEDITION_GATE, ModBlocks.DUNGEON_CHEST, ModBlocks.DUNGEON_BARS,
-            ModItems.AMETHYST_KEY, ModItems.TITANE_KEY, ModItems.PALADIUM_KEY, ModItems.ENDIUM_KEY, ModItems.PARCHMENT,
+            ModItems.AMETHYST_KEY, ModItems.TITANE_KEY, ModItems.PALADIUM_KEY, ModItems.ENDIUM_KEY,
             // Caves of Fallendor
             ModItems.GAS_MASK, ModItems.FILTER, ModItems.DIVING_HELMET, ModItems.DIVING_CHESTPLATE, ModItems.DIVING_LEGGINGS, ModItems.DIVING_BOOTS, ModItems.OXYGEN_BOTTLE,
             ModItems.THERMAL_HELMET, ModItems.THERMAL_CHESTPLATE, ModItems.THERMAL_LEGGINGS, ModItems.THERMAL_BOOTS, ModItems.COOLANT_CELL, ModBlocks.GEODE_CRACKER, ModBlocks.GEODE_CRUSHER, ModItems.PRODUCTION_MODULE, ModItems.STORAGE_MODULE, ModItems.LOOT_MODULE, ModBlocks.CAVE_CHEST,
@@ -165,7 +165,7 @@ public final class ModTabs {
             ModItems.INFERNAL_KNOCKER,
             // Explosives
             ModBlocks.BIG_TNT, ModBlocks.SPONGE_TNT, ModBlocks.WITHER_TNT, ModBlocks.ENDIUM_TNT, ModItems.DYNAMITE, ModItems.BIG_DYNAMITE,
-            ModItems.NINJA_DYNAMITE, ModItems.AMETHYST_DYNAMITE, ModItems.TITANE_DYNAMITE, ModItems.PALADIUM_DYNAMITE, ModItems.ENDIUM_DYNAMITE,
+            ModItems.NINJA_DYNAMITE, ModItems.ENDIUM_DYNAMITE,
             // Withers
             ModItems.WITHER_SKULL_FRAGMENT, ModBlocks.COMPRESSED_QUARTZ, ModBlocks.EMPOWERED_QUARTZ, ModBlocks.WITHER_RECEPTACLE, ModItems.WITHER_GEM, ModItems.PASSIVE_WITHER_GEM, ModItems.THIRSTY_WITHER_GEM, ModItems.PREDATOR_WITHER_GEM,
             ModItems.SUPREME_WITHER_GEM, ModItems.RESISTANCE_WITHER_UPGRADE, ModItems.FURTIVE_WITHER_UPGRADE, ModItems.SLIMY_WITHER_UPGRADE,
@@ -228,14 +228,13 @@ public final class ModTabs {
             ModItems.CAVE_HELMET, ModItems.JETPACK, ModItems.WEIGHTED_BOOTS, ModItems.LUCKY_SWORD, ModItems.ENDIUM_GAUNTLET, ModItems.GRAPPLE,
             ModItems.SPIDER_GLOVE, ModItems.SPACE_BURGER, ModItems.LUCKY_BEANS, ModItems.DIVINE_PURIFITE, ModItems.CORRUPTED_POWDER,
             ModItems.CORRUPTED_CHRONOMETER, ModItems.CORRUPTED_PARASITE, ModItems.CORRUPTED_STEEL_PLATE, ModItems.CORRUPTED_SKULL, ModItems.CORRUPTED_SWORD,
-            ModItems.CORRUPTED_FREEZE_POTION, ModItems.CORRUPTED_POTION, ModItems.MAGIC_POTION, ModItems.JOB_QUEST_POTION, ModItems.X10_XP_POTION,
-            ModItems.SCROLL);
+            ModItems.CORRUPTED_FREEZE_POTION, ModItems.CORRUPTED_POTION, ModItems.MAGIC_POTION, ModItems.JOB_QUEST_POTION, ModItems.X10_XP_POTION);
 
     public static final RegistryObject<CreativeModeTab> RE_PALAMOD = tab("re_palamod", null, () -> new ItemStack(ModBlocks.PALADIUM_SET.block().get()), output -> {
         PALADIUM.forEach(entry -> output.accept(entry.get()));
         ModItems.GUARDIAN_GEAR.values().forEach(entry -> output.accept(entry.get()));
     });
-    public static final RegistryObject<CreativeModeTab> PILLAGE_TAB = tab("pillage", "re_palamod", () -> new ItemStack(ModItems.PALADIUM_DYNAMITE.get()), output -> PILLAGE.forEach(entry -> output.accept(entry.get())));
+    public static final RegistryObject<CreativeModeTab> PILLAGE_TAB = tab("pillage", "re_palamod", () -> new ItemStack(ModItems.BIG_DYNAMITE.get()), output -> PILLAGE.forEach(entry -> output.accept(entry.get())));
     public static final RegistryObject<CreativeModeTab> PLANTS_TAB = tab("plants", "pillage", () -> new ItemStack(ModBlocks.JACARANDA_SAPLING.get()), output -> {
         PLANTS.forEach(entry -> output.accept(entry.get()));
         ModBlocks.JOINERY.forEach(wood -> Stream.of(wood.door(), wood.trapdoor(), wood.sign(), wood.hangingSign(), wood.boat(), wood.chestBoat()).forEach(entry -> output.accept(entry.get())));

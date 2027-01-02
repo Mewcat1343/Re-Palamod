@@ -1,6 +1,5 @@
 package net.mew.repalamod.content.quest;
 
-import net.mew.repalamod.content.contract.Contract;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.gadget.Gadgets;
 import net.mew.repalamod.content.hub.Hub.Ask;
@@ -45,7 +44,7 @@ public final class Quests extends SavedData {
     private static final String FILE = "repalamod_quests";
 
     /** One line of the page. */
-    public record Quest(Contract kind, int goal, int done, boolean paid) {
+    public record Quest(Mission kind, int goal, int done, boolean paid) {
         public boolean finished() {
             return done >= goal;
         }
@@ -54,7 +53,7 @@ public final class Quests extends SavedData {
     /** {@code streak}: full days in a row. {@code left}: seconds before the next three. */
     public record View(List<Quest> quests, boolean boxTaken, int streak, int left, Component message) {
         public View(FriendlyByteBuf buffer) {
-            this(buffer.readList(b -> new Quest(b.readEnum(Contract.class), b.readVarInt(), b.readVarInt(), b.readBoolean())), buffer.readBoolean(), buffer.readVarInt(), buffer.readVarInt(), buffer.readComponent());
+            this(buffer.readList(b -> new Quest(b.readEnum(Mission.class), b.readVarInt(), b.readVarInt(), b.readBoolean())), buffer.readBoolean(), buffer.readVarInt(), buffer.readVarInt(), buffer.readComponent());
         }
 
         public void write(FriendlyByteBuf buffer) {
@@ -70,7 +69,7 @@ public final class Quests extends SavedData {
     private static final class Book {
         private long day = -1, lastFull = -10;
         private int streak;
-        private final List<Contract> kinds = new ArrayList<>();
+        private final List<Mission> kinds = new ArrayList<>();
         private int[] done = new int[COUNT];
         private boolean[] paid = new boolean[COUNT];
         private boolean box;
@@ -88,7 +87,7 @@ public final class Quests extends SavedData {
         return now + TimeZone.getDefault().getOffset(now);
     }
 
-    private static int goal(Contract kind, int place) {
+    private static int goal(Mission kind, int place) {
         return Math.max(1, (int) Math.round(kind.goal * SIZE[place]));
     }
 
@@ -101,9 +100,9 @@ public final class Quests extends SavedData {
         book.paid = new boolean[COUNT];
         book.box = false;
         book.kinds.clear();
-        List<Contract> all = new ArrayList<>(Stream.of(Contract.values()).filter(Contract::possible).toList());
+        List<Mission> all = new ArrayList<>(Stream.of(Mission.values()).filter(Mission::possible).toList());
         Collections.shuffle(all, new Random(player.getLeastSignificantBits() * 31 + day * 0x9E3779B97F4A7C15L));
-        for (Contract kind : all) {
+        for (Mission kind : all) {
             if (book.kinds.size() < COUNT && book.kinds.stream().noneMatch(other -> other.job == kind.job)) book.kinds.add(kind);
         }
         if (book.lastFull < day - 1) book.streak = 0;
@@ -111,7 +110,7 @@ public final class Quests extends SavedData {
         return book;
     }
 
-    /** See {@code Contracts.count}: the same actions move the quests of the day. */
+    /** See {@code Missions.count}: the same actions move the quests of the day. */
     public static void count(ServerPlayer player, Object what) {
         if (Profiles.server().is(Toggle.QUESTS)) of(player.server).count(player, what, now());
     }
@@ -119,7 +118,7 @@ public final class Quests extends SavedData {
     void count(ServerPlayer player, Object what, long now) {
         Book book = book(player.getUUID(), now);
         for (int i = 0; i < COUNT; i++) {
-            Contract kind = book.kinds.get(i);
+            Mission kind = book.kinds.get(i);
             int goal = goal(kind, i);
             if (book.done[i] >= goal || !kind.counts(what)) continue;
             setDirty();
@@ -163,7 +162,7 @@ public final class Quests extends SavedData {
         book.streak++;
         book.lastFull = book.day;
         setDirty();
-        Gadgets.open(player, "gameplay/contract");
+        Gadgets.open(player, "gameplay/quest");
         Ranking.of(player.server).quests(player);
         Milestones.reach(player, "quests");
         if (book.streak % WEEK == 0) {
@@ -187,7 +186,7 @@ public final class Quests extends SavedData {
             saved.putLong("Day", book.day);
             saved.putLong("LastFull", book.lastFull);
             saved.putInt("Streak", book.streak);
-            saved.putString("Kinds", String.join(",", book.kinds.stream().map(Contract::id).toList()));
+            saved.putString("Kinds", String.join(",", book.kinds.stream().map(Mission::id).toList()));
             saved.putIntArray("Done", book.done);
             int paid = 0;
             for (int i = 0; i < COUNT; i++) if (book.paid[i]) paid |= 1 << i;
@@ -212,7 +211,7 @@ public final class Quests extends SavedData {
             if (done.length == COUNT && kinds.length == COUNT) {
                 book.day = saved.getLong("Day");
                 book.done = done;
-                for (String kind : kinds) book.kinds.add(Contract.byId(kind));
+                for (String kind : kinds) book.kinds.add(Mission.byId(kind));
                 for (int i = 0; i < COUNT; i++) book.paid[i] = (saved.getInt("Paid") & 1 << i) != 0;
                 book.box = saved.getBoolean("Box");
             }

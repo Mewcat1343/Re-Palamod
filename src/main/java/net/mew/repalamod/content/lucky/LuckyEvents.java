@@ -136,7 +136,7 @@ final class LuckyEvents {
         add(PALADIUM, "whiter_enerve", null, 100, BAD, tagged("minecraft:wither", 1, "Whiter énervé", "{Invul:100}"));
         add(PALADIUM, "wither_amusant", "funny_wither_gem", 200, GOOD, give("funny_wither_gem"));
         add(PALADIUM, "zombie_hero", null, 40, BAD, tagged("minecraft:zombie", 1, "Zombie Hero", "{Health:200f,Attributes:[{Name:'minecraft:generic.max_health',Base:200d}],ActiveEffects:[{Id:1,Amplifier:3b,Duration:999999}],ArmorItems:[{id:'minecraft:diamond_boots',Count:1b},{id:'minecraft:diamond_leggings',Count:1b},{id:'minecraft:diamond_chestplate',Count:1b},{id:'minecraft:diamond_helmet',Count:1b}],ArmorDropChances:[0f,0f,0f,0f]}"));
-        add(PALADIUM, "parchemin_de_sort", "scroll", 2000, GOOD, give("scroll"));
+        add(PALADIUM, "parchemin_de_sort", "minecraft:experience_bottle", 2000, GOOD, give("minecraft:experience_bottle*16"));
 
         add(FINDIUM, "team_tree", null, 100, GOOD, give("minecraft:oak_sapling*8", "maple_sapling*2", "jacaranda_sapling*2", "judeecercis_sapling*2", "ostrya_sapling*2"));
         add(FINDIUM, "un_million", null, 300, BAD, tell("million").and(money(-5000)));
@@ -196,7 +196,7 @@ final class LuckyEvents {
         add(FINDIUM, "lebron_james", null, 400, GOOD, potion(JUMP, 60, 8).and(potion(SLOW_FALLING, 60, 1)));
         add(FINDIUM, "mega_coffre_fort", null, 5000, GOOD, give("megasafe"));
         add(FINDIUM, "melange_de_grand_mere", null, 100, BAD, everyPotion(60));
-        add(FINDIUM, "n_en_parle_a_personne", null, 300, GOOD, give("parchment*3"));
+        add(FINDIUM, "n_en_parle_a_personne", null, 300, GOOD, give("minecraft:paper*3"));
         add(FINDIUM, "ne_bois_pas_ca", null, 200, BAD, doubtfulPotion());
         add(FINDIUM, "nouvel_an", null, 100, GOOD, fireworks(12));
         add(FINDIUM, "orange_ou_bleu", null, 700, GOOD, give("portal_key"));
@@ -338,7 +338,7 @@ final class LuckyEvents {
         add(MAY, "que_la_force_soit_avec_toi", null, 180, GOOD, armed("wither_skeleton", "Chevalier noir", "paladium_sword", "minecraft:netherite"));
         add(MAY, "test_de_force", null, 100, GOOD, give("strength_orb*2"));
         add(MAY, "un_repas_de_roi", null, 130, NEUTRAL, give("galette*2"));
-        add(MAY, "une_vieille_histoire", null, 110, GOOD, give("minecraft:writable_book", "parchment*2"));
+        add(MAY, "une_vieille_histoire", null, 110, GOOD, give("minecraft:writable_book"));
         add(MAY, "va_te_laver", null, 170, BAD, rainWeather().and(potion(POISON, 5, 1)));
 
         add(JUNE, "ascenseur_emotionnel", null, 100, BAD, potion(LEVITATION, 6, 4));

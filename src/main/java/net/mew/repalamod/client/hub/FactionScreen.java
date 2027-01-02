@@ -453,7 +453,7 @@ public class FactionScreen extends HubScreen {
             PaladiumGui.outline(g, x, row, WIDE, 43, finished ? PaladiumGui.GREEN : PaladiumGui.EDGE);
             PaladiumGui.slot(g, x + 8, row + 12);
             g.renderItem(new ItemStack(QuestScreen.icon(quest.kind())), x + 9, row + 13);
-            g.drawString(font, font.plainSubstrByWidth(Component.translatable("contract.repalamod." + quest.kind().id(), quest.goal()).getString(), WIDE - 44), x + 34, row + 7, finished ? PaladiumGui.MUTED : PaladiumGui.WHITE, false);
+            g.drawString(font, font.plainSubstrByWidth(Component.translatable("mission.repalamod." + quest.kind().id(), quest.goal()).getString(), WIDE - 44), x + 34, row + 7, finished ? PaladiumGui.MUTED : PaladiumGui.WHITE, false);
             PaladiumWidgets.bar(g, x + 34, row + 20, WIDE - 44, 5, done / (float) quest.goal());
             PaladiumWidgets.small(g, Component.literal(done + " / " + quest.goal()), x + 34, row + 30, 0.8F, finished ? PaladiumGui.GREEN : PaladiumGui.MUTED);
             Component pay = Component.literal((economy() ? Economy.text(FactionQuests.money(i, market)).getString() + "  +  " : "") + FactionQuests.EXPERIENCE[i] + " XP");

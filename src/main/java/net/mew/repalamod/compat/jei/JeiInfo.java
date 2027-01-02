@@ -54,7 +54,6 @@ final class JeiInfo {
         add(registration, "home_finder", ModBlocks.HOME_FINDER, ModItems.HOUSING_STONE, ModBlocks.EMPOWERED_QUARTZ);
         add(registration, "safes", ModBlocks.SAFE, ModBlocks.MEGASAFE, ModBlocks.ULTRASAFE);
         add(registration, "runes", ModItems.COMMON_RUNE_FRAGMENT, ModItems.RARE_RUNE_FRAGMENT, ModItems.COMMON_RUNE, ModItems.RARE_RUNE, ModItems.EPIC_RUNE, ModItems.LEGENDARY_RUNE);
-        add(registration, "contracts", ModItems.SCROLL);
         add(registration, "random_ore", ModBlocks.DEEPSLATE_RANDOM_ORE);
         add(registration, "unstable_ore", ModBlocks.UNSTABLE_ORE);
         add(registration, "saplings", ModBlocks.MAPLE_SAPLING, ModBlocks.JACARANDA_SAPLING, ModBlocks.JUDEECERCIS_SAPLING, ModBlocks.WATER_BIRCH_SAPLING, ModBlocks.OSTRYA_SAPLING);

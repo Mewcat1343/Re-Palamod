@@ -1,11 +1,13 @@
 package net.mew.repalamod.gametest;
 
+import net.mew.repalamod.content.OptionalContent;
 import net.mew.repalamod.content.block.ModdedWood;
 import net.mew.repalamod.profile.Preset;
 import net.mew.repalamod.profile.Profile;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
 import net.mew.repalamod.profile.Toggle;
+import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.Registries;
@@ -61,6 +63,47 @@ public class ProfileTests {
         helper.succeed();
     }
 
+    /** Each version has what the former one had, but for the corruption, which only lasted one of them. */
+    @GameTest(template = "empty")
+    public static void versionsBringTheirContent(GameTestHelper helper) {
+        java.util.Map<Toggle, Preset> since = java.util.Map.of(Toggle.MOUNTS, Preset.V8_5, Toggle.MIXED_ENDIUM, Preset.V9, Toggle.PETS, Preset.V9_5, Toggle.CLICKER, Preset.V9_5,
+                Toggle.EXPEDITIONS, Preset.V11, Toggle.RUNES, Preset.V11, Toggle.FALLENDOR, Preset.V13);
+        for (Preset preset : Preset.values()) {
+            Profile profile = preset.draft().build();
+            since.forEach((toggle, first) -> check(profile.is(toggle) == preset.ordinal() >= first.ordinal(), toggle + " in " + preset));
+            check(profile.is(Toggle.CORRUPTION) == (preset == Preset.V9), "corruption in " + preset);
+            check(profile.is(Toggle.PILLAGE) && !profile.is(Toggle.SEASON_PASS), "raids and pass in " + preset);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void raidsLeaveWithTheirItems(GameTestHelper helper) {
+        Profile.Draft draft = Preset.V13.draft();
+        draft.edit(Toggle.PILLAGE, false);
+        draft.edit(Toggle.MIXED_ENDIUM, false);
+        Profile profile = Profile.fromJson(draft.build().toJson());
+        for (Toggle toggle : List.of(Toggle.DYNAMITE, Toggle.SPECIAL_TNT, Toggle.TRAP_OBSIDIANS, Toggle.WITHER_GEMS)) check(!profile.is(toggle), toggle + " stays");
+        for (var item : List.of(ModItems.DYNAMITE, ModItems.BIG_DYNAMITE, ModItems.FUNNY_WITHER_GEM, ModItems.MIXED_ENDIUM_HELMET, ModItems.MIXED_ENDIUM_INGOT)) {
+            check(!OptionalContent.allows(profile, item.get()) && OptionalContent.allows(Profile.CLASSIC, item.get()), item.getId() + " stays");
+        }
+        for (var block : List.of(ModBlocks.BIG_TNT, ModBlocks.ENDIUM_TNT)) check(!OptionalContent.allows(profile, block.get()), block.getId() + " stays");
+        check(OptionalContent.allows(profile, ModItems.ENDIUM_INGOT.get()) && OptionalContent.allows(profile, ModItems.PALADIUM_SWORD.get()) && OptionalContent.allows(profile, Items.TNT), "too much leaves");
+        var all = helper.getLevel().getRecipeManager().getRecipes();
+        var left = OptionalContent.recipes(all, profile, helper.getLevel().registryAccess());
+        check(left.size() < all.size() && left.stream().noneMatch(recipe -> recipe.getId().getPath().contains("dynamite") || recipe.getId().getPath().contains("mixed_endium")), "recipes left");
+        helper.succeed();
+    }
+
+    /** The settings that did not exist when a world was made: it keeps what it had. */
+    @GameTest(template = "empty")
+    public static void olderWorldsLoseNothing(GameTestHelper helper) {
+        Profile old = Profile.fromJson("{\"preset\":\"v4\",\"toggles\":{\"pets\":false,\"contracts\":true,\"season_pass\":true,\"dynamite\":true}}");
+        check(old.preset().equals("v4") && !old.is(Toggle.PETS) && old.is(Toggle.SEASON_PASS), "answers lost");
+        check(old.is(Toggle.PILLAGE) && old.is(Toggle.MIXED_ENDIUM) && old.is(Toggle.FALLENDOR) && old.is(Toggle.DYNAMITE), "content lost");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void theWorldKeepsItsProfile(GameTestHelper helper) {
         check(Files.exists(helper.getLevel().getServer().getWorldPath(LevelResource.ROOT).resolve("repalamod-profile.json")), "profile not saved");
@@ -88,7 +131,9 @@ public class ProfileTests {
         near(damage(ModItems.AMETHYST_FASTSWORD), 6, "classic amethyst fastsword");
         near(new ItemStack(ModItems.TITANE_HAMMER.get()).getMaxDamage(), 2999, "titane hammer");
         near(new ItemStack(ModItems.PALADIUM_BOW.get()).getMaxDamage(), 4999, "classic bow");
-        with(Preset.CURRENT.draft().build(), () -> {
+        Profile.Draft wiki = Preset.V13.draft();
+        wiki.edit(Toggle.RECENT_STATS, true);
+        with(wiki.build(), () -> {
             near(protection(paladium), 21.5, "recent paladium");
             near(protection(green), 21.5, "recent green paladium");
             near(damage(ModItems.AMETHYST_SWORD), 7, "recent amethyst sword");
