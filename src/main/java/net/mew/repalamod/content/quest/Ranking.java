@@ -1,6 +1,7 @@
 package net.mew.repalamod.content.quest;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.alignment.Alignments;
 import net.mew.repalamod.content.economy.Bounties;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.faction.Faction;
@@ -109,6 +110,7 @@ public final class Ranking extends SavedData {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer victim) || !(victim.getKillCredit() instanceof ServerPlayer killer) || killer == victim) return;
+        if (Alignments.together(killer, victim)) return;
         long now = System.currentTimeMillis();
         LAST_KILLS.values().removeIf(time -> now - time > SAME_VICTIM);
         if (LAST_KILLS.put(killer.getUUID() + " " + victim.getUUID(), now) != null) return;

@@ -38,7 +38,7 @@ import java.util.stream.Stream;
  */
 public final class Quests extends SavedData {
     public static final int COUNT = 3, WEEK = 7;
-    static final long DAY = 24L * 60 * 60 * 1000;
+    public static final long DAY = 24L * 60 * 60 * 1000;
     private static final double[] SIZE = {0.5, 1, 1.5};
     public static final int[] MONEY = {150, 300, 600}, JOB_XP = {200, 400, 800};
     private static final String FILE = "repalamod_quests";

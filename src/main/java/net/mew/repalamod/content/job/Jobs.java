@@ -4,6 +4,7 @@ import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.milestone.Milestones;
 import net.mew.repalamod.content.quest.Ranking;
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.alignment.Alignments;
 import net.mew.repalamod.content.consumable.XpBoost;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Rate;
@@ -85,7 +86,7 @@ public final class Jobs {
     /** From work: multiplied by the potions, the stone of jobs and the profile. */
     public static void work(ServerPlayer player, Job job, double amount) {
         if (player.isCreative() || player.isSpectator()) return;
-        give(player, job, (int) Math.round(amount * XpBoost.factor(player) * Profiles.server().get(Rate.JOB_XP)));
+        give(player, job, (int) Math.round(amount * XpBoost.factor(player) * Alignments.factor(player) * Profiles.server().get(Rate.JOB_XP)));
     }
 
     public static void give(ServerPlayer player, Job job, int amount) {

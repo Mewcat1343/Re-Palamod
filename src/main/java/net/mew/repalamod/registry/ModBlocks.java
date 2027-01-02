@@ -1,5 +1,6 @@
 package net.mew.repalamod.registry;
 
+import net.mew.repalamod.content.alignment.CampPropBlock;
 import static net.minecraft.world.item.Rarity.COMMON;
 import static net.minecraft.world.item.Rarity.EPIC;
 import static net.minecraft.world.item.Rarity.RARE;
@@ -319,6 +320,16 @@ public final class ModBlocks {
     public static final RegistryObject<Block> COMPRESSED_QUARTZ = block("compressed_quartz", COMMON, SoundType.STONE, 1.5F, 6);
     public static final RegistryObject<Block> EMPOWERED_QUARTZ = block("empowered_quartz", UNCOMMON, SoundType.STONE, 2, 6);
     public static final RegistryObject<Block> WITHER_RECEPTACLE = shown("wither_receptacle", RARE, () -> new WitherReceptacleBlock(solid(SoundType.STONE, 20, 1).noOcclusion()), "block/wither_receptacle_off", "block/wither_receptacle", 1);
+    /** The two camps of the alignment: nobody breaks a nexus. */
+    public static final RegistryObject<Block> ORDER_NEXUS = shown("order_nexus", EPIC, () -> new CampPropBlock(solid(SoundType.AMETHYST, -1, 3600000).noOcclusion().lightLevel(state -> 15), "camp/order_nexus", CampPropBlock.Form.BLOCK), "camp/order_nexus", "camp/order_nexus", 0.17F);
+    public static final RegistryObject<Block> CHAOS_NEXUS = shown("chaos_nexus", EPIC, () -> new CampPropBlock(solid(SoundType.NETHERITE_BLOCK, -1, 3600000).noOcclusion().lightLevel(state -> 15), "camp/chaos_nexus", CampPropBlock.Form.BLOCK), "camp/chaos_nexus", "camp/chaos_nexus", 0.17F);
+    public static final RegistryObject<Block> ORDER_BANNER = campBanner("order_banner", 0.35F, 0.675F);
+    public static final RegistryObject<Block> CHAOS_BANNER = campBanner("chaos_banner", 0.35F, 0.675F);
+    public static final RegistryObject<Block> ORDER_SMALL_BANNER = campBanner("order_small_banner", 0.5F, 0.5F);
+    public static final RegistryObject<Block> CHAOS_SMALL_BANNER = campBanner("chaos_small_banner", 0.5F, 0.5F);
+    public static final RegistryObject<Block> ORDER_FOUNTAIN = shown("order_fountain", RARE, () -> campProp("order_fountain", SoundType.STONE, CampPropBlock.Form.BLOCK, 7), "camp/order_fountain", "camp/order_fountain", 0.25F);
+    public static final RegistryObject<Block> CHAOS_GENERATOR = shown("chaos_generator", RARE, () -> campProp("chaos_generator", SoundType.METAL, CampPropBlock.Form.LOW, 4), "camp/chaos_generator", "camp/chaos_generator", 1);
+    public static final RegistryObject<Block> CHAOS_TUBES = shown("chaos_tubes", RARE, () -> campProp("chaos_tubes", SoundType.GLASS, CampPropBlock.Form.LOW, 11), "camp/chaos_tubes", "camp/chaos_tubes", 1);
     /** The stable of the mounts. */
     public static final RegistryObject<Block> BARN_MANAGER = shown("barn_manager", RARE, () -> new BarnBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(4, 8).noOcclusion()), "mount/barn_manager", "mount/barn_manager", 1);
     public static final RegistryObject<Block> BARN_FENCE = register("barn_fence", UNCOMMON, () -> new FenceBlock(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(3, 8)));
@@ -354,6 +365,16 @@ public final class ModBlocks {
     }
 
     /** Drawn by its block entity, and by the same model in the inventory. */
+    private static RegistryObject<Block> campBanner(String id, float scale, float lift) {
+        RegistryObject<Block> block = BLOCKS.register(id, () -> campProp(id, SoundType.WOOL, CampPropBlock.Form.BANNER, 0));
+        BLOCK_ITEMS.register(id, () -> new ShownItem(block.get(), new Item.Properties().rarity(UNCOMMON), "camp/" + id, "camp/" + id, scale, lift));
+        return block;
+    }
+
+    private static Block campProp(String id, SoundType sound, CampPropBlock.Form form, int light) {
+        return new CampPropBlock(solid(sound, 1.5F, 6).noOcclusion().lightLevel(state -> light), "camp/" + id, form);
+    }
+
     private static RegistryObject<Block> shown(String id, Rarity rarity, Supplier<? extends Block> factory, String model, String texture, float scale) {
         RegistryObject<Block> block = BLOCKS.register(id, factory);
         BLOCK_ITEMS.register(id, () -> new ShownItem(block.get(), new Item.Properties().rarity(rarity), model, texture, scale));

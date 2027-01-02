@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "mbm",
+    "mnm",
+    "mmm"
+  ],
+  "key": {
+    "m": {
+      "item": "repalamod:order_marble"
+    },
+    "b": {
+      "item": "minecraft:water_bucket"
+    },
+    "n": {
+      "item": "repalamod:order_nexus_shard"
+    }
+  },
+  "result": {
+    "item": "repalamod:order_fountain",
+    "count": 1
+  }
+}

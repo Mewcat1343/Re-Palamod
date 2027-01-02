@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "mrm",
+    "mnm",
+    "mmm"
+  ],
+  "key": {
+    "m": {
+      "item": "repalamod:chaos_metal"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    },
+    "n": {
+      "item": "repalamod:chaos_nexus_shard"
+    }
+  },
+  "result": {
+    "item": "repalamod:chaos_generator",
+    "count": 1
+  }
+}

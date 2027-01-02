@@ -18,6 +18,9 @@ public enum ModArmorMaterial implements ArmorMaterial {
     AMETHYST("amethyst", 34, new int[] {2, 6, 8, 3}, 9, SoundEvents.ARMOR_EQUIP_DIAMOND, 1.1F, 0.0F, () -> ModItems.AMETHYST_INGOT.get()),
     TITANE("titane_armor", 39, new int[] {3, 5, 9, 2}, 7, SoundEvents.ARMOR_EQUIP_IRON, 1.3F, 0.0F, () -> ModItems.TITANE_INGOT.get()),
     PALADIUM("paladium_custom", 41, new int[] {3, 6, 8, 3}, 12, SoundEvents.ARMOR_EQUIP_IRON, 2.6F, 0.1F, () -> ModItems.PALADIUM_INGOT.get()),
+    /** The paladium armour in the colours of a side: see Alignment. */
+    ORDER("order", 41, new int[] {3, 6, 8, 3}, 12, SoundEvents.ARMOR_EQUIP_IRON, 2.6F, 0.1F, () -> ModItems.PALADIUM_INGOT.get()),
+    CHAOS("chaos", 41, new int[] {3, 6, 8, 3}, 12, SoundEvents.ARMOR_EQUIP_IRON, 2.6F, 0.1F, () -> ModItems.PALADIUM_INGOT.get()),
     GREEN_PALADIUM("paladium_green_armor", 43, new int[] {3, 6, 8, 4}, 13, SoundEvents.ARMOR_EQUIP_IRON, 2.9F, 0.1F, () -> ModItems.GREEN_PALADIUM_INGOT.get()),
     /** Paladium Bedrock only. No figures are known: a little under the finished armour. */
     PROTO_PALADIUM("proto_paladium", 37, new int[] {3, 5, 8, 3}, 11, SoundEvents.ARMOR_EQUIP_IRON, 2.0F, 0.0F, () -> ModItems.RAW_PALADIUM.get()),

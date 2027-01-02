@@ -519,6 +519,9 @@
     "repalamod:guardian_keeper",
     "repalamod:food_machine",
     "repalamod:purification_table",
-    "repalamod:geode_crusher"
+    "repalamod:geode_crusher",
+    "repalamod:order_fountain",
+    "repalamod:chaos_generator",
+    "repalamod:chaos_tubes"
   ]
 }

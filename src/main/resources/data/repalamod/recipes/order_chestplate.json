@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "repalamod:order_nexus_shard"
+  },
+  "base": {
+    "item": "repalamod:paladium_chestplate"
+  },
+  "addition": {
+    "item": "repalamod:order_nexus_shard"
+  },
+  "result": {
+    "item": "repalamod:order_chestplate"
+  }
+}

@@ -1,5 +1,6 @@
 package net.mew.repalamod.content.machine;
 
+import net.mew.repalamod.content.alignment.CampPropBlock;
 import net.mew.repalamod.RepalamodMod;
 import net.mew.repalamod.content.event.EventEntity;
 import net.mew.repalamod.content.alchemy.CauldronEntity;
@@ -110,6 +111,9 @@ public final class MachineRegistry {
             () -> BlockEntityType.Builder.of(GeodeCrackerEntity::new, ModBlocks.GEODE_CRACKER.get()).build(null));
     public static final RegistryObject<BlockEntityType<GeodeCrusherEntity>> GEODE_CRUSHER = BLOCK_ENTITIES.register("geode_crusher",
             () -> BlockEntityType.Builder.of(GeodeCrusherEntity::new, ModBlocks.GEODE_CRUSHER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<CampPropBlock.Entity>> CAMP_PROP = BLOCK_ENTITIES.register("camp_prop",
+            () -> BlockEntityType.Builder.of(CampPropBlock.Entity::new, ModBlocks.ORDER_NEXUS.get(), ModBlocks.CHAOS_NEXUS.get(), ModBlocks.ORDER_BANNER.get(), ModBlocks.CHAOS_BANNER.get(), ModBlocks.ORDER_SMALL_BANNER.get(),
+                    ModBlocks.CHAOS_SMALL_BANNER.get(), ModBlocks.ORDER_FOUNTAIN.get(), ModBlocks.CHAOS_GENERATOR.get(), ModBlocks.CHAOS_TUBES.get()).build(null));
     public static final RegistryObject<BlockEntityType<BarnBlock.Entity>> BARN = BLOCK_ENTITIES.register("barn_manager",
             () -> BlockEntityType.Builder.of(BarnBlock.Entity::new, ModBlocks.BARN_MANAGER.get()).build(null));
     public static final RegistryObject<BlockEntityType<WitherReceptacleBlock.Entity>> WITHER_RECEPTACLE = BLOCK_ENTITIES.register("wither_receptacle",

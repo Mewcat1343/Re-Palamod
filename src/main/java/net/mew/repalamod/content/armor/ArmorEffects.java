@@ -27,7 +27,7 @@ public final class ArmorEffects {
         if (player.tickCount % INTERVAL != 0) return;
 
         apply(player, EquipmentSlot.HEAD, MobEffects.NIGHT_VISION, 1, "repalamod_helmet_night_vision",
-                ModItems.PALADIUM_HELMET.get(),
+                ModItems.PALADIUM_HELMET.get(), ModItems.ORDER_HELMET.get(), ModItems.CHAOS_HELMET.get(),
                 ModItems.GREEN_PALADIUM_HELMET.get());
 
         apply(player, EquipmentSlot.LEGS, MobEffects.DIG_SPEED, 1, "repalamod_leggings_haste",

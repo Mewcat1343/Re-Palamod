@@ -46,6 +46,8 @@ public enum Toggle {
     CLICKER(Topic.REWARDS),
     /** The command /f: land, power and alliances. */
     FACTIONS(Topic.TOGETHER),
+    /** Order against Chaos: two sides and the land they take. */
+    ALIGNMENT(Topic.TOGETHER),
     /** /home, /spawn and /tpa. */
     TRAVEL(Topic.TOGETHER),
 

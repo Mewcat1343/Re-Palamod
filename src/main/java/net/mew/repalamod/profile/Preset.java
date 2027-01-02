@@ -34,6 +34,7 @@ public enum Preset {
         draft.put(Toggle.CORRUPTION, this == V9).put(Rate.CORRUPTED_ORE, this == V9 ? 1 : 0);
         draft.put(Toggle.MIXED_ENDIUM, since(V9));
         draft.put(Toggle.PETS, since(V9_5)).put(Toggle.CLICKER, since(V9_5)).put(Toggle.JOB_TOKENS, since(V9_5));
+        draft.put(Toggle.ALIGNMENT, since(V10));
         for (Toggle toggle : new Toggle[] {Toggle.EXPEDITIONS, Toggle.GRADUAL_DUNGEONS, Toggle.DUNGEON_GEAR, Toggle.RUNES}) draft.put(toggle, since(V11));
         draft.put(Toggle.FALLENDOR, since(V13));
         if (since(V13)) draft.put(Toggle.ENDIUM_INVISIBILITY, false);

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "sss",
+    "www",
+    "wnw"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "w": {
+      "item": "minecraft:black_wool"
+    },
+    "n": {
+      "item": "repalamod:chaos_nexus_shard"
+    }
+  },
+  "result": {
+    "item": "repalamod:chaos_banner",
+    "count": 2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "sss",
+    "www",
+    "wnw"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "w": {
+      "item": "minecraft:white_wool"
+    },
+    "n": {
+      "item": "repalamod:order_nexus_shard"
+    }
+  },
+  "result": {
+    "item": "repalamod:order_banner",
+    "count": 2
+  }
+}

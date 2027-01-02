@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "gng",
+    "gsg",
+    "mmm"
+  ],
+  "key": {
+    "m": {
+      "item": "repalamod:chaos_metal"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    },
+    "s": {
+      "item": "minecraft:slime_ball"
+    },
+    "n": {
+      "item": "repalamod:chaos_nexus_shard"
+    }
+  },
+  "result": {
+    "item": "repalamod:chaos_tubes",
+    "count": 1
+  }
+}

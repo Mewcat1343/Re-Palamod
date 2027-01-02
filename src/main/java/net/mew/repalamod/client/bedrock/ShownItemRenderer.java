@@ -30,7 +30,7 @@ public final class ShownItemRenderer extends BlockEntityWithoutLevelRenderer {
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (!(stack.getItem() instanceof ShownItem item)) return;
         pose.pushPose();
-        pose.translate(0.5F, 0.0F, 0.5F);
+        pose.translate(0.5F, item.lift, 0.5F);
         pose.scale(item.scale, item.scale, item.scale);
         BedrockModel.of(item.model).render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(RepalamodMod.id("textures/entity/" + item.texture + ".png"))), "", 0, light, overlay, 1.0F);
         pose.popPose();

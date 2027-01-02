@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:item/chest",
+  "textures": {
+    "particle": "repalamod:block/chaos_metal"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        10,
+        200,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    }
+  }
+}

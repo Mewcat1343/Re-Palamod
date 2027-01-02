@@ -37,6 +37,7 @@ public class MenuScreen extends HubScreen {
         page(Page.FACTION, "faction", 0, null);
         page(Page.PASS, "pass", 0, null);
         page(Page.RANKING, "ranking", 0, null);
+        page(Page.ALIGNMENT, null, 0xFF2B2A33, ModItems.ORDER_VS_CHAOS_BOOK);
         page(Page.TRIXIUM, null, 0xFF564DB8, ModItems.TRIXIUM);
         page(Page.QUESTS, null, 0xFF2FA39A, () -> Items.WRITABLE_BOOK);
         page(Page.CLICKER, null, 0xFF6B1F1F, null);

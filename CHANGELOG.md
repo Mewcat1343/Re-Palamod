@@ -11,6 +11,16 @@
 - Le passe de saison est coupé par défaut.
 - Une vingtaine de réglages sans intérêt sont partis : leur contenu reste toujours actif. Les mondes existants gardent leurs choix.
 
+### Ordre contre Chaos
+
+Réglage du Config Panel, actif à partir de la V10.
+
+- Chaque faction, ou chaque joueur seul, **choisit son camp** : `/alignment`, le menu ou le Livre de l'Ordre contre Chaos. On ne change qu'après trois jours.
+- Chaque camp a **sa base** avec son Nexus, à 320 blocs du spawn : un temple de marbre pour l'Ordre, une usine rouillée pour le Chaos. Personne ne peut y casser ni y poser de blocs, et un bouton y emmène.
+- **Le monde se prend chunk par chunk** à partir de la base : 30 secondes sur place dans un chunk voisin de son territoire, 60 s'il est à l'ennemi, plus vite à plusieurs. Un ennemi sur place bloque la capture. Ce qu'on encercle tombe d'un coup.
+- Chaque capture donne un **éclat de Nexus**, qui sert à l'armure de paladium aux couleurs de son camp (à la table de forge, enchantements gardés), aux bannières, à la fontaine, au générateur et aux tubes.
+- Le camp qui a le plus de territoire gagne 10 % d'expérience de métier en plus. Tuer quelqu'un de son camp ne compte pas dans les classements.
+
 ### Interfaces
 
 - **Métiers** refaits d'après Paladium : les quatre hexagones se remplissent avec l'expérience, au-dessus des quêtes du jour. Chaque métier a sa page, la table de ses niveaux avec une recherche, et la liste de ce qui rapporte de l'expérience.

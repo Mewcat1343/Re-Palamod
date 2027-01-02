@@ -1,6 +1,7 @@
 package net.mew.repalamod.content.hub;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.alignment.Alignments;
 import net.mew.repalamod.content.clicker.Clicker;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.economy.ShopStock;
@@ -33,7 +34,7 @@ import java.util.function.Consumer;
  */
 public final class Hub {
     public enum Page {
-        JOBS(Toggle.JOBS), QUESTS(Toggle.QUESTS), PASS(Toggle.SEASON_PASS), FACTION(Toggle.FACTIONS), SHOP(Toggle.ECONOMY), MARKET(Toggle.ECONOMY), CLICKER(Toggle.CLICKER), RANKING(null), TRIXIUM(null), GUIDE(null);
+        JOBS(Toggle.JOBS), QUESTS(Toggle.QUESTS), PASS(Toggle.SEASON_PASS), FACTION(Toggle.FACTIONS), SHOP(Toggle.ECONOMY), MARKET(Toggle.ECONOMY), CLICKER(Toggle.CLICKER), RANKING(null), TRIXIUM(null), ALIGNMENT(Toggle.ALIGNMENT), GUIDE(null);
 
         @Nullable
         private final Toggle toggle;
@@ -128,6 +129,9 @@ public final class Hub {
     public static Consumer<SeasonPass.View> onPass = message -> {};
     public static Consumer<Ranking.View> onRanking = message -> {};
     public static Consumer<Trixium.View> onTrixium = message -> {};
+    public static Consumer<Alignments.View> onAlignment = message -> {};
+    /** Shows a page, on the client. */
+    public static Consumer<Page> open = page -> {};
     public static final int MARKET_ROWS = 5;
 
     private Hub() {}
@@ -160,6 +164,10 @@ public final class Hub {
             context.get().enqueueWork(() -> onRanking.accept(message));
             context.get().setPacketHandled(true);
         });
+        RepalamodMod.addNetworkMessage(Alignments.View.class, Alignments.View::write, Alignments.View::new, (message, context) -> {
+            context.get().enqueueWork(() -> onAlignment.accept(message));
+            context.get().setPacketHandled(true);
+        });
         RepalamodMod.addNetworkMessage(Trixium.View.class, Trixium.View::write, Trixium.View::new, (message, context) -> {
             context.get().enqueueWork(() -> onTrixium.accept(message));
             context.get().setPacketHandled(true);
@@ -190,6 +198,7 @@ public final class Hub {
             case QUESTS -> send(player, Quests.of(player.server).answer(player, ask));
             case PASS -> send(player, SeasonPass.of(player.server).answer(player, ask));
             case RANKING -> send(player, Ranking.of(player.server).view(player, ask.first()));
+            case ALIGNMENT -> send(player, Alignments.of(player.server).answer(player, ask));
             case TRIXIUM -> send(player, Trixium.of(player.server).answer(player, ask));
             case CLICKER -> send(player, Clicker.of(player.server).answer(player, ask));
             case FACTION -> send(player, FactionView.answer(player, ask));
@@ -251,6 +260,7 @@ public final class Hub {
             case QUESTS -> Items.WRITABLE_BOOK;
             case PASS -> Items.NETHER_STAR;
             case RANKING -> Items.GOLDEN_HELMET;
+            case ALIGNMENT -> net.mew.repalamod.registry.ModItems.ORDER_VS_CHAOS_BOOK.get();
             case TRIXIUM -> net.mew.repalamod.registry.ModItems.TRIXIUM.get();
             case GUIDE -> Items.BOOK;
         });

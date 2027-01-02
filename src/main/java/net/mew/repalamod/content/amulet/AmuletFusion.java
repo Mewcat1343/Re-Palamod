@@ -30,7 +30,7 @@ public final class AmuletFusion {
     private static boolean takes(ItemStack armor) {
         if (!(armor.getItem() instanceof ArmorItem piece)) return false;
         ArmorMaterial material = piece.getMaterial();
-        return material == ModArmorMaterial.PALADIUM || material == ModArmorMaterial.GREEN_PALADIUM || material == ModArmorMaterial.MIXED_ENDIUM || material == ModArmorMaterial.ENDIUM;
+        return material == ModArmorMaterial.PALADIUM || material == ModArmorMaterial.ORDER || material == ModArmorMaterial.CHAOS || material == ModArmorMaterial.GREEN_PALADIUM || material == ModArmorMaterial.MIXED_ENDIUM || material == ModArmorMaterial.ENDIUM;
     }
 
     /** The piece with the amulet in it, or nothing when they do not go together. A piece holds one amulet. */

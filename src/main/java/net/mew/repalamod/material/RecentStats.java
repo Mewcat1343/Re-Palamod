@@ -26,6 +26,7 @@ public final class RecentStats {
 
     private static final Map<ModArmorMaterial, Armor> ARMOR = Map.of(
             ModArmorMaterial.AMETHYST, new Armor(170, 18), ModArmorMaterial.TITANE, new Armor(200, 19),
+            ModArmorMaterial.ORDER, new Armor(260, 21.5), ModArmorMaterial.CHAOS, new Armor(260, 21.5),
             ModArmorMaterial.PALADIUM, new Armor(260, 21.5), ModArmorMaterial.GREEN_PALADIUM, new Armor(300, 21.5),
             ModArmorMaterial.ENDIUM, new Armor(400, 21.5));
     private static final float ENDIUM_PICKAXE_SPEED = 40;

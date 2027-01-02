@@ -1,6 +1,8 @@
 package net.mew.repalamod.content;
 
 import net.mew.repalamod.RepalamodMod;
+import net.mew.repalamod.content.alignment.AlignmentBookItem;
+import net.mew.repalamod.content.alignment.CampPropBlock;
 import net.mew.repalamod.content.block.SpikeBlock;
 import net.mew.repalamod.content.block.TrapObsidianBlock;
 import net.mew.repalamod.content.corruption.CorruptedContent;
@@ -9,10 +11,12 @@ import net.mew.repalamod.content.explosive.ModTntBlock;
 import net.mew.repalamod.content.wither.WitherGemItem;
 import net.mew.repalamod.content.wither.WitherReceptacleBlock;
 import net.mew.repalamod.content.wither.WitherUpgradeItem;
+import net.mew.repalamod.material.ModArmorMaterial;
 import net.mew.repalamod.profile.Profile;
 import net.mew.repalamod.profile.Toggle;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -39,6 +43,7 @@ public final class OptionalContent {
         if (id == null || !id.getNamespace().equals(RepalamodMod.MODID)) return null;
         if (id.getPath().contains("mixed_endium")) return Toggle.MIXED_ENDIUM;
         Block block = Block.byItem(item);
+        if (block instanceof CampPropBlock || item instanceof AlignmentBookItem || id.getPath().contains("nexus_shard") || item instanceof ArmorItem piece && (piece.getMaterial() == ModArmorMaterial.ORDER || piece.getMaterial() == ModArmorMaterial.CHAOS)) return Toggle.ALIGNMENT;
         boolean raid = item instanceof DynamiteItem || item instanceof WitherUpgradeItem || item instanceof WitherGemItem || block instanceof ModTntBlock || block instanceof TrapObsidianBlock
                 || block instanceof SpikeBlock || block instanceof WitherReceptacleBlock || id.getPath().contains("obsidian");
         return raid ? Toggle.PILLAGE : null;

@@ -211,6 +211,10 @@ public final class ModItems {
     public static final RegistryObject<Item> PALADIUM_POLLEN = register("paladium_pollen", () -> new PollenItem(new Item.Properties().rarity(COMMON), 3));
     public static final RegistryObject<Item> COMPRESSED_GREEN_PALADIUM = item("compressed_green_paladium", RARE);
     public static final RegistryObject<Item> COMPRESSED_ENDIUM = item("compressed_endium", RARE);
+    /** One for each chunk won. */
+    public static final RegistryObject<Item> ORDER_NEXUS_SHARD = item("order_nexus_shard", RARE);
+    public static final RegistryObject<Item> CHAOS_NEXUS_SHARD = item("chaos_nexus_shard", RARE);
+    public static final RegistryObject<Item> ORDER_VS_CHAOS_BOOK = register("order_vs_chaos_book", () -> new net.mew.repalamod.content.alignment.AlignmentBookItem(new Item.Properties().stacksTo(1).rarity(UNCOMMON)));
     public static final RegistryObject<Item> ENDIUM_HEART = gadget("endium_heart", EPIC, 16, 20, true, Hearts::eat);
     public static final RegistryObject<Item> PALADIUM_HEART = item("paladium_heart", UNCOMMON);
     public static final RegistryObject<Item> ENDIUM_POLLEN = register("endium_pollen", () -> new PollenItem(new Item.Properties().rarity(RARE), 4));
@@ -295,6 +299,15 @@ public final class ModItems {
     public static final RegistryObject<Item> GREEN_PALADIUM_CHESTPLATE = armor("green_paladium_chestplate", UNCOMMON, ModArmorMaterial.GREEN_PALADIUM, ArmorItem.Type.CHESTPLATE);
     public static final RegistryObject<Item> GREEN_PALADIUM_LEGGINGS = armor("green_paladium_leggings", UNCOMMON, ModArmorMaterial.GREEN_PALADIUM, ArmorItem.Type.LEGGINGS);
     public static final RegistryObject<Item> GREEN_PALADIUM_BOOTS = armor("green_paladium_boots", UNCOMMON, ModArmorMaterial.GREEN_PALADIUM, ArmorItem.Type.BOOTS);
+    // The paladium armour in the colours of a side
+    public static final RegistryObject<Item> ORDER_HELMET = armor("order_helmet", RARE, ModArmorMaterial.ORDER, ArmorItem.Type.HELMET);
+    public static final RegistryObject<Item> ORDER_CHESTPLATE = armor("order_chestplate", RARE, ModArmorMaterial.ORDER, ArmorItem.Type.CHESTPLATE);
+    public static final RegistryObject<Item> ORDER_LEGGINGS = armor("order_leggings", RARE, ModArmorMaterial.ORDER, ArmorItem.Type.LEGGINGS);
+    public static final RegistryObject<Item> ORDER_BOOTS = armor("order_boots", RARE, ModArmorMaterial.ORDER, ArmorItem.Type.BOOTS);
+    public static final RegistryObject<Item> CHAOS_HELMET = armor("chaos_helmet", RARE, ModArmorMaterial.CHAOS, ArmorItem.Type.HELMET);
+    public static final RegistryObject<Item> CHAOS_CHESTPLATE = armor("chaos_chestplate", RARE, ModArmorMaterial.CHAOS, ArmorItem.Type.CHESTPLATE);
+    public static final RegistryObject<Item> CHAOS_LEGGINGS = armor("chaos_leggings", RARE, ModArmorMaterial.CHAOS, ArmorItem.Type.LEGGINGS);
+    public static final RegistryObject<Item> CHAOS_BOOTS = armor("chaos_boots", RARE, ModArmorMaterial.CHAOS, ArmorItem.Type.BOOTS);
     // Paladium Bedrock only
     public static final RegistryObject<Item> PROTO_PALADIUM_HELMET = prototype("proto_paladium_helmet", UNCOMMON, ModArmorMaterial.PROTO_PALADIUM, ArmorItem.Type.HELMET);
     public static final RegistryObject<Item> PROTO_PALADIUM_CHESTPLATE = prototype("proto_paladium_chestplate", UNCOMMON, ModArmorMaterial.PROTO_PALADIUM, ArmorItem.Type.CHESTPLATE);

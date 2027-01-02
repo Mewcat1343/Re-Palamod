@@ -21,6 +21,8 @@ public final class HubClient {
         Hub.onPass = PassScreen::receive;
         Hub.onRanking = RankingScreen::receive;
         Hub.onTrixium = TrixiumScreen::receive;
+        Hub.onAlignment = AlignmentScreen::receive;
+        Hub.open = page -> net.minecraft.client.Minecraft.getInstance().setScreen(HubScreen.of(page));
         Hub.onFaction = FactionScreen::receive;
     }
 }

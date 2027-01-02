@@ -55,6 +55,7 @@ public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
             case PASS -> new PassScreen();
             case RANKING -> new RankingScreen();
             case TRIXIUM -> new TrixiumScreen();
+            case ALIGNMENT -> new AlignmentScreen();
             case CLICKER -> new ClickerScreen();
             case GUIDE -> new GuideScreen();
         };

@@ -17,7 +17,7 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID, value = Dist.CLIENT)
 public final class MenuCommands {
     private static final Map<String, Page> WORDS = Map.of("adminshop", Page.SHOP, "market", Page.MARKET, "jobs", Page.JOBS, "quests", Page.QUESTS, "pass", Page.PASS,
-            "ranking", Page.RANKING, "clicker", Page.CLICKER, "trixium", Page.TRIXIUM, "guide", Page.GUIDE);
+            "ranking", Page.RANKING, "clicker", Page.CLICKER, "trixium", Page.TRIXIUM, "alignment", Page.ALIGNMENT, "guide", Page.GUIDE);
 
     private MenuCommands() {}
 
