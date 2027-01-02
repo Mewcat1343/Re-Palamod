@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "repalamod:item/new_mixed_endium"
+    "layer0": "repalamod:item/mixed_endium_ingot"
   }
 }
