@@ -36,6 +36,9 @@ public final class ConfigPanel {
     private static final int GAP = 8, PAD = 9, TWO_COLUMNS = 420, SWITCH_W = 22, INDENT = SWITCH_W + 8, CHIP_LEAST = 31, CHIP_MOST = 52, CHIP_GAP = 3, CHIP_H = 18, ARROWS = 150;
     private static final int LIT = 0xFF2B2930, OFF = 0xFF55555F, ON = 0xFFA5301A, ON_EDGE = 0xFFE0552B, GLASS = 0x8C;
 
+    /** To the right, when the panel is open. */
+    private static final String[] ARROW = {"   #  ", "   ## ", "######", "...###", "   #. ", "   .  "};
+
     private enum Kind { VERSION, GROUP, CARD, SWITCH, CHOICE, SLIDER }
 
     /** One thing of the list, {@code y} pixels under its top. {@code key} is what it sets, and what its animations go by. */
@@ -280,8 +283,11 @@ public final class ConfigPanel {
         g.fill(x + 3, y + h - 4, x + w, y + h - 2, line);
         g.fill(x + 2, y + 4, x + 4, y + h - 4, line);
         g.blit(BUTTON, x + 7, y + 9, 12, 12, 5, 7, 6, 6, 13, 31);
-        boolean opened = transition.wantsOpen();
-        g.blit(BUTTON, x + (opened ? 4 : 5), y + 28, 16, 14, opened ? 12 : 4, 16, opened ? -8 : 8, 7, 13, 31);
+        // as large as the logo, and made of the same pixels
+        for (int row = 0; row < ARROW.length; row++) for (int column = 0; column < 6; column++) {
+            char pixel = ARROW[row].charAt(transition.wantsOpen() ? column : 5 - column);
+            if (pixel != ' ') g.fill(x + 7 + 2 * column, y + 28 + 2 * row, x + 9 + 2 * column, y + 30 + 2 * row, pixel == '#' ? PaladiumGui.WHITE : PaladiumGui.SLOT_EDGE);
+        }
         g.pose().popPose();
     }
 
