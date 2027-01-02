@@ -48,17 +48,45 @@ public class QuestScreen extends HubScreen {
         net.mew.repalamod.RepalamodMod.PACKET_HANDLER.sendToServer(new Hub.Ask(Hub.Page.QUESTS, Action.SHOW, "", 0, 0));
     }
 
-    /** One quest in a small card. */
+    /** One quest in a small card: a red hexagon, what it asks, what it pays and how far it is. */
     public static void card(GuiGraphics g, int i, int x, int y, int w, int h, int mouseX, int mouseY) {
-        PaladiumWidgets.row(g, x, y, w, h, PaladiumGui.inside(mouseX, mouseY, x, y, w, h));
-        if (i >= view.quests().size()) return;
+        var font = net.minecraft.client.Minecraft.getInstance().font;
+        boolean over = PaladiumGui.inside(mouseX, mouseY, x, y, w, h);
+        g.fill(x, y, x + w, y + h, over ? 0xFF222127 : 0xFF19181D);
+        if (!has(i)) return;
         Quest quest = view.quests().get(i);
-        g.renderItem(new ItemStack(icon(quest.kind())), x + 4, y + 5);
-        PaladiumWidgets.smallLines(g, Component.translatable("mission.repalamod." + quest.kind().id(), quest.goal()), x + 24, y + 5, w - 28, 0.65F, 3, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE);
-        PaladiumWidgets.bar(g, x + 5, y + h - 8, w - 10, 3, Math.min(quest.done(), quest.goal()) / (float) quest.goal());
-        PaladiumWidgets.small(g, Component.literal(Math.min(quest.done(), quest.goal()) + "/" + quest.goal()), x + 5, y + h - 16, 0.65F, quest.finished() ? PaladiumGui.GREEN : PaladiumGui.MUTED);
-        Component pay = Profiles.current().is(Toggle.ECONOMY) ? Economy.text(Quests.MONEY[i]) : Component.literal(Quests.JOB_XP[i] + " XP");
-        PaladiumWidgets.small(g, pay, x + w - 5 - net.minecraft.client.Minecraft.getInstance().font.width(pay) * 0.65F, y + h - 16, 0.65F, PaladiumGui.GREEN);
+        boolean ready = quest.finished() && !quest.paid();
+        if (ready) PaladiumGui.outline(g, x, y, w, h, over ? PaladiumGui.WHITE : PaladiumGui.GREEN);
+        PaladiumGui.tinted(g, "lucky/hexagon", x + 5, y + (h - 25) / 2, 22, 25, 0x92130C);
+        PaladiumGui.tinted(g, "lucky/hexagon", x + 6, y + (h - 25) / 2 + 1, 20, 23, quest.paid() ? 0x55555F : 0xEF3926);
+        g.pose().pushPose();
+        g.pose().translate(x + 10, y + h / 2.0F - 6, 0);
+        g.pose().scale(0.75F, 0.75F, 1);
+        g.renderItem(new ItemStack(icon(quest.kind())), 0, 0);
+        g.pose().popPose();
+        Component pay = Component.literal(String.valueOf(Quests.JOB_XP[i]));
+        float payW = font.width(pay) * 0.6F + 14;
+        g.fill(Math.round(x + w - payW - 3), y + 3, x + w - 3, y + 13, 0xFF2C2B30);
+        PaladiumGui.sprite(g, "job/icon_" + quest.kind().job.id(), Math.round(x + w - payW - 1), y + 4, 8, 8);
+        PaladiumWidgets.small(g, pay, x + w - payW + 9, y + 5.5F, 0.6F, PaladiumGui.WHITE);
+        PaladiumWidgets.smallLines(g, Component.translatable("mission.repalamod." + quest.kind().id(), quest.goal()), x + 31, y + 5, (int) (w - 37 - payW), 0.6F, 3, quest.paid() ? PaladiumGui.MUTED : PaladiumGui.WHITE);
+        Component count = quest.paid() ? Component.translatable("quest.repalamod.taken") : ready ? Component.translatable("quest.repalamod.take") : Component.literal(Math.min(quest.done(), quest.goal()) + "/" + quest.goal());
+        float countW = font.width(count) * 0.6F;
+        int bar = Math.round(w - 31 - countW - 9);
+        g.fill(x + 31, y + h - 9, x + 31 + bar, y + h - 6, 0xFF323137);
+        g.fill(x + 31, y + h - 9, x + 31 + Math.round(bar * Math.min(1, quest.done() / (float) quest.goal())), y + h - 6, quest.kind().job.color | 0xFF000000);
+        PaladiumWidgets.small(g, count, x + w - 5 - countW, y + h - 10, 0.6F, ready ? PaladiumGui.GREEN : PaladiumGui.WHITE);
+    }
+
+    public static boolean has(int i) {
+        return i < view.quests().size();
+    }
+
+    /** Takes the reward of a quest from another page. False when it has none to give. */
+    public static boolean take(int i) {
+        if (!has(i) || !view.quests().get(i).finished() || view.quests().get(i).paid()) return false;
+        net.mew.repalamod.RepalamodMod.PACKET_HANDLER.sendToServer(new Hub.Ask(Hub.Page.QUESTS, Action.TAKE, "", i, 0));
+        return true;
     }
 
     static Quests.View view() {

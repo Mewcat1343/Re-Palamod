@@ -7,6 +7,7 @@ import net.mew.repalamod.content.hub.Hub.Page;
 import net.mew.repalamod.profile.Profiles;
 import net.mew.repalamod.profile.Toggle;
 import net.mew.repalamod.registry.ModBlocks;
+import net.mew.repalamod.registry.ModItems;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -36,6 +37,7 @@ public class MenuScreen extends HubScreen {
         page(Page.FACTION, "faction", 0, null);
         page(Page.PASS, "pass", 0, null);
         page(Page.RANKING, "ranking", 0, null);
+        page(Page.TRIXIUM, null, 0xFF564DB8, ModItems.TRIXIUM);
         page(Page.QUESTS, null, 0xFF2FA39A, () -> Items.WRITABLE_BOOK);
         page(Page.CLICKER, null, 0xFF6B1F1F, null);
         if (Profiles.current().is(Toggle.LUCKY_BLOCKS)) apps.add(new App("lucky_stats", null, 0xFFB3392C, ModBlocks.PALADIUM_LUCKY_BLOCK, () -> new LuckyStatsScreen(new MenuScreen(), null)));

@@ -7,6 +7,7 @@ import net.mew.repalamod.client.hub.MenuScreen;
 import net.mew.repalamod.content.job.Job;
 import net.mew.repalamod.content.job.JobLocks;
 import net.mew.repalamod.content.job.JobTable;
+import net.mew.repalamod.content.job.JobTokens;
 import net.mew.repalamod.content.job.Jobs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
@@ -26,6 +27,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.List;
+
 /** What the client knows of the jobs of its player: the key of the menu and the small bar after each gain. */
 @Mod.EventBusSubscriber(modid = RepalamodMod.MODID, value = Dist.CLIENT)
 public final class JobsClient {
@@ -33,10 +36,15 @@ public final class JobsClient {
     private static final int SHOWN_MS = 3000, FADE_MS = 400, WIDTH = 124, HEIGHT = 30;
 
     private static int[] experience = new int[Job.values().length];
+    private static List<JobTokens.Token> tokens = List.of();
     private static int lastJob, gained;
     private static long gainedAt = -SHOWN_MS;
 
     private JobsClient() {}
+
+    static List<JobTokens.Token> tokens() {
+        return tokens;
+    }
 
     static int experience(Job job) {
         return experience[job.ordinal()];
@@ -44,6 +52,7 @@ public final class JobsClient {
 
     private static void receive(Jobs.Sync message) {
         experience = message.experience();
+        tokens = message.tokens();
         if (message.job() < 0) return;
         // gains that follow each other add up in the same bar
         gained = message.job() == lastJob && Util.getMillis() - gainedAt < SHOWN_MS ? gained + message.gained() : message.gained();

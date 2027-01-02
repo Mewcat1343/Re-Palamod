@@ -5,10 +5,13 @@ import net.mew.repalamod.content.clicker.Clicker;
 import net.mew.repalamod.content.economy.Economy;
 import net.mew.repalamod.content.economy.ShopStock;
 import net.mew.repalamod.content.faction.FactionView;
+import net.mew.repalamod.content.job.JobTokens;
 import net.mew.repalamod.content.quest.Quests;
 import net.mew.repalamod.content.quest.Ranking;
 import net.mew.repalamod.content.quest.SeasonPass;
+import net.mew.repalamod.content.quest.Trixium;
 import net.mew.repalamod.profile.Profile;
+import net.mew.repalamod.profile.Rate;
 import net.mew.repalamod.profile.Toggle;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.CommonComponents;
@@ -30,7 +33,7 @@ import java.util.function.Consumer;
  */
 public final class Hub {
     public enum Page {
-        JOBS(Toggle.JOBS), QUESTS(Toggle.QUESTS), PASS(Toggle.SEASON_PASS), FACTION(Toggle.FACTIONS), SHOP(Toggle.ECONOMY), MARKET(Toggle.ECONOMY), CLICKER(Toggle.CLICKER), RANKING(null), GUIDE(null);
+        JOBS(Toggle.JOBS), QUESTS(Toggle.QUESTS), PASS(Toggle.SEASON_PASS), FACTION(Toggle.FACTIONS), SHOP(Toggle.ECONOMY), MARKET(Toggle.ECONOMY), CLICKER(Toggle.CLICKER), RANKING(null), TRIXIUM(null), GUIDE(null);
 
         @Nullable
         private final Toggle toggle;
@@ -40,6 +43,8 @@ public final class Hub {
         }
 
         public boolean in(Profile profile) {
+            // nothing to give where the world has no trixium
+            if (this == TRIXIUM) return profile.get(Rate.TRIXIUM_ORE) > 0;
             return toggle == null || profile.is(toggle);
         }
     }
@@ -122,6 +127,7 @@ public final class Hub {
     public static Consumer<Quests.View> onQuests = message -> {};
     public static Consumer<SeasonPass.View> onPass = message -> {};
     public static Consumer<Ranking.View> onRanking = message -> {};
+    public static Consumer<Trixium.View> onTrixium = message -> {};
     public static final int MARKET_ROWS = 5;
 
     private Hub() {}
@@ -154,6 +160,10 @@ public final class Hub {
             context.get().enqueueWork(() -> onRanking.accept(message));
             context.get().setPacketHandled(true);
         });
+        RepalamodMod.addNetworkMessage(Trixium.View.class, Trixium.View::write, Trixium.View::new, (message, context) -> {
+            context.get().enqueueWork(() -> onTrixium.accept(message));
+            context.get().setPacketHandled(true);
+        });
         RepalamodMod.addNetworkMessage(SeasonPass.View.class, SeasonPass.View::write, SeasonPass.View::new, (message, context) -> {
             context.get().enqueueWork(() -> onPass.accept(message));
             context.get().setPacketHandled(true);
@@ -173,10 +183,14 @@ public final class Hub {
     static void answer(ServerPlayer player, Ask ask) {
         if (!ask.page.in(net.mew.repalamod.profile.Profiles.server()) || !player.isAlive()) return;
         switch (ask.page) {
-            case JOBS, GUIDE -> {}
+            case GUIDE -> {}
+            case JOBS -> {
+                if (ask.action == Action.TAKE) JobTokens.spend(player, (int) ask.first, (int) ask.second);
+            }
             case QUESTS -> send(player, Quests.of(player.server).answer(player, ask));
             case PASS -> send(player, SeasonPass.of(player.server).answer(player, ask));
             case RANKING -> send(player, Ranking.of(player.server).view(player, ask.first()));
+            case TRIXIUM -> send(player, Trixium.of(player.server).answer(player, ask));
             case CLICKER -> send(player, Clicker.of(player.server).answer(player, ask));
             case FACTION -> send(player, FactionView.answer(player, ask));
             case SHOP -> send(player, shop(player, ask));
@@ -237,6 +251,7 @@ public final class Hub {
             case QUESTS -> Items.WRITABLE_BOOK;
             case PASS -> Items.NETHER_STAR;
             case RANKING -> Items.GOLDEN_HELMET;
+            case TRIXIUM -> net.mew.repalamod.registry.ModItems.TRIXIUM.get();
             case GUIDE -> Items.BOOK;
         });
     }

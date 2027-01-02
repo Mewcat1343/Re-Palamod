@@ -123,6 +123,37 @@ public final class PaladiumGui {
         g.setColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
+    /** A white ring, in the given colour: the {@code part} of it that a hand going round from noon has passed. {@code middle} is the height of its centre, from 0 to 1. */
+    public static void round(GuiGraphics g, String name, float x, float y, float w, float h, float middle, float part, int color) {
+        if (part <= 0) return;
+        int steps = Math.max(1, Math.round(72 * Mth.clamp(part, 0, 1)));
+        float centerX = x + w / 2, centerY = y + h * middle;
+        var pose = g.pose().last().pose();
+        RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
+        RenderSystem.setShaderTexture(0, texture(name));
+        RenderSystem.setShaderColor((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F, 1.0F);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        var out = com.mojang.blaze3d.vertex.Tesselator.getInstance().getBuilder();
+        out.begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.TRIANGLES, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX);
+        float beforeX = 0, beforeY = 0;
+        for (int i = 0; i <= steps; i++) {
+            double angle = Math.PI * 2 * Math.min(part, 1) * i / steps, alongX = Math.sin(angle), alongY = -Math.cos(angle);
+            // as far as the edge of the picture
+            double far = Math.min(alongX == 0 ? 1e6 : w / 2 / Math.abs(alongX), alongY < 0 ? h * middle / -alongY : alongY > 0 ? h * (1 - middle) / alongY : 1e6);
+            float atX = (float) (centerX + alongX * far), atY = (float) (centerY + alongY * far);
+            if (i > 0) {
+                out.vertex(pose, centerX, centerY, 0).uv(0.5F, middle).endVertex();
+                out.vertex(pose, atX, atY, 0).uv((atX - x) / w, (atY - y) / h).endVertex();
+                out.vertex(pose, beforeX, beforeY, 0).uv((beforeX - x) / w, (beforeY - y) / h).endVertex();
+            }
+            beforeX = atX;
+            beforeY = atY;
+        }
+        com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(out.end());
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
     /** The sprite {@code name_empty}, covered from the left by {@code name} as the work goes on. */
     public static void progressRight(GuiGraphics g, String name, int x, int y, int w, int h, float progress) {
         sprite(g, name + "_empty", x, y, w, h);

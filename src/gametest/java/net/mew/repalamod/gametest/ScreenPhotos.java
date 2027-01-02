@@ -79,8 +79,8 @@ import java.util.stream.Stream;
 public final class ScreenPhotos implements IModPlugin {
     private static final boolean ACTIVE = Boolean.getBoolean("repalamod.screenPhotos");
     private static final List<String> ONLY = List.of(System.getProperty("repalamod.onlyPhotos", "").split(","));
-    private static final List<String> SCREENS = wanted("world", "l7_slide", "l7_wake", "l7_hold", "l7_ceiling", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "corrupt_inside", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "jobs_job", "jobs_levels", "jobs_sources", "large_jobs", "large_palamachine", "large_crusher", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
-            "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_join", "hub_found", "hub_faction", "hub_members", "hub_bank", "hub_best", "hub_week", "hub_village", "hub_relations", "hub_land", "hub_clicker", "hub_upgrades", "hub_quests", "hub_ranking", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_win", "exp_theme1", "exp_theme2", "exp_theme3", "v5_items", "v5_chunk", "n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "n4_sets", "n4_finder", "n4_overlay", "n4_stains", "n4_guard", "n4_hall", "n4_way", "n4_halls", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
+    private static final List<String> SCREENS = wanted("world", "l7_slide", "l7_wake", "l7_hold", "l7_ceiling", "blocks", "pots", "portals", "tiles", "joinery", "mining", "mining_there", "corrupt_alert", "corrupt_mobs", "corrupt_full", "corrupt_boss", "corrupt_inside", "cauldron", "event_supply", "event_meteor", "event_hill", "event_totem", "event_egg", "anvils", "utility", "chests", "endium_chest", "decor_1", "decor_2", "decor_3", "decor_4", "sanctuary_manelios", "sanctuary_nimbria", "sanctuary_talikus", "sanctuary_vitalys", "runes", "armor", "armor_trims", "armor_sets", "armor_single", "armor_antique", "glider", "legend", "grapple", "web", "bosses", "pets", "grinder", "palafurnace", "cobblebreaker", "palamachine", "crusher", "backpack", "flasks", "advancements", "job_gain", "jobs", "jobs_job", "jobs_levels", "jobs_tokens", "jobs_sources", "large_jobs", "large_palamachine", "large_crusher", "sanctuary0", "sanctuary1", "sanctuary2", "sanctuary3",
+            "hub_menu", "hub_job", "hub_shop", "hub_market", "hub_sell", "hub_alone", "hub_join", "hub_found", "hub_faction", "hub_members", "hub_bank", "hub_best", "hub_week", "hub_village", "hub_relations", "hub_land", "hub_clicker", "hub_upgrades", "hub_quests", "hub_ranking", "hub_boards", "hub_trixium", "hub_give", "hub_race", "hub_pass", "hub_guide", "hub_guide2", "hub_guide3", "exp_lobby", "exp_rooms", "exp_boosts", "exp_shop", "exp_result", "exp_lost", "exp_start", "exp_fight", "exp_win", "exp_theme1", "exp_theme2", "exp_theme3", "v5_items", "v5_chunk", "n4_geodes", "n4_totem", "n4_corruption", "n4_purify", "n4_cracker", "n4_crusher", "n4_stable", "n4_sets", "n4_finder", "n4_overlay", "n4_stains", "n4_guard", "n4_hall", "n4_way", "n4_halls", "lucky_idle", "lucky_roll", "lucky_done", "lucky_kinds", "lucky_events", "details", "plan_hold", "plan_set", "grinder_open", "dun_gestures", "dun_powers", "dun_foes", "dun_jars", "dun_chest", "tabs_1", "tabs_2", "curios", "bedrock_off", "bedrock_on", "trees", "l3_blocks", "l3_pads", "l3_bridge", "l3_radio", "l3_antique", "l3_upside", "l3_blur", "l3_patch", "l3_cow", "l3_hint", "mt_wild", "mt_barn", "mt_stable", "mt_home", "mt_bags", "mt_dig", "mt_fly", "cv_plains", "cv_stone", "cv_toxic", "cv_aquatic", "cv_volcanic", "cv_room", "cv_gear", "sap_taps", "sap_tank", "options", "gg_row", "gg_blocks", "gg_profile", "gg_bags", "gg_tree", "gg_tree_top", "gg_choice0", "gg_choice1", "gg_choice2", "gg_rename", "gg_keeper", "gg_food", "gg_book", "gg_box", "gg_box_plan");
     private static final List<String> PAGES = wanted("grinder_structure", "guardian_box_structure", "grinder_craft", "grinder_assembly", "cobblebreaker", "palamachine", "crusher", "cauldron", "portal", "metal_anvil", "palafurnace", "home_finder", "lucky", "info");
     private static final List<RegistryObject<Block>> CHESTS = List.of(ModBlocks.AMETHYST_CHEST, ModBlocks.TITANE_CHEST, ModBlocks.PALADIUM_CHEST, ModBlocks.GREEN_PALADIUM_CHEST, ModBlocks.ENDIUM_CHEST);
     private static final List<RegistryObject<Block>> LUCKY = List.of(ModBlocks.MARCH_LUCKY_BLOCK, ModBlocks.EASTER_LUCKY_BLOCK, ModBlocks.MAY_LUCKY_BLOCK, ModBlocks.JUNE_LUCKY_BLOCK, ModBlocks.JULY_LUCKY_BLOCK,
@@ -143,9 +143,13 @@ public final class ScreenPhotos implements IModPlugin {
             if (step == 20 && name.startsWith("exp_")) expedition(minecraft, name);
             if (step == 1) net.mew.repalamod.client.gui.InterfaceSize.set(name.startsWith("large_") ? net.mew.repalamod.client.gui.InterfaceSize.LARGE : net.mew.repalamod.client.gui.InterfaceSize.MEDIUM);
             if (step == 20 && name.equals("large_jobs")) minecraft.setScreen(new JobsScreen());
-            if (step == 20 && name.startsWith("jobs")) minecraft.setScreen(new JobsScreen());
-            if (step == 22 && name.startsWith("jobs_")) press(minecraft, 420, 236, 50, 60 + 46 * (name.equals("jobs_sources") ? 2 : name.equals("jobs_job") ? 3 : 0));
-            if (step == 24 && name.startsWith("jobs_")) press(minecraft, 420, 236, name.equals("jobs_sources") ? 265 : 150, 90);
+            if (step == 20 && name.startsWith("jobs")) minecraft.setScreen(switch (name) {
+                case "jobs_job" -> new JobsScreen(JobsScreen.View.JOB, Job.HUNTER);
+                case "jobs_levels" -> new JobsScreen(JobsScreen.View.LEVELS, Job.MINER);
+                case "jobs_sources" -> new JobsScreen(JobsScreen.View.SOURCES, Job.FARMER);
+                case "jobs_tokens" -> new net.mew.repalamod.client.job.JobTokensScreen();
+                default -> new JobsScreen();
+            });
             if (step == 20 && name.equals("advancements")) {
                 AdvancementsScreen screen = new AdvancementsScreen(minecraft.player.connection.getAdvancements());
                 minecraft.setScreen(screen);
@@ -172,13 +176,16 @@ public final class ScreenPhotos implements IModPlugin {
             case "hub_market", "hub_sell" -> new MarketScreen();
             case "hub_quests" -> new net.mew.repalamod.client.hub.QuestScreen();
             case "hub_pass" -> new net.mew.repalamod.client.hub.PassScreen();
-            case "hub_ranking" -> new net.mew.repalamod.client.hub.RankingScreen();
+            case "hub_trixium", "hub_give", "hub_race" -> new net.mew.repalamod.client.hub.TrixiumScreen(name.equals("hub_race"));
+            case "hub_ranking", "hub_boards" -> new net.mew.repalamod.client.hub.RankingScreen();
             case "hub_clicker", "hub_upgrades" -> new net.mew.repalamod.client.hub.ClickerScreen();
             case "hub_guide", "hub_guide2", "hub_guide3" -> new net.mew.repalamod.client.hub.GuideScreen();
             default -> new FactionScreen();
         });
         if (step == 34) switch (name) {
-            case "hub_job" -> press(minecraft, 420, 236, 50, 60);
+            case "hub_job" -> press(minecraft, 420, 236, 164, 110);
+            case "hub_boards" -> ((net.mew.repalamod.client.hub.RankingScreen) minecraft.screen).openChoices();
+            case "hub_give" -> ((net.mew.repalamod.client.hub.TrixiumScreen) minecraft.screen).openGiving();
             case "hub_shop" -> press(minecraft, 330, 214, 55, 100);
             case "hub_sell" -> press(minecraft, 330, 214, 94, 52);
             case "hub_guide2" -> press(minecraft, 330, 214, 73, 42 + 17 * 7 + 5);
@@ -188,8 +195,8 @@ public final class ScreenPhotos implements IModPlugin {
             case "hub_found" -> press(minecraft, 420, 236, 300, 165);
             default -> {}
         }
-        if (step >= 36 && step < 47 && step % 2 == 0 && name.equals("hub_clicker")) press(minecraft, 480, 262, 20 + step, 190 - step);
-        if (step == 34 && name.equals("hub_upgrades")) press(minecraft, 480, 262, 327, 234);
+        if (step >= 36 && step < 47 && step % 2 == 0 && name.equals("hub_clicker")) press(minecraft, 480, 270, 20 + step, 190 - step);
+        if (step == 34 && name.equals("hub_upgrades")) press(minecraft, 480, 270, 327, 242);
     }
 
     /** A click at this place of a window of this size, which is made smaller when it does not fit. */
@@ -227,7 +234,27 @@ public final class ScreenPhotos implements IModPlugin {
             player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
             return;
         }
-        if (name.equals("hub_ranking")) {
+        if (List.of("hub_trixium", "hub_give", "hub_race").contains(name)) {
+            var tag = new net.minecraft.nbt.CompoundTag();
+            var list = new net.minecraft.nbt.ListTag();
+            String[] names = {"Miner", "Farmer", "Hunter", "Alchemist", "Builder", "Raider", "Trader", "Steve", "Alex", "Ari", "Efe", "Kai", "Makena", "Noor", "Sunny", "Zuri"};
+            for (int i = 0; i <= names.length; i++) {
+                var score = new net.minecraft.nbt.CompoundTag();
+                score.putUUID("Player", i == names.length ? player.getUUID() : java.util.UUID.randomUUID());
+                score.putString("Name", i == names.length ? player.getGameProfile().getName() : names[i]);
+                score.putLong("Amount", i == names.length ? 1180 : 41_300 / (i + 1) - 37 * i);
+                score.putInt("Claimed", i == names.length ? 7 : 0);
+                list.add(score);
+            }
+            tag.put("Players", list);
+            player.server.overworld().getDataStorage().set("repalamod_trixium", net.mew.repalamod.content.quest.Trixium.load(tag));
+            player.getInventory().clearContent();
+            player.getInventory().add(new ItemStack(ModItems.TRIXIUM.get(), 64));
+            player.getInventory().add(new ItemStack(ModItems.TRIXIUM.get(), 23));
+            player.getInventory().add(new ItemStack(ModBlocks.TRIXIUM_BLOCK.get(), 12));
+            return;
+        }
+        if (name.equals("hub_ranking") || name.equals("hub_boards")) {
             var tag = new net.minecraft.nbt.CompoundTag();
             var list = new net.minecraft.nbt.ListTag();
             String[] names = {"Miner", "Farmer", "Hunter", "Alchemist", "Builder", "Raider", "Trader"};
@@ -725,7 +752,16 @@ public final class ScreenPhotos implements IModPlugin {
             Jobs.give(player, Job.MINER, 25);
             return;
         }
-        if (name.startsWith("jobs")) return;
+        if (name.startsWith("jobs")) {
+            if (Jobs.experience(player, Job.MINER) > 0) return;
+            Jobs.addLevels(player, Job.MINER, 31);
+            Jobs.addLevels(player, Job.FARMER, 12);
+            Jobs.addLevels(player, Job.HUNTER, 7);
+            Jobs.give(player, Job.MINER, 9000);
+            Jobs.give(player, Job.FARMER, 1400);
+            Jobs.give(player, Job.HUNTER, 1100);
+            return;
+        }
         if (name.equals("runes")) {
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ENDIUM_SWORD.get()));
             return;

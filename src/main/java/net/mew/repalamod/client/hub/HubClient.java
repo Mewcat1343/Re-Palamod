@@ -20,6 +20,7 @@ public final class HubClient {
         Hub.onQuests = QuestScreen::receive;
         Hub.onPass = PassScreen::receive;
         Hub.onRanking = RankingScreen::receive;
+        Hub.onTrixium = TrixiumScreen::receive;
         Hub.onFaction = FactionScreen::receive;
     }
 }

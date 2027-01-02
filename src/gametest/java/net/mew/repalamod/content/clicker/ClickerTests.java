@@ -86,7 +86,10 @@ public class ClickerTests {
         check(view.offers().get(place).left() == 0 && player.getInventory().countItem(offer.stack().getItem()) == offer.left() * offer.stack().getCount(), "sold: " + player.getInventory().countItem(offer.stack().getItem()));
         view = Clicker.load(clicker.save(new CompoundTag())).answer(player, ask(Action.SHOW, 0), START);
         check(view.offers().get(place).left() == 0 && view.upgrades().get(pick), "not saved");
-        check(clicker.answer(player, ask(Action.SHOW, 0), START + DAY).offers().stream().allMatch(each -> each.left() > 0), "the shelf of the next day");
+        int bottle = ClickerShop.JOBS;
+        for (int i = 0; i < 5; i++) clicker.answer(player, new Ask(Page.CLICKER, Action.BUY, "", bottle, 2), START);
+        check(player.getInventory().countItem(net.mew.repalamod.registry.ModItems.MINER_XP_BOTTLE.get()) == 2, "the bottles of the jobs");
+        check(clicker.answer(player, ask(Action.SHOW, 0), START + DAY).offers().subList(0, ClickerShop.JOBS).stream().allMatch(each -> each.left() > 0), "the shelf of the next day");
         view = clicker.answer(player, new Ask(Page.CLICKER, Action.LIST, "", 1, 3), START + DAY);
         check(view.skin() == 1 && view.color() == 3, "the choices");
         check(clicker.answer(player, new Ask(Page.CLICKER, Action.LIST, "", 6, 3), START + DAY).skin() == 1, "a skin without the building");

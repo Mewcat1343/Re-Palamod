@@ -66,6 +66,34 @@ public class QuestTests {
         helper.succeed();
     }
 
+    /** What is given leaves the bag and counts, blocks for nine, and each reward comes once. */
+    @GameTest(template = "empty")
+    public static void trixiumIsGivenAndPaidOnce(GameTestHelper helper) {
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), "giver"));
+        var trixium = new Trixium();
+        var item = net.mew.repalamod.registry.ModItems.TRIXIUM.get();
+        var block = net.mew.repalamod.registry.ModBlocks.TRIXIUM_BLOCK.get().asItem();
+        check(trixium.answer(player, give(0, 64)).own() == 0, "something given out of nothing");
+        player.getInventory().add(new ItemStack(item, 40));
+        player.getInventory().add(new ItemStack(block, 10));
+        check(trixium.answer(player, ask(Action.TAKE, 0)).claimed() == 0, "a reward before its amount");
+        check(trixium.answer(player, give(0, 30)).own() == 30 && player.getInventory().countItem(item) == 10, "30 were not taken");
+        check(trixium.answer(player, give(0, -5)).own() == 30 && trixium.answer(player, give(0, Long.MAX_VALUE)).own() == 40, "odd counts");
+        check(trixium.answer(player, give(1, 64)).own() == 130 && player.getInventory().isEmpty(), "ten blocks are not ninety");
+        var view = trixium.answer(player, ask(Action.TAKE, 0));
+        ItemStack gift = Trixium.REWARDS.get(0).stacks().get(0);
+        check(view.claimed() == 1 && view.place() == 1 && view.players().get(0).name().equals("giver"), "the reward: " + view);
+        trixium = Trixium.load(trixium.save(new CompoundTag()));
+        trixium.answer(player, ask(Action.TAKE, 0));
+        check(player.getInventory().countItem(gift.getItem()) == gift.getCount() && trixium.amount(player.getUUID()) == 130, "the reward twice, or not saved");
+        for (int i = 1; i < Trixium.REWARDS.size(); i++) check(Trixium.REWARDS.get(i).amount() > Trixium.REWARDS.get(i - 1).amount(), "the amounts do not go up");
+        helper.succeed();
+    }
+
+    private static Ask give(int kind, long most) {
+        return new Ask(Page.TRIXIUM, Action.SELL, "", kind, most);
+    }
+
     @GameTest(template = "empty")
     public static void thePassGivesOnceAndEndsWithTheMonth(GameTestHelper helper) {
         ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), "climber"));

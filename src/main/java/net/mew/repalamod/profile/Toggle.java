@@ -33,6 +33,8 @@ public enum Toggle {
     JOB_LOCKS(Topic.JOBS),
     /** Past the last step of the table, each level still gives money and metals. */
     JOB_ENDLESS_GIFTS(Topic.JOBS),
+    /** Every three to five levels, one card to pick out of three. */
+    JOB_TOKENS(Topic.JOBS),
     /** Money, the shop and the market between players. */
     ECONOMY(Topic.MONEY),
     BOUNTIES(Topic.MONEY),
@@ -151,7 +153,7 @@ public enum Toggle {
 
     /** These can change in a running world: nothing already built or generated depends on them. */
     public boolean isLive() {
-        return this == GLIDER_SAIL || this == CORRUPTION || this == BEDROCK_CONTENT || this == MINI_MOD_COMPAT || this == DUNGEON_GEAR || this == JOB_LOCKS || this == JOB_ENDLESS_GIFTS;
+        return this == GLIDER_SAIL || this == CORRUPTION || this == BEDROCK_CONTENT || this == MINI_MOD_COMPAT || this == DUNGEON_GEAR || this == JOB_LOCKS || this == JOB_ENDLESS_GIFTS || this == JOB_TOKENS;
     }
 
     public String id() {

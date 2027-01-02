@@ -22,6 +22,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.PacketDistributor;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -35,14 +36,15 @@ public final class Jobs {
     /** Set by the client: a dedicated server never loads its screens. */
     public static Consumer<Sync> onSync = message -> {};
 
-    /** All the totals, and what was just gained in which job (-1 for none). */
-    public record Sync(int[] experience, int job, int gained) {
+    /** All the totals, what was just gained in which job (-1 for none), and the tokens not spent yet. */
+    public record Sync(int[] experience, int job, int gained, List<JobTokens.Token> tokens) {
         Sync(FriendlyByteBuf buffer) {
-            this(buffer.readVarIntArray(Job.values().length), buffer.readVarInt(), buffer.readVarInt());
+            this(buffer.readVarIntArray(Job.values().length), buffer.readVarInt(), buffer.readVarInt(), buffer.readList(JobTokens.Token::new));
         }
 
         void write(FriendlyByteBuf buffer) {
             buffer.writeVarIntArray(experience).writeVarInt(job).writeVarInt(gained);
+            buffer.writeCollection(tokens, (b, token) -> token.write(b));
         }
     }
 
@@ -110,9 +112,19 @@ public final class Jobs {
     }
 
     private static void write(Player player, Job job, int experience) {
+        change(player, data -> {
+            data.putInt(job.id(), experience);
+            data.putInt(CURVE, VERSION);
+        });
+    }
+
+    public static List<JobTokens.Token> tokens(Player player) {
+        return JobTokens.read(data(player));
+    }
+
+    static void change(Player player, Consumer<CompoundTag> change) {
         CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG), data = kept.getCompound(DATA);
-        data.putInt(job.id(), experience);
-        data.putInt(CURVE, VERSION);
+        change.accept(data);
         kept.put(DATA, data);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
     }
@@ -144,14 +156,19 @@ public final class Jobs {
         if (Job.step(level) >= 10) Milestones.reach(player, "job");
         if (Job.step(level) == Job.STEPS) Milestones.reach(player, "job_master");
         if (Stream.of(Job.values()).allMatch(each -> Job.step(level(player, each)) == Job.STEPS)) Milestones.reach(player, "job_all");
+        JobTokens.levelUp(player, job, level);
         for (ItemStack gift : JobTable.gifts(job, level)) if (!player.getInventory().add(gift)) player.drop(gift, false);
+    }
+
+    static void sync(ServerPlayer player) {
+        sync(player, -1, 0);
     }
 
     private static void sync(ServerPlayer player, int job, int gained) {
         if (player instanceof FakePlayer) return;
         int[] all = new int[Job.values().length];
         for (Job each : Job.values()) all[each.ordinal()] = experience(player, each);
-        RepalamodMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new Sync(all, job, gained));
+        RepalamodMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), new Sync(all, job, gained, tokens(player)));
     }
 
     @SubscribeEvent

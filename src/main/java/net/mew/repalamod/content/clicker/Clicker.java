@@ -162,7 +162,7 @@ public final class Clicker extends SavedData {
         long today = now / DAY;
         if (game.shelf != today) {
             boolean sameWeek = ClickerShop.week(game.shelf) == ClickerShop.week(today);
-            Arrays.fill(game.bought, sameWeek ? ClickerShop.WEEKLY : 0, ClickerShop.ALL, 0);
+            Arrays.fill(game.bought, sameWeek ? ClickerShop.WEEKLY : 0, sameWeek ? ClickerShop.JOBS : ClickerShop.ALL, 0);
             game.shelf = today;
         }
         Component message = CommonComponents.EMPTY;
@@ -210,7 +210,7 @@ public final class Clicker extends SavedData {
     }
 
     private static Component shop(ServerPlayer player, Game game, long what, long day) {
-        if (what < 0 || what >= ClickerShop.ALL) return CommonComponents.EMPTY;
+        if (what < 0 || what >= ClickerShop.size()) return CommonComponents.EMPTY;
         ClickerShop.Good good = ClickerShop.good(player.getUUID(), (int) what, day);
         int bought = game.bought[(int) what];
         double price = ClickerShop.price(good, perSecond(game.owned, game.upgrades), bought);

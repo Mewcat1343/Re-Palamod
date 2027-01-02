@@ -6,6 +6,7 @@ import net.mew.repalamod.content.job.JobEvents;
 import net.mew.repalamod.content.job.JobLocks;
 import net.mew.repalamod.content.job.JobSources;
 import net.mew.repalamod.content.job.JobTable;
+import net.mew.repalamod.content.job.JobTokens;
 import net.mew.repalamod.content.job.Jobs;
 import net.mew.repalamod.registry.ModBlocks;
 import net.mew.repalamod.registry.ModItems;
@@ -58,6 +59,39 @@ public class JobTests {
         pickaxe.enchant(Enchantments.SILK_TOUCH, 1);
         breaks(helper, player, Blocks.DIAMOND_ORE.defaultBlockState());
         check(Jobs.experience(player, Job.MINER) == start + 114, "paid with silk touch");
+        done(helper);
+    }
+
+    /** One every three to five levels, spent once, and never twice for the same levels. */
+    @GameTest(template = "empty")
+    public static void tokensComeWithTheLevels(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        Jobs.addLevels(player, Job.MINER, 19);
+        var tokens = Jobs.tokens(player);
+        check(tokens.size() >= 3 && tokens.size() <= 6, tokens.size() + " tokens for twenty levels");
+        int before = 1;
+        for (var token : tokens) {
+            check(token.job() == Job.MINER && token.level() - before >= 2 && token.level() - before <= 5, "a token at " + token.level() + " after " + before);
+            check(token.money() >= 500 && !token.item().isEmpty(), "an empty card at " + token.level());
+            before = token.level();
+        }
+        Jobs.addLevels(player, Job.MINER, -10);
+        Jobs.addLevels(player, Job.MINER, 10);
+        check(Jobs.tokens(player).size() == tokens.size(), "the same levels give tokens twice");
+
+        var token = tokens.get(0);
+        player.getInventory().clearContent();
+        JobTokens.spend(player, token.seed(), JobTokens.Card.ITEM.ordinal());
+        ItemStack gift = token.item();
+        check(player.getInventory().countItem(gift.getItem()) == gift.getCount(), "the item was not given");
+        check(Jobs.tokens(player).size() == tokens.size() - 1, "the token was not taken");
+        JobTokens.spend(player, token.seed(), JobTokens.Card.ITEM.ordinal());
+        check(player.getInventory().countItem(gift.getItem()) == gift.getCount(), "the same token was spent twice");
+        int experience = Jobs.experience(player, Job.MINER);
+        Jobs.addLevels(player, Job.MINER, -15);
+        int low = Jobs.experience(player, Job.MINER);
+        JobTokens.spend(player, tokens.get(1).seed(), JobTokens.Card.EXPERIENCE.ordinal());
+        check(Jobs.experience(player, Job.MINER) > low && low < experience, "no experience given");
         done(helper);
     }
 

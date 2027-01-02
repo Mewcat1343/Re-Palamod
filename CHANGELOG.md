@@ -11,6 +11,15 @@
 - Le passe de saison est coupé par défaut.
 - Une vingtaine de réglages sans intérêt sont partis : leur contenu reste toujours actif. Les mondes existants gardent leurs choix.
 
+### Interfaces
+
+- **Métiers** refaits d'après Paladium : les quatre hexagones se remplissent avec l'expérience, au-dessus des quêtes du jour. Chaque métier a sa page, la table de ses niveaux avec une recherche, et la liste de ce qui rapporte de l'expérience.
+- **Jetons de métier** : tous les 3 à 5 niveaux, un jeton laisse choisir une carte parmi trois, argent, expérience du métier ou objet. Plus le niveau est haut, meilleures sont les cartes. Réglage du Config Panel, actif à partir de la V9.5.
+- **Trixium** : `/trixium` ou le menu. On y dépose son trixium et ses blocs, qui comptent pour 9, contre quinze récompenses de plus en plus belles, de 100 à 50 000. Classement des joueurs et des factions.
+- **Classements** en grand, avec la faction sous chaque nom, une liste déroulante et 50 places au lieu de 10.
+- **Clicker** : fond bleu, grands compteurs et une étagère « Offre métier » avec une fiole d'expérience par métier.
+- Les fenêtres du mod **glissent et apparaissent en fondu** devant le jeu flouté. Un bouton des Options coupe le flou, ou tout l'effet.
+
 ### Armures et outils
 
 - **Armure antique** : elle s'éveille avec son bruit quand on enfile la dernière pièce. Une vague monte des pieds à la tête et chaque plaque vient se poser.

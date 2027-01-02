@@ -54,6 +54,7 @@ public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
             case QUESTS -> new QuestScreen();
             case PASS -> new PassScreen();
             case RANKING -> new RankingScreen();
+            case TRIXIUM -> new TrixiumScreen();
             case CLICKER -> new ClickerScreen();
             case GUIDE -> new GuideScreen();
         };
@@ -68,7 +69,7 @@ public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
     }
 
     /** Smaller than one when the window does not fit in the game. */
-    private float fit() {
+    protected float fit() {
         return Math.min(1.0F, Math.min(width / (windowWidth + 6.0F), height / (windowHeight + 4.0F)));
     }
 
@@ -78,6 +79,15 @@ public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
 
     protected int top() {
         return Math.max(0, Math.round((height / fit() - windowHeight) / 2));
+    }
+
+    /** Opened from another window of the same page: an arrow goes back to it, in place of the house. */
+    protected boolean isInner() {
+        return false;
+    }
+
+    protected Screen before() {
+        return new MenuScreen();
     }
 
     /** Between the frame and the message. */
@@ -111,7 +121,7 @@ public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
         g.pose().scale(fit, fit, 1);
         frame(g, x, y);
         PaladiumGui.closeButton(g, x + closeX(), y + closeY(), over(x, y, closeX(), atX, atY));
-        if (page != null) PaladiumGui.sprite(g, over(x, y, closeX() - 13, atX, atY) ? "home_hover" : "home", x + closeX() - 13, y + closeY(), PaladiumGui.CLOSE_SIZE, PaladiumGui.CLOSE_SIZE);
+        if (page != null) PaladiumGui.sprite(g, (isInner() ? "back" : "home") + (over(x, y, closeX() - 13, atX, atY) ? "_hover" : ""), x + closeX() - 13, y + closeY(), PaladiumGui.CLOSE_SIZE, PaladiumGui.CLOSE_SIZE);
         content(g, x, y, atX, atY, partialTick);
         if (!message.getString().isEmpty()) {
             Component text = Component.literal(font.plainSubstrByWidth(message.getString(), windowWidth - 30)).withStyle(message.getStyle());
@@ -151,7 +161,7 @@ public abstract class HubScreen extends Screen implements InterfaceSize.Sized {
         }
         if (page != null && over(x, y, closeX() - 13, mouseX, mouseY)) {
             click();
-            minecraft.setScreen(new MenuScreen());
+            minecraft.setScreen(before());
             return true;
         }
         if (press(x, y, mouseX, mouseY)) {

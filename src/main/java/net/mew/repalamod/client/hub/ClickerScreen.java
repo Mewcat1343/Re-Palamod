@@ -28,8 +28,8 @@ import java.util.stream.IntStream;
 
 /** The thing to click on the left, Namuu's shop or the upgrades in the middle, the buildings on the right. */
 public class ClickerScreen extends HubScreen {
-    private static final int W = 480, H = 262, SIDE = 127, PANEL_Y = 8, PANEL_H = H - 16, MIDDLE = 138, MIDDLE_W = 204, RIGHT = W - SIDE, GOLD = 0xFFEFC326;
-    private static final int CLICK_Y = 104, CLICK = 84, LIST_X = RIGHT + 9, LIST_W = SIDE - 21, LIST_Y = 32, ROW = 24, ROWS = 9, STRIP_Y = H - 42, STRIP = 7, NODE_W = 21, NODE_H = 23, SHELF_W = 99, SHELF_H = 66, GRID = 8, GRID_ROWS = 7, GRID_Y = 30, GRID_ROW = 26, SEND_EVERY = 8;
+    private static final int W = 480, H = 270, SIDE = 127, MIDDLE = 138, MIDDLE_W = 204, RIGHT = W - SIDE, GOLD = 0xFFEFC326;
+    private static final int CLICK_Y = 104, CLICK = 84, LIST_X = RIGHT + 9, LIST_W = SIDE - 21, LIST_Y = 32, ROW = 24, ROWS = 9, STRIP_Y = H - 42, STRIP = 7, NODE_W = 21, NODE_H = 23, SHELF_W = 99, SHELF_H = 66, SHELF_Y = 69, SHELF_ROW = 70, NAVY = 0xFF25407F, GRID = 8, GRID_ROWS = 7, GRID_Y = 30, GRID_ROW = 26, SEND_EVERY = 8;
     /** Base, light, sides, shade and foot of a button. */
     private static final int[] RED = {0xFFEF3926, 0xFFF96E5F, 0xFFBA2313, 0xFFAA2719, 0xFF92130C}, GRAY = {0xFF434350, 0xFF757587, 0xFF3B3B47, 0xFF2A2A33, 0xFF222227}, BLUE = {0xFF265EEF, 0xFF5F9DF9, 0xFF1356BA, 0xFF194AAA, 0xFF0C3292};
     /** The left panel, by the choice of the player. */
@@ -101,20 +101,20 @@ public class ClickerScreen extends HubScreen {
 
     @Override
     protected void frame(GuiGraphics g, int x, int y) {
-        g.fill(x, y, x + W, y + H, 0xFF17171C);
-        panel(g, x, y + PANEL_Y, PANELS[Mth.clamp(view.color(), 0, PANELS.length - 1)]);
-        panel(g, x + RIGHT, y + PANEL_Y, 0xFF661F1F);
+        panel(g, x + SIDE, y, W - 2 * SIDE, NAVY);
+        panel(g, x, y, SIDE, PANELS[Mth.clamp(view.color(), 0, PANELS.length - 1)]);
+        panel(g, x + RIGHT, y, SIDE, 0xFF661F1F);
     }
 
-    private static void panel(GuiGraphics g, int x, int y, int color) {
+    private static void panel(GuiGraphics g, int x, int y, int width, int color) {
         int edge = 0xFF000000 | (color & 0xFEFEFE) >> 1;
-        g.fill(x, y, x + SIDE, y + PANEL_H, edge);
-        g.fill(x + 2, y + 2, x + SIDE - 2, y + PANEL_H - 2, color);
+        g.fill(x, y, x + width, y + H, edge);
+        g.fill(x + 3, y + 3, x + width - 3, y + H - 3, color);
         // a fill leaves the blending off
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        for (int i = 0; i < SIDE - 4; i += 13) for (int j = 0; j < PANEL_H - 4; j += 26) {
-            int w = Math.min(13, SIDE - 4 - i), h = Math.min(26, PANEL_H - 4 - j);
-            g.blit(PaladiumGui.texture("clicker/pattern"), x + 2 + i, y + 2 + j, 0, 0, w, h, 13, 26);
+        for (int i = 0; i < width - 6; i += 13) for (int j = 0; j < H - 6; j += 26) {
+            int w = Math.min(13, width - 6 - i), h = Math.min(26, H - 6 - j);
+            g.blit(PaladiumGui.texture("clicker/pattern"), x + 3 + i, y + 3 + j, 0, 0, w, h, 13, 26);
         }
     }
 
@@ -133,6 +133,16 @@ public class ClickerScreen extends HubScreen {
         g.pose().translate(x, y, 0);
         g.pose().scale(size / 16, size / 16, size < 16 ? 1 : 0.5F);
         g.renderItem(stack, 0, 0);
+        g.pose().popPose();
+    }
+
+    /** In the font of the titles, around {@code x}. */
+    private static void big(GuiGraphics g, Component text, float x, float y, float scale, int most) {
+        float fit = Math.min(scale, most / (float) Math.max(1, PaladiumGui.titleWidth(text)));
+        g.pose().pushPose();
+        g.pose().translate(x - PaladiumGui.titleWidth(text) * fit / 2, y + 15 * (scale - fit) / 2, 0);
+        g.pose().scale(fit, fit, 1);
+        PaladiumGui.title(g, text, 0, 0, 1000, PaladiumGui.WHITE, 0x60000000);
         g.pose().popPose();
     }
 
@@ -161,9 +171,9 @@ public class ClickerScreen extends HubScreen {
 
         ItemStack clicked = new ItemStack(Clicker.skin(view.skin()));
         long now = System.currentTimeMillis();
-        if (view.perSecond() > 0) for (int i = 0; i < 9; i++) {
-            long life = 3600 + i * 430, at = now + i * 1700L, turn = at / life;
-            float part = at % life / (float) life, size = 9 * Math.min(1, Math.min(part, 1 - part) * 8);
+        if (view.perSecond() > 0) for (int i = 0; i < 22; i++) {
+            long life = 3600 + i * 230, at = now + i * 1700L, turn = at / life;
+            float part = at % life / (float) life, size = (9 + i % 4 * 3) * Math.min(1, Math.min(part, 1 - part) * 8);
             float side = (Long.hashCode(turn * 0x9E3779B97F4A7C15L + i * 0xC2B2AE3D27D4EB4FL) >>> 8) % 1000 / 1000.0F;
             if (size > 0.5F) item(g, clicked, x + 8 + side * (SIDE - 26), y + 78 + part * 142, size);
         }
@@ -213,13 +223,14 @@ public class ClickerScreen extends HubScreen {
         PaladiumGui.sprite(g, "clicker/namuu", x + 10, y + 13, 52, 47);
         PaladiumGui.title(g, word("shop"), x + 74, y + 17, MIDDLE_W - 80, GOLD, 0xFFB9740C);
         PaladiumWidgets.smallLines(g, word("shop.info"), x + 74, y + 34, MIDDLE_W - 82, 0.75F, 3, PaladiumGui.WHITE);
-        shelf(g, x, y + 70, 0, 4, "weekly", nuggets, mouseX, mouseY, tip);
-        shelf(g, x + MIDDLE_W - SHELF_W, y + 70, 4, 4, "weekly", nuggets, mouseX, mouseY, tip);
-        shelf(g, x + (MIDDLE_W - SHELF_W) / 2, y + 140, ClickerShop.WEEKLY, 4, "daily", nuggets, mouseX, mouseY, tip);
+        boolean jobs = view.offers().size() > ClickerShop.JOBS;
+        for (int first = 0; first < (jobs ? ClickerShop.ALL : ClickerShop.JOBS); first += 4) shelf(g, shelfX(x, first), slotY(y, first) - 21, first, 4, first < ClickerShop.WEEKLY ? "weekly" : first < ClickerShop.JOBS ? "daily" : "jobs", nuggets, mouseX, mouseY, tip);
     }
 
     private static int shelfX(int x, int offer) {
-        return offer < 4 ? x : offer < 8 ? x + MIDDLE_W - SHELF_W : x + (MIDDLE_W - SHELF_W) / 2;
+        // without the jobs, the shelf of the day stands alone in the middle
+        if (offer >= ClickerShop.WEEKLY && view.offers().size() <= ClickerShop.JOBS) return x + (MIDDLE_W - SHELF_W) / 2;
+        return offer / 4 % 2 == 0 ? x : x + MIDDLE_W - SHELF_W;
     }
 
     private static int slotX(int x, int offer) {
@@ -227,14 +238,14 @@ public class ClickerScreen extends HubScreen {
     }
 
     private static int slotY(int y, int offer) {
-        return y + (offer < ClickerShop.WEEKLY ? 70 : 140) + 21;
+        return y + SHELF_Y + (offer < ClickerShop.WEEKLY ? 0 : SHELF_ROW) + 21;
     }
 
     private void shelf(GuiGraphics g, int x, int y, int first, int count, String kind, double nuggets, int mouseX, int mouseY, List<Component> tip) {
         PaladiumGui.sprite(g, "clicker/" + kind, x, y, SHELF_W, SHELF_H);
-        centered(g, word(kind), x + SHELF_W / 2.0F, y + 3, 0.7F, PaladiumGui.WHITE);
-        long left = Math.max(0, (first < ClickerShop.WEEKLY ? view.week() : view.day()) - (System.currentTimeMillis() - shownAt) / 1000);
-        centered(g, left >= 86400 ? word("days", left / 86400, left / 3600 % 24) : Component.literal(String.format(Locale.ROOT, "%02d:%02d", left / 3600, left / 60 % 60)), x + SHELF_W / 2.0F, y + 59, 0.65F, PaladiumGui.WHITE);
+        big(g, word(kind), x + SHELF_W / 2.0F, y + 2.8F, 0.55F, 72);
+        long left = Math.max(0, ("daily".equals(kind) ? view.day() : view.week()) - (System.currentTimeMillis() - shownAt) / 1000);
+        big(g, word("ends", left >= 86400 ? word("days", left / 86400, left / 3600 % 24) : Component.literal(String.format(Locale.ROOT, "%02d:%02d", left / 3600, left / 60 % 60))), x + SHELF_W / 2.0F, y + 58.3F, 0.38F, 60);
         for (int i = 0; i < count && first + i < view.offers().size(); i++) {
             ClickerShop.Offer offer = view.offers().get(first + i);
             int slotX = x + 15 + i * 18, slotY = y + 21;
@@ -320,7 +331,7 @@ public class ClickerScreen extends HubScreen {
     }
 
     private void strip(GuiGraphics g, int x, int y, double nuggets, int mouseX, int mouseY, List<Component> tip) {
-        if (!upgrades) PaladiumGui.label(g, word("upgrades"), x + 2, y - 8, PaladiumGui.WHITE);
+        if (!upgrades) PaladiumGui.title(g, word("upgrades"), x, y - 17, 120, PaladiumGui.WHITE, 0xFF5B5B5B);
         g.fill(x, y, x + MIDDLE_W, y + 30, 0x4D000000);
         PaladiumGui.outline(g, x, y, MIDDLE_W, 30, 0x80FFFFFF);
         List<Integer> next = next(nuggets);
@@ -348,11 +359,16 @@ public class ClickerScreen extends HubScreen {
             g.renderItem(new ItemStack(machine.icon.get()), x + LIST_X + 4, row + 1);
             Component name = name(machine);
             String count = String.valueOf(owned);
-            int room = LIST_W - 34 - font.width(count);
+            count = owned < 10 ? "0" + count : count;
+            int room = LIST_W - 36 - Math.round(PaladiumGui.titleWidth(Component.literal(count)) * 0.8F);
             PaladiumWidgets.small(g, name, x + LIST_X + 24, row + 3, Math.min(0.75F, room / (float) font.width(name)), PaladiumGui.WHITE);
             PaladiumGui.sprite(g, "menu/coin", x + LIST_X + 24, row + 11, 6, 6);
             PaladiumWidgets.small(g, Component.literal(text(machine.cost(owned))), x + LIST_X + 32, row + 11, 0.75F, possible ? GOLD : PaladiumGui.SLOT_EDGE);
-            g.drawString(font, count, x + LIST_X + LIST_W - 5 - font.width(count), row + 6, PaladiumGui.WHITE, true);
+            g.pose().pushPose();
+            g.pose().translate(x + LIST_X + LIST_W - 5 - PaladiumGui.titleWidth(Component.literal(count)) * 0.7F, row + 5.5F, 0);
+            g.pose().scale(0.7F, 0.7F, 1);
+            PaladiumGui.title(g, Component.literal(count), 0, 0, 100, PaladiumGui.WHITE, 0xFF8C8C96);
+            g.pose().popPose();
             if (!over) continue;
             tip.add(name.copy().withStyle(ChatFormatting.GOLD));
             tip.add(word("building.each", text(owned == 0 ? machine.making : view.perSecond(machine) / owned)).withStyle(ChatFormatting.GRAY));
