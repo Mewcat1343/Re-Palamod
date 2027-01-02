@@ -56,7 +56,12 @@ public class LuckyDrawerBlock extends Block {
     public static void reward(ServerLevel level, Player player, BlockPos pos, ResourceLocation rewards) {
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .withLuck(player.getLuck()).create(LootContextParamSets.CHEST);
-        level.getServer().getLootData().getLootTable(rewards).getRandomItems(params, stack -> popResource(level, pos, stack));
+        // what the world does not have is taken out of the draw: it may leave nothing
+        for (int tries = 0; tries < 20; tries++) {
+            var gifts = level.getServer().getLootData().getLootTable(rewards).getRandomItems(params);
+            gifts.forEach(stack -> popResource(level, pos, stack));
+            if (!gifts.isEmpty()) return;
+        }
     }
 
     private static void trouble(ServerLevel level, Player player, BlockPos pos) {
