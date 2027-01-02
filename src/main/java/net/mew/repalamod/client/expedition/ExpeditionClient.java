@@ -86,7 +86,7 @@ public final class ExpeditionClient {
         if (wanted == null) return;
         minecraft.getMusicManager().stopPlaying();
         if (music != null) return;
-        music = new SimpleSoundInstance(wanted.getLocation(), SoundSource.MUSIC, 0.9F, 1.0F, SoundInstance.createUnseededRandom(), true, 0, SoundInstance.Attenuation.NONE, 0.0D, 0.0D, 0.0D, true);
+        music = new SimpleSoundInstance(wanted.getLocation(), SoundSource.AMBIENT, 0.9F, 1.0F, SoundInstance.createUnseededRandom(), true, 0, SoundInstance.Attenuation.NONE, 0.0D, 0.0D, 0.0D, true);
         minecraft.getSoundManager().play(music);
     }
 
