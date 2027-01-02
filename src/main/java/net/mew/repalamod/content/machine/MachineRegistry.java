@@ -91,6 +91,9 @@ public final class MachineRegistry {
     public static final RegistryObject<BlockEntityType<ModSigns.Entity>> SIGN = BLOCK_ENTITIES.register("sign",
             () -> BlockEntityType.Builder.of(ModSigns.Entity::new, ModBlocks.JOINERY.stream().flatMap(wood -> Stream.of(wood.sign(), wood.wallSign())).map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
+    public static final RegistryObject<BlockEntityType<ModSigns.HangingEntity>> HANGING_SIGN = BLOCK_ENTITIES.register("hanging_sign",
+            () -> BlockEntityType.Builder.of(ModSigns.HangingEntity::new, ModBlocks.JOINERY.stream().flatMap(wood -> Stream.of(wood.hangingSign(), wood.wallHangingSign())).map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
     public static final RegistryObject<BlockEntityType<EventEntity>> EVENT = BLOCK_ENTITIES.register("event",
             () -> BlockEntityType.Builder.of(EventEntity::new, ModBlocks.EVENT_BLOCK.get()).build(null));
     public static final RegistryObject<BlockEntityType<CauldronEntity>> CAULDRON = BLOCK_ENTITIES.register("cauldron",

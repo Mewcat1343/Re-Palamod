@@ -15,6 +15,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -41,6 +42,7 @@ public final class WoodRenderers {
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(MachineRegistry.SIGN.get(), SignRenderer::new);
+        event.registerBlockEntityRenderer(MachineRegistry.HANGING_SIGN.get(), HangingSignRenderer::new);
         event.registerEntityRenderer(ModEntities.BOAT.get(), Boats::new);
         event.registerEntityRenderer(ModEntities.CHEST_BOAT.get(), ChestBoats::new);
     }
